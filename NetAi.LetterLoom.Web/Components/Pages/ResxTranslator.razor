@@ -1,0 +1,60 @@
+@page "/opensource/resx-translator"
+
+<PageTitle>NetAI.ResxTranslator - NetAi</PageTitle>
+
+<OpenSourceHero Product="ProductCatalog.ResxTranslator"/>
+
+<section class="web-section">
+    <div class="web-container web-narrow web-prose">
+
+        <h2>@Loc["The problem"]</h2>
+        <p>
+            @Loc["You add a new string to Resources.resx, and from then on Resources.de.resx and Resources.fr.resx are out of date. Nobody notices until a user sees English text in the middle of a German screen. Translating by hand, or copying strings into a chat window, is slow and easy to forget."]
+        </p>
+
+        <h2>@Loc["What it does"]</h2>
+        <ul class="web-check-list">
+            <li><strong>@Loc["Creates"]</strong> @Loc["a satellite file (a .resx for one language) for every language you list, if it is missing."]</li>
+            <li><strong>@Loc["Fills only gaps:"]</strong> @Loc["empty or missing entries. Existing translations are never sent and never overwritten."]</li>
+            <li><strong>@Loc["Keeps placeholders intact:"]</strong> @Loc["a translation whose {0}, {name} or %s differs from the source is discarded and retried on the next build."]</li>
+            <li><strong>@Loc["Translates in context:"]</strong> @Loc["your project description and each entry's comment are passed to the model."]</li>
+            <li><strong>@Loc["Works with any OpenAI-compatible endpoint:"]</strong> @Loc["a local server (Ollama, LM Studio, llama.cpp) or a hosted API."]</li>
+        </ul>
+
+        <h2>@Loc["Example"]</h2>
+        <p>@Loc["Your neutral Resources.resx contains Save and Total: {0}, and your settings list German as a target language. You run dotnet build:"]</p>
+        <pre class="web-code"><code>[AI-Translator] File 'Resources.de.resx' recognized as language 'de'. 2 gaps found. Requesting API translation...
+[AI-Translator] 'Resources.de.resx': 2 translation(s) written.</code></pre>
+        <p>@Loc["Resources.de.resx now exists and contains, for example, Speichern and Gesamt: {0}. The new file is embedded in the same build."]</p>
+
+        <h2>@Loc["Quick start"]</h2>
+        <ol class="web-numbered">
+            <li>
+                @Loc["Add the package to the project that owns the .resx files:"]
+                <pre class="web-code"><code>dotnet add package NetAI.ResxTranslator.Tasks</code></pre>
+            </li>
+            <li>
+                @Loc["Build once. This creates aitranssettings.json and its JSON schema in the project folder."]
+                <pre class="web-code"><code>dotnet build</code></pre>
+            </li>
+            <li>
+                @Loc["Set your languages and endpoint in aitranssettings.json, for example for a local Ollama server:"]
+                <pre class="web-code"><code>"translator":      { "defaultLanguage": "en", "supportedLanguages": ["de", "fr"] },
+"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b" }</code></pre>
+            </li>
+            <li>@Loc["Make sure the model server is running, then build again."]</li>
+        </ol>
+
+        <h2>@Loc["Privacy & limitations"]</h2>
+        <ul>
+            <li>@Loc["The source texts and comments of missing entries are sent to the configured endpoint. With a local server, nothing leaves your machine."]</li>
+            <li>@Loc["If translations are missing and the endpoint cannot be reached, the build fails. Disable it for one build with -p:ResxTranslatorEnabled=false."]</li>
+            <li>@Loc["Machine translations can be wrong. Review the changes before you commit them."]</li>
+        </ul>
+
+        <p class="web-pricing-note mt-4">
+            <i class="bi bi-file-earmark-text"></i>
+            @Loc["Full documentation and configuration reference in the README on GitHub."]
+        </p>
+    </div>
+</section>

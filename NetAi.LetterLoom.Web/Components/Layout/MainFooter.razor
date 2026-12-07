@@ -1,0 +1,55 @@
+﻿<footer class="web-footer">
+    <div class="web-container">
+        <div class="web-footer-grid">
+
+            <div class="web-footer-brand">
+                <a href="" class="web-brand">
+                    <i class="bi bi-stars"></i>
+                    <span>NetAi</span>
+                </a>
+                <p>@Loc["Practical AI tools for Windows and .NET. Fair one-time prices and open source under MIT."]</p>
+            </div>
+
+            <div class="web-footer-col">
+                <h4>@Loc["Apps"]</h4>
+                <ul>
+                    @foreach (var product in ProductCatalog.Apps.Where(p => p.Kind == ProductKind.Paid))
+                    {
+                        <li><a href="@product.PageUrl">@product.Name</a></li>
+                    }
+                    <li><a href="pricing">@Loc["Pricing"]</a></li>
+                    <li><a href="letterloom/activate">@Loc["Activate license"]</a></li>
+                </ul>
+            </div>
+
+            <div class="web-footer-col">
+                <h4>@Loc["Open source"]</h4>
+                <ul>
+                    @foreach (var product in ProductCatalog.OpenSource)
+                    {
+                        <li><a href="@product.PageUrl">@product.Name</a></li>
+                    }
+                    <li><a href="@ProductCatalog.GitHubProfileUrl" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </div>
+
+            <div class="web-footer-col">
+                <h4>@Loc["Legal"]</h4>
+                <ul>
+                    <li><a href="legal/imprint">@Loc["Imprint"]</a></li>
+                    <li><a href="legal/privacy">@Loc["Privacy"]</a></li>
+                    <li><a href="legal/terms">@Loc["Terms and Conditions"]</a></li>
+                    <li><a href="legal/withdrawal">@Loc["Right of withdrawal"]</a></li>
+                    <li><a href="contact">@Loc["Contact form"]</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="web-footer-bottom">
+            <span>© @DateTime.UtcNow.Year NetAi</span>
+            <span>-</span>
+            <span>Made with .NET 10 &amp; Blazor WASM</span>
+        </div>
+    </div>
+</footer>

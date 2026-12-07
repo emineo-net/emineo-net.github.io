@@ -1,0 +1,36 @@
+@* Kopfbereich der Open-Source-Detailseiten. Daten aus ProductCatalog. *@
+
+<section class="web-hero web-hero-compact">
+    <div class="web-container web-narrow">
+        <a href="opensource" class="web-back-link"><i class="bi bi-arrow-left"></i> @Loc["Open source"]</a>
+        <div class="web-feature-icon mt-3"><i class="bi @Product.Icon"></i></div>
+        <h1 class="web-page-title">@Product.Name</h1>
+        <p class="web-lead">@Loc[Product.Tagline]</p>
+
+        <div class="web-product-tags mb-4">
+            @foreach (var tag in Product.Tags)
+            {
+                <span>@tag</span>
+            }
+        </div>
+
+        <div class="web-hero-actions">
+            @if (Product.GitHubUrl is not null)
+            {
+                <a href="@Product.GitHubUrl" class="btn btn-primary btn-icon" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i><span>@Loc["View on GitHub"]</span>
+                </a>
+            }
+            @if (Product.NuGetUrl is not null)
+            {
+                <a href="@Product.NuGetUrl" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener">
+                    <i class="bi bi-box-seam"></i><span>NuGet</span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Product Product { get; set; } = null!;
+}

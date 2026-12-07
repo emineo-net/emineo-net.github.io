@@ -1,0 +1,28 @@
+@page "/opensource"
+
+<PageTitle>@Loc["Open source - NetAi"]</PageTitle>
+
+<section class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <span class="web-badge"><i class="bi bi-github"></i> MIT</span>
+            <h1 class="web-page-title">@Loc["Open source for .NET developers"]</h1>
+            <p>@Loc["Build tools under the MIT license. Free to use, free to change, available on NuGet and GitHub."]</p>
+        </div>
+
+        <div class="web-product-grid">
+            @foreach (var product in ProductCatalog.OpenSource)
+            {
+                <ProductCard Product="product" ShowSummary="true"/>
+            }
+        </div>
+
+        <div class="web-trial-note mt-5">
+            <i class="bi bi-chat-dots"></i>
+            <div>
+                @Loc["Found a bug or have an idea? Open an issue on GitHub."]
+                <a href="@ProductCatalog.GitHubProfileUrl" class="ms-1" target="_blank" rel="noopener">@Loc["All repositories on GitHub"]</a>
+            </div>
+        </div>
+    </div>
+</section>

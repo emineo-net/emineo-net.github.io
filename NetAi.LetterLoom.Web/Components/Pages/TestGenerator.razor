@@ -1,0 +1,66 @@
+@page "/opensource/test-generator"
+
+<PageTitle>NetAI.TestGenerator - NetAi</PageTitle>
+
+<OpenSourceHero Product="ProductCatalog.TestGenerator"/>
+
+<section class="web-section">
+    <div class="web-container web-narrow web-prose">
+
+        <h2>@Loc["The problem"]</h2>
+        <p>
+            @Loc["You know which methods need tests, but writing them keeps losing to other work. Template generators produce tests that assert nothing. If you ask an LLM directly, you get invented types, wrong usings and code that does not build. NetAI.TestGenerator gives the model a fixed test skeleton and only keeps tests that compile."]
+        </p>
+
+        <h2>@Loc["What it does"]</h2>
+        <ul class="web-check-list">
+            <li><strong>@Loc["Checks every method"]</strong> @Loc["and tells you if it can be tested directly, only through reflection, or needs refactoring first, and why."]</li>
+            <li><strong>@Loc["Writes tests"]</strong> @Loc["for xUnit, NUnit or MSTest, with Moq, NSubstitute or FakeItEasy, and adds missing usings and NuGet packages."]</li>
+            <li><strong>@Loc["Keeps only tests that compile:"]</strong> @Loc["build errors go back to the model for repair, and anything still broken is discarded."]</li>
+            <li><strong>@Loc["Skips methods that already have tests,"]</strong> @Loc["so you can run it again at any time."]</li>
+            <li><strong>@Loc["Runs on every build"]</strong> @Loc["if you want it to (NuGet package) or on demand (netai command line)."]</li>
+        </ul>
+
+        <h2>@Loc["Example"]</h2>
+        <p>@Loc["For a Calculator class with a Divide method, you run:"]</p>
+        <pre class="web-code"><code>netai generate src/MyApp/Calculator.cs</code></pre>
+        <p>@Loc["You get tests/UnitTests/MyApp.Tests/CalculatorTests.cs, already compiled against your code. A typical result; the exact content depends on your model:"]</p>
+        <pre class="web-code"><code>[Fact]
+public void Divide_ByZero_ThrowsDivideByZeroException()
+{
+    var sut = new Calculator();
+    Action act = () =&gt; sut.Divide(1, 0);
+    act.Should().Throw&lt;DivideByZeroException&gt;();
+}</code></pre>
+
+        <h2>@Loc["Quick start"]</h2>
+        <p>@Loc["You need the .NET 10 SDK, a .sln or .slnx file above your project, and an OpenAI-compatible LLM endpoint."]</p>
+        <ol class="web-numbered">
+            <li>
+                @Loc["Add the package to the project you want tests for:"]
+                <pre class="web-code"><code>dotnet add package NetAI.TestGenerator.Tasks</code></pre>
+            </li>
+            <li>
+                @Loc["Build once. This creates aisettings.json next to your project."]
+                <pre class="web-code"><code>dotnet build</code></pre>
+            </li>
+            <li>
+                @Loc["Point aiConfiguration in aisettings.json at your model, for example a local Ollama server:"]
+                <pre class="web-code"><code>"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b", "temperature": 0.2 }</code></pre>
+            </li>
+            <li>@Loc["Build again. New tests appear in tests/UnitTests/<YourProject>.Tests."]</li>
+        </ol>
+
+        <h2>@Loc["Privacy & limitations"]</h2>
+        <ul>
+            <li>@Loc["The source code of each method under test is sent to the configured endpoint. With a local server, nothing leaves your machine."]</li>
+            <li>@Loc["C# only. Your project needs a .sln or .slnx file in a parent folder."]</li>
+            <li>@Loc["Test quality depends on the model. Read the generated tests before you rely on them."]</li>
+        </ul>
+
+        <p class="web-pricing-note mt-4">
+            <i class="bi bi-file-earmark-text"></i>
+            @Loc["Full documentation, CLI options and configuration reference in the README on GitHub."]
+        </p>
+    </div>
+</section>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Documents/">
+    <File Path="InnoSetup.md" />
+  </Folder>
+  <Project Path="LocalizationCatalog/LocalizationCatalog.csproj" />
+  <Project Path="NetAi.LetterLoom.Web/NetAi.LetterLoom.Web.csproj" Id="85d342b0-a755-4591-ab56-82ce939080c4" />
+  <Project Path="RclShared/RclShared.csproj" />
+</Solution>

@@ -1,0 +1,96 @@
+@* Karte für einen Portfolio-Eintrag (Startseite, Open-Source-Übersicht). Daten aus ProductCatalog. *@
+
+<article class="web-product-card @(Product.Kind == ProductKind.ComingSoon ? "is-soon" : "")">
+    <div class="web-product-head">
+        <div class="web-feature-icon">
+            <i class="bi @Product.Icon"></i>
+        </div>
+        @switch (Product.Kind)
+        {
+            case ProductKind.Paid:
+                <span class="web-product-price">
+                    @Product.Price
+                    @if (Product.PriceNote is not null)
+                    {
+                        <small>@Loc[Product.PriceNote]</small>
+                    }
+                </span>
+                break;
+            case ProductKind.ComingSoon:
+                <span class="web-product-flag">@Loc["Coming soon"]</span>
+                break;
+            case ProductKind.OpenSource:
+                <span class="web-product-flag">@Product.License</span>
+                break;
+        }
+    </div>
+
+    <h3>@Product.Name</h3>
+    <p class="web-product-tagline">@Loc[Product.Tagline]</p>
+
+    @if (ShowSummary)
+    {
+        <p class="web-product-summary">@Loc[Product.Summary]</p>
+    }
+
+    @if (Product.Highlights.Count > 0)
+    {
+        <ul class="web-product-highlights">
+            @foreach (var item in Product.Highlights)
+            {
+                <li><i class="bi bi-check2"></i> @Loc[item]</li>
+            }
+        </ul>
+    }
+
+    @if (Product.Tags.Count > 0)
+    {
+        <div class="web-product-tags">
+            @foreach (var tag in Product.Tags)
+            {
+                <span>@tag</span>
+            }
+        </div>
+    }
+
+    <div class="web-product-actions">
+        @switch (Product.Kind)
+        {
+            case ProductKind.Paid:
+                <a href="@Product.PageUrl" class="btn btn-primary btn-icon">
+                    <i class="bi bi-arrow-right"></i><span>@Loc["Learn more"]</span>
+                </a>
+                <a href="pricing" class="btn btn-outline-secondary btn-icon">
+                    <i class="bi bi-tag"></i><span>@Loc["Pricing"]</span>
+                </a>
+                break;
+            case ProductKind.ComingSoon:
+                <span class="text-muted small">@Loc["Not available yet."]</span>
+                break;
+            case ProductKind.OpenSource:
+                <a href="@Product.PageUrl" class="btn btn-primary btn-icon">
+                    <i class="bi bi-arrow-right"></i><span>@Loc["Learn more"]</span>
+                </a>
+                @if (Product.GitHubUrl is not null)
+                {
+                    <a href="@Product.GitHubUrl" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener">
+                        <i class="bi bi-github"></i><span>GitHub</span>
+                    </a>
+                }
+                @if (Product.NuGetUrl is not null)
+                {
+                    <a href="@Product.NuGetUrl" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener">
+                        <i class="bi bi-box-seam"></i><span>NuGet</span>
+                    </a>
+                }
+                break;
+        }
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public Product Product { get; set; } = null!;
+
+    /// <summary>Zeigt zusätzlich den längeren Beschreibungstext.</summary>
+    [Parameter] public bool ShowSummary { get; set; }
+}

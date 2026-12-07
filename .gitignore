@@ -361,10 +361,13 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/SupabaseRcl/Properties/bootstrap.min.css
-/SupabaseRcl/Properties/bootstrap.min.css
-/SupabaseRcl/DumyCss/bootstrap.min.css
-/PaddleRcl/DumyCss/bootstrap.min.css
-/EmineoBlazor/TODOTextFile.txt
-/ReadmeCopyCli/ReadmeCopyCli.csproj
-/EmineoBlazor/paddle-webhooks.md
+/WpfTreeApp/TODO.md
+/NetAi.LetterLoom.Web/video.odt
+/NetAi.LetterLoom/Output/LetterLoom Portable_v1.0.0.exe
+/NetAi.LetterLoom/Output/LetterLoom_Setup_1.0.0.exe
+/LetterLoomKeygen/privateKey.pem
+/LetterLoomKeygen/README.md
+/LetterLoomKeygen/Program.cs
+/LetterLoomKeygen/publicKey.pem
+/NetAi.LetterLoom.Web/supabaseEdgeFunc.ts
+/NetAi.LetterLoom.Web/TODO.md

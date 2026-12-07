@@ -1,0 +1,120 @@
+@page "/"
+
+<PageTitle>NetAi - @Loc["Practical AI tools for Windows and .NET"]</PageTitle>
+
+<!-- ============================================================ -->
+<!-- HERO                                                           -->
+<!-- ============================================================ -->
+<section class="web-hero">
+    <div class="web-container">
+        <div class="web-hero-copy web-portfolio-hero">
+            <span class="web-badge">
+                <i class="bi bi-stars"></i> NetAi
+            </span>
+            <h1 class="web-hero-title">
+                @Loc["Practical AI tools that"] <span class="text-accent">@Loc["run on your terms"]</span>.
+            </h1>
+            <p class="web-hero-subtitle">
+                @Loc["Desktop apps for everyday tasks and open-source tools for .NET developers. Local AI where possible, your own API where you prefer - and fair prices without subscriptions."]
+            </p>
+            <div class="web-hero-actions">
+                <a href="#apps" class="btn btn-primary btn-lg btn-icon">
+                    <i class="bi bi-grid"></i>
+                    <span>@Loc["Explore the apps"]</span>
+                </a>
+                <a href="opensource" class="btn btn-outline-secondary btn-lg btn-icon">
+                    <i class="bi bi-github"></i>
+                    <span>@Loc["Open source"]</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- APPS                                                           -->
+<!-- ============================================================ -->
+<section id="apps" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["Apps"]</h2>
+            <p>@Loc["Windows applications you can try for free and unlock with a one-time payment."]</p>
+        </div>
+
+        <div class="web-product-grid">
+            @foreach (var product in ProductCatalog.Apps)
+            {
+                <ProductCard Product="product" ShowSummary="true"/>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- OPEN SOURCE                                                    -->
+<!-- ============================================================ -->
+<section id="opensource" class="web-section web-section-alt">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["Open source for .NET developers"]</h2>
+            <p>@Loc["Build tools under the MIT license. Free to use, free to change, available on NuGet and GitHub."]</p>
+        </div>
+
+        <div class="web-product-grid">
+            @foreach (var product in ProductCatalog.OpenSource)
+            {
+                <ProductCard Product="product"/>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRINZIPIEN                                                     -->
+<!-- ============================================================ -->
+<section class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["How NetAi builds software"]</h2>
+        </div>
+
+        <div class="web-features">
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>@Loc["Local first"]</h3>
+                <p>@Loc["Every AI tool can run against a local model, so your data can stay on your machine."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-plug"></i></div>
+                <h3>@Loc["Any OpenAI-compatible endpoint"]</h3>
+                <p>@Loc["Ollama, LM Studio, llama.cpp or a hosted API - you choose the model."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-tag"></i></div>
+                <h3>@Loc["No subscriptions"]</h3>
+                <p>@Loc["Paid apps are a one-time purchase. Try them first, pay only if they help you."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
+                <h3>@Loc["Built with .NET"]</h3>
+                <p>@Loc["Desktop apps and libraries written in C# on .NET 10, with WPF and Blazor."]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CTA                                                            -->
+<!-- ============================================================ -->
+<section class="web-section">
+    <div class="web-container">
+        <div class="web-cta">
+            <h2>@Loc["Questions or ideas?"]</h2>
+            <p>@Loc["Feedback, bug reports and feature requests are welcome."]</p>
+            <a href="contact" class="btn btn-primary btn-lg btn-icon">
+                <i class="bi bi-envelope"></i>
+                <span>@Loc["Contact form"]</span>
+            </a>
+        </div>
+    </div>
+</section>

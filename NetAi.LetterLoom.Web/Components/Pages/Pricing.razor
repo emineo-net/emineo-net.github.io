@@ -1,0 +1,98 @@
+@page "/pricing"
+@inject PaddleCheckoutService Checkout
+
+<PageTitle>@Loc["Pricing - NetAi"]</PageTitle>
+
+<section class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h1 class="web-page-title">@Loc["Pricing"]</h1>
+            <p>@Loc["One-time purchases, no subscriptions. Every app can be tried for free first."]</p>
+        </div>
+
+        <div class="web-price-grid">
+            @foreach (var product in ProductCatalog.Apps)
+            {
+                if (product.Kind == ProductKind.Paid)
+                {
+                    <div class="web-pricing-card">
+                        <div class="web-pricing-badge">@product.Name</div>
+                        <div class="web-pricing-price">
+                            <span class="web-pricing-amount">@product.Price</span>
+                            @if (product.PriceNote is not null)
+                            {
+                                <span class="web-pricing-period">@Loc[product.PriceNote]</span>
+                            }
+                        </div>
+                        <p class="web-pricing-desc">@Loc[product.Tagline]</p>
+
+                        <ul class="web-pricing-features">
+                            @foreach (var item in product.Highlights)
+                            {
+                                <li>@Loc[item]</li>
+                            }
+                        </ul>
+
+                        <button type="button"
+                                class="btn btn-primary btn-lg btn-block"
+                                disabled="@(!Checkout.IsConfigured)"
+                                @onclick="BuyAsync">
+                            <i class="bi bi-cart-check"></i>
+                            @Loc["Buy now"]
+                        </button>
+
+                        @if (!Checkout.IsConfigured)
+                        {
+                            <p class="web-pricing-note text-warning mt-3">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                @Loc["Checkout is not configured yet."]
+                            </p>
+                        }
+
+                        <p class="web-pricing-note">
+                            <a href="@($"{product.PageUrl}/pricing")">@Loc["Price details"]</a>
+                            -
+                            <a href="@product.PageUrl">@Loc["Learn more"]</a>
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="web-pricing-card is-soon">
+                        <div class="web-pricing-badge">@product.Name</div>
+                        <div class="web-pricing-price">
+                            <span class="web-pricing-amount">@Loc["Coming soon"]</span>
+                        </div>
+                        <p class="web-pricing-desc">@Loc[product.Tagline]</p>
+                        <p class="web-pricing-note">@Loc["Pricing will be announced at launch."]</p>
+                    </div>
+                }
+            }
+        </div>
+
+        <p class="web-pricing-note text-center mt-4">
+            <i class="bi bi-shield-check"></i>
+            @Loc["Secure payment via Paddle (Merchant of Record). The license key is sent by email immediately after purchase."]
+            <a href="legal/withdrawal">@Loc["Right of withdrawal"]</a>
+        </p>
+
+        <div class="web-trial-note">
+            <i class="bi bi-github"></i>
+            <div>
+                @Loc["Looking for developer tools? Our open-source projects are free under the MIT license."]
+                <a href="opensource" class="ms-1">@Loc["Open source"]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+
+    // PaddleSettings kennt derzeit genau eine PriceId (LetterLoom). Bei weiteren
+    // kostenpflichtigen Produkten PriceId pro Product im Katalog hinterlegen.
+    private async Task BuyAsync()
+    {
+        await Checkout.OpenCheckoutAsync();
+    }
+
+}
