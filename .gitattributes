@@ -47,5 +47,3 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
-NetAi.LetterLoom.Web/wwwroot/downloads/*.exe filter=lfs diff=lfs merge=lfs -text
-NetAi.LetterLoom/Output/*.exe filter=lfs diff=lfs merge=lfs -text

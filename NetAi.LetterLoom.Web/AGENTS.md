@@ -1,6 +1,11 @@
 # NetAi.LetterLoom.Web (Blazor WebAssembly, statisch)
 
-Rein clientseitige PWA ohne eigenes Backend, gehostet als statische Seite (Cloudflare Pages, `build.sh`).
+Rein clientseitige PWA ohne eigenes Backend: die NetAi-Portfolio-Seite unter https://emineo-net.github.io/.
+Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
+Links immer relativ zur Base schreiben (`contact`, nicht `/contact`), damit ein späterer Unterpfad oder eine
+eigene Domain nichts bricht. Installer (*.exe) werden nicht mit deployt, sondern über GitHub Releases verlinkt
+(`wwwroot/downloads/downloads.json` mit absoluten URLs). `build.sh`, `_headers` und `_redirects` stammen aus der
+früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
 
 ## Regeln
 
@@ -17,8 +22,9 @@ Rein clientseitige PWA ohne eigenes Backend, gehostet als statische Seite (Cloud
 - **Texte:** `Loc[...]` aus `RclShared`. Keine eigene resx in diesem Projekt.
 - **PWA:** Bei Änderungen an Caching/Routing `service-worker.published.js`, `wwwroot/_headers` und
   `_redirects` gemeinsam betrachten. `build.sh` überschreibt `_headers`/`_redirects` im Output.
-- **Downloads:** `wwwroot/downloads/downloads.json` und `version.json` müssen zu den Installer-Dateien und zur
-  `<Version>` in `NetAi.LetterLoom.csproj` passen.
+- **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
+  `letterloom-v<Version>` in `emineo-net/emineo-net.github.io`. Bei neuer `<Version>` in `NetAi.LetterLoom.csproj`:
+  Release mit Tag `letterloom-v<Version>` anlegen, beide Installer hochladen, URLs und `version` hier anpassen.
 
 ## Bekannte Ausnahme / offener Punkt
 

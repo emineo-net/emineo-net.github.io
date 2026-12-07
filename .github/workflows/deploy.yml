@@ -1,11 +1,20 @@
 name: Deploy to GitHub Pages
 
+# Haupt-Site https://emineo-net.github.io/ (User-Site, läuft unter der Root "/").
+# Baut NetAi.LetterLoom.Web und legt die statischen Dateien in den Branch gh-pages.
+# In den Repo-Einstellungen: Pages -> Source "Deploy from a branch" -> gh-pages / (root).
+
 on:
   push:
-    branches: [ master ]   # ggf. auf 'main' anpassen, falls dein Hauptbranch so heißt
+    branches: [ master ]
+  workflow_dispatch:
 
 permissions:
   contents: write          # erlaubt der Action, in den gh-pages-Branch zu pushen
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -13,23 +22,35 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+      # Bewusst ohne LFS: Die Installer (*.exe, > 100 MB) gehören nicht in gh-pages,
+      # siehe Schritt "Remove installers" unten.
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0.x'   # EmineoBlazor zielt auf net10.0
+        dotnet-version: '10.0.x'
 
-    - name: Publish Project
-      run: dotnet publish EmineoBlazor/EmineoBlazor.csproj -c Release -o release
-
-    - name: Add .nojekyll
-      run: touch release/wwwroot/.nojekyll
+    - name: Publish NetAi.LetterLoom.Web
+      # ResxTranslator (MSBuild-Task in RclShared) im CI aus - kein LLM-Endpunkt verfügbar.
+      run: dotnet publish NetAi.LetterLoom.Web/NetAi.LetterLoom.Web.csproj -c Release -o release -p:ResxTranslatorEnabled=false
 
     - name: Ensure base-tag in index.html is '/'
       run: |
         sed -i 's|<base href="[^"]*"|<base href="/"|g' release/wwwroot/index.html
         echo "--- base tag after replacement ---"
         grep -o '<base href="[^"]*"' release/wwwroot/index.html
+
+    - name: Remove installers (served from GitHub Releases, not Pages)
+      run: |
+        # Im Checkout sind die *.exe nur LFS-Zeiger; GitHub Pages würde diese statt der
+        # Installer ausliefern. downloads.json sollte auf Release-URLs zeigen.
+        rm -f release/wwwroot/downloads/*.exe
+        if grep -Eq '"(setup|portable)": *"[^h"][^"]*\.exe"' release/wwwroot/downloads/downloads.json; then
+          echo "::warning::downloads.json verweist auf lokale .exe-Dateien. Bitte Release-URLs eintragen, sonst laufen die Download-Links ins Leere."
+        fi
+
+    - name: Add .nojekyll
+      run: touch release/wwwroot/.nojekyll
 
     - name: Copy index.html to 404.html for SPA routing
       run: cp release/wwwroot/index.html release/wwwroot/404.html
@@ -39,3 +60,4 @@ jobs:
       with:
         folder: release/wwwroot
         branch: gh-pages
+        clean: true        # entfernt die alten EmineoBlazor-Dateien aus gh-pages
