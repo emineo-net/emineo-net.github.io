@@ -1046,7 +1046,7 @@
 	<data name="Which model size?">
 		<value>哪種模型大小？</value>
 	</data>
-	<data name="Both variants run locally. Larger = better quality, more RAM/VRAM required.">
+	<data name="Both variants run locally. Larger means better quality but needs more RAM/VRAM.">
 		<value>兩種版本都在本機執行。較大 = 品質更好，需要更多 RAM/VRAM。</value>
 	</data>
 	<data name="Large - Qwen3 30B">

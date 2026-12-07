@@ -987,7 +987,7 @@
 	<data name="Which model size?">
 		<value>Какой размер модели?</value>
 	</data>
-	<data name="Both variants run locally. Larger = better quality, more RAM/VRAM required.">
+	<data name="Both variants run locally. Larger means better quality but needs more RAM/VRAM.">
 		<value>Оба варианта работают локально. Больше = лучше качество, требуется больше ОЗУ/видеопамяти.</value>
 	</data>
 	<data name="Large - Qwen3 30B">

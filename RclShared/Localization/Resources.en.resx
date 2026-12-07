@@ -1046,8 +1046,8 @@
 	<data name="Which model size?">
 		<value>Which model size?</value>
 	</data>
-	<data name="Both variants run locally. Larger = better quality, more RAM/VRAM required.">
-		<value>Both variants run locally. Larger = better quality, more RAM/VRAM required.</value>
+	<data name="Both variants run locally. Larger means better quality but needs more RAM/VRAM.">
+		<value>Both variants run locally. Larger means better quality but needs more RAM/VRAM.</value>
 	</data>
 	<data name="Large - Qwen3 30B">
 		<value>Large - Qwen3 30B</value>
@@ -2156,8 +2156,8 @@
 	<data name="Start LetterLoom and choose" xml:space="preserve">
 		<value>Start LetterLoom and choose</value>
 	</data>
-	<data name="Help → Enter license" xml:space="preserve">
-		<value>Help → Enter license</value>
+	<data name="Help > Enter license" xml:space="preserve">
+		<value>Help > Enter license</value>
 	</data>
 	<data name="from the menu." xml:space="preserve">
 		<value>from the menu.</value>
@@ -2306,8 +2306,8 @@
 	<data name="Check your inbox for an email from Paddle with your license key." xml:space="preserve">
 		<value>Check your inbox for an email from Paddle with your license key.</value>
 	</data>
-	<data name="Open LetterLoom and go to Help → Enter license." xml:space="preserve">
-		<value>Open LetterLoom and go to Help → Enter license.</value>
+	<data name="Open LetterLoom and go to Help > Enter license." xml:space="preserve">
+		<value>Open LetterLoom and go to Help > Enter license.</value>
 	</data>
 	<data name="Paste the key and confirm - all features are unlocked immediately." xml:space="preserve">
 		<value>Paste the key and confirm - all features are unlocked immediately.</value>
@@ -2381,8 +2381,8 @@
 	<data name="The source texts and comments of missing entries are sent to the configured endpoint. With a local server, nothing leaves your machine." xml:space="preserve">
 		<value>The source texts and comments of missing entries are sent to the configured endpoint. With a local server, nothing leaves your machine.</value>
 	</data>
-	<data name="If translations are missing and the endpoint cannot be reached, the build fails. Disable it for one build with -p:ResxTranslatorEnabled=false." xml:space="preserve">
-		<value>If translations are missing and the endpoint cannot be reached, the build fails. Disable it for one build with -p:ResxTranslatorEnabled=false.</value>
+	<data name="If translations are missing and the endpoint cannot be reached, the build fails. To skip it for one build, set the MSBuild property ResxTranslatorEnabled to false." xml:space="preserve">
+		<value>If translations are missing and the endpoint cannot be reached, the build fails. To skip it for one build, set the MSBuild property ResxTranslatorEnabled to false.</value>
 	</data>
 	<data name="Machine translations can be wrong. Review the changes before you commit them." xml:space="preserve">
 		<value>Machine translations can be wrong. Review the changes before you commit them.</value>
