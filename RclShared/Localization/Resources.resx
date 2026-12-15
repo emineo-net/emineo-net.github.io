@@ -2741,4 +2741,190 @@
 	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
 		<value>Desktop apps and libraries written in C#, with WPF and Blazor.</value>
 	</data>
+	<data name="Forgot password" xml:space="preserve">
+		<value>Forgot password</value>
+	</data>
+	<data name="Forgot password?" xml:space="preserve">
+		<value>Forgot password?</value>
+	</data>
+	<data name="Reset password" xml:space="preserve">
+		<value>Reset password</value>
+	</data>
+	<data name="If the email address exists, a reset link has been sent." xml:space="preserve">
+		<value>If the email address exists, a reset link has been sent.</value>
+	</data>
+	<data name="Email address" xml:space="preserve">
+		<value>Email address</value>
+	</data>
+	<data name="Request link" xml:space="preserve">
+		<value>Request link</value>
+	</data>
+	<data name="Back to sign in" xml:space="preserve">
+		<value>Back to sign in</value>
+	</data>
+	<data name="Sign in" xml:space="preserve">
+		<value>Sign in</value>
+	</data>
+	<data name="Sign in here" xml:space="preserve">
+		<value>Sign in here</value>
+	</data>
+	<data name="Password" xml:space="preserve">
+		<value>Password</value>
+	</data>
+	<data name="Stay signed in" xml:space="preserve">
+		<value>Stay signed in</value>
+	</data>
+	<data name="Don't have an account yet?" xml:space="preserve">
+		<value>Don't have an account yet?</value>
+	</data>
+	<data name="Register now" xml:space="preserve">
+		<value>Register now</value>
+	</data>
+	<data name="Register" xml:space="preserve">
+		<value>Register</value>
+	</data>
+	<data name="Create account" xml:space="preserve">
+		<value>Create account</value>
+	</data>
+	<data name="Confirm password" xml:space="preserve">
+		<value>Confirm password</value>
+	</data>
+	<data name="Already have an account?" xml:space="preserve">
+		<value>Already have an account?</value>
+	</data>
+	<data name="Set new password" xml:space="preserve">
+		<value>Set new password</value>
+	</data>
+	<data name="Create new password" xml:space="preserve">
+		<value>Create new password</value>
+	</data>
+	<data name="New password" xml:space="preserve">
+		<value>New password</value>
+	</data>
+	<data name="Change password" xml:space="preserve">
+		<value>Change password</value>
+	</data>
+	<data name="Password changed. Redirecting..." xml:space="preserve">
+		<value>Password changed. Redirecting...</value>
+	</data>
+	<data name="Current password" xml:space="preserve">
+		<value>Current password</value>
+	</data>
+	<data name="Confirm new password" xml:space="preserve">
+		<value>Confirm new password</value>
+	</data>
+	<data name="Update" xml:space="preserve">
+		<value>Update</value>
+	</data>
+	<data name="My profile" xml:space="preserve">
+		<value>My profile</value>
+	</data>
+	<data name="Edit profile" xml:space="preserve">
+		<value>Edit profile</value>
+	</data>
+	<data name="Profile updated!" xml:space="preserve">
+		<value>Profile updated!</value>
+	</data>
+	<data name="First name" xml:space="preserve">
+		<value>First name</value>
+	</data>
+	<data name="Last name" xml:space="preserve">
+		<value>Last name</value>
+	</data>
+	<data name="Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days." xml:space="preserve">
+		<value>Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days.</value>
+	</data>
+	<data name="Thank you! Your message has been sent." xml:space="preserve">
+		<value>Thank you! Your message has been sent.</value>
+	</data>
+	<data name="Website (please leave empty)" xml:space="preserve">
+		<value>Website (please leave empty)</value>
+	</data>
+	<data name="Name" xml:space="preserve">
+		<value>Name</value>
+	</data>
+	<data name="Email" xml:space="preserve">
+		<value>Email</value>
+	</data>
+	<data name="Subject" xml:space="preserve">
+		<value>Subject</value>
+	</data>
+	<data name="Message" xml:space="preserve">
+		<value>Message</value>
+	</data>
+	<data name="Sending..." xml:space="preserve">
+		<value>Sending...</value>
+	</data>
+	<data name="Send message" xml:space="preserve">
+		<value>Send message</value>
+	</data>
+	<data name="Please wait a moment and try again." xml:space="preserve">
+		<value>Please wait a moment and try again.</value>
+	</data>
+	<data name="The message could not be sent." xml:space="preserve">
+		<value>The message could not be sent.</value>
+	</data>
+	<data name="The message could not be sent: {0}" xml:space="preserve">
+		<value>The message could not be sent: {0}</value>
+	</data>
+	<data name="Server error: {0}" xml:space="preserve">
+		<value>Server error: {0}</value>
+	</data>
+	<data name="Please enter your name." xml:space="preserve">
+		<value>Please enter your name.</value>
+	</data>
+	<data name="The name must be 2-100 characters long." xml:space="preserve">
+		<value>The name must be 2-100 characters long.</value>
+	</data>
+	<data name="Please enter your email address." xml:space="preserve">
+		<value>Please enter your email address.</value>
+	</data>
+	<data name="Please enter a valid email address." xml:space="preserve">
+		<value>Please enter a valid email address.</value>
+	</data>
+	<data name="The email address must not exceed 200 characters." xml:space="preserve">
+		<value>The email address must not exceed 200 characters.</value>
+	</data>
+	<data name="Please enter a subject." xml:space="preserve">
+		<value>Please enter a subject.</value>
+	</data>
+	<data name="The subject must not exceed 150 characters." xml:space="preserve">
+		<value>The subject must not exceed 150 characters.</value>
+	</data>
+	<data name="Please enter a message." xml:space="preserve">
+		<value>Please enter a message.</value>
+	</data>
+	<data name="The message must be 10-4000 characters long." xml:space="preserve">
+		<value>The message must be 10-4000 characters long.</value>
+	</data>
+	<data name="Please enter a password." xml:space="preserve">
+		<value>Please enter a password.</value>
+	</data>
+	<data name="The password must be at least 6 characters long." xml:space="preserve">
+		<value>The password must be at least 6 characters long.</value>
+	</data>
+	<data name="Please confirm your password." xml:space="preserve">
+		<value>Please confirm your password.</value>
+	</data>
+	<data name="The passwords do not match." xml:space="preserve">
+		<value>The passwords do not match.</value>
+	</data>
+	<data name="The Paddle checkout could not be loaded. Please check your internet connection." xml:space="preserve">
+		<value>The Paddle checkout could not be loaded. Please check your internet connection.</value>
+	</data>
+	<data name="Purchasing is not available yet. Please try again later." xml:space="preserve">
+		<value>Purchasing is not available yet. Please try again later.</value>
+	</data>
+	<data name="The checkout could not be opened. Please try again later." xml:space="preserve">
+		<value>The checkout could not be opened. Please try again later.</value>
+	</data>
+	<data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
+		<value>Made with .NET 10 &amp; Blazor WASM</value>
+	</data>
+	<data name="FAQ" xml:space="preserve">
+		<value>FAQ</value>
+	</data>
+	<data name="e.g." xml:space="preserve">
+		<value>e.g.</value>
+	</data>
 </root>

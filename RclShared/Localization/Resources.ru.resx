@@ -2169,4 +2169,190 @@
 	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
 		<value>Настольные приложения и библиотеки на C# с WPF и Blazor.</value>
 	</data>
+	<data name="Forgot password" xml:space="preserve">
+		<value>Забыли пароль</value>
+	</data>
+	<data name="Forgot password?" xml:space="preserve">
+		<value>Забыли пароль?</value>
+	</data>
+	<data name="Reset password" xml:space="preserve">
+		<value>Сброс пароля</value>
+	</data>
+	<data name="If the email address exists, a reset link has been sent." xml:space="preserve">
+		<value>Если такой адрес существует, на него отправлена ссылка для сброса пароля.</value>
+	</data>
+	<data name="Email address" xml:space="preserve">
+		<value>Адрес электронной почты</value>
+	</data>
+	<data name="Request link" xml:space="preserve">
+		<value>Запросить ссылку</value>
+	</data>
+	<data name="Back to sign in" xml:space="preserve">
+		<value>Назад ко входу</value>
+	</data>
+	<data name="Sign in" xml:space="preserve">
+		<value>Войти</value>
+	</data>
+	<data name="Sign in here" xml:space="preserve">
+		<value>Войдите здесь</value>
+	</data>
+	<data name="Password" xml:space="preserve">
+		<value>Пароль</value>
+	</data>
+	<data name="Stay signed in" xml:space="preserve">
+		<value>Оставаться в системе</value>
+	</data>
+	<data name="Don't have an account yet?" xml:space="preserve">
+		<value>Ещё нет аккаунта?</value>
+	</data>
+	<data name="Register now" xml:space="preserve">
+		<value>Зарегистрироваться</value>
+	</data>
+	<data name="Register" xml:space="preserve">
+		<value>Регистрация</value>
+	</data>
+	<data name="Create account" xml:space="preserve">
+		<value>Создание аккаунта</value>
+	</data>
+	<data name="Confirm password" xml:space="preserve">
+		<value>Подтвердите пароль</value>
+	</data>
+	<data name="Already have an account?" xml:space="preserve">
+		<value>Уже есть аккаунт?</value>
+	</data>
+	<data name="Set new password" xml:space="preserve">
+		<value>Новый пароль</value>
+	</data>
+	<data name="Create new password" xml:space="preserve">
+		<value>Создайте новый пароль</value>
+	</data>
+	<data name="New password" xml:space="preserve">
+		<value>Новый пароль</value>
+	</data>
+	<data name="Change password" xml:space="preserve">
+		<value>Изменить пароль</value>
+	</data>
+	<data name="Password changed. Redirecting..." xml:space="preserve">
+		<value>Пароль изменён. Перенаправление...</value>
+	</data>
+	<data name="Current password" xml:space="preserve">
+		<value>Текущий пароль</value>
+	</data>
+	<data name="Confirm new password" xml:space="preserve">
+		<value>Подтвердите новый пароль</value>
+	</data>
+	<data name="Update" xml:space="preserve">
+		<value>Обновить</value>
+	</data>
+	<data name="My profile" xml:space="preserve">
+		<value>Мой профиль</value>
+	</data>
+	<data name="Edit profile" xml:space="preserve">
+		<value>Редактировать профиль</value>
+	</data>
+	<data name="Profile updated!" xml:space="preserve">
+		<value>Профиль обновлён!</value>
+	</data>
+	<data name="First name" xml:space="preserve">
+		<value>Имя</value>
+	</data>
+	<data name="Last name" xml:space="preserve">
+		<value>Фамилия</value>
+	</data>
+	<data name="Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days." xml:space="preserve">
+		<value>Вопросы, отзывы или проблема? Напишите нам - обычно мы отвечаем в течение 1-2 рабочих дней.</value>
+	</data>
+	<data name="Thank you! Your message has been sent." xml:space="preserve">
+		<value>Спасибо! Ваше сообщение отправлено.</value>
+	</data>
+	<data name="Website (please leave empty)" xml:space="preserve">
+		<value>Веб-сайт (оставьте пустым)</value>
+	</data>
+	<data name="Name" xml:space="preserve">
+		<value>Имя</value>
+	</data>
+	<data name="Email" xml:space="preserve">
+		<value>Эл. почта</value>
+	</data>
+	<data name="Subject" xml:space="preserve">
+		<value>Тема</value>
+	</data>
+	<data name="Message" xml:space="preserve">
+		<value>Сообщение</value>
+	</data>
+	<data name="Sending..." xml:space="preserve">
+		<value>Отправка...</value>
+	</data>
+	<data name="Send message" xml:space="preserve">
+		<value>Отправить сообщение</value>
+	</data>
+	<data name="Please wait a moment and try again." xml:space="preserve">
+		<value>Подождите немного и попробуйте снова.</value>
+	</data>
+	<data name="The message could not be sent." xml:space="preserve">
+		<value>Не удалось отправить сообщение.</value>
+	</data>
+	<data name="The message could not be sent: {0}" xml:space="preserve">
+		<value>Не удалось отправить сообщение: {0}</value>
+	</data>
+	<data name="Server error: {0}" xml:space="preserve">
+		<value>Ошибка сервера: {0}</value>
+	</data>
+	<data name="Please enter your name." xml:space="preserve">
+		<value>Введите ваше имя.</value>
+	</data>
+	<data name="The name must be 2-100 characters long." xml:space="preserve">
+		<value>Имя должно содержать от 2 до 100 символов.</value>
+	</data>
+	<data name="Please enter your email address." xml:space="preserve">
+		<value>Введите адрес электронной почты.</value>
+	</data>
+	<data name="Please enter a valid email address." xml:space="preserve">
+		<value>Введите действительный адрес электронной почты.</value>
+	</data>
+	<data name="The email address must not exceed 200 characters." xml:space="preserve">
+		<value>Адрес электронной почты не должен превышать 200 символов.</value>
+	</data>
+	<data name="Please enter a subject." xml:space="preserve">
+		<value>Укажите тему.</value>
+	</data>
+	<data name="The subject must not exceed 150 characters." xml:space="preserve">
+		<value>Тема не должна превышать 150 символов.</value>
+	</data>
+	<data name="Please enter a message." xml:space="preserve">
+		<value>Введите сообщение.</value>
+	</data>
+	<data name="The message must be 10-4000 characters long." xml:space="preserve">
+		<value>Сообщение должно содержать от 10 до 4000 символов.</value>
+	</data>
+	<data name="Please enter a password." xml:space="preserve">
+		<value>Введите пароль.</value>
+	</data>
+	<data name="The password must be at least 6 characters long." xml:space="preserve">
+		<value>Пароль должен содержать не менее 6 символов.</value>
+	</data>
+	<data name="Please confirm your password." xml:space="preserve">
+		<value>Подтвердите пароль.</value>
+	</data>
+	<data name="The passwords do not match." xml:space="preserve">
+		<value>Пароли не совпадают.</value>
+	</data>
+	<data name="The Paddle checkout could not be loaded. Please check your internet connection." xml:space="preserve">
+		<value>Не удалось загрузить оформление заказа Paddle. Проверьте подключение к интернету.</value>
+	</data>
+	<data name="Purchasing is not available yet. Please try again later." xml:space="preserve">
+		<value>Покупка пока недоступна. Попробуйте позже.</value>
+	</data>
+	<data name="The checkout could not be opened. Please try again later." xml:space="preserve">
+		<value>Не удалось открыть оформление заказа. Попробуйте позже.</value>
+	</data>
+	<data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
+		<value>Создано на .NET 10 и Blazor WASM</value>
+	</data>
+	<data name="FAQ" xml:space="preserve">
+		<value>Вопросы и ответы</value>
+	</data>
+	<data name="e.g." xml:space="preserve">
+		<value>напр.</value>
+	</data>
 </root>

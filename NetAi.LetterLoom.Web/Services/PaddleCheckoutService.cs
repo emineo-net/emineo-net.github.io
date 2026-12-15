@@ -1,9 +1,11 @@
-﻿using Microsoft.JSInterop;
+﻿using Microsoft.Extensions.Localization;
+using Microsoft.JSInterop;
 using NetAi.LetterLoom.Web.Models;
+using RclShared.Localization;
 
 namespace NetAi.LetterLoom.Web.Services;
 
-public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings)
+public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings, IStringLocalizer<Resources> loc)
 {
     public bool IsConfigured(Product product) => settings.IsConfiguredFor(product);
 
@@ -24,7 +26,14 @@ public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings
                 sellerId = settings.SellerId,
                 clientToken = settings.ClientToken,
                 priceId = settings.PriceIds[product.Slug],
-                environment = settings.Environment
+                environment = settings.Environment,
+                // Übersetzte Texte für die alert-Meldungen in web-interop.js
+                messages = new
+                {
+                    loadFailed = loc["The Paddle checkout could not be loaded. Please check your internet connection."].Value,
+                    notAvailable = loc["Purchasing is not available yet. Please try again later."].Value,
+                    openFailed = loc["The checkout could not be opened. Please try again later."].Value
+                }
             });
     }
 }

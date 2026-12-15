@@ -78,19 +78,22 @@ window.letterLoom.toggleTheme = function () {
          sellerId:    12345,
          clientToken: "live_...",
          priceId:     "pri_...",
-         environment: "sandbox" | "production"
+         environment: "sandbox" | "production",
+         messages:    { loadFailed, notAvailable, openFailed }  // übersetzt aus C#
      })
    ================================================================ */
 
 window.letterLoom.openCheckout = function (config) {
+    const messages = config?.messages ?? {};
+
     if (typeof Paddle === 'undefined') {
-        alert('Paddle Checkout konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.');
+        alert(messages.loadFailed);
         return false;
     }
 
     if (!config || !config.clientToken || !config.priceId) {
         console.error('[LetterLoom] Paddle config incomplete:', config);
-        alert('Der Kauf ist noch nicht freigeschaltet. Bitte später erneut versuchen.');
+        alert(messages.notAvailable);
         return false;
     }
 
@@ -109,7 +112,7 @@ window.letterLoom.openCheckout = function (config) {
             });
         } else {
             console.error('[LetterLoom] Paddle.js API nicht erkannt.');
-            alert('Der Checkout konnte nicht geöffnet werden.');
+            alert(messages.openFailed);
             return false;
         }
 
@@ -127,7 +130,7 @@ window.letterLoom.openCheckout = function (config) {
         return true;
     } catch (e) {
         console.error('[LetterLoom] Paddle checkout failed:', e);
-        alert('Der Checkout konnte nicht geöffnet werden. Bitte später erneut versuchen.');
+        alert(messages.openFailed);
         return false;
     }
 };

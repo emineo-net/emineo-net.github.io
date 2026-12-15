@@ -2228,4 +2228,190 @@
 	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
 		<value>以 C# 撰寫的桌面應用程式和程式庫，採用 WPF 和 Blazor。</value>
 	</data>
+	<data name="Forgot password" xml:space="preserve">
+		<value>忘記密碼</value>
+	</data>
+	<data name="Forgot password?" xml:space="preserve">
+		<value>忘記密碼？</value>
+	</data>
+	<data name="Reset password" xml:space="preserve">
+		<value>重設密碼</value>
+	</data>
+	<data name="If the email address exists, a reset link has been sent." xml:space="preserve">
+		<value>如果此電子郵件地址存在，重設連結已寄出。</value>
+	</data>
+	<data name="Email address" xml:space="preserve">
+		<value>電子郵件地址</value>
+	</data>
+	<data name="Request link" xml:space="preserve">
+		<value>取得連結</value>
+	</data>
+	<data name="Back to sign in" xml:space="preserve">
+		<value>返回登入</value>
+	</data>
+	<data name="Sign in" xml:space="preserve">
+		<value>登入</value>
+	</data>
+	<data name="Sign in here" xml:space="preserve">
+		<value>在此登入</value>
+	</data>
+	<data name="Password" xml:space="preserve">
+		<value>密碼</value>
+	</data>
+	<data name="Stay signed in" xml:space="preserve">
+		<value>保持登入</value>
+	</data>
+	<data name="Don't have an account yet?" xml:space="preserve">
+		<value>還沒有帳號？</value>
+	</data>
+	<data name="Register now" xml:space="preserve">
+		<value>立即註冊</value>
+	</data>
+	<data name="Register" xml:space="preserve">
+		<value>註冊</value>
+	</data>
+	<data name="Create account" xml:space="preserve">
+		<value>建立帳號</value>
+	</data>
+	<data name="Confirm password" xml:space="preserve">
+		<value>確認密碼</value>
+	</data>
+	<data name="Already have an account?" xml:space="preserve">
+		<value>已經有帳號？</value>
+	</data>
+	<data name="Set new password" xml:space="preserve">
+		<value>設定新密碼</value>
+	</data>
+	<data name="Create new password" xml:space="preserve">
+		<value>建立新密碼</value>
+	</data>
+	<data name="New password" xml:space="preserve">
+		<value>新密碼</value>
+	</data>
+	<data name="Change password" xml:space="preserve">
+		<value>變更密碼</value>
+	</data>
+	<data name="Password changed. Redirecting..." xml:space="preserve">
+		<value>密碼已變更，正在重新導向...</value>
+	</data>
+	<data name="Current password" xml:space="preserve">
+		<value>目前密碼</value>
+	</data>
+	<data name="Confirm new password" xml:space="preserve">
+		<value>確認新密碼</value>
+	</data>
+	<data name="Update" xml:space="preserve">
+		<value>更新</value>
+	</data>
+	<data name="My profile" xml:space="preserve">
+		<value>我的個人資料</value>
+	</data>
+	<data name="Edit profile" xml:space="preserve">
+		<value>編輯個人資料</value>
+	</data>
+	<data name="Profile updated!" xml:space="preserve">
+		<value>個人資料已更新！</value>
+	</data>
+	<data name="First name" xml:space="preserve">
+		<value>名字</value>
+	</data>
+	<data name="Last name" xml:space="preserve">
+		<value>姓氏</value>
+	</data>
+	<data name="Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days." xml:space="preserve">
+		<value>有問題、意見或遇到困難嗎？請寫信給我們 - 我們通常會在 1-2 個工作天內回覆。</value>
+	</data>
+	<data name="Thank you! Your message has been sent." xml:space="preserve">
+		<value>謝謝！您的訊息已送出。</value>
+	</data>
+	<data name="Website (please leave empty)" xml:space="preserve">
+		<value>網站（請留空）</value>
+	</data>
+	<data name="Name" xml:space="preserve">
+		<value>姓名</value>
+	</data>
+	<data name="Email" xml:space="preserve">
+		<value>電子郵件</value>
+	</data>
+	<data name="Subject" xml:space="preserve">
+		<value>主旨</value>
+	</data>
+	<data name="Message" xml:space="preserve">
+		<value>訊息</value>
+	</data>
+	<data name="Sending..." xml:space="preserve">
+		<value>傳送中...</value>
+	</data>
+	<data name="Send message" xml:space="preserve">
+		<value>傳送訊息</value>
+	</data>
+	<data name="Please wait a moment and try again." xml:space="preserve">
+		<value>請稍候片刻再試一次。</value>
+	</data>
+	<data name="The message could not be sent." xml:space="preserve">
+		<value>無法傳送訊息。</value>
+	</data>
+	<data name="The message could not be sent: {0}" xml:space="preserve">
+		<value>無法傳送訊息：{0}</value>
+	</data>
+	<data name="Server error: {0}" xml:space="preserve">
+		<value>伺服器錯誤：{0}</value>
+	</data>
+	<data name="Please enter your name." xml:space="preserve">
+		<value>請輸入您的姓名。</value>
+	</data>
+	<data name="The name must be 2-100 characters long." xml:space="preserve">
+		<value>姓名長度須為 2-100 個字元。</value>
+	</data>
+	<data name="Please enter your email address." xml:space="preserve">
+		<value>請輸入您的電子郵件地址。</value>
+	</data>
+	<data name="Please enter a valid email address." xml:space="preserve">
+		<value>請輸入有效的電子郵件地址。</value>
+	</data>
+	<data name="The email address must not exceed 200 characters." xml:space="preserve">
+		<value>電子郵件地址不得超過 200 個字元。</value>
+	</data>
+	<data name="Please enter a subject." xml:space="preserve">
+		<value>請輸入主旨。</value>
+	</data>
+	<data name="The subject must not exceed 150 characters." xml:space="preserve">
+		<value>主旨不得超過 150 個字元。</value>
+	</data>
+	<data name="Please enter a message." xml:space="preserve">
+		<value>請輸入訊息。</value>
+	</data>
+	<data name="The message must be 10-4000 characters long." xml:space="preserve">
+		<value>訊息長度須為 10-4000 個字元。</value>
+	</data>
+	<data name="Please enter a password." xml:space="preserve">
+		<value>請輸入密碼。</value>
+	</data>
+	<data name="The password must be at least 6 characters long." xml:space="preserve">
+		<value>密碼長度至少須為 6 個字元。</value>
+	</data>
+	<data name="Please confirm your password." xml:space="preserve">
+		<value>請確認您的密碼。</value>
+	</data>
+	<data name="The passwords do not match." xml:space="preserve">
+		<value>密碼不一致。</value>
+	</data>
+	<data name="The Paddle checkout could not be loaded. Please check your internet connection." xml:space="preserve">
+		<value>無法載入 Paddle 結帳頁面。請檢查您的網路連線。</value>
+	</data>
+	<data name="Purchasing is not available yet. Please try again later." xml:space="preserve">
+		<value>目前尚未開放購買，請稍後再試。</value>
+	</data>
+	<data name="The checkout could not be opened. Please try again later." xml:space="preserve">
+		<value>無法開啟結帳頁面，請稍後再試。</value>
+	</data>
+	<data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
+		<value>以 .NET 10 與 Blazor WASM 製作</value>
+	</data>
+	<data name="FAQ" xml:space="preserve">
+		<value>常見問題</value>
+	</data>
+	<data name="e.g." xml:space="preserve">
+		<value>例如</value>
+	</data>
 </root>
