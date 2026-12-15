@@ -12,7 +12,7 @@ public static class AppLocales
     /// <summary>Sprachcodes (BCP-47), für die .resx-Dateien existieren.</summary>
     public static IReadOnlyList<string> SupportedLanguages { get; } =
     [
-        "en", "ru", "ar", "zh-Hant"
+        "en", "de", "ru", "ar", "zh-Hant"
     ];
 
     /// <summary>
