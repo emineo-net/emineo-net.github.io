@@ -27,20 +27,30 @@ public static class ProductCatalog
         ],
         Tags = ["Windows", ".NET 10", "AI"],
         PageUrl = "letterloom",
+        PricingUrl = "letterloom/pricing",
         Price = "EUR 39",
         PriceNote = "one-time"
     };
 
     public static readonly Product SmartMediaOrganizer = new()
     {
-        Slug = "smart-media-organizer",
-        Name = "Smart Media Organizer",
-        Kind = ProductKind.ComingSoon,
+        Slug = "smartmediaorganizer",
+        Name = "SmartMediaOrganizer",
+        Kind = ProductKind.Paid,
         Icon = "bi-images",
-        Tagline = "Sort photos and videos by the people in them.",
-        Summary = "Face recognition for your photo and video collection, processed locally on your PC.",
-        Tags = ["Windows"],
-        PageUrl = "pricing"
+        Tagline = "Find any photo or video by who is in it, when and where it was taken, and what it shows.",
+        Summary = "Search your photos and videos the way you would describe them. Faces, content and places are analyzed on your PC; an AI model is optional.",
+        Highlights =
+        [
+            "Search by person, place, date and content",
+            "Face recognition runs on your PC",
+            "Sorts videos, recognizes series and movies",
+            "Free for up to 500 files, unlimited for EUR 39 one-time"
+        ],
+        Tags = ["Windows", ".NET 11", "AI"],
+        PageUrl = "smartmediaorganizer",
+        Price = "EUR 39",
+        PriceNote = "one-time"
     };
 
     public static readonly Product ResxTranslator = new()

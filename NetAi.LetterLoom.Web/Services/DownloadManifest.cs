@@ -3,13 +3,14 @@
 namespace NetAi.LetterLoom.Web.Services;
 
 /// <summary>
-///     Inhalt von <c>wwwroot/downloads/downloads.json</c>. <see cref="Setup" /> und <see cref="Portable" /> sind
+///     Inhalt von <c>wwwroot/downloads/downloads.json</c> (LetterLoom) bzw. <c>smartmediaorganizer.json</c>. <see cref="Setup" /> und <see cref="Portable" /> sind
 ///     entweder ein Dateiname unter <c>/downloads/</c> oder eine absolute URL (z. B. ein GitHub-Release-Asset).
 /// </summary>
-public sealed record DownloadManifest(string Version, string Setup, string Portable)
+public sealed record DownloadManifest(string Version, string Setup, string Portable, string? OfflinePack = null)
 {
     public string? SetupUrl => ToUrl(Setup);
     public string? PortableUrl => ToUrl(Portable);
+    public string? OfflinePackUrl => ToUrl(OfflinePack);
 
     private static string? ToUrl(string? file)
     {
@@ -26,32 +27,36 @@ public sealed record DownloadManifest(string Version, string Setup, string Porta
 
 public class DownloadService
 {
+    public const string LetterLoomManifest = "downloads.json";
+    public const string SmartMediaOrganizerManifest = "smartmediaorganizer.json";
+
+    private readonly Dictionary<string, DownloadManifest> _cached = [];
     private readonly HttpClient _http;
-    private DownloadManifest? _cached;
 
     public DownloadService(HttpClient http)
     {
         _http = http;
     }
 
-    public async Task<DownloadManifest> GetManifestAsync()
+    public async Task<DownloadManifest> GetManifestAsync(string file = LetterLoomManifest)
     {
-        if (_cached is not null)
+        if (_cached.TryGetValue(file, out var manifest))
         {
-            return _cached;
+            return manifest;
         }
 
         try
         {
             // Cache-Buster, damit ein neuer Build sofort sichtbar ist
-            var url = $"downloads/downloads.json?v={DateTime.UtcNow.Ticks}";
-            _cached = await _http.GetFromJsonAsync<DownloadManifest>(url) ?? throw new InvalidOperationException("Manifest leer");
+            var url = $"downloads/{file}?v={DateTime.UtcNow.Ticks}";
+            manifest = await _http.GetFromJsonAsync<DownloadManifest>(url) ?? throw new InvalidOperationException("Manifest leer");
         }
         catch
         {
-            _cached = new DownloadManifest("0.0.0", "", "");
+            manifest = new DownloadManifest("0.0.0", "", "");
         }
 
-        return _cached;
+        _cached[file] = manifest;
+        return manifest;
     }
 }

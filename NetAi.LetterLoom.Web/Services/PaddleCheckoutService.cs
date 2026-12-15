@@ -5,15 +5,15 @@ namespace NetAi.LetterLoom.Web.Services;
 
 public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings)
 {
-    public bool IsConfigured => settings.IsConfigured;
+    public bool IsConfigured(Product product) => settings.IsConfiguredFor(product);
 
     /// <summary>
     ///     Öffnet den Paddle-Checkout. Gibt false zurück, wenn die Konfiguration
     ///     unvollständig ist oder Paddle.js nicht geladen werden konnte.
     /// </summary>
-    public async Task<bool> OpenCheckoutAsync()
+    public async Task<bool> OpenCheckoutAsync(Product product)
     {
-        if (!settings.IsConfigured)
+        if (!settings.IsConfiguredFor(product))
         {
             return false;
         }
@@ -23,7 +23,7 @@ public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings
             {
                 sellerId = settings.SellerId,
                 clientToken = settings.ClientToken,
-                priceId = settings.PriceId,
+                priceId = settings.PriceIds[product.Slug],
                 environment = settings.Environment
             });
     }

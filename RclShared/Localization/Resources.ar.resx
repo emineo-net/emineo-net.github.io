@@ -1461,8 +1461,8 @@
 	<data name="(or even without a GPU, just slower) and">
 		<value>(أو حتى بدون GPU، لكن بشكل أبطأ) و</value>
 	</data>
-	<data name="Those with 32 GB RAM and 44 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
-		<value>يمكن لمن لديه 32 GB RAM و44 GB مساحة تخزين متاحة استخدام Qwen3 30B الأكبر والحصول على خطابات تقديم أفضل. للحصول على أقصى سرعة دون أجهزة خاصة، تناسب نقطة نهاية API (مثل OpenAI أو OpenRouter أو Azure OpenAI أو Ollama محلي). يكتشف معالج الإعداد أجهزتك تلقائيًا ويقترح الإعداد المسبق المناسب.</value>
+	<data name="Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
+		<value>يمكن لمن لديه 32 GB RAM و20 GB مساحة تخزين متاحة استخدام Qwen3 30B الأكبر والحصول على خطابات تقديم أفضل. للحصول على أقصى سرعة دون أجهزة خاصة، تناسب نقطة نهاية API (مثل OpenAI أو OpenRouter أو Azure OpenAI أو Ollama محلي). يكتشف معالج الإعداد أجهزتك تلقائيًا ويقترح الإعداد المسبق المناسب.</value>
 	</data>
 	<data name="Why not just ChatGPT?">
 		<value>لماذا لا تستخدم ChatGPT فقط؟</value>
@@ -1557,9 +1557,6 @@
 	<data name="Insert CV, insert job ad, generate cover letter. Done.">
 		<value>أدرج السيرة الذاتية، أدرج إعلان الوظيفة، أنشئ خطاب التقديم. تم.</value>
 	</data>
-	<data name="The three setup variants">
-		<value>نسخ الإعداد الثلاث</value>
-	</data>
 	<data name="Recommended for strong PCs">
 		<value>موصى به لأجهزة الكمبيوتر القوية</value>
 	</data>
@@ -1599,8 +1596,8 @@
 	<data name="4 CPU cores">
 		<value>4 أنوية CPU</value>
 	</data>
-	<data name="18 GB free disk space">
-		<value>18 GB مساحة قرص متاحة</value>
+	<data name="10 GB free disk space">
+		<value>10 GB مساحة قرص متاحة</value>
 	</data>
 	<data name="Internet (for download &amp; API mode)">
 		<value>إنترنت (للتنزيل &amp; وضع API)</value>
@@ -1611,8 +1608,8 @@
 	<data name="8+ CPU cores">
 		<value>8+ أنوية CPU</value>
 	</data>
-	<data name="44 GB free disk space (for Qwen3 30B)">
-		<value>44 GB مساحة قرص متاحة (لـ Qwen3 30B)</value>
+	<data name="20 GB free disk space (for Qwen3 30B)">
+		<value>20 GB مساحة قرص متاحة (لـ Qwen3 30B)</value>
 	</data>
 	<data name=".NET 10 is installed automatically if needed. Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware.">
 		<value>يُثبت .NET 10 تلقائيًا عند الحاجة. بدون GPU مخصص، تعمل النماذج المحلية أيضًا - لكن بشكل أبطأ. للحصول على أقصى سرعة، تعمل نقطة نهاية API أيضًا على أجهزة أضعف.</value>
@@ -1665,9 +1662,6 @@
 	<data name="never leaves your PC">
 		<value>لا تغادر جهازك أبدًا</value>
 	</data>
-	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no cloud connection, no registration, and no telemetry. Only if you voluntarily connect an API are the contents sent to the endpoint of your choice.">
-		<value>. تُخزن السيرة الذاتية وإعلانات الوظائف وخطابات التقديم في قاعدة بيانات SQLite محلية على قرصك. لا يوجد اتصال سحابي، ولا تسجيل، ولا قياس عن بُعد. فقط إذا قمت بتوصيل API طوعًا تُرسل المحتويات إلى نقطة النهاية التي تختارها.</value>
-	</data>
 	<data name="What is the difference from ChatGPT?">
 		<value>ما الفرق عن ChatGPT؟</value>
 	</data>
@@ -1685,9 +1679,6 @@
 	</data>
 	<data name="The user interface is available in">
 		<value>واجهة المستخدم متاحة بـ</value>
-	</data>
-	<data name="German, English, Italian, and Russian">
-		<value>الألمانية والإنجليزية والإيطالية والروسية</value>
 	</data>
 	<data name=". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set.">
 		<value>. يستخدم خطاب التقديم المُنشأ تلقائيًا لغة إعلان الوظيفة - بغض النظر عن لغة واجهة المستخدم المحددة.</value>
@@ -1988,5 +1979,194 @@
 	</data>
 	<data name="Cover letters finished - {0} created, {1} skipped.">
 		<value>انتهت خطابات التقديم - تم إنشاء {0}، وتخطي {1}.</value>
+	</data>
+	<data name="find any photo or video" xml:space="preserve">
+		<value>اعثر على أي صورة أو فيديو</value>
+	</data>
+	<data name="Find your photos and videos" xml:space="preserve">
+		<value>اعثر على صورك ومقاطع الفيديو</value>
+	</data>
+	<data name="the way you remember them" xml:space="preserve">
+		<value>كما تتذكرها</value>
+	</data>
+	<data name="Find any photo or video by who is in it, when and where it was taken, and what it shows." xml:space="preserve">
+		<value>اعثر على أي صورة أو فيديو حسب من يظهر فيه، ومتى وأين التُقط، وما الذي يعرضه.</value>
+	</data>
+	<data name="Search your photos and videos the way you would describe them. Faces, content and places are analyzed on your PC; an AI model is optional." xml:space="preserve">
+		<value>ابحث في صورك ومقاطع الفيديو كما تصفها بكلماتك. تُحلَّل الوجوه والمحتوى والأماكن على حاسوبك؛ ونموذج الذكاء الاصطناعي اختياري.</value>
+	</data>
+	<data name="Search by person, place, date and content" xml:space="preserve">
+		<value>البحث حسب الشخص والمكان والتاريخ والمحتوى</value>
+	</data>
+	<data name="Face recognition runs on your PC" xml:space="preserve">
+		<value>يعمل التعرف على الوجوه على حاسوبك</value>
+	</data>
+	<data name="Sorts videos, recognizes series and movies" xml:space="preserve">
+		<value>يفرز مقاطع الفيديو ويتعرف على المسلسلات والأفلام</value>
+	</data>
+	<data name="Free for up to 500 files, unlimited for EUR 39 one-time" xml:space="preserve">
+		<value>مجاني حتى 500 ملف، وبلا حدود مقابل 39 يورو لمرة واحدة</value>
+	</data>
+	<data name="The download will be available here shortly." xml:space="preserve">
+		<value>سيتوفر التنزيل هنا قريبًا.</value>
+	</data>
+	<data name="Windows 10 (version 1809) or later - your files stay untouched" xml:space="preserve">
+		<value>Windows 10 (الإصدار 1809) أو أحدث - تبقى ملفاتك كما هي</value>
+	</data>
+	<data name="Press Ctrl+K and type:" xml:space="preserve">
+		<value>اضغط Ctrl+K واكتب:</value>
+	</data>
+	<data name="Sabine on summer vacation" xml:space="preserve">
+		<value>سابينه في إجازة الصيف</value>
+	</data>
+	<data name="Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items." xml:space="preserve">
+		<value>بعد أن تسمّي وجه سابينه، يعرض التطبيق ما فهمه: الشخص وأشهر الصيف والمحتوى. وتحت ذلك يسرد الصور ومقاطع الفيديو المطابقة. وإذا لم يجد ما يناسب تمامًا، يخبرك بذلك ويعرض أقرب النتائج.</value>
+	</data>
+	<data name="Finds content" xml:space="preserve">
+		<value>يعثر على المحتوى</value>
+	</data>
+	<data name="Type what you want to see, such as 'snow 2021', in your own language." xml:space="preserve">
+		<value>اكتب بلغتك ما تريد رؤيته، مثل 'ثلج 2021'.</value>
+	</data>
+	<data name="Finds people" xml:space="preserve">
+		<value>يعثر على الأشخاص</value>
+	</data>
+	<data name="Similar faces are grouped. You name a group and confirm further suggestions." xml:space="preserve">
+		<value>تُجمَّع الوجوه المتشابهة. تسمّي المجموعة وتؤكد الاقتراحات اللاحقة.</value>
+	</data>
+	<data name="Finds places" xml:space="preserve">
+		<value>يعثر على الأماكن</value>
+	</data>
+	<data name="The GPS position stored in a file becomes a place name, so 'Rome' finds your Rome photos." xml:space="preserve">
+		<value>يتحول موقع GPS المحفوظ في الملف إلى اسم مكان، فتجد كلمة 'روما' صورك من روما.</value>
+	</data>
+	<data name="Sorts your videos" xml:space="preserve">
+		<value>يفرز مقاطع الفيديو</value>
+	</data>
+	<data name="Episodes, movies, short videos, documentaries and your own recordings are kept apart." xml:space="preserve">
+		<value>تُفصل الحلقات والأفلام والمقاطع القصيرة والوثائقيات وتسجيلاتك الخاصة عن بعضها.</value>
+	</data>
+	<data name="Recognizes series and movies" xml:space="preserve">
+		<value>يتعرف على المسلسلات والأفلام</value>
+	</data>
+	<data name="Adds the title, season and episode. This works best with an AI model." xml:space="preserve">
+		<value>يضيف العنوان والموسم والحلقة. يعمل ذلك بأفضل شكل مع نموذج ذكاء اصطناعي.</value>
+	</data>
+	<data name="Download and run the installer or the portable version." xml:space="preserve">
+		<value>نزّل برنامج التثبيت أو النسخة المحمولة وشغّله.</value>
+	</data>
+	<data name="On the Images page, click 'Download AI components'. This is a one-time download of roughly half a gigabyte." xml:space="preserve">
+		<value>في صفحة الصور، انقر على زر تنزيل مكونات الذكاء الاصطناعي (Download AI components). هذا تنزيل لمرة واحدة بحجم نصف غيغابايت تقريبًا.</value>
+	</data>
+	<data name="Drag a folder onto the window or add it under Collections. Subfolders are included." xml:space="preserve">
+		<value>اسحب مجلدًا إلى النافذة أو أضفه ضمن المجموعات. تُضمَّن المجلدات الفرعية.</value>
+	</data>
+	<data name="When the analysis is done, open the People tab and name a few faces." xml:space="preserve">
+		<value>عند انتهاء التحليل، افتح تبويب الأشخاص وسمِّ بعض الوجوه.</value>
+	</data>
+	<data name="Press Ctrl+K and search." xml:space="preserve">
+		<value>اضغط Ctrl+K وابحث.</value>
+	</data>
+	<data name="Optional: choose an AI model in Setup. The app then understands more complex searches and recognizes more videos. Search works without it." xml:space="preserve">
+		<value>اختياري: اختر نموذج ذكاء اصطناعي في الإعداد. عندها يفهم التطبيق عمليات بحث أعقد ويتعرف على مقاطع فيديو أكثر. يعمل البحث من دونه أيضًا.</value>
+	</data>
+	<data name="No internet on that PC? Unpack the offline package next to the setup file before you run it." xml:space="preserve">
+		<value>لا يوجد إنترنت على ذلك الحاسوب؟ فك ضغط حزمة العمل دون اتصال بجانب ملف التثبيت قبل تشغيله.</value>
+	</data>
+	<data name="Download offline package" xml:space="preserve">
+		<value>تنزيل حزمة العمل دون اتصال</value>
+	</data>
+	<data name="When you reach the free limit, everything already in your library stays available." xml:space="preserve">
+		<value>عند بلوغ الحد المجاني، يبقى كل ما في مكتبتك متاحًا.</value>
+	</data>
+	<data name="Free version" xml:space="preserve">
+		<value>النسخة المجانية</value>
+	</data>
+	<data name="Up to 2 collections (folders you add)" xml:space="preserve">
+		<value>حتى مجموعتين (مجلدات تضيفها)</value>
+	</data>
+	<data name="500 photos and videos in total" xml:space="preserve">
+		<value>500 صورة ومقطع فيديو إجمالًا</value>
+	</data>
+	<data name="Unlimited collections, photos and videos" xml:space="preserve">
+		<value>مجموعات وصور ومقاطع فيديو بلا حدود</value>
+	</data>
+	<data name="Lifetime license for one user" xml:space="preserve">
+		<value>ترخيص مدى الحياة لمستخدم واحد</value>
+	</data>
+	<data name="All updates within the same major version" xml:space="preserve">
+		<value>جميع التحديثات ضمن الإصدار الرئيسي نفسه</value>
+	</data>
+	<data name="Your files stay untouched." xml:space="preserve">
+		<value>تبقى ملفاتك كما هي.</value>
+	</data>
+	<data name="The app does not move, rename or change them; it keeps its own library." xml:space="preserve">
+		<value>لا ينقلها التطبيق ولا يعيد تسميتها ولا يغيّرها، بل يحتفظ بمكتبته الخاصة.</value>
+	</data>
+	<data name="Local by default." xml:space="preserve">
+		<value>محلي افتراضيًا.</value>
+	</data>
+	<data name="Face recognition, content search and place names run on your PC." xml:space="preserve">
+		<value>يعمل التعرف على الوجوه والبحث في المحتوى وأسماء الأماكن على حاسوبك.</value>
+	</data>
+	<data name="Online AI model, only if you set one up:" xml:space="preserve">
+		<value>نموذج ذكاء اصطناعي عبر الإنترنت، فقط إذا أعددته:</value>
+	</data>
+	<data name="The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on." xml:space="preserve">
+		<value>يتلقى المزوّد نص البحث، وللتعرف على الملفات يتلقى تفاصيل مثل أسماء الملفات والمجلدات والتعليقات وبداية الترجمة النصية. تُرسل بيانات مقاطع الفيديو الجديدة تلقائيًا بعد كل فحص؛ ويمكنك إيقاف ذلك في الإعدادات. ولا تُرسل اللقطات الثابتة إلا إذا فعّلت ذلك.</value>
+	</data>
+	<data name="Web search, only with your own Brave Search or Tavily key:" xml:space="preserve">
+		<value>بحث الويب، فقط بمفتاحك الخاص لـ Brave Search أو Tavily:</value>
+	</data>
+	<data name="The service receives search terms built from titles, names of performers, captions and keywords." xml:space="preserve">
+		<value>تتلقى الخدمة عبارات بحث مكوّنة من العناوين وأسماء المؤدين والتعليقات والكلمات المفتاحية.</value>
+	</data>
+	<data name="Names of people:" xml:space="preserve">
+		<value>أسماء الأشخاص:</value>
+	</data>
+	<data name="Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata." xml:space="preserve">
+		<value>لا تُرسل قائمة الأشخاص الخاصين بك إلى خدمات عبر الإنترنت. وقد يُرسل اسم مع ذلك إذا كتبته في بحث يستخدم نموذجًا عبر الإنترنت، أو إذا ظهر في اسم ملف أو مجلد أو تعليق. وبالنسبة للأشخاص المحددين كشخصيات عامة، قد يبحث التطبيق عن تاريخ الميلاد في Wikidata.</value>
+	</data>
+	<data name="Hardware:" xml:space="preserve">
+		<value>العتاد:</value>
+	</data>
+	<data name="A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits." xml:space="preserve">
+		<value>يحتاج نموذج الذكاء الاصطناعي المحلي إلى ذاكرة 16 GB على الأقل ومساحة قرص متاحة 10-20 GB. ويحتاج بعضها أيضًا إلى بطاقة رسومات مناسبة وتطبيق Strata المنفصل. يفحص الإعداد حاسوبك ويعرض ما يناسبه.</value>
+	</data>
+	<data name="Recognition makes mistakes." xml:space="preserve">
+		<value>قد يخطئ التعرف.</value>
+	</data>
+	<data name="You can correct names, titles and video types by hand." xml:space="preserve">
+		<value>يمكنك تصحيح الأسماء والعناوين وأنواع الفيديو يدويًا.</value>
+	</data>
+	<data name="Interface languages:" xml:space="preserve">
+		<value>لغات الواجهة:</value>
+	</data>
+	<data name="Local - Inkling 2 Mini (Strata)" xml:space="preserve">
+		<value>محلي - Inkling 2 Mini (Strata)</value>
+	</data>
+	<data name="Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM." xml:space="preserve">
+		<value>يعمل مع تطبيق Strata المنفصل. يستخدم بطاقة الرسومات، ويعمل الباقي من ذاكرة RAM.</value>
+	</data>
+	<data name="NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)" xml:space="preserve">
+		<value>بطاقة NVIDIA RTX أو AMD حديثة، VRAM 4+ GB (يُنصح بـ 12 GB)</value>
+	</data>
+	<data name="For RTX and recent AMD cards" xml:space="preserve">
+		<value>لبطاقات RTX وAMD الحديثة</value>
+	</data>
+	<data name="Coming with the next update" xml:space="preserve">
+		<value>قادم مع التحديث التالي</value>
+	</data>
+	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration and no telemetry. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider." xml:space="preserve">
+		<value>. تُخزن السيرة الذاتية وإعلانات الوظائف وخطابات التقديم في قاعدة بيانات SQLite محلية على قرصك. لا يوجد تسجيل ولا قياس عن بُعد. إذا استخدمت السحابة المجانية أو وصّلت API خاصًا بك، تُرسل السيرة الذاتية وإعلان الوظيفة إلى مزوّد الذكاء الاصطناعي ذلك.</value>
+	</data>
+	<data name="English, Russian, Arabic, and Traditional Chinese" xml:space="preserve">
+		<value>الإنجليزية والروسية والعربية والصينية التقليدية</value>
+	</data>
+	<data name="The four setup variants" xml:space="preserve">
+		<value>خيارات الإعداد الأربعة</value>
+	</data>
+	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
+		<value>تطبيقات سطح مكتب ومكتبات مكتوبة بلغة C# مع WPF وBlazor.</value>
 	</data>
 </root>

@@ -1,0 +1,202 @@
+@page "/smartmediaorganizer"
+
+<PageTitle>SmartMediaOrganizer - @Loc["find any photo or video"]</PageTitle>
+
+<!-- ============================================================ -->
+<!-- HERO                                                           -->
+<!-- ============================================================ -->
+<section class="web-hero">
+    <div class="web-container">
+        <div class="web-hero-copy web-portfolio-hero">
+            <span class="web-badge">
+                <i class="bi @Product.Icon"></i> @Product.Name
+            </span>
+            <h1 class="web-hero-title">
+                @Loc["Find your photos and videos"] <span class="text-accent">@Loc["the way you remember them"]</span>.
+            </h1>
+            <p class="web-hero-subtitle">@Loc[Product.Tagline]</p>
+
+            <div class="web-hero-actions">
+                <a href="@SetupUrl"
+                   class="btn btn-primary btn-lg btn-icon @(IsReady ? "" : "disabled")"
+                   aria-disabled="@(IsReady ? null : "true")"
+                   tabindex="@(IsReady ? 0 : -1)">
+                    <i class="bi bi-download"></i>
+                    <span>@Loc["Download for free"]</span>
+                </a>
+                <a href="pricing" class="btn btn-outline-secondary btn-lg btn-icon">
+                    <i class="bi bi-tag"></i>
+                    <span>@Loc["View price - EUR 39"]</span>
+                </a>
+            </div>
+
+            @if (IsPortableReady)
+            {
+                <p>
+                    <a href="@_manifest!.PortableUrl" class="text-decoration-none small">
+                        <i class="bi bi-box-seam"></i>
+                        @Loc["Or download the portable version (no installation required)"]
+                    </a>
+                </p>
+            }
+
+            @if (_manifest is not null && !IsReady)
+            {
+                <p class="small text-muted">
+                    <i class="bi bi-clock"></i> @Loc["The download will be available here shortly."]
+                </p>
+            }
+
+            <div class="web-hero-note">
+                <i class="bi bi-shield-check"></i>
+                <span>@Loc["Windows 10 (version 1809) or later - your files stay untouched"]</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BEISPIEL                                                       -->
+<!-- ============================================================ -->
+<section class="web-section web-section-alt">
+    <div class="web-container web-narrow web-prose">
+        <h2>@Loc["Example"]</h2>
+        <p>@Loc["Press Ctrl+K and type:"]</p>
+        <pre class="web-code"><code>@Loc["Sabine on summer vacation"]</code></pre>
+        <p>@Loc["Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items."]</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FEATURES                                                       -->
+<!-- ============================================================ -->
+<section id="features" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["What it does"]</h2>
+        </div>
+
+        <div class="web-features">
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>@Loc["Finds content"]</h3>
+                <p>@Loc["Type what you want to see, such as 'snow 2021', in your own language."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>@Loc["Finds people"]</h3>
+                <p>@Loc["Similar faces are grouped. You name a group and confirm further suggestions."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>@Loc["Finds places"]</h3>
+                <p>@Loc["The GPS position stored in a file becomes a place name, so 'Rome' finds your Rome photos."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>@Loc["Sorts your videos"]</h3>
+                <p>@Loc["Episodes, movies, short videos, documentaries and your own recordings are kept apart."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>@Loc["Recognizes series and movies"]</h3>
+                <p>@Loc["Adds the title, season and episode. This works best with an AI model."]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SCHNELLSTART                                                   -->
+<!-- ============================================================ -->
+<section id="setup" class="web-section web-section-alt">
+    <div class="web-container web-narrow web-prose">
+        <h2>@Loc["Quick start"]</h2>
+        <ol class="web-numbered">
+            <li>@Loc["Download and run the installer or the portable version."]</li>
+            <li>@Loc["On the Images page, click 'Download AI components'. This is a one-time download of roughly half a gigabyte."]</li>
+            <li>@Loc["Drag a folder onto the window or add it under Collections. Subfolders are included."]</li>
+            <li>@Loc["When the analysis is done, open the People tab and name a few faces."]</li>
+            <li>@Loc["Press Ctrl+K and search."]</li>
+        </ol>
+        <p>@Loc["Optional: choose an AI model in Setup. The app then understands more complex searches and recognizes more videos. Search works without it."]</p>
+
+        @if (_manifest?.OfflinePackUrl is { } offlinePackUrl)
+        {
+            <p>
+                @Loc["No internet on that PC? Unpack the offline package next to the setup file before you run it."]
+                <a href="@offlinePackUrl">@Loc["Download offline package"]</a>
+            </p>
+        }
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- GRATIS- UND VOLLVERSION                                        -->
+<!-- ============================================================ -->
+<section id="versions" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["Try first, then decide"]</h2>
+            <p>@Loc["When you reach the free limit, everything already in your library stays available."]</p>
+        </div>
+
+        <div class="web-setup-grid">
+            <div class="web-setup-card">
+                <div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>@Loc["Free version"]</h4>
+                <ul class="web-setup-specs">
+                    <li><i class="bi bi-folder"></i> @Loc["Up to 2 collections (folders you add)"]</li>
+                    <li><i class="bi bi-images"></i> @Loc["500 photos and videos in total"]</li>
+                </ul>
+            </div>
+            <div class="web-setup-card">
+                <div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>@Loc["Full version"] - @Product.Price @Loc["one-time"]</h4>
+                <ul class="web-setup-specs">
+                    <li><i class="bi bi-infinity"></i> @Loc["Unlimited collections, photos and videos"]</li>
+                    <li><i class="bi bi-person-check"></i> @Loc["Lifetime license for one user"]</li>
+                    <li><i class="bi bi-arrow-repeat"></i> @Loc["All updates within the same major version"]</li>
+                </ul>
+                <a href="pricing" class="btn btn-outline-secondary btn-icon">
+                    <i class="bi bi-tag"></i><span>@Loc["Pricing"]</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DATENSCHUTZ & GRENZEN                                          -->
+<!-- ============================================================ -->
+<section id="privacy" class="web-section web-section-alt">
+    <div class="web-container web-narrow web-prose">
+        <h2>@Loc["Privacy & limitations"]</h2>
+        <ul>
+            <li><strong>@Loc["Your files stay untouched."]</strong> @Loc["The app does not move, rename or change them; it keeps its own library."]</li>
+            <li><strong>@Loc["Local by default."]</strong> @Loc["Face recognition, content search and place names run on your PC."]</li>
+            <li><strong>@Loc["Online AI model, only if you set one up:"]</strong> @Loc["The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on."]</li>
+            <li><strong>@Loc["Web search, only with your own Brave Search or Tavily key:"]</strong> @Loc["The service receives search terms built from titles, names of performers, captions and keywords."]</li>
+            <li><strong>@Loc["Names of people:"]</strong> @Loc["Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata."]</li>
+            <li><strong>@Loc["Hardware:"]</strong> @Loc["A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits."]</li>
+            <li><strong>@Loc["Recognition makes mistakes."]</strong> @Loc["You can correct names, titles and video types by hand."]</li>
+            <li><strong>@Loc["Interface languages:"]</strong> @Loc["English, Russian, Arabic, and Traditional Chinese"]</li>
+        </ul>
+        <p><a href="legal/privacy">@Loc["Privacy"]</a></p>
+    </div>
+</section>
+
+@code {
+    private static readonly Product Product = ProductCatalog.SmartMediaOrganizer;
+
+    private DownloadManifest? _manifest;
+
+    private bool IsReady => _manifest?.SetupUrl is not null;
+    private bool IsPortableReady => _manifest?.PortableUrl is not null;
+    private string SetupUrl => _manifest?.SetupUrl ?? "#";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _manifest = await Downloads.GetManifestAsync(DownloadService.SmartMediaOrganizerManifest);
+    }
+}

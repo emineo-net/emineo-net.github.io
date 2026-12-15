@@ -1461,8 +1461,8 @@
 	<data name="(or even without a GPU, just slower) and">
 		<value>(или даже без GPU, только медленнее) и</value>
 	</data>
-	<data name="Those with 32 GB RAM and 44 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
-		<value>Те, у кого 32 ГБ ОЗУ и 44 ГБ свободного места, могут использовать более крупную Qwen3 30B и получать ещё лучшие сопроводительные письма. Для максимальной скорости без собственного оборудования подойдёт конечная точка API (например, OpenAI, OpenRouter, Azure OpenAI или локальная Ollama). Мастер настройки автоматически определяет ваше оборудование и предлагает подходящую предустановку.</value>
+	<data name="Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
+		<value>Те, у кого 32 ГБ ОЗУ и 20 ГБ свободного места, могут использовать более крупную Qwen3 30B и получать ещё лучшие сопроводительные письма. Для максимальной скорости без собственного оборудования подойдёт конечная точка API (например, OpenAI, OpenRouter, Azure OpenAI или локальная Ollama). Мастер настройки автоматически определяет ваше оборудование и предлагает подходящую предустановку.</value>
 	</data>
 	<data name="Why not just ChatGPT?">
 		<value>Почему не просто ChatGPT?</value>
@@ -1557,9 +1557,6 @@
 	<data name="Insert CV, insert job ad, generate cover letter. Done.">
 		<value>Вставьте резюме, вставьте вакансию, создайте сопроводительное письмо. Готово.</value>
 	</data>
-	<data name="The three setup variants">
-		<value>Три варианта настройки</value>
-	</data>
 	<data name="Recommended for strong PCs">
 		<value>Рекомендуется для мощных ПК</value>
 	</data>
@@ -1599,8 +1596,8 @@
 	<data name="4 CPU cores">
 		<value>4 ядра CPU</value>
 	</data>
-	<data name="18 GB free disk space">
-		<value>18 ГБ свободного места на диске</value>
+	<data name="10 GB free disk space">
+		<value>10 ГБ свободного места на диске</value>
 	</data>
 	<data name="Internet (for download &amp; API mode)">
 		<value>Интернет (для загрузки и режима API)</value>
@@ -1611,8 +1608,8 @@
 	<data name="8+ CPU cores">
 		<value>8+ ядер CPU</value>
 	</data>
-	<data name="44 GB free disk space (for Qwen3 30B)">
-		<value>44 ГБ свободного места на диске (для Qwen3 30B)</value>
+	<data name="20 GB free disk space (for Qwen3 30B)">
+		<value>20 ГБ свободного места на диске (для Qwen3 30B)</value>
 	</data>
 	<data name=".NET 10 is installed automatically if needed. Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware.">
 		<value>.NET 10 устанавливается автоматически при необходимости. Без выделенного GPU локальные модели тоже работают — просто медленнее. Для максимальной скорости конечная точка API также подойдёт на слабом оборудовании.</value>
@@ -1665,9 +1662,6 @@
 	<data name="never leaves your PC">
 		<value>никогда не покидают ваш ПК</value>
 	</data>
-	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no cloud connection, no registration, and no telemetry. Only if you voluntarily connect an API are the contents sent to the endpoint of your choice.">
-		<value>. Резюме, вакансии и сопроводительные письма хранятся в локальной базе данных SQLite на вашем жёстком диске. Нет облачного подключения, регистрации и телеметрии. Только если вы добровольно подключите API, содержимое отправляется в выбранную вами конечную точку.</value>
-	</data>
 	<data name="What is the difference from ChatGPT?">
 		<value>В чём отличие от ChatGPT?</value>
 	</data>
@@ -1685,9 +1679,6 @@
 	</data>
 	<data name="The user interface is available in">
 		<value>Пользовательский интерфейс доступен на</value>
-	</data>
-	<data name="German, English, Italian, and Russian">
-		<value>немецком, английском, итальянском и русском</value>
 	</data>
 	<data name=". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set.">
 		<value>. Созданное сопроводительное письмо автоматически использует язык вакансии — независимо от выбранного языка интерфейса.</value>
@@ -1988,5 +1979,194 @@
 	</data>
 	<data name="Cover letters finished - {0} created, {1} skipped.">
 		<value>Письма готовы — создано: {0}, пропущено: {1}.</value>
+	</data>
+	<data name="find any photo or video" xml:space="preserve">
+		<value>найдите любое фото или видео</value>
+	</data>
+	<data name="Find your photos and videos" xml:space="preserve">
+		<value>Находите свои фото и видео</value>
+	</data>
+	<data name="the way you remember them" xml:space="preserve">
+		<value>так, как вы их помните</value>
+	</data>
+	<data name="Find any photo or video by who is in it, when and where it was taken, and what it shows." xml:space="preserve">
+		<value>Находите любое фото или видео по тому, кто на нём, когда и где оно снято и что на нём изображено.</value>
+	</data>
+	<data name="Search your photos and videos the way you would describe them. Faces, content and places are analyzed on your PC; an AI model is optional." xml:space="preserve">
+		<value>Ищите фото и видео так, как вы бы их описали. Лица, содержимое и места анализируются на вашем ПК; модель ИИ необязательна.</value>
+	</data>
+	<data name="Search by person, place, date and content" xml:space="preserve">
+		<value>Поиск по людям, местам, датам и содержимому</value>
+	</data>
+	<data name="Face recognition runs on your PC" xml:space="preserve">
+		<value>Распознавание лиц работает на вашем ПК</value>
+	</data>
+	<data name="Sorts videos, recognizes series and movies" xml:space="preserve">
+		<value>Сортирует видео, распознаёт сериалы и фильмы</value>
+	</data>
+	<data name="Free for up to 500 files, unlimited for EUR 39 one-time" xml:space="preserve">
+		<value>Бесплатно до 500 файлов, без ограничений за 39 евро разово</value>
+	</data>
+	<data name="The download will be available here shortly." xml:space="preserve">
+		<value>Загрузка скоро появится здесь.</value>
+	</data>
+	<data name="Windows 10 (version 1809) or later - your files stay untouched" xml:space="preserve">
+		<value>Windows 10 (версия 1809) или новее — ваши файлы не изменяются</value>
+	</data>
+	<data name="Press Ctrl+K and type:" xml:space="preserve">
+		<value>Нажмите Ctrl+K и введите:</value>
+	</data>
+	<data name="Sabine on summer vacation" xml:space="preserve">
+		<value>Сабина в летнем отпуске</value>
+	</data>
+	<data name="Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items." xml:space="preserve">
+		<value>Когда вы подпишете лицо Сабины, приложение покажет, что оно поняло: человека, летние месяцы и содержимое. Ниже — подходящие фото и видео. Если ничего не подходит, приложение сообщит об этом и предложит самые близкие варианты.</value>
+	</data>
+	<data name="Finds content" xml:space="preserve">
+		<value>Находит содержимое</value>
+	</data>
+	<data name="Type what you want to see, such as 'snow 2021', in your own language." xml:space="preserve">
+		<value>Введите на своём языке, что хотите увидеть, например «снег 2021».</value>
+	</data>
+	<data name="Finds people" xml:space="preserve">
+		<value>Находит людей</value>
+	</data>
+	<data name="Similar faces are grouped. You name a group and confirm further suggestions." xml:space="preserve">
+		<value>Похожие лица объединяются в группы. Вы называете группу и подтверждаете дальнейшие предложения.</value>
+	</data>
+	<data name="Finds places" xml:space="preserve">
+		<value>Находит места</value>
+	</data>
+	<data name="The GPS position stored in a file becomes a place name, so 'Rome' finds your Rome photos." xml:space="preserve">
+		<value>GPS-координаты из файла превращаются в название места, поэтому запрос «Рим» находит ваши фото из Рима.</value>
+	</data>
+	<data name="Sorts your videos" xml:space="preserve">
+		<value>Сортирует ваши видео</value>
+	</data>
+	<data name="Episodes, movies, short videos, documentaries and your own recordings are kept apart." xml:space="preserve">
+		<value>Серии, фильмы, короткие видео, документальные фильмы и собственные записи разделяются.</value>
+	</data>
+	<data name="Recognizes series and movies" xml:space="preserve">
+		<value>Распознаёт сериалы и фильмы</value>
+	</data>
+	<data name="Adds the title, season and episode. This works best with an AI model." xml:space="preserve">
+		<value>Добавляет название, сезон и серию. Лучше всего работает с моделью ИИ.</value>
+	</data>
+	<data name="Download and run the installer or the portable version." xml:space="preserve">
+		<value>Скачайте и запустите установщик или портативную версию.</value>
+	</data>
+	<data name="On the Images page, click 'Download AI components'. This is a one-time download of roughly half a gigabyte." xml:space="preserve">
+		<value>На странице изображений нажмите кнопку загрузки компонентов ИИ (Download AI components). Это разовая загрузка объёмом около половины гигабайта.</value>
+	</data>
+	<data name="Drag a folder onto the window or add it under Collections. Subfolders are included." xml:space="preserve">
+		<value>Перетащите папку в окно или добавьте её в разделе коллекций. Вложенные папки учитываются.</value>
+	</data>
+	<data name="When the analysis is done, open the People tab and name a few faces." xml:space="preserve">
+		<value>Когда анализ завершится, откройте вкладку с людьми и подпишите несколько лиц.</value>
+	</data>
+	<data name="Press Ctrl+K and search." xml:space="preserve">
+		<value>Нажмите Ctrl+K и ищите.</value>
+	</data>
+	<data name="Optional: choose an AI model in Setup. The app then understands more complex searches and recognizes more videos. Search works without it." xml:space="preserve">
+		<value>По желанию: выберите модель ИИ в настройке. Тогда приложение понимает более сложные запросы и распознаёт больше видео. Поиск работает и без неё.</value>
+	</data>
+	<data name="No internet on that PC? Unpack the offline package next to the setup file before you run it." xml:space="preserve">
+		<value>На этом ПК нет интернета? Перед запуском распакуйте офлайн-пакет рядом с файлом установки.</value>
+	</data>
+	<data name="Download offline package" xml:space="preserve">
+		<value>Скачать офлайн-пакет</value>
+	</data>
+	<data name="When you reach the free limit, everything already in your library stays available." xml:space="preserve">
+		<value>Когда вы достигнете лимита бесплатной версии, всё, что уже есть в библиотеке, останется доступным.</value>
+	</data>
+	<data name="Free version" xml:space="preserve">
+		<value>Бесплатная версия</value>
+	</data>
+	<data name="Up to 2 collections (folders you add)" xml:space="preserve">
+		<value>До 2 коллекций (добавленных папок)</value>
+	</data>
+	<data name="500 photos and videos in total" xml:space="preserve">
+		<value>Всего 500 фото и видео</value>
+	</data>
+	<data name="Unlimited collections, photos and videos" xml:space="preserve">
+		<value>Неограниченное число коллекций, фото и видео</value>
+	</data>
+	<data name="Lifetime license for one user" xml:space="preserve">
+		<value>Бессрочная лицензия для одного пользователя</value>
+	</data>
+	<data name="All updates within the same major version" xml:space="preserve">
+		<value>Все обновления в рамках той же основной версии</value>
+	</data>
+	<data name="Your files stay untouched." xml:space="preserve">
+		<value>Ваши файлы не изменяются.</value>
+	</data>
+	<data name="The app does not move, rename or change them; it keeps its own library." xml:space="preserve">
+		<value>Приложение не перемещает, не переименовывает и не изменяет их; оно ведёт собственную библиотеку.</value>
+	</data>
+	<data name="Local by default." xml:space="preserve">
+		<value>По умолчанию локально.</value>
+	</data>
+	<data name="Face recognition, content search and place names run on your PC." xml:space="preserve">
+		<value>Распознавание лиц, поиск по содержимому и определение мест работают на вашем ПК.</value>
+	</data>
+	<data name="Online AI model, only if you set one up:" xml:space="preserve">
+		<value>Онлайн-модель ИИ, только если вы её настроите:</value>
+	</data>
+	<data name="The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on." xml:space="preserve">
+		<value>Провайдер получает текст поиска, а для распознавания файлов — такие данные, как имена файлов и папок, подписи и начало субтитров. Данные новых видео отправляются автоматически после каждого сканирования; это можно отключить в настройках. Стоп-кадры отправляются, только если вы это включите.</value>
+	</data>
+	<data name="Web search, only with your own Brave Search or Tavily key:" xml:space="preserve">
+		<value>Веб-поиск, только с вашим собственным ключом Brave Search или Tavily:</value>
+	</data>
+	<data name="The service receives search terms built from titles, names of performers, captions and keywords." xml:space="preserve">
+		<value>Сервис получает поисковые запросы, составленные из названий, имён исполнителей, подписей и ключевых слов.</value>
+	</data>
+	<data name="Names of people:" xml:space="preserve">
+		<value>Имена людей:</value>
+	</data>
+	<data name="Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata." xml:space="preserve">
+		<value>Ваш список частных лиц не отправляется онлайн-сервисам. Имя всё же может быть отправлено, если вы введёте его в поиск с онлайн-моделью или если оно есть в имени файла, папки или подписи. Для людей, отмеченных как публичные, приложение может запросить дату рождения в Wikidata.</value>
+	</data>
+	<data name="Hardware:" xml:space="preserve">
+		<value>Оборудование:</value>
+	</data>
+	<data name="A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits." xml:space="preserve">
+		<value>Локальной модели ИИ нужно не менее 16 ГБ памяти и 10–20 ГБ свободного места на диске. Некоторым также нужны подходящая видеокарта и отдельное приложение Strata. Настройка проверяет ваш ПК и показывает, что подходит.</value>
+	</data>
+	<data name="Recognition makes mistakes." xml:space="preserve">
+		<value>Распознавание может ошибаться.</value>
+	</data>
+	<data name="You can correct names, titles and video types by hand." xml:space="preserve">
+		<value>Имена, названия и типы видео можно исправить вручную.</value>
+	</data>
+	<data name="Interface languages:" xml:space="preserve">
+		<value>Интерфейс доступен на:</value>
+	</data>
+	<data name="Local - Inkling 2 Mini (Strata)" xml:space="preserve">
+		<value>Локально — Inkling 2 Mini (Strata)</value>
+	</data>
+	<data name="Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM." xml:space="preserve">
+		<value>Работает с отдельным приложением Strata. Использует видеокарту, остальное выполняется из ОЗУ.</value>
+	</data>
+	<data name="NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)" xml:space="preserve">
+		<value>NVIDIA RTX или современная карта AMD, 4+ ГБ VRAM (рекомендуется 12 ГБ)</value>
+	</data>
+	<data name="For RTX and recent AMD cards" xml:space="preserve">
+		<value>Для RTX и современных карт AMD</value>
+	</data>
+	<data name="Coming with the next update" xml:space="preserve">
+		<value>Появится в следующем обновлении</value>
+	</data>
+	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration and no telemetry. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider." xml:space="preserve">
+		<value>. Резюме, вакансии и сопроводительные письма хранятся в локальной базе данных SQLite на вашем жёстком диске. Нет регистрации и телеметрии. Если вы используете бесплатное облако или подключаете собственный API, резюме и вакансия отправляются этому провайдеру ИИ.</value>
+	</data>
+	<data name="English, Russian, Arabic, and Traditional Chinese" xml:space="preserve">
+		<value>английском, русском, арабском и традиционном китайском</value>
+	</data>
+	<data name="The four setup variants" xml:space="preserve">
+		<value>Четыре варианта настройки</value>
+	</data>
+	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
+		<value>Настольные приложения и библиотеки на C# с WPF и Blazor.</value>
 	</data>
 </root>

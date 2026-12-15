@@ -29,13 +29,13 @@
 
             <button type="button"
                     class="btn btn-primary btn-lg btn-block"
-                    disabled="@(!Checkout.IsConfigured)"
+                    disabled="@(!Checkout.IsConfigured(ProductCatalog.LetterLoom))"
                     @onclick="BuyAsync">
                 <i class="bi bi-cart-check"></i>
                 @Loc["Buy now for EUR 39"]
             </button>
 
-            @if (!Checkout.IsConfigured)
+            @if (!Checkout.IsConfigured(ProductCatalog.LetterLoom))
             {
                 <p class="web-pricing-note text-warning mt-3">
                     <i class="bi bi-exclamation-triangle"></i>
@@ -63,7 +63,7 @@
 
     private async Task BuyAsync()
     {
-        await Checkout.OpenCheckoutAsync();
+        await Checkout.OpenCheckoutAsync(ProductCatalog.LetterLoom);
     }
 
 }

@@ -25,9 +25,12 @@ früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
 - **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
   `letterloom-v<Version>` in `emineo-net/emineo-net.github.io`. Bei neuer `<Version>` in `NetAi.LetterLoom.csproj`:
   Release mit Tag `letterloom-v<Version>` anlegen, beide Installer hochladen, URLs und `version` hier anpassen.
+  SmartMediaOrganizer nutzt `wwwroot/downloads/smartmediaorganizer.json` (Tag `smartmediaorganizer-v<Version>`,
+  optional Feld `offlinePack`). Solange `setup` leer ist, bleibt der Download-Button deaktiviert.
+- **Checkout:** PriceId je Produkt in `Paddle:PriceIds`, Schlüssel ist `Product.Slug`.
 
 ## Bekannte Ausnahme / offener Punkt
 
 - Die `Paddle`-Konfiguration liegt in `RclShared/wwwroot/appsettings.json` und wird als
   `_content/RclShared/appsettings.json` ausgeliefert. WASM lädt aber nur `/appsettings.json` dieses Projekts,
-  daher bleibt `PaddleSettings` vermutlich auf Default (`IsConfigured == false`). Vor Änderungen am Checkout klären.
+  daher bleibt `PaddleSettings` vermutlich auf Default (`IsConfiguredFor(...) == false`). Vor Änderungen am Checkout klären.

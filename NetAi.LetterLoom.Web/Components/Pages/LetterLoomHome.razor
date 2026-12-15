@@ -469,7 +469,7 @@
                 <strong>8 GB VRAM</strong>
                 @Loc["(or even without a GPU, just slower) and"]
                 <strong>16 GB RAM</strong>.
-                @Loc["Those with 32 GB RAM and 44 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset."]
+                @Loc["Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset."]
             </p>
         </div>
     </div>
@@ -600,7 +600,7 @@
             </div>
         </div>
 
-        <h3 class="web-setup-subhead">@Loc["The three setup variants"]</h3>
+        <h3 class="web-setup-subhead">@Loc["The four setup variants"]</h3>
 
         <div class="web-setup-grid">
             <!-- Local Large -->
@@ -613,12 +613,11 @@
                 <p>@Loc["Best local quality. Also runs with 8 GB VRAM - slower, but fully functional."]</p>
                 <ul class="web-setup-specs">
                     <li><i class="bi bi-memory"></i> 8+ GB VRAM (@Loc["optional"])</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 44+ GB @Loc["free"]</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB @Loc["free"]</li>
                 </ul>
                 <p class="web-setup-models">
-                    General: Qwen3-30B-A3B<br>
-                    Coder: Qwen3-Coder-30B-A3B
+                    Qwen3-30B-A3B-Instruct
                 </p>
             </div>
 
@@ -633,11 +632,30 @@
                 <ul class="web-setup-specs">
                     <li><i class="bi bi-memory"></i> 8+ GB VRAM (@Loc["optional"])</li>
                     <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 18+ GB @Loc["free"]</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB @Loc["free"]</li>
                 </ul>
                 <p class="web-setup-models">
-                    General: Qwen2.5-14B<br>
-                    Coder: Qwen2.5-Coder-14B
+                    Qwen2.5-14B-Instruct
+                </p>
+            </div>
+
+            <!-- Local Strata -->
+            <div class="web-setup-card">
+                <div class="web-setup-badge light">
+                    @(IsStrataReleased ? Loc["For RTX and recent AMD cards"] : Loc["Coming with the next update"])
+                </div>
+                <div class="web-setup-icon">
+                    <i class="bi bi-layers-fill"></i>
+                </div>
+                <h4>@Loc["Local - Inkling 2 Mini (Strata)"]</h4>
+                <p>@Loc["Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM."]</p>
+                <ul class="web-setup-specs">
+                    <li><i class="bi bi-gpu-card"></i> @Loc["NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)"]</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB @Loc["free"]</li>
+                </ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
                 </p>
             </div>
 
@@ -684,7 +702,7 @@
                         </li>
                         <li><i class="bi bi-memory"></i> 16 GB RAM</li>
                         <li>
-                            <i class="bi bi-hdd"></i> @Loc["18 GB free disk space"]
+                            <i class="bi bi-hdd"></i> @Loc["10 GB free disk space"]
                         </li>
                         <li>
                             <i class="bi bi-cloud"></i> @Loc["Internet (for download & API mode)"]
@@ -703,7 +721,7 @@
                         <li><i class="bi bi-memory"></i> 32 GB RAM</li>
                         <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
                         <li>
-                            <i class="bi bi-hdd"></i> @Loc["44 GB free disk space (for Qwen3 30B)"]
+                            <i class="bi bi-hdd"></i> @Loc["20 GB free disk space (for Qwen3 30B)"]
                         </li>
                     </ul>
                 </div>
@@ -719,7 +737,7 @@
                 <i class="bi bi-translate"></i>
                 <div>
                     <strong>@Loc["4 languages"]</strong>
-                    <span>@Loc["German, English, Italian, and Russian"]. @Loc["The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]</span>
+                    <span>@Loc["English, Russian, Arabic, and Traditional Chinese"]. @Loc["The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]</span>
                 </div>
             </div>
             <div class="web-setup-info-item">
@@ -781,7 +799,7 @@
                 </summary>
                 <div class="web-faq-body">
                     @Loc["With local use, your data"]
-                    <strong>@Loc["never leaves your PC"]</strong>@Loc[". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no cloud connection, no registration, and no telemetry. Only if you voluntarily connect an API are the contents sent to the endpoint of your choice."]
+                    <strong>@Loc["never leaves your PC"]</strong>@Loc[". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration and no telemetry. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider."]
                 </div>
             </details>
 
@@ -803,7 +821,7 @@
                 </summary>
                 <div class="web-faq-body">
                     @Loc["The user interface is available in"]
-                    <strong>@Loc["German, English, Italian, and Russian"]</strong>@Loc[". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]
+                    <strong>@Loc["English, Russian, Arabic, and Traditional Chinese"]</strong>@Loc[". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]
                 </div>
             </details>
 
@@ -907,6 +925,9 @@
 
 @code {
     private DownloadManifest? manifest;
+
+    // Strata kam nach Release 1.0.2 dazu; der Hinweis verschwindet mit der nächsten Version in downloads.json.
+    private bool IsStrataReleased => Version.TryParse(manifest?.Version, out var version) && version > new Version(1, 0, 2);
 
     private bool IsReady => !string.IsNullOrEmpty(manifest?.Setup);
     private string SetupUrl => manifest?.SetupUrl ?? "#";

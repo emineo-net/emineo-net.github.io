@@ -32,6 +32,9 @@ public sealed record Product
     /// <summary>Interne Detailseite (relativ zur Base-URL), z. B. "letterloom".</summary>
     public required string PageUrl { get; init; }
 
+    /// <summary>Eigene Seite mit Preisdetails (relativ zur Base-URL), falls vorhanden.</summary>
+    public string? PricingUrl { get; init; }
+
     /// <summary>Preisangabe, z. B. "EUR 39" - nur bei <see cref="ProductKind.Paid" />.</summary>
     public string? Price { get; init; }
 

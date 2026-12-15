@@ -1520,8 +1520,8 @@
 	<data name="(or even without a GPU, just slower) and">
 		<value>(或甚至不需要 GPU，只是較慢) 以及</value>
 	</data>
-	<data name="Those with 32 GB RAM and 44 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
-		<value>擁有 32 GB RAM 與 44 GB 可用儲存空間的人可以使用較大的 Qwen3 30B，獲得更優質的求職信。若要在沒有自有硬體的情況下達到最高速度，適合使用 API 端點 (例如 OpenAI、OpenRouter、Azure OpenAI 或本機 Ollama)。設定精靈會自動偵測你的硬體並建議正確的預設集。</value>
+	<data name="Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.">
+		<value>擁有 32 GB RAM 與 20 GB 可用儲存空間的人可以使用較大的 Qwen3 30B，獲得更優質的求職信。若要在沒有自有硬體的情況下達到最高速度，適合使用 API 端點 (例如 OpenAI、OpenRouter、Azure OpenAI 或本機 Ollama)。設定精靈會自動偵測你的硬體並建議正確的預設集。</value>
 	</data>
 	<data name="Why not just ChatGPT?">
 		<value>為什麼不直接用 ChatGPT？</value>
@@ -1616,9 +1616,6 @@
 	<data name="Insert CV, insert job ad, generate cover letter. Done.">
 		<value>插入 CV、插入職缺廣告、產生求職信。完成。</value>
 	</data>
-	<data name="The three setup variants">
-		<value>三種設定版本</value>
-	</data>
 	<data name="Recommended for strong PCs">
 		<value>建議用於效能強大的電腦</value>
 	</data>
@@ -1658,8 +1655,8 @@
 	<data name="4 CPU cores">
 		<value>4 個 CPU 核心</value>
 	</data>
-	<data name="18 GB free disk space">
-		<value>18 GB 可用磁碟空間</value>
+	<data name="10 GB free disk space">
+		<value>10 GB 可用磁碟空間</value>
 	</data>
 	<data name="Internet (for download &amp; API mode)">
 		<value>網際網路 (用於下載與 API 模式)</value>
@@ -1670,8 +1667,8 @@
 	<data name="8+ CPU cores">
 		<value>8+ 個 CPU 核心</value>
 	</data>
-	<data name="44 GB free disk space (for Qwen3 30B)">
-		<value>44 GB 可用磁碟空間 (用於 Qwen3 30B)</value>
+	<data name="20 GB free disk space (for Qwen3 30B)">
+		<value>20 GB 可用磁碟空間 (用於 Qwen3 30B)</value>
 	</data>
 	<data name=".NET 10 is installed automatically if needed. Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware.">
 		<value>.NET 10 會視需要自動安裝。沒有獨立 GPU 時，本機模型也能執行 - 只是較慢。若要達到最高速度，API 端點在效能較弱的硬體上也能運作。</value>
@@ -1724,9 +1721,6 @@
 	<data name="never leaves your PC">
 		<value>絕不會離開你的電腦</value>
 	</data>
-	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no cloud connection, no registration, and no telemetry. Only if you voluntarily connect an API are the contents sent to the endpoint of your choice.">
-		<value>。CV、職缺廣告與求職信會儲存在你硬碟上的本機 SQLite 資料庫中。沒有雲端連線、沒有註冊，也沒有遙測。只有在你自願連接 API 時，內容才會傳送至你選擇的端點。</value>
-	</data>
 	<data name="What is the difference from ChatGPT?">
 		<value>與 ChatGPT 有何不同？</value>
 	</data>
@@ -1744,9 +1738,6 @@
 	</data>
 	<data name="The user interface is available in">
 		<value>使用者介面提供以下語言：</value>
-	</data>
-	<data name="German, English, Italian, and Russian">
-		<value>德文、英文、義大利文與俄文</value>
 	</data>
 	<data name=". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set.">
 		<value>。產生的求職信會自動使用職缺廣告的語言 - 無論設定的 UI 語言為何。</value>
@@ -2047,5 +2038,194 @@
 	</data>
 	<data name="Cover letters finished - {0} created, {1} skipped.">
 		<value>求職信處理完成 - 已建立 {0} 封，略過 {1} 個。</value>
+	</data>
+	<data name="find any photo or video" xml:space="preserve">
+		<value>找到任何照片或影片</value>
+	</data>
+	<data name="Find your photos and videos" xml:space="preserve">
+		<value>找到你的照片和影片</value>
+	</data>
+	<data name="the way you remember them" xml:space="preserve">
+		<value>就像你記得的那樣</value>
+	</data>
+	<data name="Find any photo or video by who is in it, when and where it was taken, and what it shows." xml:space="preserve">
+		<value>依照畫面中的人物、拍攝時間與地點，以及內容，找到任何照片或影片。</value>
+	</data>
+	<data name="Search your photos and videos the way you would describe them. Faces, content and places are analyzed on your PC; an AI model is optional." xml:space="preserve">
+		<value>用你描述的方式搜尋照片和影片。臉孔、內容與地點都在你的電腦上分析；AI 模型為選用。</value>
+	</data>
+	<data name="Search by person, place, date and content" xml:space="preserve">
+		<value>依人物、地點、日期和內容搜尋</value>
+	</data>
+	<data name="Face recognition runs on your PC" xml:space="preserve">
+		<value>臉部辨識在你的電腦上執行</value>
+	</data>
+	<data name="Sorts videos, recognizes series and movies" xml:space="preserve">
+		<value>整理影片，辨識影集和電影</value>
+	</data>
+	<data name="Free for up to 500 files, unlimited for EUR 39 one-time" xml:space="preserve">
+		<value>500 個檔案以內免費，一次付費 39 歐元即無限制</value>
+	</data>
+	<data name="The download will be available here shortly." xml:space="preserve">
+		<value>下載即將在此提供。</value>
+	</data>
+	<data name="Windows 10 (version 1809) or later - your files stay untouched" xml:space="preserve">
+		<value>Windows 10 (版本 1809) 或更新版本 - 你的檔案不會被更動</value>
+	</data>
+	<data name="Press Ctrl+K and type:" xml:space="preserve">
+		<value>按下 Ctrl+K 並輸入：</value>
+	</data>
+	<data name="Sabine on summer vacation" xml:space="preserve">
+		<value>Sabine 的暑假</value>
+	</data>
+	<data name="Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items." xml:space="preserve">
+		<value>為 Sabine 的臉命名後，應用程式會顯示它理解的內容：人物、夏季月份和內容。下方會列出相符的照片和影片。如果沒有合適的結果，它會告訴你並提供最接近的項目。</value>
+	</data>
+	<data name="Finds content" xml:space="preserve">
+		<value>尋找內容</value>
+	</data>
+	<data name="Type what you want to see, such as 'snow 2021', in your own language." xml:space="preserve">
+		<value>用你自己的語言輸入想看的內容，例如「雪 2021」。</value>
+	</data>
+	<data name="Finds people" xml:space="preserve">
+		<value>尋找人物</value>
+	</data>
+	<data name="Similar faces are grouped. You name a group and confirm further suggestions." xml:space="preserve">
+		<value>相似的臉孔會歸為一組。你為群組命名，並確認後續建議。</value>
+	</data>
+	<data name="Finds places" xml:space="preserve">
+		<value>尋找地點</value>
+	</data>
+	<data name="The GPS position stored in a file becomes a place name, so 'Rome' finds your Rome photos." xml:space="preserve">
+		<value>檔案中儲存的 GPS 位置會轉換成地名，因此搜尋「羅馬」就能找到你在羅馬拍的照片。</value>
+	</data>
+	<data name="Sorts your videos" xml:space="preserve">
+		<value>整理你的影片</value>
+	</data>
+	<data name="Episodes, movies, short videos, documentaries and your own recordings are kept apart." xml:space="preserve">
+		<value>影集、電影、短片、紀錄片和你自己的錄影會分開整理。</value>
+	</data>
+	<data name="Recognizes series and movies" xml:space="preserve">
+		<value>辨識影集和電影</value>
+	</data>
+	<data name="Adds the title, season and episode. This works best with an AI model." xml:space="preserve">
+		<value>加入標題、季數和集數。搭配 AI 模型效果最佳。</value>
+	</data>
+	<data name="Download and run the installer or the portable version." xml:space="preserve">
+		<value>下載並執行安裝程式或可攜版。</value>
+	</data>
+	<data name="On the Images page, click 'Download AI components'. This is a one-time download of roughly half a gigabyte." xml:space="preserve">
+		<value>在圖片頁面按一下下載 AI 元件 (Download AI components)。這是一次性下載，約 0.5 GB。</value>
+	</data>
+	<data name="Drag a folder onto the window or add it under Collections. Subfolders are included." xml:space="preserve">
+		<value>將資料夾拖曳到視窗，或在收藏集中新增。子資料夾也會包含在內。</value>
+	</data>
+	<data name="When the analysis is done, open the People tab and name a few faces." xml:space="preserve">
+		<value>分析完成後，開啟人物分頁並為幾張臉命名。</value>
+	</data>
+	<data name="Press Ctrl+K and search." xml:space="preserve">
+		<value>按下 Ctrl+K 開始搜尋。</value>
+	</data>
+	<data name="Optional: choose an AI model in Setup. The app then understands more complex searches and recognizes more videos. Search works without it." xml:space="preserve">
+		<value>選用：在設定中選擇 AI 模型。應用程式便能理解更複雜的搜尋，並辨識更多影片。沒有模型也能搜尋。</value>
+	</data>
+	<data name="No internet on that PC? Unpack the offline package next to the setup file before you run it." xml:space="preserve">
+		<value>那台電腦沒有網路？執行前，請將離線套件解壓縮到安裝檔旁邊。</value>
+	</data>
+	<data name="Download offline package" xml:space="preserve">
+		<value>下載離線套件</value>
+	</data>
+	<data name="When you reach the free limit, everything already in your library stays available." xml:space="preserve">
+		<value>達到免費上限時，媒體庫中已有的內容仍可繼續使用。</value>
+	</data>
+	<data name="Free version" xml:space="preserve">
+		<value>免費版</value>
+	</data>
+	<data name="Up to 2 collections (folders you add)" xml:space="preserve">
+		<value>最多 2 個收藏集 (你新增的資料夾)</value>
+	</data>
+	<data name="500 photos and videos in total" xml:space="preserve">
+		<value>總共 500 個照片和影片</value>
+	</data>
+	<data name="Unlimited collections, photos and videos" xml:space="preserve">
+		<value>收藏集、照片和影片無限制</value>
+	</data>
+	<data name="Lifetime license for one user" xml:space="preserve">
+		<value>單一使用者終身授權</value>
+	</data>
+	<data name="All updates within the same major version" xml:space="preserve">
+		<value>同一主要版本內的所有更新</value>
+	</data>
+	<data name="Your files stay untouched." xml:space="preserve">
+		<value>你的檔案不會被更動。</value>
+	</data>
+	<data name="The app does not move, rename or change them; it keeps its own library." xml:space="preserve">
+		<value>應用程式不會移動、重新命名或變更檔案，而是維護自己的媒體庫。</value>
+	</data>
+	<data name="Local by default." xml:space="preserve">
+		<value>預設在本機執行。</value>
+	</data>
+	<data name="Face recognition, content search and place names run on your PC." xml:space="preserve">
+		<value>臉部辨識、內容搜尋和地名都在你的電腦上執行。</value>
+	</data>
+	<data name="Online AI model, only if you set one up:" xml:space="preserve">
+		<value>線上 AI 模型，僅在你設定後使用：</value>
+	</data>
+	<data name="The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on." xml:space="preserve">
+		<value>供應商會收到你的搜尋文字；為了辨識檔案，也會收到檔案和資料夾名稱、說明文字及字幕開頭等資訊。每次掃描後會自動傳送新影片的資料；你可以在設定中關閉。只有在你啟用時才會傳送靜態畫面。</value>
+	</data>
+	<data name="Web search, only with your own Brave Search or Tavily key:" xml:space="preserve">
+		<value>網路搜尋，僅在使用你自己的 Brave Search 或 Tavily 金鑰時：</value>
+	</data>
+	<data name="The service receives search terms built from titles, names of performers, captions and keywords." xml:space="preserve">
+		<value>該服務會收到由標題、演出者姓名、說明文字和關鍵字組成的搜尋詞。</value>
+	</data>
+	<data name="Names of people:" xml:space="preserve">
+		<value>人物姓名：</value>
+	</data>
+	<data name="Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata." xml:space="preserve">
+		<value>你的私人人物清單不會傳送至線上服務。但如果你在使用線上模型的搜尋中輸入姓名，或姓名出現在檔案名稱、資料夾名稱或說明文字中，仍可能被傳送。對於標記為公眾人物的人，應用程式可能會在 Wikidata 查詢出生日期。</value>
+	</data>
+	<data name="Hardware:" xml:space="preserve">
+		<value>硬體：</value>
+	</data>
+	<data name="A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits." xml:space="preserve">
+		<value>本機 AI 模型至少需要 16 GB 記憶體和 10-20 GB 可用磁碟空間。部分模型還需要合適的顯示卡和獨立的 Strata 應用程式。設定會檢查你的電腦並顯示適合的選項。</value>
+	</data>
+	<data name="Recognition makes mistakes." xml:space="preserve">
+		<value>辨識可能出錯。</value>
+	</data>
+	<data name="You can correct names, titles and video types by hand." xml:space="preserve">
+		<value>你可以手動更正姓名、標題和影片類型。</value>
+	</data>
+	<data name="Interface languages:" xml:space="preserve">
+		<value>介面語言：</value>
+	</data>
+	<data name="Local - Inkling 2 Mini (Strata)" xml:space="preserve">
+		<value>本機 - Inkling 2 Mini (Strata)</value>
+	</data>
+	<data name="Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM." xml:space="preserve">
+		<value>搭配獨立的 Strata 應用程式執行。使用顯示卡，其餘部分由 RAM 執行。</value>
+	</data>
+	<data name="NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)" xml:space="preserve">
+		<value>NVIDIA RTX 或較新的 AMD 顯示卡，4+ GB VRAM (建議 12 GB)</value>
+	</data>
+	<data name="For RTX and recent AMD cards" xml:space="preserve">
+		<value>適用於 RTX 和較新的 AMD 顯示卡</value>
+	</data>
+	<data name="Coming with the next update" xml:space="preserve">
+		<value>將於下次更新推出</value>
+	</data>
+	<data name=". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration and no telemetry. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider." xml:space="preserve">
+		<value>。CV、職缺廣告與求職信會儲存在你硬碟上的本機 SQLite 資料庫中。沒有註冊，也沒有遙測。如果你使用免費雲端或連接自己的 API，CV 與職缺廣告會傳送至該 AI 供應商。</value>
+	</data>
+	<data name="English, Russian, Arabic, and Traditional Chinese" xml:space="preserve">
+		<value>英文、俄文、阿拉伯文和繁體中文</value>
+	</data>
+	<data name="The four setup variants" xml:space="preserve">
+		<value>四種設定方案</value>
+	</data>
+	<data name="Desktop apps and libraries written in C#, with WPF and Blazor." xml:space="preserve">
+		<value>以 C# 撰寫的桌面應用程式和程式庫，採用 WPF 和 Blazor。</value>
 	</data>
 </root>

@@ -35,13 +35,13 @@
 
                         <button type="button"
                                 class="btn btn-primary btn-lg btn-block"
-                                disabled="@(!Checkout.IsConfigured)"
-                                @onclick="BuyAsync">
+                                disabled="@(!Checkout.IsConfigured(product))"
+                                @onclick="() => BuyAsync(product)">
                             <i class="bi bi-cart-check"></i>
                             @Loc["Buy now"]
                         </button>
 
-                        @if (!Checkout.IsConfigured)
+                        @if (!Checkout.IsConfigured(product))
                         {
                             <p class="web-pricing-note text-warning mt-3">
                                 <i class="bi bi-exclamation-triangle"></i>
@@ -50,8 +50,11 @@
                         }
 
                         <p class="web-pricing-note">
-                            <a href="@($"{product.PageUrl}/pricing")">@Loc["Price details"]</a>
-                            -
+                            @if (product.PricingUrl is not null)
+                            {
+                                <a href="@product.PricingUrl">@Loc["Price details"]</a>
+                                <text> - </text>
+                            }
                             <a href="@product.PageUrl">@Loc["Learn more"]</a>
                         </p>
                     </div>
@@ -88,11 +91,9 @@
 
 @code {
 
-    // PaddleSettings kennt derzeit genau eine PriceId (LetterLoom). Bei weiteren
-    // kostenpflichtigen Produkten PriceId pro Product im Katalog hinterlegen.
-    private async Task BuyAsync()
+    private async Task BuyAsync(Product product)
     {
-        await Checkout.OpenCheckoutAsync();
+        await Checkout.OpenCheckoutAsync(product);
     }
 
 }
