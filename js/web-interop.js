@@ -211,3 +211,14 @@ window.letterLoom.getStoredCulture = function () {
         return '';
     }
 };
+
+/**
+ * Öffnet bzw. schließt ein <dialog> modal (Vollansicht der Screenshots).
+ */
+window.letterLoom.openDialog = function (dialog) {
+    if (dialog && !dialog.open) dialog.showModal();
+};
+
+window.letterLoom.closeDialog = function (dialog) {
+    dialog?.close();
+};
