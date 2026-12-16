@@ -1,0 +1,23 @@
+@* Kurzes Demo-Video. Gibt es auf Deutsch und Englisch, alle anderen Sprachen sehen die englische Fassung. Geladen wird erst beim Klick. *@
+@using System.Globalization
+
+<div class="web-video-wrap">
+    <video class="web-video" aria-label="@Label" poster="@(BaseName).webp" preload="none" controls playsinline>
+        <source src="@(BaseName).mp4" type="video/mp4"/>
+        @Loc["Your browser cannot play this video."]
+        <a href="@(BaseName).mp4">@Loc["Download video"]</a>.
+    </video>
+</div>
+<p class="web-video-caption">
+    <i class="bi bi-play-circle"></i>
+    @Loc["Short video without sound. Names and sample data are fictional, waiting times are shortened."]
+</p>
+
+@code {
+    /// <summary>Dateiname ohne Sprache und Endung, z. B. <c>letterloom</c> für <c>video/letterloom-de.mp4</c>.</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    private string BaseName => $"video/{Name}-{(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}";
+}

@@ -1,0 +1,80 @@
+@* Screenshots groß untereinander, Text daneben. Ein Klick öffnet die Vollansicht (natives <dialog>: Esc und Fokus regelt der Browser). *@
+@using System.Globalization
+@inject IJSRuntime JS
+
+<div class="web-screenshots">
+    @for (var i = 0; i < Items.Count; i++)
+    {
+        var index = i;
+        var item = Items[i];
+        <figure class="web-screenshot">
+            <button type="button" class="web-screenshot-frame" aria-haspopup="dialog" @onclick="() => OpenAsync(index)">
+                <img src="@item.Src" alt="@item.Alt" width="2880" height="1800" loading="lazy"/>
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> @Loc["Enlarge"]</span>
+            </button>
+            <figcaption>
+                <strong>@item.Title</strong>
+                <span>@item.Text</span>
+            </figcaption>
+        </figure>
+    }
+</div>
+
+<dialog @ref="_dialog" class="web-lightbox" aria-label="@Current.Title" @onclick="CloseAsync" @onkeydown="OnKey">
+    <div class="web-lightbox-bar" @onclick:stopPropagation>
+        <strong>@Current.Title</strong>
+        <span>@(_index + 1) / @Items.Count</span>
+        <button type="button" class="btn btn-light btn-icon" @onclick="CloseAsync">
+            <i class="bi bi-x-lg"></i><span>@Loc["Close"]</span>
+        </button>
+    </div>
+    <div class="web-lightbox-view">
+        <img src="@Current.Src" alt="@Current.Alt" loading="lazy" @onclick:stopPropagation/>
+    </div>
+    <div class="web-lightbox-bar" @onclick:stopPropagation>
+        <button type="button" class="btn btn-light" aria-label="@Loc["Previous"]" title="@Loc["Previous"]" @onclick="() => Move(-1)">
+            <i class="bi @(IsRtl ? "bi-chevron-right" : "bi-chevron-left")"></i>
+        </button>
+        <span class="web-lightbox-text">@Current.Text</span>
+        <button type="button" class="btn btn-light" aria-label="@Loc["Next"]" title="@Loc["Next"]" @onclick="() => Move(1)">
+            <i class="bi @(IsRtl ? "bi-chevron-left" : "bi-chevron-right")"></i>
+        </button>
+    </div>
+</dialog>
+
+@code {
+    private ElementReference _dialog;
+    private int _index;
+
+    /// <summary>Mindestens ein Bild, alle im Format 16:10.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<Screenshot> Items { get; set; } = [];
+
+    private Screenshot Current => Items[_index];
+
+    private static bool IsRtl => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+
+    private async Task OpenAsync(int index)
+    {
+        _index = index;
+        StateHasChanged(); // richtiges Bild, bevor der Dialog sichtbar wird
+        await JS.InvokeVoidAsync("letterLoom.openDialog", _dialog);
+    }
+
+    private async Task CloseAsync()
+    {
+        await JS.InvokeVoidAsync("letterLoom.closeDialog", _dialog);
+    }
+
+    private void Move(int step)
+    {
+        _index = (_index + step + Items.Count) % Items.Count;
+    }
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key is "ArrowRight" or "ArrowLeft")
+        {
+            Move(e.Key == "ArrowRight" ^ IsRtl ? 1 : -1);
+        }
+    }
+}

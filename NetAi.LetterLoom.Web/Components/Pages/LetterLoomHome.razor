@@ -228,22 +228,7 @@
         </div>
 
         <!-- Demo-Video -->
-        <div class="web-video-wrap">
-            <video class="web-video"
-                   poster="img/video/demo-poster.webp"
-                   preload="none"
-                   controls
-                   playsinline>
-                <source src="video/letterloom-demo.webm" type="video/webm"/>
-                <source src="video/letterloom-demo.mp4" type="video/mp4"/>
-                @Loc["Your browser cannot play this video."]
-                <a href="video/letterloom-demo.mp4">@Loc["Download video"]</a>.
-            </video>
-        </div>
-        <p class="web-video-caption">
-            <i class="bi bi-play-circle"></i>
-            @Loc["Click the video to see the complete process - including the practical [Open URL] feature that puts the cover letter directly into your clipboard."]
-        </p>
+        <ProductVideo Name="letterloom" Label="@Loc["Watch demo video"]"/>
 
         <!-- Die drei Schritte als Text -->
         <div class="web-steps">
@@ -277,68 +262,11 @@
             <p>@Loc["This is what the workflow in LetterLoom looks like - from job ad to finished cover letter."]</p>
         </div>
 
-        <div class="web-screenshots-grid">
-            <!-- Screenshot 1: Vacancy -->
-            <figure class="web-screenshot">
-                <div class="web-screenshot-frame">
-                    <div class="web-screenshot-placeholder">
-                        <i class="bi bi-window-desktop"></i>
-                        <span>
-                            @Loc["Vacancy view"]<br><small>img/screenshots/vacancy.webp</small>
-                        </span>
-                    </div>
-                    <img src="img/screenshots/vacancy.webp"
-                         alt="@Loc["Vacancy view with job ad, phases 1 and 2, and generated cover letter"]"
-                         loading="lazy"/>
-                </div>
-                <figcaption>
-                    <strong>@Loc["Job ad and cover letter"]</strong>
-                    <span>@Loc["Paste a URL or ad text - LetterLoom detects phases and generates the cover letter."]</span>
-                </figcaption>
-            </figure>
-
-            <!-- Screenshot 2: CV-Gap -->
-            <figure class="web-screenshot">
-                <div class="web-screenshot-frame">
-                    <div class="web-screenshot-placeholder">
-                        <i class="bi bi-person-vcard"></i>
-                        <span>
-                            @Loc["CV gap analysis"]<br><small>img/screenshots/cv-gap.webp</small>
-                        </span>
-                    </div>
-                    <img src="img/screenshots/cv-gap.webp"
-                         alt="@Loc["CV gap analysis with missing skills and open questions"]"
-                         loading="lazy"/>
-                </div>
-                <figcaption>
-                    <strong>@Loc["CV matching with open questions"]</strong>
-                    <span>@Loc["Missing skills are identified and can be added in one step."]</span>
-                </figcaption>
-            </figure>
-
-            <!-- Screenshot 3: Setup -->
-            <figure class="web-screenshot">
-                <div class="web-screenshot-frame">
-                    <div class="web-screenshot-placeholder">
-                        <i class="bi bi-gear-wide-connected"></i>
-                        <span>
-                            @Loc["Setup Wizard"]<br><small>img/screenshots/setup.webp</small>
-                        </span>
-                    </div>
-                    <img src="img/screenshots/setup.webp"
-                         alt="@Loc["Setup wizard with hardware check and preset selection"]"
-                         loading="lazy"/>
-                </div>
-                <figcaption>
-                    <strong>@Loc["Setup Wizard"]</strong>
-                    <span>@Loc["Hardware check, preset selection, and model download - in a guided process."]</span>
-                </figcaption>
-            </figure>
-        </div>
+        <ScreenshotGallery Items="Screenshots"/>
 
         <p class="web-screenshots-note">
             <i class="bi bi-info-circle"></i>
-            @Loc["The screenshots are from the current version 1.0. Real images coming soon - until then, the tiles show placeholders."]
+            @Loc["The screenshots are from version 1.0 and show fictional sample data."]
         </p>
     </div>
 </section>
@@ -924,6 +852,22 @@
 </section>
 
 @code {
+    private IReadOnlyList<Screenshot> Screenshots =>
+    [
+        new("img/screenshots/vacancy.webp",
+            Loc["Vacancy view with job ad, phases 1 and 2, and generated cover letter"],
+            Loc["Job ad and cover letter"],
+            Loc["Paste a URL or ad text - LetterLoom detects phases and generates the cover letter."]),
+        new("img/screenshots/cv-gap.webp",
+            Loc["CV gap analysis with missing skills and open questions"],
+            Loc["CV matching with open questions"],
+            Loc["Missing skills are identified and can be added in one step."]),
+        new("img/screenshots/setup.webp",
+            Loc["Setup wizard with hardware check and preset selection"],
+            Loc["Setup Wizard"],
+            Loc["Hardware check, preset selection, and model download - in a guided process."])
+    ];
+
     private DownloadManifest? manifest;
 
     // Strata kam nach Release 1.0.2 dazu; der Hinweis verschwindet mit der nächsten Version in downloads.json.

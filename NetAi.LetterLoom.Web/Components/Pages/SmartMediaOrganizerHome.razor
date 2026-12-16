@@ -28,6 +28,10 @@
                     <i class="bi bi-tag"></i>
                     <span>@Loc["View price - EUR 39"]</span>
                 </a>
+                <a href="smartmediaorganizer#video" class="btn btn-outline-secondary btn-lg btn-icon">
+                    <i class="bi bi-play-fill"></i>
+                    <span>@Loc["Watch demo"]</span>
+                </a>
             </div>
 
             @if (IsPortableReady)
@@ -56,6 +60,19 @@
 </section>
 
 <!-- ============================================================ -->
+<!-- DEMO-VIDEO                                                     -->
+<!-- ============================================================ -->
+<section id="video" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["SmartMediaOrganizer in 20 seconds"]</h2>
+        </div>
+
+        <ProductVideo Name="smartmediaorganizer" Label="@Loc["Watch demo video"]"/>
+    </div>
+</section>
+
+<!-- ============================================================ -->
 <!-- BEISPIEL                                                       -->
 <!-- ============================================================ -->
 <section class="web-section web-section-alt">
@@ -64,6 +81,25 @@
         <p>@Loc["Press Ctrl+K and type:"]</p>
         <pre class="web-code"><code>@Loc["Sabine on summer vacation"]</code></pre>
         <p>@Loc["Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items."]</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- EINBLICKE IN DIE APP (Screenshots)                             -->
+<!-- ============================================================ -->
+<section id="screenshots" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["A look into the app"]</h2>
+            <p>@Loc["Real search results from the free version, without an AI model set up."]</p>
+        </div>
+
+        <ScreenshotGallery Items="Screenshots"/>
+
+        <p class="web-screenshots-note">
+            <i class="bi bi-info-circle"></i>
+            @Loc["The screenshots are from version 1.0. The names are fictional."]
+        </p>
     </div>
 </section>
 
@@ -188,6 +224,22 @@
 </section>
 
 @code {
+    private IReadOnlyList<Screenshot> Screenshots =>
+    [
+        new("img/screenshots/smo-search-people.webp",
+            Loc["Search page with photos of two people in Istanbul"],
+            Loc["Search for people and places"],
+            Loc["Two names and a city are enough to find the photos of a trip."]),
+        new("img/screenshots/smo-search-content.webp",
+            Loc["Search page with photos of a red tram"],
+            Loc["Search for what is in the picture"],
+            Loc["The app recognizes the red tram in the photo. Nobody had to add tags."]),
+        new("img/screenshots/smo-people.webp",
+            Loc["People tab with all photos of one person"],
+            Loc["Name a face once"],
+            Loc["The app groups similar faces. Give a group a name and see all its photos."])
+    ];
+
     private static readonly Product Product = ProductCatalog.SmartMediaOrganizer;
 
     private DownloadManifest? _manifest;
