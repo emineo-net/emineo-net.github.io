@@ -16,7 +16,7 @@
     <PackageVersion Include="BrotliSharpLib" Version="0.3.3" />
     <!-- C-L -->
     <PackageVersion Include="Microsoft.AspNetCore.Localization" Version="2.3.13" />
-    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Maui.Core" Version="10.0.110" />
     <PackageVersion Include="CommunityToolkit.Maui" Version="15.0.1" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
@@ -37,7 +37,7 @@
     <PackageVersion Include="LLamaSharp.kernel-memory" Version="0.27.0" />
     <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
     <PackageVersion Include="Moq" Version="4.21.0" />
-    <PackageVersion Include="NetAI.ResxTranslator.Tasks" Version="1.0.5" />
+    <PackageVersion Include="NetAI.ResxTranslator.Tasks" Version="1.0.6" />
     <PackageVersion Include="NetAI.TestGenerator.Tasks" Version="1.0.6" />
     <PackageVersion Include="Scriban" Version="7.5.1" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
@@ -58,10 +58,10 @@
     <PackageVersion Include="Microsoft.AspNetCore.Components.Forms" Version="10.0.9" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.13" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.9" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="10.0.120" />
     <PackageVersion Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.9" />
@@ -96,7 +96,7 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Localization" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.Localization" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.9" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.13" />
     <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.110" />
