@@ -1,6 +1,6 @@
 
 
-cd C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom
+cd C:\Users\steph\source\repos\Products\NetAi.Vacancy\NetAi.LetterLoom
 powershell -ExecutionPolicy Bypass -File .\build-inno-setups.ps1
 
 
@@ -11,13 +11,13 @@ powershell -ExecutionPolicy Bypass -File .\build-inno-setups.ps1
 
 
 
-cd C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom
+cd C:\Users\steph\source\repos\Products\NetAi.Vacancy\NetAi.LetterLoom
 /////////////dotnet publish -c Release -r win-x64 --self-contained true -o .\publish
 dotnet publish -c Release
 
 
 im project root:
-"C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom\setup.iss"
+"C:\Users\steph\source\repos\Products\NetAi.Vacancy\NetAi.LetterLoom\setup.iss"
 
 ; ============================================================
 ;  Inno Setup Script für NetAi.LetterLoom (.NET 11 WPF)
@@ -97,14 +97,14 @@ Menü: File -> Open... (oder Strg+O).
 Navigiere zu:
 
 text
-C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom\setup.iss
+C:\Users\steph\source\repos\Products\NetAi.Vacancy\NetAi.LetterLoom\setup.iss
 
 
 Dannach starten (F9)
 
 
 fertige .exe :
-"C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom\Output\LetterLoom_Setup_1.0.0.exe"
+"C:\Users\steph\source\repos\Products\NetAi.Vacancy\NetAi.LetterLoom\Output\LetterLoom_Setup_1.0.0.exe"
 
 
 🎯 Optional danach
