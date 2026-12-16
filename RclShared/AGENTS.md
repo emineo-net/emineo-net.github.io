@@ -13,6 +13,12 @@ Wird von der WPF-Hybrid-App **und** von Blazor WebAssembly genutzt (`SupportedPl
 - **`Localization/Resources*.resx` ist die einzige Textquelle der Blazor-UI beider Apps.** Keys sind der
   englische Quelltext. Ein neuer Key muss in `Resources.resx` und in jeder Sprachdatei angelegt werden, dabei
   keine doppelten `<data name>`-Einträge erzeugen (prüfen mit `NetAi.LetterLoom/scripts/find-duplicates.ps1`).
+- **Keine Escape-Sequenzen in resx-Dateien** (`&amp;`, `&gt;`, `&lt;`, `&quot;`, `&#...;`), weder im Key noch im
+  Wert, auch nicht in `WpfResources*.resx`. Die Zeichen `&`, `<`, `>` deshalb gar nicht verwenden, auch nicht
+  per CDATA, denn Visual Studio schreibt sie beim Speichern wieder als Escape. Stattdessen umformulieren:
+  `&` als "and"/"und", Menüpfade mit `→` ("Setup → Personal data"), `> 3 GB` als "over 3 GB", Platzhalter als
+  `[YourProject]`. In Keys einfache statt doppelte Anführungszeichen (`'{0}'`); in Werten ist `"` erlaubt.
+  Key und `Loc["..."]`-Aufruf müssen zeichengenau gleich sein.
 - **Neue Sprache:** resx-Datei anlegen, `AppLocales.SupportedLanguages` erweitern, `EmbeddedResource`-Zeile in
   `RclShared.csproj` ergänzen (siehe `ADDNEWRESX.md`). Der Locale-Vorrat liegt in `LocalizationCatalog`
   und wird dort nicht für App-Auswahl gepflegt.

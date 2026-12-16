@@ -259,8 +259,8 @@
   <data name="Delete it first (if necessary) to regenerate it.">
     <value>Löschen Sie ihn zuerst (falls nötig), um ihn neu zu generieren.</value>
   </data>
-  <data name="Details see Setup -&gt; API usage">
-    <value>Details siehe Einrichtung -&gt; API-Nutzung</value>
+  <data name="Details see Setup → API usage">
+    <value>Details siehe Einrichtung → API-Nutzung</value>
   </data>
   <data name="Discard">
     <value>Verwerfen</value>
@@ -877,14 +877,14 @@
   <data name="Pricing">
     <value>Preise</value>
   </data>
-  <data name="Help &amp; Info">
-    <value>Hilfe &amp; Info</value>
+  <data name="Help and Info">
+    <value>Hilfe und Info</value>
   </data>
   <data name="Processes">
     <value>Prozesse</value>
   </data>
-  <data name="No processes &gt; 3 GB RAM / 2 GB VRAM">
-    <value>Keine Prozesse &gt; 3 GB RAM / 2 GB VRAM</value>
+  <data name="No processes over 3 GB RAM / 2 GB VRAM">
+    <value>Keine Prozesse über 3 GB RAM / 2 GB VRAM</value>
   </data>
   <data name="End process">
     <value>Prozess beenden</value>
@@ -991,8 +991,8 @@
   <data name="Faster, less memory. Recommended for mid-range hardware.">
     <value>Schneller, weniger Speicherbedarf. Empfohlen für Mittelklasse-Hardware.</value>
   </data>
-  <data name="Like Qwen3 local - no token costs - privacy - smaller &amp; faster">
-    <value>Wie Qwen3 lokal – keine Token-Kosten – Datenschutz – kleiner &amp; schneller</value>
+  <data name="Like Qwen3 local - no token costs - privacy - smaller and faster">
+    <value>Wie Qwen3 lokal – keine Token-Kosten – Datenschutz – kleiner und schneller</value>
   </data>
   <data name="Not quite as perfect cover letters - 18 GB disk - 16+ GB RAM">
     <value>Nicht ganz so perfekte Anschreiben – 18 GB Speicher – 16+ GB RAM</value>
@@ -1138,11 +1138,11 @@
   <data name="Back">
     <value>Zurück</value>
   </data>
-  <data name="Download &amp; set up">
-    <value>Herunterladen &amp; einrichten</value>
+  <data name="Download and set up">
+    <value>Herunterladen und einrichten</value>
   </data>
-  <data name="Test &amp; save">
-    <value>Testen &amp; speichern</value>
+  <data name="Test and save">
+    <value>Testen und speichern</value>
   </data>
   <data name="Continue in background">
     <value>Im Hintergrund fortfahren</value>
@@ -1399,8 +1399,8 @@
   <data name="Vacancy view with job ad, phases 1 and 2, and generated cover letter">
     <value>Stellenansicht mit Stellenanzeige, Phasen 1 und 2 sowie generiertem Anschreiben</value>
   </data>
-  <data name="Job ad &amp; cover letter">
-    <value>Stellenanzeige &amp; Anschreiben</value>
+  <data name="Job ad and cover letter">
+    <value>Stellenanzeige und Anschreiben</value>
   </data>
   <data name="Paste a URL or ad text - LetterLoom detects phases and generates the cover letter.">
     <value>Fügen Sie eine URL oder den Anzeigentext ein – LetterLoom erkennt die Phasen und generiert das Anschreiben.</value>
@@ -1585,14 +1585,14 @@
   <data name="ChatGPT can deliver good cover letters - if you write the right prompts. LetterLoom handles the entire workflow: insert ad, match CV, write cover letter. Fully local if desired, without your data ever hitting a server.">
     <value>ChatGPT kann gute Anschreiben liefern – wenn Sie die richtigen Prompts schreiben. LetterLoom übernimmt den gesamten Workflow: Anzeige einfügen, Lebenslauf abgleichen, Anschreiben schreiben. Vollständig lokal, wenn gewünscht, ohne dass Ihre Daten jemals einen Server berühren.</value>
   </data>
-  <data name="Installation &amp; setup">
-    <value>Installation &amp; Einrichtung</value>
+  <data name="Installation and setup">
+    <value>Installation und Einrichtung</value>
   </data>
   <data name="Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download.">
     <value>In wenigen Minuten einsatzbereit. Läuft schon mit 8 GB VRAM (oder ohne GPU). Der Einrichtungsassistent führt Sie Schritt für Schritt durch die Konfiguration – inklusive Hardware-Check und Modell-Download.</value>
   </data>
-  <data name="Download &amp; start">
-    <value>Herunterladen &amp; starten</value>
+  <data name="Download and start">
+    <value>Herunterladen und starten</value>
   </data>
   <data name="Run the Windows installer. LetterLoom requires .NET 10 (installed automatically if needed).">
     <value>Führen Sie den Windows-Installer aus. LetterLoom benötigt .NET 10 (wird bei Bedarf automatisch installiert).</value>
@@ -1657,8 +1657,8 @@
   <data name="10 GB free disk space">
     <value>10 GB freier Festplattenspeicher</value>
   </data>
-  <data name="Internet (for download &amp; API mode)">
-    <value>Internet (für Download &amp; API-Modus)</value>
+  <data name="Internet (for download and API mode)">
+    <value>Internet (für Download und API-Modus)</value>
   </data>
   <data name="Windows 11 (64-bit)">
     <value>Windows 11 (64-Bit)</value>
@@ -2143,8 +2143,8 @@
   <data name="Start LetterLoom and choose" xml:space="preserve">
 		<value>Starten Sie LetterLoom und wählen Sie</value>
 	</data>
-  <data name="Help &gt; Enter license" xml:space="preserve">
-		<value>Hilfe &gt; Lizenz eingeben</value>
+  <data name="Help → Enter license" xml:space="preserve">
+		<value>Hilfe → Lizenz eingeben</value>
 	</data>
   <data name="from the menu." xml:space="preserve">
 		<value>aus dem Menü.</value>
@@ -2293,8 +2293,8 @@
   <data name="Check your inbox for an email from Paddle with your license key." xml:space="preserve">
 		<value>Prüfen Sie Ihren Posteingang auf eine E-Mail von Paddle mit Ihrem Lizenzschlüssel.</value>
 	</data>
-  <data name="Open LetterLoom and go to Help &gt; Enter license." xml:space="preserve">
-		<value>Öffnen Sie LetterLoom und gehen Sie zu Hilfe &gt; Lizenz eingeben.</value>
+  <data name="Open LetterLoom and go to Help → Enter license." xml:space="preserve">
+		<value>Öffnen Sie LetterLoom und gehen Sie zu Hilfe → Lizenz eingeben.</value>
 	</data>
   <data name="Paste the key and confirm - all features are unlocked immediately." xml:space="preserve">
 		<value>Fügen Sie den Schlüssel ein und bestätigen Sie – alle Funktionen sind sofort freigeschaltet.</value>
@@ -2362,8 +2362,8 @@
   <data name="Make sure the model server is running, then build again." xml:space="preserve">
 		<value>Stellen Sie sicher, dass der Modellserver läuft, und bauen Sie dann erneut.</value>
 	</data>
-  <data name="Privacy &amp; limitations" xml:space="preserve">
-		<value>Datenschutz &amp; Einschränkungen</value>
+  <data name="Privacy and limitations" xml:space="preserve">
+		<value>Datenschutz und Einschränkungen</value>
 	</data>
   <data name="The source texts and comments of missing entries are sent to the configured endpoint. With a local server, nothing leaves your machine." xml:space="preserve">
 		<value>Die Quelltexte und Kommentare fehlender Einträge werden an den konfigurierten Endpunkt gesendet. Bei einem lokalen Server verlässt nichts Ihren Rechner.</value>
@@ -2428,8 +2428,8 @@
   <data name="Point aiConfiguration in aisettings.json at your model, for example a local Ollama server:" xml:space="preserve">
 		<value>Zeigen Sie aiConfiguration in aisettings.json auf Ihr Modell, zum Beispiel einen lokalen Ollama-Server:</value>
 	</data>
-  <data name="Build again. New tests appear in tests/UnitTests/&lt;YourProject&gt;.Tests." xml:space="preserve">
-		<value>Bauen Sie erneut. Neue Tests erscheinen in tests/UnitTests/&lt;IhrProjekt&gt;.Tests.</value>
+  <data name="Build again. New tests appear in tests/UnitTests/[YourProject].Tests." xml:space="preserve">
+		<value>Bauen Sie erneut. Neue Tests erscheinen in tests/UnitTests/[IhrProjekt].Tests.</value>
 	</data>
   <data name="The source code of each method under test is sent to the configured endpoint. With a local server, nothing leaves your machine." xml:space="preserve">
 		<value>Der Quellcode jeder zu testenden Methode wird an den konfigurierten Endpunkt gesendet. Bei einem lokalen Server verlässt nichts Ihren Rechner.</value>
@@ -2917,8 +2917,8 @@
   <data name="The checkout could not be opened. Please try again later." xml:space="preserve">
 		<value>Die Kasse konnte nicht geöffnet werden. Bitte versuchen Sie es später erneut.</value>
 	</data>
-  <data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
-		<value>Erstellt mit .NET 10 &amp; Blazor WASM</value>
+  <data name="Made with .NET 10 and Blazor WASM" xml:space="preserve">
+		<value>Erstellt mit .NET 10 und Blazor WASM</value>
 	</data>
   <data name="FAQ" xml:space="preserve">
 		<value>FAQ</value>
@@ -2980,8 +2980,8 @@
   <data name="Open Setup" xml:space="preserve">
 		<value>Einrichtung öffnen</value>
 	</data>
-  <data name="Feedback &amp; error reporting" xml:space="preserve">
-		<value>Feedback &amp; Fehlermeldung</value>
+  <data name="Feedback and error reporting" xml:space="preserve">
+		<value>Feedback und Fehlermeldung</value>
 	</data>
   <data name="Found a bug? Missing a feature? Please send us a short message." xml:space="preserve">
 		<value>Bug gefunden? Feature fehlt? Bitte senden Sie uns eine kurze Nachricht.</value>
@@ -3514,13 +3514,13 @@
   <data name="Collection added. Its images and videos are being indexed." xml:space="preserve">
 		<value>Sammlung hinzugefügt. Ihre Bilder und Videos werden indexiert.</value>
 	</data>
-  <data name="Rescanning &quot;{0}&quot;..." xml:space="preserve">
+  <data name="Rescanning '{0}'..." xml:space="preserve">
 		<value>„{0}“ wird erneut gescannt...</value>
 	</data>
   <data name="A category with this name already exists." xml:space="preserve">
 		<value>Eine Kategorie mit diesem Namen existiert bereits.</value>
 	</data>
-  <data name="Delete the category &quot;{0}&quot;? Its collections stay and become uncategorized." xml:space="preserve">
+  <data name="Delete the category '{0}'? Its collections stay and become uncategorized." xml:space="preserve">
 		<value>Kategorie „{0}“ löschen? Ihre Sammlungen bleiben und werden kategorielos.</value>
 	</data>
   <data name="Last check: {0}" xml:space="preserve">
@@ -3877,7 +3877,7 @@
   <data name="Classify the videos again" xml:space="preserve">
 		<value>Videos erneut klassifizieren</value>
 	</data>
-  <data name="The videos of &quot;{0}&quot; are classified again in the background." xml:space="preserve">
+  <data name="The videos of '{0}' are classified again in the background." xml:space="preserve">
 		<value>Die Videos von „{0}“ werden im Hintergrund erneut klassifiziert.</value>
 	</data>
   <data name="Video classification" xml:space="preserve">
@@ -4513,7 +4513,7 @@
   <data name="Show more ({0} of {1})" xml:space="preserve">
 		<value>Mehr anzeigen ({0} von {1})</value>
 	</data>
-  <data name="Remove &quot;{0}&quot; from the library? Files on disk are not touched; names given to faces in these files are lost." xml:space="preserve">
+  <data name="Remove '{0}' from the library? Files on disk are not touched; names given to faces in these files are lost." xml:space="preserve">
 		<value>„{0}“ aus der Bibliothek entfernen? Dateien auf der Festplatte werden nicht berührt; Namen, die Gesichtern in diesen Dateien gegeben wurden, gehen verloren.</value>
 	</data>
   <data name="Images and videos" xml:space="preserve">
@@ -4762,7 +4762,7 @@
   <data name="{0} photos assigned to {1}. Searching for more..." xml:space="preserve">
 		<value>{0} Fotos {1} zugeordnet. Suche nach weiteren...</value>
 	</data>
-  <data name="&quot;{0}&quot; exists already. The same name means the same person - merge {1} into {0}? Otherwise choose another name, e.g. &quot;{2}&quot;." xml:space="preserve">
+  <data name="'{0}' exists already. The same name means the same person - merge {1} into {0}? Otherwise choose another name, e.g. '{2}'." xml:space="preserve">
 		<value>„{0}“ existiert bereits. Derselbe Name bedeutet dieselbe Person – {1} in {0} zusammenführen? Wählen Sie sonst einen anderen Namen, z. B. „{2}“.</value>
 	</data>
   <data name="Saved." xml:space="preserve">

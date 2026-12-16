@@ -260,8 +260,8 @@
 	<data name="Delete it first (if necessary) to regenerate it.">
 		<value>請先刪除它 (如有需要) 再重新產生。</value>
 	</data>
-	<data name="Details see Setup -> API usage">
-		<value>詳細資料請參閱設定 -> API 用量</value>
+	<data name="Details see Setup → API usage">
+		<value>詳細資料請參閱設定 → API 用量</value>
 	</data>
 	<data name="Discard">
 		<value>捨棄</value>
@@ -878,14 +878,14 @@
 	<data name="Pricing">
 		<value>定價</value>
 	</data>
-	<data name="Help &amp; Info">
+	<data name="Help and Info">
 		<value>說明與資訊</value>
 	</data>
 	<data name="Processes">
 		<value>處理程序</value>
 	</data>
-	<data name="No processes &gt; 3 GB RAM / 2 GB VRAM">
-		<value>沒有處理程序 &gt; 3 GB RAM / 2 GB VRAM</value>
+	<data name="No processes over 3 GB RAM / 2 GB VRAM">
+		<value>沒有處理程序超過 3 GB RAM / 2 GB VRAM</value>
 	</data>
 	<data name="End process">
 		<value>結束處理程序</value>
@@ -992,7 +992,7 @@
 	<data name="Faster, less memory. Recommended for mid-range hardware.">
 		<value>更快、記憶體需求更低。建議用於中階硬體。</value>
 	</data>
-	<data name="Like Qwen3 local - no token costs - privacy - smaller &amp; faster">
+	<data name="Like Qwen3 local - no token costs - privacy - smaller and faster">
 		<value>與 Qwen3 本機類似 - 無權杖費用 - 隱私 - 更小且更快</value>
 	</data>
 	<data name="Not quite as perfect cover letters - 18 GB disk - 16+ GB RAM">
@@ -1139,10 +1139,10 @@
 	<data name="Back">
 		<value>上一步</value>
 	</data>
-	<data name="Download &amp; set up">
+	<data name="Download and set up">
 		<value>下載並設定</value>
 	</data>
-	<data name="Test &amp; save">
+	<data name="Test and save">
 		<value>測試並儲存</value>
 	</data>
 	<data name="Continue in background">
@@ -1400,7 +1400,7 @@
 	<data name="Vacancy view with job ad, phases 1 and 2, and generated cover letter">
 		<value>包含職缺廣告、階段 1 與 2，以及已產生求職信的職缺檢視</value>
 	</data>
-	<data name="Job ad &amp; cover letter">
+	<data name="Job ad and cover letter">
 		<value>職缺廣告與求職信</value>
 	</data>
 	<data name="Paste a URL or ad text - LetterLoom detects phases and generates the cover letter.">
@@ -1586,13 +1586,13 @@
 	<data name="ChatGPT can deliver good cover letters - if you write the right prompts. LetterLoom handles the entire workflow: insert ad, match CV, write cover letter. Fully local if desired, without your data ever hitting a server.">
 		<value>只要寫對提示詞，ChatGPT 也能提供不錯的求職信。LetterLoom 會處理整個工作流程：插入廣告、比對 CV、撰寫求職信。可完全在本機執行，你的資料絕不會傳到伺服器。</value>
 	</data>
-	<data name="Installation &amp; setup">
+	<data name="Installation and setup">
 		<value>安裝與設定</value>
 	</data>
 	<data name="Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download.">
 		<value>幾分鐘內即可使用。僅需 8 GB VRAM (或無 GPU) 即可執行。設定精靈會逐步引導你完成設定 - 包括硬體檢查與模型下載。</value>
 	</data>
-	<data name="Download &amp; start">
+	<data name="Download and start">
 		<value>下載並啟動</value>
 	</data>
 	<data name="Run the Windows installer. LetterLoom requires .NET 10 (installed automatically if needed).">
@@ -1658,7 +1658,7 @@
 	<data name="10 GB free disk space">
 		<value>10 GB 可用磁碟空間</value>
 	</data>
-	<data name="Internet (for download &amp; API mode)">
+	<data name="Internet (for download and API mode)">
 		<value>網際網路 (用於下載與 API 模式)</value>
 	</data>
 	<data name="Windows 11 (64-bit)">
@@ -2405,7 +2405,7 @@
 	<data name="The checkout could not be opened. Please try again later." xml:space="preserve">
 		<value>無法開啟結帳頁面，請稍後再試。</value>
 	</data>
-	<data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
+	<data name="Made with .NET 10 and Blazor WASM" xml:space="preserve">
 		<value>以 .NET 10 與 Blazor WASM 製作</value>
 	</data>
 	<data name="FAQ" xml:space="preserve">

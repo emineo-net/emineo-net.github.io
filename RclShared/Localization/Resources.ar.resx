@@ -201,8 +201,8 @@
 	<data name="Delete it first (if necessary) to regenerate it.">
 		<value>احذفه أولًا (إذا لزم الأمر) لإعادة إنشائه.</value>
 	</data>
-	<data name="Details see Setup -&gt; API usage">
-		<value>التفاصيل انظر الإعداد -&gt; استخدام API</value>
+	<data name="Details see Setup → API usage">
+		<value>التفاصيل انظر الإعداد → استخدام API</value>
 	</data>
 	<data name="Discard">
 		<value>تجاهل</value>
@@ -819,14 +819,14 @@
 	<data name="Pricing">
 		<value>التسعير</value>
 	</data>
-	<data name="Help &amp; Info">
-		<value>المساعدة &amp; المعلومات</value>
+	<data name="Help and Info">
+		<value>المساعدة والمعلومات</value>
 	</data>
 	<data name="Processes">
 		<value>العمليات</value>
 	</data>
-	<data name="No processes &gt; 3 GB RAM / 2 GB VRAM">
-		<value>لا توجد عمليات &gt; 3 GB RAM / 2 GB VRAM</value>
+	<data name="No processes over 3 GB RAM / 2 GB VRAM">
+		<value>لا توجد عمليات تتجاوز 3 GB RAM / 2 GB VRAM</value>
 	</data>
 	<data name="End process">
 		<value>إنهاء العملية</value>
@@ -933,8 +933,8 @@
 	<data name="Faster, less memory. Recommended for mid-range hardware.">
 		<value>أسرع، ذاكرة أقل. موصى به للأجهزة المتوسطة.</value>
 	</data>
-	<data name="Like Qwen3 local - no token costs - privacy - smaller &amp; faster">
-		<value>مثل Qwen3 المحلي - بلا تكاليف رموز - خصوصية - أصغر &amp; أسرع</value>
+	<data name="Like Qwen3 local - no token costs - privacy - smaller and faster">
+		<value>مثل Qwen3 المحلي - بلا تكاليف رموز - خصوصية - أصغر وأسرع</value>
 	</data>
 	<data name="Not quite as perfect cover letters - 18 GB disk - 16+ GB RAM">
 		<value>خطابات تقديم ليست مثالية تمامًا - قرص 18 GB - RAM 16+ GB</value>
@@ -1080,11 +1080,11 @@
 	<data name="Back">
 		<value>رجوع</value>
 	</data>
-	<data name="Download &amp; set up">
-		<value>تنزيل &amp; إعداد</value>
+	<data name="Download and set up">
+		<value>تنزيل وإعداد</value>
 	</data>
-	<data name="Test &amp; save">
-		<value>اختبار &amp; حفظ</value>
+	<data name="Test and save">
+		<value>اختبار وحفظ</value>
 	</data>
 	<data name="Continue in background">
 		<value>المتابعة في الخلفية</value>
@@ -1341,8 +1341,8 @@
 	<data name="Vacancy view with job ad, phases 1 and 2, and generated cover letter">
 		<value>عرض الوظيفة الشاغرة مع إعلان الوظيفة والمرحلتين 1 و2 وخطاب التقديم المُنشأ</value>
 	</data>
-	<data name="Job ad &amp; cover letter">
-		<value>إعلان وظيفة &amp; خطاب تقديم</value>
+	<data name="Job ad and cover letter">
+		<value>إعلان وظيفة وخطاب تقديم</value>
 	</data>
 	<data name="Paste a URL or ad text - LetterLoom detects phases and generates the cover letter.">
 		<value>الصق URL أو نص الإعلان - يكتشف LetterLoom المراحل وينشئ خطاب التقديم.</value>
@@ -1527,14 +1527,14 @@
 	<data name="ChatGPT can deliver good cover letters - if you write the right prompts. LetterLoom handles the entire workflow: insert ad, match CV, write cover letter. Fully local if desired, without your data ever hitting a server.">
 		<value>يمكن لـ ChatGPT تقديم خطابات تقديم جيدة - إذا كتبت المطالبات الصحيحة. يتولى LetterLoom سير العمل بالكامل: إدراج الإعلان، مطابقة السيرة الذاتية، كتابة خطاب التقديم. محلي بالكامل إذا رغبت، دون أن تصل بياناتك إلى خادم أبدًا.</value>
 	</data>
-	<data name="Installation &amp; setup">
-		<value>التثبيت &amp; الإعداد</value>
+	<data name="Installation and setup">
+		<value>التثبيت والإعداد</value>
 	</data>
 	<data name="Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download.">
 		<value>جاهز للاستخدام في بضع دقائق. يعمل مع 8 GB VRAM فقط (أو بدون GPU). يرشدك معالج الإعداد خطوة بخطوة خلال التهيئة - بما في ذلك فحص الأجهزة وتنزيل النموذج.</value>
 	</data>
-	<data name="Download &amp; start">
-		<value>تنزيل &amp; بدء</value>
+	<data name="Download and start">
+		<value>تنزيل وبدء</value>
 	</data>
 	<data name="Run the Windows installer. LetterLoom requires .NET 10 (installed automatically if needed).">
 		<value>شغّل مثبت Windows. يتطلب LetterLoom الإصدار .NET 10 (يُثبت تلقائيًا عند الحاجة).</value>
@@ -1599,8 +1599,8 @@
 	<data name="10 GB free disk space">
 		<value>10 GB مساحة قرص متاحة</value>
 	</data>
-	<data name="Internet (for download &amp; API mode)">
-		<value>إنترنت (للتنزيل &amp; وضع API)</value>
+	<data name="Internet (for download and API mode)">
+		<value>إنترنت (للتنزيل ووضع API)</value>
 	</data>
 	<data name="Windows 11 (64-bit)">
 		<value>Windows 11 (64 بت)</value>
@@ -2346,7 +2346,7 @@
 	<data name="The checkout could not be opened. Please try again later." xml:space="preserve">
 		<value>تعذّر فتح صفحة الدفع. يرجى المحاولة لاحقًا.</value>
 	</data>
-	<data name="Made with .NET 10 &amp; Blazor WASM" xml:space="preserve">
+	<data name="Made with .NET 10 and Blazor WASM" xml:space="preserve">
 		<value>صُنع باستخدام .NET 10 وBlazor WASM</value>
 	</data>
 	<data name="FAQ" xml:space="preserve">
