@@ -13,6 +13,7 @@
     --app-sidebar-bg: #0f172a;
     --app-sidebar-fg: #cbd5e1;
     --app-sidebar-active: #6366f1;
+    --app-sidebar-width: 240px;
     --app-radius: 14px;
     --app-radius-sm: 10px;
     --app-shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
@@ -39,7 +40,7 @@ html, body {
 
 .app-shell {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: var(--app-sidebar-width) 1fr;
     height: 100vh;
 }
 
@@ -112,6 +113,67 @@ html, body {
         width: 20px;
         text-align: center;
     }
+
+/* Trennlinie zwischen Hauptfunktionen und Konfiguration */
+.app-nav-divider {
+    border-top: 1px solid rgba(255,255,255,.08);
+    margin: 12px 4px 10px;
+}
+
+/* Konfiguration (Setup, Settings): etwas kleiner und gedämpfter als die Hauptfunktionen */
+.app-nav-config .app-nav-item {
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #94a3b8;
+}
+
+    .app-nav-config .app-nav-item i {
+        font-size: 15px;
+    }
+
+    .app-nav-config .app-nav-item:hover,
+    .app-nav-config .app-nav-item.active {
+        color: #fff;
+    }
+
+/* Nebenpunkte (Help, Pricing, License): kleine Linkzeile ganz unten */
+.app-nav-secondary {
+    margin-top: auto;
+    padding: 16px 4px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    font-size: 12px;
+}
+
+    .app-nav-secondary a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #94a3b8;
+        text-decoration: none;
+    }
+
+        .app-nav-secondary a:hover {
+            color: #fff;
+        }
+
+        .app-nav-secondary a.active {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+    .app-nav-secondary .badge {
+        font-size: .6rem;
+    }
+
+/* Die Linkzeile nimmt den freien Platz, der Footer folgt direkt darunter */
+.app-nav-secondary + .app-sidebar-footer {
+    margin-top: 0;
+}
 
 .app-sidebar-footer {
     margin-top: auto;
@@ -1735,18 +1797,58 @@ body:has(.app-modal-wrap.open) {
     }
 
 
-.letter-image-preview {
-    border: 1px solid var(--bs-border-color, #dee2e6);
-    border-radius: 8px;
-    padding: 12px;
-    background: #f8f9fa;
+/* Brief-Vorschau: Overlay nur über dem Contentbereich, Sidebar bleibt frei */
+.letter-preview-overlay {
+    /* A4-Hochformat (210 x 297): Breite so, dass das Blatt in die Fensterhöhe passt */
+    --letter-sheet-width: min(100%, calc((100vh - 96px) * 210 / 297));
+    position: fixed;
+    inset: 0 0 0 var(--app-sidebar-width);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px 24px;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(2px);
+    outline: none;
+    animation: letter-preview-in .18s ease-out;
 }
 
-.letter-image {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.letter-preview-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: var(--letter-sheet-width);
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.letter-preview-title {
+    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.letter-preview-sheet {
+    width: var(--letter-sheet-width);
+    aspect-ratio: 210 / 297;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
     background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--app-shadow-lg);
+}
+
+    .letter-preview-sheet img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+@keyframes letter-preview-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
