@@ -19,7 +19,9 @@ früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
   (`PaddleCheckoutService`).
 - **Kultur** wird vor `RunAsync` aus localStorage gelesen (`letterLoom.getStoredCulture`) und gegen
   `AppLocales` geprüft. Neue JS-Funktionen gehören in den `letterLoom`-Namespace in `web-interop.js`.
-- **Texte:** `Loc[...]` aus `RclShared`. Keine eigene resx in diesem Projekt.
+- **Rechtstexte** (`Components/Pages/Legal`) liegen nur hier; die Desktop-Apps verlinken auf `/legal/...`
+  (`RclShared/LegalLinks.cs`). Routen deshalb nicht umbenennen.
+- **Texte:** `Loc[...]` aus `RclShared` (Repo `Shared`, muss als Nachbarordner ausgecheckt sein). Keine eigene resx in diesem Projekt.
 - **PWA:** Bei Änderungen an Caching/Routing `service-worker.published.js`, `wwwroot/_headers` und
   `_redirects` gemeinsam betrachten. `build.sh` überschreibt `_headers`/`_redirects` im Output.
 - **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release

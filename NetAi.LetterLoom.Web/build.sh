@@ -7,8 +7,8 @@ set -e
 curl -sSL https://dot.net/v1/dotnet-install.sh > dotnet-install.sh
 chmod +x dotnet-install.sh
 
-# 2. .NET 10 SDK installieren
-./dotnet-install.sh -c 10.0 -InstallDir ./dotnet
+# 2. .NET 11 SDK installieren
+./dotnet-install.sh -c 11.0 -InstallDir ./dotnet
 export DOTNET_ROOT=$PWD/dotnet
 export PATH=$PATH:$PWD/dotnet
 

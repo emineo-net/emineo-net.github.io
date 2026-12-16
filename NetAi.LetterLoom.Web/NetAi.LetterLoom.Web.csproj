@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RclShared\RclShared.csproj" />
+    <ProjectReference Include="..\..\Shared\RclShared\RclShared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

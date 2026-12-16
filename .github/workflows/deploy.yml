@@ -25,10 +25,14 @@ jobs:
       # Bewusst ohne LFS: Die Installer (*.exe, > 100 MB) gehören nicht in gh-pages,
       # siehe Schritt "Remove installers" unten.
 
+    - name: Checkout Shared (RclShared, LocalizationCatalog)
+      # Öffentliches Repo; muss wie lokal als Ordner "Shared" neben diesem Repo liegen.
+      run: git clone --depth 1 https://github.com/emineo-net/Shared.git ../Shared
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0.x'
+        dotnet-version: '11.0.x'
 
     - name: Publish NetAi.LetterLoom.Web
       # ResxTranslator (MSBuild-Task in RclShared) im CI aus - kein LLM-Endpunkt verfügbar.

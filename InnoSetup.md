@@ -20,7 +20,7 @@ im project root:
 "C:\Users\steph\source\repos\NetAi.Vacancy\NetAi.LetterLoom\setup.iss"
 
 ; ============================================================
-;  Inno Setup Script für NetAi.LetterLoom (.NET 10 WPF)
+;  Inno Setup Script für NetAi.LetterLoom (.NET 11 WPF)
 ;  Voraussetzung: dotnet publish -c Release -r win-x64
 ;                 --self-contained true -o .\publish
 ; ============================================================

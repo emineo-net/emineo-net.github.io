@@ -25,7 +25,7 @@ public static class ProductCatalog
             "Local AI, free beta cloud or your own API",
             "Free to try, full text for EUR 39 one-time"
         ],
-        Tags = ["Windows", ".NET 10", "AI"],
+        Tags = ["Windows", ".NET 11", "AI"],
         PageUrl = "letterloom",
         PricingUrl = "letterloom/pricing",
         Price = "EUR 39",

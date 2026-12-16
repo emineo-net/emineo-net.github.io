@@ -2,7 +2,7 @@
   <Folder Name="/Projektmappenelemente/">
     <File Path="Directory.Packages.props" />
   </Folder>
-  <Project Path="LocalizationCatalog/LocalizationCatalog.csproj" />
+  <Project Path="../Shared/LocalizationCatalog/LocalizationCatalog.csproj" />
   <Project Path="NetAi.LetterLoom.Web/NetAi.LetterLoom.Web.csproj" />
-  <Project Path="RclShared/RclShared.csproj" />
+  <Project Path="../Shared/RclShared/RclShared.csproj" />
 </Solution>
