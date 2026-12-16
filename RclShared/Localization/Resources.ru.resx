@@ -5189,4 +5189,85 @@ value   : The object must be serialized into a byte array
 <data name="Age unknown" xml:space="preserve">
 <value>Возраст неизвестен</value>
 </data>
+  <data name="We will send your license key to the email address you entered at checkout." xml:space="preserve">
+		<value>Мы отправим лицензионный ключ на адрес электронной почты, указанный при оформлении заказа.</value>
+	</data>
+  <data name="Download SmartMediaOrganizer" xml:space="preserve">
+		<value>Скачать SmartMediaOrganizer</value>
+	</data>
+  <data name="Activate SmartMediaOrganizer" xml:space="preserve">
+		<value>Активация SmartMediaOrganizer</value>
+	</data>
+  <data name="After your purchase, we send the key by email. It is one long line that starts like this:" xml:space="preserve">
+		<value>После покупки мы отправляем ключ по электронной почте. Это одна длинная строка, которая начинается так:</value>
+	</data>
+  <data name="Open the license page" xml:space="preserve">
+		<value>Откройте страницу лицензии</value>
+	</data>
+  <data name="Start SmartMediaOrganizer and choose License in the sidebar." xml:space="preserve">
+		<value>Запустите SmartMediaOrganizer и выберите на боковой панели пункт лицензии.</value>
+	</data>
+  <data name="Key not accepted? Copy it completely, from 'llv1' to the last character." xml:space="preserve">
+		<value>Ключ не принимается? Скопируйте его полностью, от 'llv1' до последнего символа.</value>
+	</data>
+  <data name="Secure payment via Paddle (Merchant of Record). You receive the license key by email after purchase." xml:space="preserve">
+		<value>Безопасная оплата через Paddle (Merchant of Record). Лицензионный ключ вы получите по электронной почте после покупки.</value>
+	</data>
+	<data name="Updates" xml:space="preserve">
+		<value>Обновления</value>
+	</data>
+	<data name="Installed version: {0}" xml:space="preserve">
+		<value>Установленная версия: {0}</value>
+	</data>
+	<data name="Check for updates automatically" xml:space="preserve">
+		<value>Автоматически проверять обновления</value>
+	</data>
+	<data name="Once a day, the app asks the product website for the latest version. No data about you or your library is sent. Nothing is installed without your consent." xml:space="preserve">
+		<value>Раз в день приложение узнаёт на сайте продукта последнюю версию. Данные о вас или вашей библиотеке не отправляются. Без вашего согласия ничего не устанавливается.</value>
+	</data>
+	<data name="Check for updates" xml:space="preserve">
+		<value>Проверить обновления</value>
+	</data>
+	<data name="You have the latest version." xml:space="preserve">
+		<value>У вас последняя версия.</value>
+	</data>
+	<data name="Version {0} is available." xml:space="preserve">
+		<value>Доступна версия {0}.</value>
+	</data>
+	<data name="Update now" xml:space="preserve">
+		<value>Обновить сейчас</value>
+	</data>
+	<data name="Later" xml:space="preserve">
+		<value>Позже</value>
+	</data>
+	<data name="Open download page" xml:space="preserve">
+		<value>Открыть страницу загрузки</value>
+	</data>
+	<data name="Downloading update: {0} %" xml:space="preserve">
+		<value>Загрузка обновления: {0} %</value>
+	</data>
+	<data name="The update is starting. Windows may ask for permission." xml:space="preserve">
+		<value>Обновление запускается. Windows может запросить разрешение.</value>
+	</data>
+	<data name="The app closes, installs the update and starts again." xml:space="preserve">
+		<value>Приложение закроется, установит обновление и запустится снова.</value>
+	</data>
+	<data name="This copy was not installed with the setup. Please download the new version from the website." xml:space="preserve">
+		<value>Эта копия установлена не с помощью установщика. Скачайте новую версию с сайта.</value>
+	</data>
+	<data name="Automatic updates are not set up in this build." xml:space="preserve">
+		<value>Автоматические обновления в этой сборке не настроены.</value>
+	</data>
+	<data name="The update check failed: {0}" xml:space="preserve">
+		<value>Не удалось проверить обновления: {0}</value>
+	</data>
+	<data name="Update failed: {0}" xml:space="preserve">
+		<value>Не удалось обновить: {0}</value>
+	</data>
+	<data name="The downloaded file is damaged or was changed." xml:space="preserve">
+		<value>Загруженный файл повреждён или был изменён.</value>
+	</data>
+	<data name="The update was canceled." xml:space="preserve">
+		<value>Обновление отменено.</value>
+	</data>
 </root>

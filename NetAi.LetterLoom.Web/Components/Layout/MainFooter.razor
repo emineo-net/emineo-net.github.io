@@ -18,7 +18,10 @@
                         <li><a href="@product.PageUrl">@product.Name</a></li>
                     }
                     <li><a href="pricing">@Loc["Pricing"]</a></li>
-                    <li><a href="letterloom/activate">@Loc["Activate license"]</a></li>
+                    @foreach (var product in ProductCatalog.Apps.Where(p => p.Kind == ProductKind.Paid))
+                    {
+                        <li><a href="@product.ActivateUrl">@Loc["Activate license"] (@product.Name)</a></li>
+                    }
                 </ul>
             </div>
 

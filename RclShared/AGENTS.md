@@ -31,4 +31,3 @@ Wird von der WPF-Hybrid-App **und** von Blazor WebAssembly genutzt (`SupportedPl
 - `Resources.de.resx` und `Resources.it.resx` fehlen hier, obwohl `WpfResources` de/it hat.
   `AppLocales.SupportedLanguagesXXXXXXXXXXXXX` ist eine geparkte Liste und nicht in Gebrauch.
 - Bei `Components/Auth/*` und `Components/User/*` ist der API-Aufruf nur simuliert (`Task.Delay`).
-- `wwwroot/appsettings.json` (Paddle) ist hier fehlplatziert, siehe `NetAi.LetterLoom.Web/CLAUDE.md`.

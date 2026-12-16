@@ -2355,4 +2355,28 @@
 	<data name="e.g." xml:space="preserve">
 		<value>مثل</value>
 	</data>
+  <data name="We will send your license key to the email address you entered at checkout." xml:space="preserve">
+		<value>سنرسل مفتاح الترخيص إلى عنوان البريد الإلكتروني الذي أدخلته عند الدفع.</value>
+	</data>
+  <data name="Download SmartMediaOrganizer" xml:space="preserve">
+		<value>تنزيل SmartMediaOrganizer</value>
+	</data>
+  <data name="Activate SmartMediaOrganizer" xml:space="preserve">
+		<value>تفعيل SmartMediaOrganizer</value>
+	</data>
+  <data name="After your purchase, we send the key by email. It is one long line that starts like this:" xml:space="preserve">
+		<value>بعد الشراء نرسل المفتاح عبر البريد الإلكتروني. وهو سطر طويل واحد يبدأ هكذا:</value>
+	</data>
+  <data name="Open the license page" xml:space="preserve">
+		<value>افتح صفحة الترخيص</value>
+	</data>
+  <data name="Start SmartMediaOrganizer and choose License in the sidebar." xml:space="preserve">
+		<value>شغّل SmartMediaOrganizer واختر الترخيص من الشريط الجانبي.</value>
+	</data>
+  <data name="Key not accepted? Copy it completely, from 'llv1' to the last character." xml:space="preserve">
+		<value>لم يُقبل المفتاح؟ انسخه كاملاً من 'llv1' حتى آخر حرف.</value>
+	</data>
+  <data name="Secure payment via Paddle (Merchant of Record). You receive the license key by email after purchase." xml:space="preserve">
+		<value>دفع آمن عبر Paddle (Merchant of Record). ستتلقى مفتاح الترخيص عبر البريد الإلكتروني بعد الشراء.</value>
+	</data>
 </root>

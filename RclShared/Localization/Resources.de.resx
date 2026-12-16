@@ -5194,4 +5194,85 @@
   <data name="Age unknown" xml:space="preserve">
 		<value>Alter unbekannt</value>
 	</data>
+  <data name="We will send your license key to the email address you entered at checkout." xml:space="preserve">
+		<value>Wir senden Ihren Lizenzschlüssel an die E-Mail-Adresse, die Sie beim Checkout angegeben haben.</value>
+	</data>
+  <data name="Download SmartMediaOrganizer" xml:space="preserve">
+		<value>SmartMediaOrganizer herunterladen</value>
+	</data>
+  <data name="Activate SmartMediaOrganizer" xml:space="preserve">
+		<value>SmartMediaOrganizer aktivieren</value>
+	</data>
+  <data name="After your purchase, we send the key by email. It is one long line that starts like this:" xml:space="preserve">
+		<value>Nach dem Kauf senden wir den Schlüssel per E-Mail. Er ist eine lange Zeile, die so beginnt:</value>
+	</data>
+  <data name="Open the license page" xml:space="preserve">
+		<value>Lizenzseite öffnen</value>
+	</data>
+  <data name="Start SmartMediaOrganizer and choose License in the sidebar." xml:space="preserve">
+		<value>Starten Sie SmartMediaOrganizer und wählen Sie in der Seitenleiste den Eintrag für die Lizenz.</value>
+	</data>
+  <data name="Key not accepted? Copy it completely, from 'llv1' to the last character." xml:space="preserve">
+		<value>Schlüssel wird nicht angenommen? Kopieren Sie ihn vollständig, von 'llv1' bis zum letzten Zeichen.</value>
+	</data>
+  <data name="Secure payment via Paddle (Merchant of Record). You receive the license key by email after purchase." xml:space="preserve">
+		<value>Sichere Zahlung über Paddle (Merchant of Record). Den Lizenzschlüssel erhalten Sie nach dem Kauf per E-Mail.</value>
+	</data>
+	<data name="Updates" xml:space="preserve">
+		<value>Updates</value>
+	</data>
+	<data name="Installed version: {0}" xml:space="preserve">
+		<value>Installierte Version: {0}</value>
+	</data>
+	<data name="Check for updates automatically" xml:space="preserve">
+		<value>Automatisch nach Updates suchen</value>
+	</data>
+	<data name="Once a day, the app asks the product website for the latest version. No data about you or your library is sent. Nothing is installed without your consent." xml:space="preserve">
+		<value>Einmal am Tag fragt die App auf der Produkt-Website nach der neuesten Version. Es werden keine Daten über Sie oder Ihre Bibliothek gesendet. Ohne Ihre Zustimmung wird nichts installiert.</value>
+	</data>
+	<data name="Check for updates" xml:space="preserve">
+		<value>Nach Updates suchen</value>
+	</data>
+	<data name="You have the latest version." xml:space="preserve">
+		<value>Sie haben die neueste Version.</value>
+	</data>
+	<data name="Version {0} is available." xml:space="preserve">
+		<value>Version {0} ist verfügbar.</value>
+	</data>
+	<data name="Update now" xml:space="preserve">
+		<value>Jetzt aktualisieren</value>
+	</data>
+	<data name="Later" xml:space="preserve">
+		<value>Später</value>
+	</data>
+	<data name="Open download page" xml:space="preserve">
+		<value>Download-Seite öffnen</value>
+	</data>
+	<data name="Downloading update: {0} %" xml:space="preserve">
+		<value>Update wird heruntergeladen: {0} %</value>
+	</data>
+	<data name="The update is starting. Windows may ask for permission." xml:space="preserve">
+		<value>Das Update wird gestartet. Windows fragt eventuell nach einer Bestätigung.</value>
+	</data>
+	<data name="The app closes, installs the update and starts again." xml:space="preserve">
+		<value>Die App schließt sich, installiert das Update und startet neu.</value>
+	</data>
+	<data name="This copy was not installed with the setup. Please download the new version from the website." xml:space="preserve">
+		<value>Diese Kopie wurde nicht mit dem Setup installiert. Bitte laden Sie die neue Version von der Website herunter.</value>
+	</data>
+	<data name="Automatic updates are not set up in this build." xml:space="preserve">
+		<value>Automatische Updates sind in diesem Build nicht eingerichtet.</value>
+	</data>
+	<data name="The update check failed: {0}" xml:space="preserve">
+		<value>Die Suche nach Updates ist fehlgeschlagen: {0}</value>
+	</data>
+	<data name="Update failed: {0}" xml:space="preserve">
+		<value>Update fehlgeschlagen: {0}</value>
+	</data>
+	<data name="The downloaded file is damaged or was changed." xml:space="preserve">
+		<value>Die heruntergeladene Datei ist beschädigt oder wurde verändert.</value>
+	</data>
+	<data name="The update was canceled." xml:space="preserve">
+		<value>Das Update wurde abgebrochen.</value>
+	</data>
 </root>

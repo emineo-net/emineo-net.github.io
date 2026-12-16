@@ -28,9 +28,9 @@ früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
   SmartMediaOrganizer nutzt `wwwroot/downloads/smartmediaorganizer.json` (Tag `smartmediaorganizer-v<Version>`,
   optional Feld `offlinePack`). Solange `setup` leer ist, bleibt der Download-Button deaktiviert.
 - **Checkout:** PriceId je Produkt in `Paddle:PriceIds`, Schlüssel ist `Product.Slug`.
-
-## Bekannte Ausnahme / offener Punkt
-
-- Die `Paddle`-Konfiguration liegt in `RclShared/wwwroot/appsettings.json` und wird als
-  `_content/RclShared/appsettings.json` ausgeliefert. WASM lädt aber nur `/appsettings.json` dieses Projekts,
-  daher bleibt `PaddleSettings` vermutlich auf Default (`IsConfiguredFor(...) == false`). Vor Änderungen am Checkout klären.
+- **Paddle-Werte:** `wwwroot/appsettings.json`. Werte mit `REPLACE_ME` sind Platzhalter (TODO); solange ClientToken oder
+  PriceId einer ist, bleibt der Kaufknopf deaktiviert. Sandbox wird in `web-interop.js` über `Paddle.Environment.set` gewählt.
+- **Nach dem Kauf:** `purchase/success?product=<Slug>`, Anleitung unter `<PageUrl>/activate`.
+- **SmartMediaOrganizer-Lizenzen:** Function `smo-paddle-webhook`, Tabelle und Schritt-für-Schritt-Guide liegen im Repo
+  SmartMediaOrganizer (`supabase/`, Release-Tool → Tab Lizenz). Den Schlüssel verschickt vorerst ein Mensch, daher keine
+  Texte wie "sofort per E-Mail".

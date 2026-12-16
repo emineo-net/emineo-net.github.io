@@ -32,6 +32,9 @@ public sealed record Product
     /// <summary>Interne Detailseite (relativ zur Base-URL), z. B. "letterloom".</summary>
     public required string PageUrl { get; init; }
 
+    /// <summary>Anleitung zum Aktivieren der Lizenz, nur bei <see cref="ProductKind.Paid" />.</summary>
+    public string ActivateUrl => $"{PageUrl}/activate";
+
     /// <summary>Eigene Seite mit Preisdetails (relativ zur Base-URL), falls vorhanden.</summary>
     public string? PricingUrl { get; init; }
 

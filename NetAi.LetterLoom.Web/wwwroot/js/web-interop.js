@@ -78,6 +78,7 @@ window.letterLoom.toggleTheme = function () {
          sellerId:    12345,
          clientToken: "live_...",
          priceId:     "pri_...",
+         product:     "letterloom",  // Slug, bestimmt den Inhalt der Danke-Seite
          environment: "sandbox" | "production",
          messages:    { loadFailed, notAvailable, openFailed }  // übersetzt aus C#
      })
@@ -100,10 +101,11 @@ window.letterLoom.openCheckout = function (config) {
     try {
         // Paddle v2 (Paddle Billing): Initialize mit Client-Token
         if (typeof Paddle.Initialize === 'function') {
-            Paddle.Initialize({
-                token: config.clientToken,
-                environment: config.environment || 'sandbox'
-            });
+            // Die Umgebung gehört nicht in Initialize. Ohne diesen Aufruf ist immer "production" aktiv.
+            if (config.environment !== 'production') {
+                Paddle.Environment.set('sandbox');
+            }
+            Paddle.Initialize({ token: config.clientToken });
         } else if (typeof Paddle.Setup === 'function') {
             // Fallback für ältere Paddle.js-Versionen (Classic)
             Paddle.Setup({
@@ -119,11 +121,10 @@ window.letterLoom.openCheckout = function (config) {
         Paddle.Checkout.open({
             items: [{ priceId: config.priceId, quantity: 1 }],
             settings: {
-                // {transaction_id} wird von Paddle automatisch ersetzt.
                 // Relativ zu <base href>, damit es auch unter einem Unterpfad
                 // (GitHub Pages: /letterloom/) funktioniert.
                 successUrl: new URL('purchase/success', document.baseURI).href +
-                    '?transaction_id={transaction_id}'
+                    '?product=' + encodeURIComponent(config.product || '')
             }
         });
 

@@ -26,6 +26,7 @@ public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings
                 sellerId = settings.SellerId,
                 clientToken = settings.ClientToken,
                 priceId = settings.PriceIds[product.Slug],
+                product = product.Slug,
                 environment = settings.Environment,
                 // Übersetzte Texte für die alert-Meldungen in web-interop.js
                 messages = new

@@ -2414,4 +2414,28 @@
 	<data name="e.g." xml:space="preserve">
 		<value>例如</value>
 	</data>
+  <data name="We will send your license key to the email address you entered at checkout." xml:space="preserve">
+		<value>我們會將授權金鑰寄到您結帳時填寫的電子郵件地址。</value>
+	</data>
+  <data name="Download SmartMediaOrganizer" xml:space="preserve">
+		<value>下載 SmartMediaOrganizer</value>
+	</data>
+  <data name="Activate SmartMediaOrganizer" xml:space="preserve">
+		<value>啟用 SmartMediaOrganizer</value>
+	</data>
+  <data name="After your purchase, we send the key by email. It is one long line that starts like this:" xml:space="preserve">
+		<value>購買後，我們會以電子郵件寄送金鑰。金鑰是一長串文字，開頭如下：</value>
+	</data>
+  <data name="Open the license page" xml:space="preserve">
+		<value>開啟授權頁面</value>
+	</data>
+  <data name="Start SmartMediaOrganizer and choose License in the sidebar." xml:space="preserve">
+		<value>啟動 SmartMediaOrganizer，然後在側邊欄選擇授權。</value>
+	</data>
+  <data name="Key not accepted? Copy it completely, from 'llv1' to the last character." xml:space="preserve">
+		<value>金鑰無法使用？請完整複製，從 'llv1' 到最後一個字元。</value>
+	</data>
+  <data name="Secure payment via Paddle (Merchant of Record). You receive the license key by email after purchase." xml:space="preserve">
+		<value>透過 Paddle（Merchant of Record）安全付款。購買後，您會透過電子郵件收到授權金鑰。</value>
+	</data>
 </root>
