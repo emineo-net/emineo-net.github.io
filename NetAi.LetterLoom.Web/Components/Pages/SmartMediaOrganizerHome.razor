@@ -98,7 +98,7 @@
 
         <p class="web-screenshots-note">
             <i class="bi bi-info-circle"></i>
-            @Loc["The screenshots are from version 1.0. The names are fictional."]
+            @Loc["The screenshots are from version 1.0. Names, dates and the series are made up. Photos: Pexels."]
         </p>
     </div>
 </section>
@@ -226,18 +226,30 @@
 @code {
     private IReadOnlyList<Screenshot> Screenshots =>
     [
-        new("img/screenshots/smo-search-people.webp",
-            Loc["Search page with photos of two people in Istanbul"],
-            Loc["Search for people and places"],
-            Loc["Two names and a city are enough to find the photos of a trip."]),
         new("img/screenshots/smo-search-content.webp",
-            Loc["Search page with photos of a red tram"],
+            Loc["Search page with beach photos from July"],
             Loc["Search for what is in the picture"],
-            Loc["The app recognizes the red tram in the photo. Nobody had to add tags."]),
+            Loc["The app recognizes the beach in the photo and reads the date. Nobody had to add tags."]),
         new("img/screenshots/smo-people.webp",
-            Loc["People tab with all photos of one person"],
+            Loc["People tab with groups of similar faces"],
             Loc["Name a face once"],
-            Loc["The app groups similar faces. Give a group a name and see all its photos."])
+            Loc["The app groups similar faces. Give a group a name and see all its photos."]),
+        new("img/screenshots/smo-search-people.webp",
+            Loc["Search page with photos of Mia and Ben in December"],
+            Loc["Search for people and time"],
+            Loc["Two names and a month are enough. The app finds the photos that show both people."]),
+        new("img/screenshots/smo-series.webp",
+            Loc["Videos page with eight episodes of a series"],
+            Loc["All episodes at a glance"],
+            Loc["The app tells from the file name that these are episodes. Filter by type to see only your series."]),
+        new("img/screenshots/smo-series-table.webp",
+            Loc["Table with file name, title, duration and type of each episode"],
+            Loc["File name and title side by side"],
+            Loc["The titles were entered by hand here. With an AI model, the app can suggest them."]),
+        new("img/screenshots/smo-search-mixed.webp",
+            Loc["Search page with winter photos and a video"],
+            Loc["Photos and videos in one search"],
+            Loc["'Snow and trees' finds the winter photos and the matching episode of a series."])
     ];
 
     private static readonly Product Product = ProductCatalog.SmartMediaOrganizer;
