@@ -1,5 +1,11 @@
 {
-    "version":  "",
-    "setup":  "",
-    "portable":  ""
+  "version": "1.0.3",
+  "setup": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe",
+  "portable": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe",
+  "offlinePack": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip",
+  "update": {
+    "payload": "eyJwcm9kdWN0Ijoic21hcnRtZWRpYW9yZ2FuaXplciIsInZlcnNpb24iOiIxLjAuMyIsIm5vdGVzIjoiU21hcnRNZWRpYU9yZ2FuaXplciAxLjAuMyIsInNldHVwIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL3NtYXJ0bWVkaWFvcmdhbml6ZXItdjEuMC4zL1NtYXJ0TWVkaWFPcmdhbml6ZXItU2V0dXAtMS4wLjMuZXhlIiwic2hhMjU2IjoiRjM3NEIzOTFCMkIyMzc0N0EzOUJDMTY5MTE3MjQ2QjkyMUQwOUY2Qjg2NTM4NjNCMzc1RjM4N0ZFNUVBREE2OSIsInNpemUiOjE0NzM2OTM5OX0sInBvcnRhYmxlIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL3NtYXJ0bWVkaWFvcmdhbml6ZXItdjEuMC4zL1NtYXJ0TWVkaWFPcmdhbml6ZXItUG9ydGFibGUtMS4wLjMuZXhlIiwic2hhMjU2IjoiMUI3REJDNUY5MEUxQTNBMjY4MTdFQkRDQ0NFM0REQjU0RDg5Nzk1QzQ1MzgwQ0RBMzQ4M0Q1MkIyNjgyRUZCMSIsInNpemUiOjE0NzM2OTMyMH19",
+    "signature": "9KNxO9PtO3ZE/z\u002BQSG\u002BrhF2/vYf6KzwQZwiz2VwhfsZIFZT\u002Bmx/KoQS2ByWSKv\u002BqEvmFgz/iy0h77vUqqfepMNyLmP1EjUkXiflzhN8ngmqhKk\u002By2\u002BbAyexAEs9x6e\u002B4A1qPcBALuBDFlUfv23n8Iyk/k5lm\u002Be/kdBBy6RB3rPDkck/H8H3BXEzmYLirjFSkDGIrCUzh6/ruaf\u002BWCxRMZzPjPYCim56nWQm2Va48u2ZPPiSrUdOF\u002BhniKScoTxRnvTTZkvkIcsQ9isQHyowCRndBljnJs1T2kKVpF2/PgirTzDKX5R2yHm6ze0z2/wxryr/MVMLz/tpiops0WIs6X8/HOSD8/emnkU3aZzTPEso/shkGRf4jUOSJs1ELuhOz0aV5cYzIBVBclPBc5nL215VrhU2uOB794D1Z5Zmm278NsxsWK0AV4G9pr9ymoKG6T37HWmjbk99wjfvyEQiiIfz1Zxr0TtvL9GT6Ja7D0W\u002BrH85eZFcFppLzlFhGDjhg"
+  },
+  "generatedAt": "2026-12-18T11:39:50.2665625\u002B03:00"
 }
