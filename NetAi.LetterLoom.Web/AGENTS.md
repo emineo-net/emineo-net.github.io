@@ -17,8 +17,12 @@ früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
 - **Externe Dienste:** Kontaktformular über Formspree (`HttpContactFormService`, implementiert
   `RclShared.Services.IContactFormService`). Checkout über Paddle.js und `wwwroot/js/web-interop.js`
   (`PaddleCheckoutService`).
-- **Kultur** wird vor `RunAsync` aus localStorage gelesen (`letterLoom.getStoredCulture`) und gegen
-  `AppLocales` geprüft. Neue JS-Funktionen gehören in den `letterLoom`-Namespace in `web-interop.js`.
+- **Kultur** wird vor `RunAsync` bestimmt: gespeicherte Wahl aus dem `LanguagePicker` im Header
+  (`letterLoom.getStoredCulture`), sonst die erste per `AppLocales.Match` unterstützte Browsersprache
+  (`letterLoom.getBrowserLanguages`), sonst `AppLocales.DefaultCulture`. Erkannte Sprachen werden nicht gespeichert
+  (`applyCulture` statt `setCulture`). Neue Sprachen nur in `AppLocales.SupportedLanguages` eintragen; abweichende
+  Browser-Codes (`no`, `fil`, `zh-TW` …) über `AppLocales.Aliases`. Neue JS-Funktionen gehören in den
+  `letterLoom`-Namespace in `web-interop.js`.
 - **Rechtstexte** (`Components/Pages/Legal`) liegen nur hier; die Desktop-Apps verlinken auf `/legal/...`
   (`RclShared/LegalLinks.cs`). Routen deshalb nicht umbenennen.
 - **Texte:** `Loc[...]` aus `RclShared` (Repo `Shared`, muss als Nachbarordner ausgecheckt sein). Keine eigene resx in diesem Projekt.

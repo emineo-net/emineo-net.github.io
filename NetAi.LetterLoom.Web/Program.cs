@@ -31,15 +31,19 @@ public class Program
         builder.Services.AddLocalization();
         builder.Services.AddScoped<IContactFormService, HttpContactFormService>();
 
+        var browserLanguagePrefs = new BrowserLanguages();
+        builder.Services.AddSingleton(browserLanguagePrefs);
+
         var host = builder.Build();
 
         // ---------------------------------------------------------------
-        // UI-Kultur aus localStorage lesen (wird vom DevLanguageSwitcher
-        // via letterLoom.setCulture gesetzt). Muss VOR RunAsync passieren,
-        // damit der erste Render schon die korrekte IStringLocalizer-
-        // Kultur sieht.
+        // UI-Kultur bestimmen, VOR RunAsync, damit der erste Render schon
+        // die richtige IStringLocalizer-Kultur sieht.
+        // Reihenfolge: gespeicherte Wahl (LanguagePicker im Header)
+        // -> Browsersprachen (navigator.languages) -> AppLocales.DefaultCulture.
         // ---------------------------------------------------------------
         var js = host.Services.GetRequiredService<IJSRuntime>();
+
         string? storedCulture = null;
         try
         {
@@ -50,44 +54,95 @@ public class Program
             // JS-Interop noch nicht bereit oder Funktion fehlt - Fallback greift.
         }
 
-        var culture = ResolveCulture(storedCulture);
+        string[]? browserLanguages = null;
+        try
+        {
+            browserLanguages = await js.InvokeAsync<string[]?>("letterLoom.getBrowserLanguages");
+        }
+        catch
+        {
+            // Wie oben - dann eben ohne Browsersprachen.
+        }
+
+        browserLanguagePrefs.Codes = browserLanguages ?? [];
+
+        var culture = ResolveCulture(storedCulture, browserLanguages);
 
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         CultureInfo.CurrentCulture = culture;
         CultureInfo.CurrentUICulture = culture;
 
+        // <html lang/dir> und Bootstrap-RTL passend zur ermittelten Kultur setzen,
+        // ohne sie zu speichern - gespeichert wird nur eine bewusste Auswahl.
+        try
+        {
+            await js.InvokeVoidAsync("letterLoom.applyCulture", culture.Name, culture.TextInfo.IsRightToLeft ? "rtl" : "ltr");
+        }
+        catch
+        {
+            // Nur Kosmetik - Seite funktioniert auch ohne.
+        }
+
         await host.RunAsync();
     }
 
     /// <summary>
-    ///     Liefert die zu verwendende <see cref="CultureInfo" />. Gespeicherte
-    ///     Kultur wird gegen <see cref="AppLocales.SupportedLanguages" /> geprüft;
-    ///     bei unbekannter oder nicht unterstützter Sprache greift der App-Default.
+    ///     Liefert die zu verwendende <see cref="CultureInfo" />: gespeicherte Wahl,
+    ///     sonst die erste unterstuetzte Browsersprache, sonst der App-Default.
     /// </summary>
-    private static CultureInfo ResolveCulture(string? storedCulture)
+    private static CultureInfo ResolveCulture(string? storedCulture, IEnumerable<string?>? browserLanguages)
     {
-        // Kein gespeicherter Wert (erster Besuch) -> Default.
-        if (string.IsNullOrWhiteSpace(storedCulture))
+        if (TryCreateSupported(storedCulture) is { } stored)
         {
-            return CultureInfo.GetCultureInfo(AppLocales.DefaultCulture);
+            return stored;
         }
 
-        // Sprache nicht unterstützt (z. B. "fr" oder "xx-YY") -> Default.
-        if (!AppLocales.IsSupported(storedCulture))
+        if (browserLanguages is not null)
         {
-            return CultureInfo.GetCultureInfo(AppLocales.DefaultCulture);
+            foreach (var language in browserLanguages)
+            {
+                if (TryCreateSupported(language) is { } detected)
+                {
+                    return detected;
+                }
+            }
         }
 
-        // Unterstützt: Original beibehalten, damit z. B. "de-AT" für Formatting
-        // erhalten bleibt (IStringLocalizer fällt auf Resources.de.resx zurück).
+        return CultureInfo.GetCultureInfo(AppLocales.DefaultCulture);
+    }
+
+    /// <summary>
+    ///     Kultur fuer einen Code, falls <see cref="AppLocales" /> ihn unterstuetzt, sonst null.
+    ///     Fuehrt die Parent-Kette zur unterstuetzten Sprache ("de-AT" -> "de"), bleibt der
+    ///     Code selbst erhalten, damit Datum und Zahlen regional formatiert werden.
+    ///     Bei Aliasen ("nn" -> "nb") wird der Zielcode genommen, sonst faende
+    ///     IStringLocalizer die Ressourcen nicht.
+    /// </summary>
+    private static CultureInfo? TryCreateSupported(string? code)
+    {
+        var match = AppLocales.Match(code);
+        if (match is null)
+        {
+            return null;
+        }
+
         try
         {
-            return CultureInfo.GetCultureInfo(storedCulture);
+            var culture = CultureInfo.GetCultureInfo(code!.Trim().Replace('_', '-'));
+            for (var c = culture; !string.IsNullOrEmpty(c.Name); c = c.Parent)
+            {
+                if (string.Equals(c.Name, match, StringComparison.OrdinalIgnoreCase))
+                {
+                    return culture;
+                }
+            }
         }
         catch (CultureNotFoundException)
         {
-            return CultureInfo.GetCultureInfo(AppLocales.DefaultCulture);
+            // Fallback auf den unterstuetzten Code.
         }
+
+        return CultureInfo.GetCultureInfo(match);
     }
 }

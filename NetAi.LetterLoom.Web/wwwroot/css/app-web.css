@@ -1039,6 +1039,74 @@ html, body {
     display: inline-block;
 }
 
+/* ---------- Sprachauswahl (LanguagePicker) ---------- */
+.web-lang-picker {
+    position: relative;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding-inline: 10px 4px;
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-sm);
+    background: var(--app-surface);
+    color: var(--app-text-muted);
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+
+    .web-lang-picker:hover,
+    .web-lang-picker:focus-within {
+        background: var(--app-accent-soft);
+        color: var(--app-accent);
+        border-color: var(--app-accent);
+    }
+
+    .web-lang-picker i {
+        font-size: 16px;
+    }
+
+    .web-lang-picker select {
+        max-width: 9rem;
+        height: 100%;
+        padding-inline-end: 4px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+
+        .web-lang-picker select:focus {
+            outline: none;
+        }
+
+        .web-lang-picker select option {
+            background: var(--app-surface);
+            color: var(--app-text);
+        }
+
+/* Schmale Screens: nur der Globus, das Select liegt unsichtbar darüber
+   und öffnet beim Tippen den nativen Picker. */
+@media (max-width: 575.98px) {
+    .web-lang-picker {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+
+        .web-lang-picker select {
+            position: absolute;
+            inset: 0;
+            max-width: none;
+            width: 100%;
+            opacity: 0;
+        }
+}
+
 /* ================================================================
    DARK THEME - Tokens
    ================================================================ */
