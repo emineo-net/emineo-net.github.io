@@ -141,14 +141,37 @@ window.letterLoom.openCheckout = function (config) {
    ================================================================ */
 
 /**
- * Setzt Sprache und Richtung der Seite.
- * Tauscht das Bootstrap-Stylesheet zwischen LTR- und RTL-Variante.
- * Persistiert die Kultur in localStorage.
+ * Setzt Sprache und Richtung der Seite und persistiert die Kultur in
+ * localStorage (bewusste Auswahl über den LanguagePicker).
  *
  * @param {string} lang  BCP-47-Kulturcode (z. B. "de", "en", "ar").
  * @param {string} dir   "ltr" oder "rtl".
  */
 window.letterLoom.setCulture = function (lang, dir) {
+    window.letterLoom.applyCulture(lang, dir);
+    try { localStorage.setItem('letterloom-culture', lang || ''); } catch (e) { }
+};
+
+/**
+ * Bevorzugte Sprachen des Browsers in Reihenfolge (navigator.languages),
+ * Fallback navigator.language. Leeres Array, wenn nichts bekannt ist.
+ */
+window.letterLoom.getBrowserLanguages = function () {
+    var langs = navigator.languages && navigator.languages.length
+        ? Array.prototype.slice.call(navigator.languages)
+        : (navigator.language ? [navigator.language] : []);
+    return langs.filter(function (l) { return typeof l === 'string' && l.length > 0; });
+};
+
+/**
+ * Setzt Sprache und Richtung der Seite, OHNE zu speichern (z. B. für die
+ * automatisch erkannte Browsersprache).
+ * Tauscht das Bootstrap-Stylesheet zwischen LTR- und RTL-Variante.
+ *
+ * @param {string} lang  BCP-47-Kulturcode (z. B. "de", "en", "ar").
+ * @param {string} dir   "ltr" oder "rtl".
+ */
+window.letterLoom.applyCulture = function (lang, dir) {
     dir = (dir || 'ltr').toLowerCase() === 'rtl' ? 'rtl' : 'ltr';
 
     if (lang) document.documentElement.lang = lang;
@@ -171,8 +194,6 @@ window.letterLoom.setCulture = function (lang, dir) {
 
         if (next !== href) link.setAttribute('href', next);
     }
-
-    try { localStorage.setItem('letterloom-culture', lang || ''); } catch (e) { }
 };
 
 /**
