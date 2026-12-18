@@ -44,6 +44,18 @@ public class Program
         // ---------------------------------------------------------------
         var js = host.Services.GetRequiredService<IJSRuntime>();
 
+        // Sprache aus der Adresse (/de/letterloom) hat Vorrang: Suchmaschinen und geteilte Links zeigen
+        // genau diese Sprache. Sie wird nicht gespeichert.
+        string? urlCulture = null;
+        try
+        {
+            urlCulture = await js.InvokeAsync<string?>("letterLoom.getUrlCulture");
+        }
+        catch
+        {
+            // Wie unten - dann ohne Sprache aus der Adresse.
+        }
+
         string? storedCulture = null;
         try
         {
@@ -66,7 +78,7 @@ public class Program
 
         browserLanguagePrefs.Codes = browserLanguages ?? [];
 
-        var culture = ResolveCulture(storedCulture, browserLanguages);
+        var culture = ResolveCulture(urlCulture, storedCulture, browserLanguages);
 
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
@@ -88,11 +100,16 @@ public class Program
     }
 
     /// <summary>
-    ///     Liefert die zu verwendende <see cref="CultureInfo" />: gespeicherte Wahl,
+    ///     Liefert die zu verwendende <see cref="CultureInfo" />: Sprache aus der Adresse, sonst gespeicherte Wahl,
     ///     sonst die erste unterstuetzte Browsersprache, sonst der App-Default.
     /// </summary>
-    private static CultureInfo ResolveCulture(string? storedCulture, IEnumerable<string?>? browserLanguages)
+    private static CultureInfo ResolveCulture(string? urlCulture, string? storedCulture, IEnumerable<string?>? browserLanguages)
     {
+        if (TryCreateSupported(urlCulture) is { } fromUrl)
+        {
+            return fromUrl;
+        }
+
         if (TryCreateSupported(storedCulture) is { } stored)
         {
             return stored;

@@ -63,6 +63,11 @@ jobs:
     - name: Copy index.html to 404.html for SPA routing
       run: cp release/wwwroot/index.html release/wwwroot/404.html
 
+    - name: Write a real page for every route and language, sitemap.xml and robots.txt
+      # Status 200 instead of 404, own link previews, /de/... addresses with hreflang for search engines.
+      # Must run after the base-tag and 404.html steps: it rewrites index.html for the English start page.
+      run: python3 .github/scripts/static-pages.py release/wwwroot NetAi.LetterLoom.Web/Components ../Shared/RclShared/Localization
+
     - name: Deploy to gh-pages
       uses: JamesIves/github-pages-deploy-action@v4
       with:
