@@ -8,7 +8,10 @@
     <div class="col-12 col-lg-9 col-xl-8">
 
         <h1 class="mb-3">Terms and Conditions</h1>
-        <p class="text-body-secondary fst-italic mb-4">Last updated: [Date]</p>
+        @if (LegalDates.Format(LegalDates.Terms) is { Length: > 0 } updated)
+        {
+            <p class="text-body-secondary fst-italic mb-4">Last updated: @updated</p>
+        }
 
         <section>
             <h2 class="h4 mb-3">1. Scope and Provider</h2>

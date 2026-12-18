@@ -22,6 +22,10 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+      with:
+        # Voller Verlauf: Der Build liest das Datum "Last updated" der Rechtstexte aus dem letzten Commit jeder Seite
+        # (GenerateLegalDates in NetAi.LetterLoom.Web.csproj). Mit Tiefe 1 hätten alle Seiten das Datum des Pushs.
+        fetch-depth: 0
       # Bewusst ohne LFS: Die Installer (*.exe, > 100 MB) gehören nicht in gh-pages,
       # siehe Schritt "Remove installers" unten.
 
