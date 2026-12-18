@@ -4,9 +4,43 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi</title>
+    <title>NetAi - SmartMediaOrganizer and LetterLoom: practical AI tools for Windows</title>
     <meta name="description" content="NetAi - practical AI tools for Windows and .NET: LetterLoom cover letter app, SmartMediaOrganizer photo and video search, and open-source build tools under MIT."/>
     <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.github.io/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:url" content="https://emineo-net.github.io/"/>
+    <meta property="og:title" content="SmartMediaOrganizer and LetterLoom - practical AI tools for Windows"/>
+    <meta property="og:description" content="Find any photo or video by describing it, and get cover letters that really fit. Local, private, no subscription. Try them for free."/>
+    <meta property="og:image" content="https://emineo-net.github.io/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="NetAi: SmartMediaOrganizer photo search and LetterLoom cover letter app for Windows"/>
+    <meta property="og:locale" content="en_US"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="SmartMediaOrganizer and LetterLoom - practical AI tools for Windows"/>
+    <meta name="twitter:description" content="Find any photo or video by describing it, and get cover letters that really fit. Local, private, no subscription."/>
+    <meta name="twitter:image" content="https://emineo-net.github.io/img/og-image.jpg"/>
 
     <!-- ============================================================
     Theme so früh wie möglich anwenden (kein Flackern / FOUC).
@@ -41,7 +75,7 @@
     <script>
                 (function () {
                     try {
-                        var stored = localStorage.getItem('letterloom-culture');
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
                         if (!stored) return;
 
                         var lang = stored.split('-')[0].toLowerCase();
@@ -69,21 +103,21 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.yb5g6qjpmu.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-AqN1dDayY5i1vzU7n+5Dkvhq2RNllcBp42fiWS0Ktow=" />
+    <link href="_framework/dotnet.98q18w94d5.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-96wLmDU9VKfpwhVNnStZsI+4n4+Kv+ly1yTIpfUwr2M=" />
     <script type="importmap">{
   "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.98q18w94d5.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
-    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.yb5g6qjpmu.js"
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-AqN1dDayY5i1vzU7n+5Dkvhq2RNllcBp42fiWS0Ktow=",
+    "./_framework/dotnet.98q18w94d5.js": "sha256-96wLmDU9VKfpwhVNnStZsI+4n4+Kv+ly1yTIpfUwr2M=",
+    "./_framework/dotnet.js": "sha256-96wLmDU9VKfpwhVNnStZsI+4n4+Kv+ly1yTIpfUwr2M=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
-    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
-    "./_framework/dotnet.yb5g6qjpmu.js": "sha256-AqN1dDayY5i1vzU7n+5Dkvhq2RNllcBp42fiWS0Ktow="
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
 }</script>
 </head>

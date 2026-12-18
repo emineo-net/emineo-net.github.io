@@ -225,6 +225,13 @@ window.letterLoom.reload = function () {
     location.reload();
 };
 
+/**
+ * Sprache aus der Adresse (/de/letterloom), vom Skript im Kopf von index.html erkannt; sonst leer.
+ */
+window.letterLoom.getUrlCulture = function () {
+    return window.letterLoomUrlCulture || '';
+};
+
 window.letterLoom.getStoredCulture = function () {
     try {
         return localStorage.getItem('letterloom-culture') || '';

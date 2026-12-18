@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emineo-net.github.io/sitemap.xml
