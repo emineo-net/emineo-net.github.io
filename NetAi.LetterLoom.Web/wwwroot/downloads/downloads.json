@@ -1,6 +1,10 @@
 {
-    "version":  "1.0.2",
-    "setup":  "https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.2/LetterLoom-Setup-1.0.2.exe",
-    "portable":  "https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.2/LetterLoom-Portable-1.0.2.exe",
-    "generatedAt":  "2026-12-07T18:01:56.8915567+03:00"
+  "version": "1.0.3",
+  "setup": "https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe",
+  "portable": "https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe",
+  "update": {
+    "payload": "eyJwcm9kdWN0IjoibGV0dGVybG9vbSIsInZlcnNpb24iOiIxLjAuMyIsIm5vdGVzIjoiTGV0dGVyTG9vbSAxLjAuMyIsInNldHVwIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL2xldHRlcmxvb20tdjEuMC4zL0xldHRlckxvb20tU2V0dXAtMS4wLjMuZXhlIiwic2hhMjU2IjoiOTIzQkVDQzk4NDAyNDE5QzBGQ0Q4MDJFNTFGQTE0NDBBMDM2ODNDQzA2MkFCRjA2RkM2MDUzNzBFNTlCOUQ3MSIsInNpemUiOjEzMTg3NzA5NX0sInBvcnRhYmxlIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL2xldHRlcmxvb20tdjEuMC4zL0xldHRlckxvb20tUG9ydGFibGUtMS4wLjMuZXhlIiwic2hhMjU2IjoiRjdFRkZCMzUyOTQ1MjRBQjlDRkY3ODIxM0I2OEUwMzNGN0YzODQ4NUUyNkNFOEUwRTgwNThERjcwNTEyQjYzMiIsInNpemUiOjEzMTg3NjkxOX19",
+    "signature": "YemZpiDScsfVfpFzwIs4gvCgQtos71MVIeJZv0lvuuKC9ZfYQUnRn7tOLpoQWqtEjCZ/6y/wysCyTU\u002BwUv9IMQEZCabvkntutjHS\u002BYoAqFc7E0X/ZsgM3\u002BDFYvGwzvXmwBwB0X\u002BheGyG4\u002BquVshQiTOAGgNATGTNvmtIz1RnwwSzTrphBgxzM9HupJsRvBW0uHHQgbaa0TVbtOkXgUnHNsoVpoM5pX7IzprYXhWPm2MwhvurB8mnQAyjCdHdx7QMd9chBRhluw6xH5yahc7MQRvHMtQKSLVOucEDupZ6eCqBvA9NWYKY516WSOkcUWyMK\u002BdjWmuaRG51d501Xfxx818TgY0z1EyDTPJSlYhBRxFV7FmveNKUcxaM\u002Be6vnqvUFacP9CPlfqhguRxLDnUi8EvNyRxUDZh3saYY9hgtU0MJXREV\u002BafCwJsZbv3QA7Uw5xy32tjGTU/aiHfrngTW1K4oQC6v/MZjqz\u002BWx1Catn1BCP7SHWUqS/H8dgVr0ycd"
+  },
+  "generatedAt": "2026-12-18T13:55:59.7197402\u002B03:00"
 }
