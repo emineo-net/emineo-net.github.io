@@ -7,24 +7,38 @@
 <!-- ============================================================ -->
 <section class="web-hero">
     <div class="web-container">
-        <div class="web-hero-copy web-portfolio-hero">
-            <span class="web-badge">
-                <i class="bi bi-stars"></i> NetAi
-            </span>
-            <h1 class="web-hero-title">
-                @Loc["Practical AI tools that"] <span class="text-accent">@Loc["run on your terms"]</span>.
-            </h1>
-            <p class="web-hero-subtitle">
-                @Loc["Desktop apps for everyday tasks and open-source tools for .NET developers. Local AI where possible, your own API where you prefer - and fair prices without subscriptions."]
-            </p>
-            <div class="web-hero-actions">
-                <a href="#apps" class="btn btn-primary btn-lg btn-icon">
-                    <i class="bi bi-grid"></i>
-                    <span>@Loc["Explore the apps"]</span>
-                </a>
-                <a href="opensource" class="btn btn-outline-secondary btn-lg btn-icon">
-                    <i class="bi bi-github"></i>
-                    <span>@Loc["Open source"]</span>
+        <div class="web-hero-grid">
+            <div class="web-hero-copy">
+                <span class="web-badge">
+                    <i class="bi @Featured.Icon"></i> @Featured.Name
+                </span>
+                <h1 class="web-hero-title">
+                    @Loc["Find your photos and videos"] <span class="text-accent">@Loc["the way you remember them"]</span>.
+                </h1>
+                <p class="web-hero-subtitle">@Loc[Featured.Summary]</p>
+                <div class="web-hero-actions">
+                    <a href="@(_manifest?.SetupUrl ?? Featured.PageUrl)" class="btn btn-primary btn-lg btn-icon">
+                        <i class="bi bi-download"></i>
+                        <span>@Loc["Download for free"]</span>
+                    </a>
+                    <a href="@Featured.PageUrl" class="btn btn-outline-secondary btn-lg btn-icon">
+                        <i class="bi bi-arrow-right"></i>
+                        <span>@Loc["Learn more"]</span>
+                    </a>
+                </div>
+                <div class="web-hero-note">
+                    <i class="bi bi-shield-check"></i>
+                    <span>@Loc["Analyzed on your PC - no cloud account, no subscription"]</span>
+                </div>
+            </div>
+
+            <div class="web-hero-visual">
+                <a href="@(Featured.PageUrl)#video" class="web-hero-shot web-hero-shot-wide" aria-label="@Loc["Watch demo video"]">
+                    <img src="@Featured.Image" alt="@Loc[Featured.ImageAlt ?? Featured.Name]" loading="eager"/>
+                    <span class="web-hero-shot-play">
+                        <i class="bi bi-play-fill"></i>
+                        <span>@Loc["Watch demo"]</span>
+                    </span>
                 </a>
             </div>
         </div>
@@ -44,7 +58,7 @@
         <div class="web-product-grid">
             @foreach (var product in ProductCatalog.Apps)
             {
-                <ProductCard Product="product" ShowSummary="true"/>
+                <ProductCard Product="product" ShowSummary="true" Wide="product.IsFeatured"/>
             }
         </div>
     </div>
@@ -118,3 +132,15 @@
         </div>
     </div>
 </section>
+
+@code {
+    private static readonly Product Featured = ProductCatalog.Featured;
+
+    private DownloadManifest? _manifest;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Solange das Manifest lädt oder noch kein Setup nennt, führt der Download-Button zur Produktseite.
+        _manifest = await Downloads.GetManifestAsync(DownloadService.SmartMediaOrganizerManifest);
+    }
+}

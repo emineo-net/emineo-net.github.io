@@ -7,53 +7,67 @@
 <!-- ============================================================ -->
 <section class="web-hero">
     <div class="web-container">
-        <div class="web-hero-copy web-portfolio-hero">
-            <span class="web-badge">
-                <i class="bi @Product.Icon"></i> @Product.Name
-            </span>
-            <h1 class="web-hero-title">
-                @Loc["Find your photos and videos"] <span class="text-accent">@Loc["the way you remember them"]</span>.
-            </h1>
-            <p class="web-hero-subtitle">@Loc[Product.Tagline]</p>
+        <div class="web-hero-grid">
+            <div class="web-hero-copy">
+                <span class="web-badge">
+                    <i class="bi @Product.Icon"></i> @Product.Name
+                </span>
+                <h1 class="web-hero-title">
+                    @Loc["Find your photos and videos"] <span class="text-accent">@Loc["the way you remember them"]</span>.
+                </h1>
+                <p class="web-hero-subtitle">@Loc[Product.Tagline]</p>
 
-            <div class="web-hero-actions">
-                <a href="@SetupUrl"
-                   class="btn btn-primary btn-lg btn-icon @(IsReady ? "" : "disabled")"
-                   aria-disabled="@(IsReady ? null : "true")"
-                   tabindex="@(IsReady ? 0 : -1)">
-                    <i class="bi bi-download"></i>
-                    <span>@Loc["Download for free"]</span>
-                </a>
-                <a href="pricing" class="btn btn-outline-secondary btn-lg btn-icon">
-                    <i class="bi bi-tag"></i>
-                    <span>@Loc["View price - EUR 39"]</span>
-                </a>
-                <a href="smartmediaorganizer#video" class="btn btn-outline-secondary btn-lg btn-icon">
-                    <i class="bi bi-play-fill"></i>
-                    <span>@Loc["Watch demo"]</span>
-                </a>
+                <div class="web-hero-actions">
+                    <a href="@SetupUrl"
+                       class="btn btn-primary btn-lg btn-icon @(IsReady ? "" : "disabled")"
+                       aria-disabled="@(IsReady ? null : "true")"
+                       tabindex="@(IsReady ? 0 : -1)">
+                        <i class="bi bi-download"></i>
+                        <span>@Loc["Download for free"]</span>
+                    </a>
+                    <a href="@Product.PricingUrl" class="btn btn-outline-secondary btn-lg btn-icon">
+                        <i class="bi bi-tag"></i>
+                        <span>@Loc["View price - EUR 39"]</span>
+                    </a>
+                </div>
+
+                @if (IsPortableReady)
+                {
+                    <p>
+                        <a href="@_manifest!.PortableUrl" class="text-decoration-none small">
+                            <i class="bi bi-box-seam"></i>
+                            @Loc["Or download the portable version (no installation required)"]
+                        </a>
+                    </p>
+                }
+
+                @if (_manifest is not null && !IsReady)
+                {
+                    <p class="small text-muted">
+                        <i class="bi bi-clock"></i> @Loc["The download will be available here shortly."]
+                    </p>
+                }
+
+                <div class="web-hero-notes">
+                    <div class="web-hero-note">
+                        <i class="bi bi-shield-check"></i>
+                        <span>@Loc["Analyzed on your PC - no cloud account, no subscription"]</span>
+                    </div>
+                    <div class="web-hero-note">
+                        <i class="bi bi-windows"></i>
+                        <span>@Loc["Windows 10 (version 1809) or later - your files stay untouched"]</span>
+                    </div>
+                </div>
             </div>
 
-            @if (IsPortableReady)
-            {
-                <p>
-                    <a href="@_manifest!.PortableUrl" class="text-decoration-none small">
-                        <i class="bi bi-box-seam"></i>
-                        @Loc["Or download the portable version (no installation required)"]
-                    </a>
-                </p>
-            }
-
-            @if (_manifest is not null && !IsReady)
-            {
-                <p class="small text-muted">
-                    <i class="bi bi-clock"></i> @Loc["The download will be available here shortly."]
-                </p>
-            }
-
-            <div class="web-hero-note">
-                <i class="bi bi-shield-check"></i>
-                <span>@Loc["Windows 10 (version 1809) or later - your files stay untouched"]</span>
+            <div class="web-hero-visual">
+                <a href="smartmediaorganizer#video" class="web-hero-shot web-hero-shot-wide" aria-label="@Loc["Watch demo video"]">
+                    <img src="@VideoPoster" alt="@Loc["Watch demo video"]" loading="eager"/>
+                    <span class="web-hero-shot-play">
+                        <i class="bi bi-play-fill"></i>
+                        <span>@Loc["Watch demo"]</span>
+                    </span>
+                </a>
             </div>
         </div>
     </div>
@@ -194,7 +208,7 @@
                     <li><i class="bi bi-person-check"></i> @Loc["Lifetime license for one user"]</li>
                     <li><i class="bi bi-arrow-repeat"></i> @Loc["All updates within the same major version"]</li>
                 </ul>
-                <a href="pricing" class="btn btn-outline-secondary btn-icon">
+                <a href="@Product.PricingUrl" class="btn btn-outline-secondary btn-icon">
                     <i class="bi bi-tag"></i><span>@Loc["Pricing"]</span>
                 </a>
                 <p class="small mt-3 mb-0"><a href="@Product.ActivateUrl">@Loc["Activate license"]</a></p>
@@ -217,7 +231,7 @@
             <li><strong>@Loc["Names of people:"]</strong> @Loc["Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata."]</li>
             <li><strong>@Loc["Hardware:"]</strong> @Loc["A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits."]</li>
             <li><strong>@Loc["Recognition makes mistakes."]</strong> @Loc["You can correct names, titles and video types by hand."]</li>
-            <li><strong>@Loc["Interface languages:"]</strong> @Loc["English, Russian, Arabic, and Traditional Chinese"]</li>
+            <li><strong>@Loc["Interface languages:"]</strong> @Loc["English, German, Italian, Russian, Arabic and Chinese (Traditional)"]</li>
         </ul>
         <p><a href="legal/privacy">@Loc["Privacy"]</a></p>
     </div>
@@ -259,6 +273,10 @@
     private bool IsReady => _manifest?.SetupUrl is not null;
     private bool IsPortableReady => _manifest?.PortableUrl is not null;
     private string SetupUrl => _manifest?.SetupUrl ?? "#";
+
+    /// <summary>Standbild des Demo-Videos in derselben Sprache wie <see cref="ProductVideo" />.</summary>
+    private static string VideoPoster =>
+        $"video/smartmediaorganizer-{(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}.webp";
 
     protected override async Task OnInitializedAsync()
     {

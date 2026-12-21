@@ -49,6 +49,10 @@ public static class ProductCatalog
         ],
         Tags = ["Windows", ".NET 11", "AI"],
         PageUrl = "smartmediaorganizer",
+        PricingUrl = "smartmediaorganizer/pricing",
+        IsFeatured = true,
+        Image = "img/screenshots/smo-search-content.webp",
+        ImageAlt = "Search page with beach photos from July",
         Price = "EUR 39",
         PriceNote = "one-time"
     };
@@ -97,7 +101,10 @@ public static class ProductCatalog
         License = "MIT"
     };
 
-    public static IReadOnlyList<Product> All { get; } = [LetterLoom, SmartMediaOrganizer, ResxTranslator, TestGenerator];
+    public static IReadOnlyList<Product> All { get; } = [SmartMediaOrganizer, LetterLoom, ResxTranslator, TestGenerator];
+
+    /// <summary>Hauptprodukt: Hero der Startseite, breite Karte und Download-Button im Header.</summary>
+    public static Product Featured => All.First(p => p.IsFeatured);
 
     /// <summary>Kostenpflichtige und angekündigte Apps (Start- und Preisseite).</summary>
     public static IEnumerable<Product> Apps => All.Where(p => p.Kind is ProductKind.Paid or ProductKind.ComingSoon);

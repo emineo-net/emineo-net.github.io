@@ -2437,3 +2437,62 @@ html:has(.web-lightbox[open]) {
     .web-prose h2:first-child {
         margin-top: 0;
     }
+
+/* ================================================================
+   Hauptprodukt: Querformat-Screenshot im Hero, breite Produktkarte
+   ================================================================ */
+.web-hero-shot.web-hero-shot-wide {
+    max-width: 640px;
+    aspect-ratio: 16 / 10;
+}
+
+    .web-hero-shot.web-hero-shot-wide img {
+        object-fit: cover;
+        object-position: top left;
+    }
+
+.web-product-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.web-product-card.is-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.web-product-shot {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+    box-shadow: var(--app-shadow-md);
+}
+
+    .web-product-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+@media (max-width: 900px) {
+    .web-product-card.is-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .web-product-shot {
+        order: -1;
+    }
+}
+
+.web-hero-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}

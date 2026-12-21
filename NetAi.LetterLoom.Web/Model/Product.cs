@@ -44,6 +44,15 @@ public sealed record Product
     /// <summary>Loc-Key unter dem Preis, z. B. "one-time".</summary>
     public string? PriceNote { get; init; }
 
+    /// <summary>Hauptprodukt der Site (genau ein Eintrag), siehe <c>ProductCatalog.Featured</c>.</summary>
+    public bool IsFeatured { get; init; }
+
+    /// <summary>Screenshot für Hero und breite Karte (relativ zur Base-URL), optional.</summary>
+    public string? Image { get; init; }
+
+    /// <summary>Loc-Key für den Alternativtext von <see cref="Image" />.</summary>
+    public string? ImageAlt { get; init; }
+
     public string? GitHubUrl { get; init; }
     public string? NuGetUrl { get; init; }
     public string? License { get; init; }
