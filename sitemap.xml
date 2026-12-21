@@ -135,6 +135,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
   </url>
+  <url><loc>https://emineo-net.github.io/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+  </url>
   <url><loc>https://emineo-net.github.io/de/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/"/>
@@ -269,6 +278,15 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
+  </url>
+  <url><loc>https://emineo-net.github.io/de/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
   </url>
   <url><loc>https://emineo-net.github.io/it/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/"/>
@@ -405,6 +423,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
   </url>
+  <url><loc>https://emineo-net.github.io/it/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+  </url>
   <url><loc>https://emineo-net.github.io/ru/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/"/>
@@ -539,6 +566,15 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
+  </url>
+  <url><loc>https://emineo-net.github.io/ru/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
   </url>
   <url><loc>https://emineo-net.github.io/ar/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/"/>
@@ -675,6 +711,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
   </url>
+  <url><loc>https://emineo-net.github.io/ar/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+  </url>
   <url><loc>https://emineo-net.github.io/zh-hant/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/"/>
@@ -809,5 +854,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/activate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/activate/"/>
+  </url>
+  <url><loc>https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emineo-net.github.io/de/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://emineo-net.github.io/it/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emineo-net.github.io/ru/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://emineo-net.github.io/ar/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.github.io/zh-hant/smartmediaorganizer/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emineo-net.github.io/smartmediaorganizer/pricing/"/>
   </url>
 </urlset>
