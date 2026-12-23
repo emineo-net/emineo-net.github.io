@@ -28,6 +28,12 @@ früheren Cloudflare-Variante und werden von GitHub Pages ignoriert.
 - **Texte:** `Loc[...]` aus `RclShared` (Repo `Shared`, muss als Nachbarordner ausgecheckt sein). Keine eigene resx in diesem Projekt.
 - **PWA:** Bei Änderungen an Caching/Routing `service-worker.published.js`, `wwwroot/_headers` und
   `_redirects` gemeinsam betrachten. `build.sh` überschreibt `_headers`/`_redirects` im Output.
+- **Besucherzähler:** `wwwroot/js/visits.js` (GoatCounter, ohne Cookies) zählt Blazor-Seiten und Blog. Die Kennung steht nur dort;
+  mit `REPLACE_ME` ist der Zähler aus. SmartMediaPromo (Repo SmartMediaOrganizer) liest die Kennung aus der Zeile `var site = '...'`.
+  Was gesendet wird, muss zum Abschnitt „Website Statistics“ in `PrivacyPolicy.razor` passen.
+- **Blog:** `/blog/...` sind fertige HTML-Seiten, die `.github/scripts/blog.py` beim Deploy aus `blog/` (Repo-Wurzel) erzeugt.
+  Blazor kennt diese Routen nicht: Links dorthin brauchen `target="_top"`, und `service-worker.published.js` nimmt `/blog`
+  von der Umleitung auf `index.html` aus. Beim lokalen Start gibt es den Blog nicht.
 - **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
   `letterloom-v<Version>` in `emineo-net/emineo-net.github.io`. Bei neuer `<Version>` in `NetAi.LetterLoom.csproj`:
   Release mit Tag `letterloom-v<Version>` anlegen, beide Installer hochladen, URLs und `version` hier anpassen.

@@ -18,6 +18,8 @@
                         <li><a href="@product.PageUrl">@product.Name</a></li>
                     }
                     <li><a href="pricing">@Loc["Pricing"]</a></li>
+                    @* Fertige HTML-Seiten außerhalb von Blazor: target verhindert, dass der Router den Link abfängt *@
+                    <li><a href="blog/" target="_top">Blog</a></li>
                     @foreach (var product in ProductCatalog.Apps.Where(p => p.Kind == ProductKind.Paid))
                     {
                         <li><a href="@product.ActivateUrl">@Loc["Activate license"] (@product.Name)</a></li>
