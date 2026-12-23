@@ -1,4 +1,4 @@
-/* Manifest version: ykqZME+D */
+/* Manifest version: ZdZGc8sZ */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
@@ -44,7 +44,10 @@ async function onFetch(event) {
         // For all navigation requests, try to serve index.html from cache,
         // unless that request is for an offline resource.
         // If you need some URLs to be server-rendered, edit the following check to exclude those URLs
+        // The blog consists of finished HTML pages (.github/scripts/blog.py), Blazor has no routes for it.
+        const isBlog = new URL(event.request.url).pathname.startsWith(new URL('blog', baseUrl).pathname);
         const shouldServeIndexHtml = event.request.mode === 'navigate'
+            && !isBlog
             && !manifestUrlList.some(url => url === event.request.url);
 
         const request = shouldServeIndexHtml ? 'index.html' : event.request;
