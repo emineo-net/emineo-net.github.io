@@ -4,7 +4,7 @@ namespace NetAi.LetterLoom.Web.Services;
 
 /// <summary>
 ///     Einzige Quelle für das Portfolio. Startseite, Preise, Open-Source-Übersicht, Header und Footer
-///     lesen von hier - ein neues Produkt wird nur an dieser Stelle eingetragen (plus Loc-Keys in RclShared).
+///     lesen von hier - ein neues Produkt wird nur an dieser Stelle eingetragen (plus Loc-Keys in RclShared). 
 /// </summary>
 public static class ProductCatalog
 {
