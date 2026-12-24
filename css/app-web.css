@@ -2,11 +2,27 @@
    Web-Layout (überschreibt WPF-spezifische Regeln aus app.css)
    ================================================================ */
 
+/* WPF-Regeln aus RclShared aufheben (html/body overflow: hidden, height: 100%; #app height: 100vh).
+   Gescrollt wird das Fenster selbst: Blazor setzt nach einem Seitenwechsel nur window.scrollTo(0, 0). Mit
+   overflow: auto auf body und #app auf Bildschirmhöhe wäre body ein eigener Scroll-Bereich, der seine Position
+   über den Seitenwechsel behält - man landet auf der neuen Seite weiter unten. visible lässt den Viewport
+   scrollen, die sticky Kopfzeile bezieht sich dann auch auf ihn. */
 html, body {
-    overflow: auto; /* WPF-Regel aufheben */
+    overflow: visible;
     height: auto;
     background: var(--app-bg);
-    scroll-behavior: smooth;
+}
+
+#app {
+    height: auto;
+}
+
+/* Kein globales weiches Scrollen (Bootstrap setzt :root { scroll-behavior: smooth }): Blazor springt nach jedem
+   Seitenwechsel mit window.scrollTo(0, 0) nach oben. Weich animiert bricht der Aufbau der neuen Seite diesen
+   Sprung ab, man landet mittendrin. :root statt html, sonst gewinnt Bootstraps Regel (höhere Spezifität).
+   Sprunglinks innerhalb einer Seite scrollen in web-interop.js ausdrücklich weich. */
+:root {
+    scroll-behavior: auto;
 }
 
 .web-shell {
