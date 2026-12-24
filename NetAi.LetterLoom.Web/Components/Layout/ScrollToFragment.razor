@@ -1,0 +1,43 @@
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@* Scrollt nach einem Seitenwechsel und beim ersten Laden zum #anker der Adresse (letterLoom.scrollToFragment).
+   Sprunglinks innerhalb derselben Seite fängt web-interop.js vorher ab, die kommen hier nicht an. *@
+
+@code {
+    private bool _pending = true; // erster Render: Adresse mit #anker von außen
+
+    protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        _pending = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_pending)
+        {
+            return;
+        }
+
+        _pending = false;
+        if (!Nav.Uri.Contains('#'))
+        {
+            return;
+        }
+
+        try
+        {
+            await JS.InvokeVoidAsync("letterLoom.scrollToFragment");
+        }
+        catch (JSException)
+        {
+            // Nur Komfort - ohne Sprung bleibt die Seite oben.
+        }
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

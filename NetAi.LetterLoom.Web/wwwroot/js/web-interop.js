@@ -33,6 +33,44 @@ window.addEventListener('click', function (e) {
 }, true);
 
 /* ================================================================
+   Sprungziel nach einem Seitenwechsel (z. B. Startseite -> "smartmediaorganizer#video")
+   und beim ersten Laden einer Adresse mit #anker
+   ----------------------------------------------------------------
+   Blazor scrollt nach einem Seitenwechsel nur nach oben und kennt den Anker nicht; beim ersten Laden sucht
+   der Browser den Anker, bevor Blazor die Seite gerendert hat. Aufruf aus ScrollToFragment.razor nach dem
+   Rendern: wartet, bis das Element da ist, und korrigiert die Position, solange Bilder und Inhalte darüber
+   noch die Höhe ändern - bis der Besucher selbst scrollt.
+   ================================================================ */
+window.letterLoom.scrollToFragment = function () {
+    var id = decodeURIComponent((location.hash || '').substring(1));
+    if (!id) return;
+
+    var start = performance.now();
+    var userScrolled = false;
+    var stopEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    var onUser = function () { userScrolled = true; };
+    stopEvents.forEach(function (n) { window.addEventListener(n, onUser, { passive: true, once: true }); });
+
+    var cleanup = function () {
+        stopEvents.forEach(function (n) { window.removeEventListener(n, onUser); });
+    };
+
+    var tick = function () {
+        if (userScrolled || decodeURIComponent(location.hash.substring(1)) !== id) return cleanup();
+
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+        // Bis 1,5 s nach dem Finden nachführen (Layout-Verschiebungen), höchstens 4 s auf das Element warten.
+        var elapsed = performance.now() - start;
+        if (elapsed < (el ? 1500 : 4000)) requestAnimationFrame(tick);
+        else cleanup();
+    };
+
+    requestAnimationFrame(tick);
+};
+
+/* ================================================================
    Theme
    ================================================================ */
 
