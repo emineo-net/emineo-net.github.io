@@ -25,13 +25,13 @@
 
     <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
          see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
-    <link rel="canonical" href="https://emineo-net.github.io/"/>
+    <link rel="canonical" href="https://emineo-net.com/"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
-    <meta property="og:url" content="https://emineo-net.github.io/"/>
+    <meta property="og:url" content="https://emineo-net.com/"/>
     <meta property="og:title" content="SmartMediaOrganizer and LetterLoom - practical AI tools for Windows"/>
     <meta property="og:description" content="Find any photo or video by who is in it, where and when it was taken, and what it shows - analyzed on your PC. Also by NetAi: LetterLoom cover letters. No subscription, free to try."/>
-    <meta property="og:image" content="https://emineo-net.github.io/img/og-image.jpg"/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
@@ -40,7 +40,7 @@
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="SmartMediaOrganizer and LetterLoom - practical AI tools for Windows"/>
     <meta name="twitter:description" content="Find any photo or video by who is in it, where and when it was taken, and what it shows - analyzed on your PC. No subscription."/>
-    <meta name="twitter:image" content="https://emineo-net.github.io/img/og-image.jpg"/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
     Theme so früh wie möglich anwenden (kein Flackern / FOUC).
@@ -104,21 +104,21 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.s4x9hggnlt.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-/MDmgCVML2NxPhzzbaeU9SeEJLJPREmUgy9OyWKtYRE=" />
+    <link href="_framework/dotnet.hc9gtxfzbl.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-r1s6wGz6ioLtg2JnIG3M5oU+pmNnU5c7rI2laRUadsU=" />
     <script type="importmap">{
   "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.hc9gtxfzbl.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
-    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.s4x9hggnlt.js"
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-/MDmgCVML2NxPhzzbaeU9SeEJLJPREmUgy9OyWKtYRE=",
+    "./_framework/dotnet.hc9gtxfzbl.js": "sha256-r1s6wGz6ioLtg2JnIG3M5oU+pmNnU5c7rI2laRUadsU=",
+    "./_framework/dotnet.js": "sha256-r1s6wGz6ioLtg2JnIG3M5oU+pmNnU5c7rI2laRUadsU=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
-    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
-    "./_framework/dotnet.s4x9hggnlt.js": "sha256-/MDmgCVML2NxPhzzbaeU9SeEJLJPREmUgy9OyWKtYRE="
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
 }</script>
 </head>
