@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Għodod AI prattiċi għal Windows u .NET</title>
-    <meta name="description" content="Apps tad-desktop għal kompiti ta&#x27; kuljum u għodod ta&#x27; sors miftuħ għall-iżviluppaturi .NET. AI lokali fejn possibbli, l-API tiegħek fejn tippreferi - u prezzijiet ġusti mingħajr abbonamenti."/>
+    <title>NetAI.ResxTranslator - NetAi</title>
+    <meta name="description" content="Task ta&#x27; MSBuild li joħloq il-fajls tal-lingwa nieqsa u jittraduċi biss il-lakuni bi kwalunkwe LLM kompatibbli ma&#x27; OpenAI - il-placeholders jibqgħu intatti, it-traduzzjonijiet eżistenti qatt ma jintmissu."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -105,8 +105,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/mt/opensource/resx-translator/"/>
-    <meta property="og:title" content="NetAi - Għodod AI prattiċi għal Windows u .NET"/>
-    <meta property="og:description" content="Apps tad-desktop għal kompiti ta&#x27; kuljum u għodod ta&#x27; sors miftuħ għall-iżviluppaturi .NET. AI lokali fejn possibbli, l-API tiegħek fejn tippreferi - u prezzijiet ġusti mingħajr abbonamenti."/>
+    <meta property="og:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta property="og:description" content="Task ta&#x27; MSBuild li joħloq il-fajls tal-lingwa nieqsa u jittraduċi biss il-lakuni bi kwalunkwe LLM kompatibbli ma&#x27; OpenAI - il-placeholders jibqgħu intatti, it-traduzzjonijiet eżistenti qatt ma jintmissu."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +114,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="mt"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Għodod AI prattiċi għal Windows u .NET"/>
-    <meta name="twitter:description" content="Apps tad-desktop għal kompiti ta&#x27; kuljum u għodod ta&#x27; sors miftuħ għall-iżviluppaturi .NET. AI lokali fejn possibbli, l-API tiegħek fejn tippreferi - u prezzijiet ġusti mingħajr abbonamenti."/>
+    <meta name="twitter:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta name="twitter:description" content="Task ta&#x27; MSBuild li joħloq il-fajls tal-lingwa nieqsa u jittraduċi biss il-lakuni bi kwalunkwe LLM kompatibbli ma&#x27; OpenAI - il-placeholders jibqgħu intatti, it-traduzzjonijiet eżistenti qatt ma jintmissu."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,92 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mt/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mt/" class="web-nav-link">Paġna ewlenija</a><a href="/mt/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/mt/letterloom/" class="web-nav-link">LetterLoom</a><a href="/mt/opensource/" class="web-nav-link active" aria-current="page">Sors miftuħ</a>
+            <a href="/mt/pricing/" class="web-nav-link">Prezzijiet</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Lingwa"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Lingwa"><optgroup label="Issuġġeriti"><option value="mt" lang="mt" selected="">Malti</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Il-lingwi kollha"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Aqleb bejn ċar u skur" aria-label="Ibdel l-iskema tal-kuluri"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mt/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Ipprova SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Niżżel</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-hero web-hero-compact"><div class="web-container web-narrow"><a href="/mt/opensource/" class="web-back-link"><i class="bi bi-arrow-left"></i> Sors miftuħ</a>
+        <div class="web-feature-icon mt-3"><i class="bi bi-translate"></i></div>
+        <h1 class="web-page-title" tabindex="-1">NetAI.ResxTranslator</h1>
+        <p class="web-lead">Jimla t-traduzzjonijiet nieqsa tal-fajls .resx tiegħek kull darba li tibni.</p>
+
+        <div class="web-product-tags mb-4"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div>
+
+        <div class="web-hero-actions"><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-primary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>Ara fuq GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></section>
+
+<section class="web-section"><div class="web-container web-narrow web-prose"><h2>Il-problema</h2>
+        <p>Iżżid test ġdid f'Resources.resx, u minn dak il-ħin Resources.de.resx u Resources.fr.resx ma jibqgħux aġġornati. Ħadd ma jinduna sakemm utent jara test bl-Ingliż f'nofs skrin bil-Ġermaniż. It-traduzzjoni bl-idejn, jew l-ikkupjar ta' testi f'tieqa ta' chat, hija bil-mod u tintesa faċilment.</p>
+
+        <h2>X'tagħmel</h2>
+        <ul class="web-check-list"><li><strong>Joħloq</strong> fajl satellita (.resx għal lingwa waħda) għal kull lingwa li telenka, jekk ikun nieqes.</li>
+            <li><strong>Jimla biss il-lakuni:</strong> elementi vojta jew nieqsa. It-traduzzjonijiet eżistenti qatt ma jintbagħtu u qatt ma jinkitbu fuqhom.</li>
+            <li><strong>Iżomm il-placeholders intatti:</strong> traduzzjoni li fiha {0}, {name} jew %s differenti mis-sors tintrema u terġa' tiġi ppruvata fil-bini li jmiss.</li>
+            <li><strong>Jittraduċi fil-kuntest:</strong> id-deskrizzjoni tal-proġett tiegħek u l-kumment ta' kull element jingħataw lill-mudell.</li>
+            <li><strong>Jaħdem ma' kwalunkwe endpoint kompatibbli ma' OpenAI:</strong> server lokali (Ollama, LM Studio, llama.cpp) jew API ospitata.</li></ul>
+
+        <h2>Eżempju</h2>
+        <p>Ir-Resources.resx newtrali tiegħek fih Save u Total: {0}, u l-issettjar tiegħek jelenka l-Ġermaniż bħala lingwa fil-mira. Tħaddem dotnet build:</p>
+        <pre class="web-code"><code>[AI-Translator] File 'Resources.de.resx' recognized as language 'de'. 2 gaps found. Requesting API translation...
+[AI-Translator] 'Resources.de.resx': 2 translation(s) written.</code></pre>
+        <p>Resources.de.resx issa jeżisti u fih, pereżempju, Speichern u Gesamt: {0}. Il-fajl il-ġdid jiġi inkorporat fl-istess bini.</p>
+
+        <h2>Bidu rapidu</h2>
+        <ol class="web-numbered"><li>Żid il-pakkett fil-proġett li fih il-fajls .resx:
+                <pre class="web-code"><code>dotnet add package NetAI.ResxTranslator.Tasks</code></pre></li>
+            <li>Ibni darba. Dan joħloq aitranssettings.json u l-iskema JSON tiegħu fil-folder tal-proġett.
+                <pre class="web-code"><code>dotnet build</code></pre></li>
+            <li>Issettja l-lingwi u l-endpoint tiegħek f'aitranssettings.json, pereżempju għal server Ollama lokali:
+                <pre class="web-code"><code>"translator":      { "defaultLanguage": "en", "supportedLanguages": ["de", "fr"] },
+"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b" }</code></pre></li>
+            <li>Kun żgur li s-server tal-mudell qed jaħdem, imbagħad erġa' ibni.</li></ol>
+
+        <h2>Privatezza u limitazzjonijiet</h2>
+        <ul><li>It-testi sors u l-kummenti tal-elementi nieqsa jintbagħtu lill-endpoint ikkonfigurat. B'server lokali, xejn ma jitlaq mill-magna tiegħek.</li>
+            <li>Jekk ikun hemm traduzzjonijiet nieqsa u l-endpoint ma jistax jintlaħaq, il-bini jfalli. Biex taqbżu għal bini wieħed, issettja l-proprjetà MSBuild ResxTranslatorEnabled għal false.</li>
+            <li>It-traduzzjonijiet awtomatiċi jistgħu jkunu żbaljati. Irrevedi l-bidliet qabel tagħmel commit.</li></ul>
+
+        <p class="web-pricing-note mt-4"><i class="bi bi-file-earmark-text"></i>
+            Dokumentazzjoni sħiħa u referenza tal-konfigurazzjoni fir-README fuq GitHub.</p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mt/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Għodod AI prattiċi għal Windows u .NET. Prezzijiet ġusti ta' darba u sors miftuħ taħt MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Apps</h4>
+                <ul><li><a href="/mt/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mt/letterloom/">LetterLoom</a></li><li><a href="/mt/pricing/">Prezzijiet</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mt/smartmediaorganizer/activate/">Attiva l-liċenzja (SmartMediaOrganizer)</a></li><li><a href="/mt/letterloom/activate/">Attiva l-liċenzja (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Sors miftuħ</h4>
+                <ul><li><a href="/mt/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mt/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legali</h4>
+                <ul><li><a href="/mt/legal/imprint/">Informazzjoni legali</a></li>
+                    <li><a href="/mt/legal/privacy/">Privatezza</a></li>
+                    <li><a href="/mt/legal/terms/">Termini u Kundizzjonijiet</a></li>
+                    <li><a href="/mt/legal/withdrawal/">Dritt ta' rtirar</a></li>
+                    <li><a href="/mt/contact/">Formola ta' kuntatt</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Magħmul b'.NET 11 u Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

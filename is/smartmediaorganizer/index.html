@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/is/" class="web-nav-link">Forsíða</a><a href="/is/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/is/letterloom/" class="web-nav-link">LetterLoom</a><a href="/is/opensource/" class="web-nav-link">Opinn hugbúnaður</a>
+            <a href="/is/pricing/" class="web-nav-link">Verð</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Tungumál"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Tungumál"><optgroup label="Tillögur"><option value="is" lang="is" selected="">Íslenska</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Öll tungumál"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Skipta milli ljóss og dökks" aria-label="Skipta um litaþema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/is/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Prófa SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Sækja</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">Finndu myndirnar þínar og myndböndin <span class="text-accent">eins og þú manst eftir þeim</span>.
+                </h1>
+                <p class="web-hero-subtitle">Finndu hvaða mynd eða myndband sem er eftir því hver sést þar, hvenær og hvar það var tekið og hvað það sýnir.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Sækja ókeypis</span></a>
+                    <a href="/is/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Sjá verð - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Eða sæktu ferðaútgáfuna (engin uppsetning nauðsynleg)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Greint á tölvunni þinni - enginn skýjaaðgangur, engin áskrift</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (útgáfa 1809) eða nýrra - engu er eytt án staðfestingar þinnar</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/is/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Horfa á kynningarmyndband"><img src="video/smartmediaorganizer-en.webp" alt="Horfa á kynningarmyndband" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Horfa á kynningu</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Leiðarkerfi síðunnar"><div class="web-container web-section-nav-inner"><a href="/is/smartmediaorganizer/#video">Myndband</a>
+        <a href="/is/smartmediaorganizer/#example">Dæmi</a>
+        <a href="/is/smartmediaorganizer/#screenshots">Innsýn</a>
+        <a href="/is/smartmediaorganizer/#features">Eiginleikar</a>
+        <a href="/is/smartmediaorganizer/#organize">Taka til</a>
+        <a href="/is/smartmediaorganizer/#setup">Flýtiræsing</a>
+        <a href="/is/smartmediaorganizer/#versions">Prófa ókeypis</a>
+        <a href="/is/smartmediaorganizer/#privacy">Persónuvernd</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer á 20 sekúndum</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Horfa á kynningarmyndband" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        Vafrinn þinn getur ekki spilað þetta myndband.
+        <a href="video/smartmediaorganizer-en.mp4">Sækja myndband</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Stutt myndband án hljóðs. Nöfn og sýnigögn eru tilbúningur og biðtímar hafa verið styttir.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Dæmi</h2>
+        <p>Ýttu á Ctrl+K og sláðu inn:</p>
+        <pre class="web-code"><code>Sabine í sumarfríi</code></pre>
+        <p>Þegar þú hefur gefið andliti Sabine nafn sýnir forritið hvað það skildi: manneskjuna, sumarmánuðina og efnið. Þar fyrir neðan eru myndirnar og myndböndin sem passa. Ef ekkert passar vel segir það þér frá því og býður upp á það sem kemst næst.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kíktu inn í forritið</h2>
+            <p>Raunverulegar leitarniðurstöður úr ókeypis útgáfunni, án uppsetts gervigreindarlíkans.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Leitarsíða með strandmyndum frá júlí" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Leitaðu að því sem er á myndinni</strong>
+                <span>Forritið þekkir ströndina á myndinni og les dagsetninguna. Enginn þurfti að bæta við merkjum.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Flipinn Fólk með hópum af líkum andlitum" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Nefndu andlit einu sinni</strong>
+                <span>Forritið flokkar lík andlit saman. Gefðu hópnum nafn og sjáðu allar myndirnar.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Leitarsíða með myndum af Miu og Ben í desember" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Leitaðu eftir fólki og tíma</strong>
+                <span>Tvö nöfn og mánuður duga. Forritið finnur myndirnar sem sýna báðar manneskjurnar.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Myndbandasíðan með átta þáttum úr þáttaröð" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Allir þættir í fljótu bragði</strong>
+                <span>Forritið sér á skráarheitinu að þetta eru þættir. Síaðu eftir gerð til að sjá aðeins þáttaraðirnar þínar.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tafla með skráarheiti, titli, lengd og gerð hvers þáttar" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Skráarheiti og titill hlið við hlið</strong>
+                <span>Titlarnir voru slegnir inn handvirkt hér. Með gervigreindarlíkani getur forritið stungið upp á þeim.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Leitarsíða með vetrarmyndum og myndbandi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Myndir og myndbönd í einni leit</strong>
+                <span>'Snjór og tré' finnur vetrarmyndirnar og þátt úr þáttaröð sem passar.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Leitaðu að því sem er á myndinni" _bl_2=""><div class="web-lightbox-bar"><strong>Leitaðu að því sem er á myndinni</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Loka</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Leitarsíða með strandmyndum frá júlí" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Fyrri" title="Fyrri"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Forritið þekkir ströndina á myndinni og les dagsetninguna. Enginn þurfti að bæta við merkjum.</span>
+        <button type="button" class="btn btn-light" aria-label="Áfram" title="Áfram"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Skjámyndirnar eru úr útgáfu 1.0. Nöfn, dagsetningar og þáttaröðin eru tilbúningur. Myndir: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Hvað gerir það</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Finnur efni</h3>
+                <p>Sláðu inn það sem þú vilt sjá, til dæmis 'snjór 2021', á þínu eigin tungumáli.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Finnur fólk</h3>
+                <p>Lík andlit eru flokkuð saman. Þú nefnir hópinn og staðfestir fleiri tillögur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Finnur staði</h3>
+                <p>GPS-staðsetningin í skrá verður að staðarheiti þannig að 'Róm' finnur myndirnar þínar frá Róm.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Flokkar myndböndin þín</h3>
+                <p>Þættir, kvikmyndir, stutt myndbönd, heimildarmyndir, VR 180/360 og þínar eigin upptökur eru aðgreind.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Þekkir þáttaraðir og kvikmyndir</h3>
+                <p>Bætir við titli, þáttaröð og þætti. Þetta virkar best með gervigreindarlíkani.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Les texta í myndum</h3>
+                <p>Leitaðu í kvittunum, skiltum, miðum og skjámyndum eftir textanum á þeim. Forritið stingur líka upp á albúmum fyrir vildarkort, miða og kvittanir. Til þess þarf valfrjálst niðurhal upp á um 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Sýnir myndirnar þínar á heimskorti</h3>
+                <p>Sæktu kortið einu sinni (um 190 MB) og notaðu það án internets. Stilltu staðsetningu mynda án GPS handvirkt og sjáðu hvað var tekið í nágrenninu.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Taktu til og sýndu bestu myndirnar þínar</h2>
+            <p>Einkunnir, merki og albúm eru geymd í eigin safni forritsins. Skrárnar þínar haldast óbreyttar.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Finnur tvítök</h3>
+                <p>Forritið finnur tvítök og stingur upp á hvaða skrá eigi að halda. Það eyðir engu án staðfestingar þinnar.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Stjörnur, hjörtu og merki</h3>
+                <p>Gefðu myndum og myndböndum einkunn og búðu til albúm handvirkt eða eftir reglum.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Skyggnusýning og spilunarlistar</h3>
+                <p>Spilaðu skyggnusýningu á öllum skjánum með tónlist eða búðu til spilunarlista fyrir myndspilarann þinn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Afrita úrval</h3>
+                <p>Afritaðu valdar myndir í möppu, til dæmis fyrir stafrænan myndaramma.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Flýtiræsing</h2>
+        <ol class="web-numbered"><li>Sæktu og keyrðu uppsetningarforritið eða ferðaútgáfuna.</li>
+            <li>Á síðunni Myndir smellir þú á 'Sækja gervigreindaríhluti'. Þetta er eins skiptis niðurhal upp á um hálft gígabæti.</li>
+            <li>Dragðu möppu á gluggann eða bættu henni við undir Söfn. Undirmöppur fylgja með.</li>
+            <li>Þegar greiningunni er lokið opnar þú flipann Fólk og nefnir nokkur andlit.</li>
+            <li>Ýttu á Ctrl+K og leitaðu.</li></ol>
+        <p>Valfrjálst: opnaðu Gervigreind og líkön og veldu gervigreindarlíkan. Forritið skilur þá lengri leitir og þekkir fleiri myndbönd. Leitin virkar líka án þess.</p>
+        <p>Ef þú lokar glugganum meðan á greiningu stendur heldur forritið áfram að vinna á tilkynningasvæðinu við hlið Windows-klukkunnar.</p><p>Ekkert internet á þessari tölvu? Afþjappaðu ónettengda pakkann og settu möppuna offline hans við hlið uppsetningarskrárinnar áður en þú keyrir hana. Uppsetningin býðst þá til að afrita gervigreindarhlutana.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Sækja ónettengdan pakka</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Prófaðu fyrst, ákveddu svo</h2>
+            <p>Þegar þú nærð mörkum ókeypis útgáfunnar helst allt sem þegar er í myndasafninu aðgengilegt.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Ókeypis útgáfa</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Allt að 2 söfn (möppur sem þú bætir við)</li>
+                    <li><i class="bi bi-images"></i> 500 myndir og myndbönd samtals</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Full útgáfa - EUR 39 í eitt skipti</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Ótakmarkaður fjöldi safna, mynda og myndbanda</li>
+                    <li><i class="bi bi-person-check"></i> Ævilangt leyfi fyrir einn notanda</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Allar uppfærslur innan sömu aðalútgáfu</li></ul>
+                <a href="/is/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Verð</span></a>
+                <p class="small mt-3 mb-0"><a href="/is/smartmediaorganizer/activate/">Virkja leyfi</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Persónuvernd og takmarkanir</h2>
+        <ul><li><strong>Skránum þínum er aldrei breytt.</strong> Nöfn, stjörnur og merki eru geymd í eigin safni forritsins. Forritið eyðir aðeins skrám sem þú merktir og staðfestir og færir þær í ruslafötuna. Ef drif hefur enga spyr það fyrst aftur.</li>
+            <li><strong>Staðbundið sjálfgefið.</strong> Andlitsgreining, efnisleit, staðarheiti og texti í myndum keyra á tölvunni þinni. Texti greindra skilríkja og bankakorta er ekki geymdur og reiknings- og kortanúmer eru sortuð. Þú getur slökkt á textalestri í stillingunum.</li>
+            <li><strong>Gervigreindarlíkan á netinu, aðeins ef þú setur það upp:</strong> Þjónustuveitandinn fær leitartextann þinn og, til að þekkja skrár, upplýsingar eins og heiti skráa og mappa, myndatexta og upphaf skjátexta. Ný myndbönd eru send sjálfkrafa eftir hverja skönnun; þú getur slökkt á því í Stillingum. Kyrrmyndir eru aðeins sendar ef þú kveikir á því.</li>
+            <li><strong>Vefleit, aðeins með eigin lykli frá Brave Search eða Tavily:</strong> Þjónustan fær leitarorð sem eru sett saman úr titlum, nöfnum flytjenda, myndatextum og lykilorðum.</li>
+            <li><strong>Nöfn fólks:</strong> Listinn yfir einkaaðila er ekki sendur til netþjónusta. Nafn getur samt verið sent ef þú slærð það inn í leit með líkani á netinu eða ef það kemur fram í skráarheiti, möppuheiti eða myndatexta. Fyrir fólk sem er merkt opinbert getur forritið flett upp fæðingardegi á Wikidata.</li>
+            <li><strong>Uppfærslur:</strong> Einu sinni á dag spyr forritið vefsvæði vörunnar um nýjustu útgáfuna. Það sendir engin gögn um þig eða safnið þitt og setur ekkert upp án samþykkis þíns. Þú getur slökkt á þessu í Stillingum.</li>
+            <li><strong>Öryggisafrit:</strong> Forritið afritar safnið sitt einu sinni á dag og heldur síðustu 3 afritunum. Til að fara til baka velurðu afrit undir Stillingar → Öryggisafrit myndasafnsins og endurræsir forritið.</li>
+            <li><strong>Vélbúnaður:</strong> Staðbundið gervigreindarlíkan þarf að minnsta kosti 16 GB minni og 10 GB laust diskpláss. Sum þurfa líka hentugt skjákort og sérstaka forritið Strata. Síðan Gervigreind og líkön athugar tölvuna þína og sýnir hvað hentar.</li>
+            <li><strong>Greiningin gerir mistök.</strong> Þú getur leiðrétt nöfn, titla og gerðir myndbanda handvirkt.</li>
+            <li><strong>Tungumál viðmóts:</strong> um 80 tungumál</li></ul>
+        <p><a href="/is/legal/privacy/">Persónuvernd</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Hagnýt gervigreindarverkfæri fyrir Windows og .NET. Sanngjarnt verð sem er greitt einu sinni og opinn hugbúnaður undir MIT-leyfi.</p></div>
+
+            <div class="web-footer-col"><h4>Forrit</h4>
+                <ul><li><a href="/is/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/is/letterloom/">LetterLoom</a></li><li><a href="/is/pricing/">Verð</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/is/smartmediaorganizer/activate/">Virkja leyfi (SmartMediaOrganizer)</a></li><li><a href="/is/letterloom/activate/">Virkja leyfi (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Opinn hugbúnaður</h4>
+                <ul><li><a href="/is/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/is/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Lagalegt</h4>
+                <ul><li><a href="/is/legal/imprint/">Útgefandaupplýsingar</a></li>
+                    <li><a href="/is/legal/privacy/">Persónuvernd</a></li>
+                    <li><a href="/is/legal/terms/">Skilmálar</a></li>
+                    <li><a href="/is/legal/withdrawal/">Réttur til að falla frá samningi</a></li>
+                    <li><a href="/is/contact/">Tengiliðaeyðublað</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Gert með .NET 11 og Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

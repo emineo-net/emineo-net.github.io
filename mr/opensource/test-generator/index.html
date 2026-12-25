@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Windows आणि .NET साठी व्यावहारिक AI साधने</title>
-    <meta name="description" content="दैनंदिन कामांसाठी डेस्कटॉप अॅप्स आणि .NET डेव्हलपरसाठी ओपन-सोर्स साधने. शक्य तिथे स्थानिक AI, हवे तिथे स्वतःचे API - आणि सदस्यत्वाशिवाय रास्त किंमती."/>
+    <title>NetAI.TestGenerator - NetAi</title>
+    <meta name="description" content="तुमच्या कोडचे C# कंपाइलरने विश्लेषण करते, मॉडेलला ठरावीक टेस्ट सांगाडा देते आणि फक्त बिल्ड होणाऱ्या टेस्ट ठेवते - तुमच्या बिल्डमधून (NuGet) किंवा netai कमांड लाइनमधून."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -105,8 +105,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/mr/opensource/test-generator/"/>
-    <meta property="og:title" content="NetAi - Windows आणि .NET साठी व्यावहारिक AI साधने"/>
-    <meta property="og:description" content="दैनंदिन कामांसाठी डेस्कटॉप अॅप्स आणि .NET डेव्हलपरसाठी ओपन-सोर्स साधने. शक्य तिथे स्थानिक AI, हवे तिथे स्वतःचे API - आणि सदस्यत्वाशिवाय रास्त किंमती."/>
+    <meta property="og:title" content="NetAI.TestGenerator - NetAi"/>
+    <meta property="og:description" content="तुमच्या कोडचे C# कंपाइलरने विश्लेषण करते, मॉडेलला ठरावीक टेस्ट सांगाडा देते आणि फक्त बिल्ड होणाऱ्या टेस्ट ठेवते - तुमच्या बिल्डमधून (NuGet) किंवा netai कमांड लाइनमधून."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +114,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="mr"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Windows आणि .NET साठी व्यावहारिक AI साधने"/>
-    <meta name="twitter:description" content="दैनंदिन कामांसाठी डेस्कटॉप अॅप्स आणि .NET डेव्हलपरसाठी ओपन-सोर्स साधने. शक्य तिथे स्थानिक AI, हवे तिथे स्वतःचे API - आणि सदस्यत्वाशिवाय रास्त किंमती."/>
+    <meta name="twitter:title" content="NetAI.TestGenerator - NetAi"/>
+    <meta name="twitter:description" content="तुमच्या कोडचे C# कंपाइलरने विश्लेषण करते, मॉडेलला ठरावीक टेस्ट सांगाडा देते आणि फक्त बिल्ड होणाऱ्या टेस्ट ठेवते - तुमच्या बिल्डमधून (NuGet) किंवा netai कमांड लाइनमधून."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,98 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mr/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mr/" class="web-nav-link">मुख्यपृष्ठ</a><a href="/mr/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/mr/letterloom/" class="web-nav-link">LetterLoom</a><a href="/mr/opensource/" class="web-nav-link active" aria-current="page">ओपन सोर्स</a>
+            <a href="/mr/pricing/" class="web-nav-link">किंमत</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="भाषा"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="भाषा"><optgroup label="सुचवलेल्या"><option value="mr" lang="mr" selected="">मराठी</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="सर्व भाषा"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="फिकट / गडद बदला" aria-label="रंगसंगती बदला"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mr/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer वापरून पाहा</span>
+                <span class="d-inline d-sm-none">डाउनलोड</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-hero web-hero-compact"><div class="web-container web-narrow"><a href="/mr/opensource/" class="web-back-link"><i class="bi bi-arrow-left"></i> ओपन सोर्स</a>
+        <div class="web-feature-icon mt-3"><i class="bi bi-check2-square"></i></div>
+        <h1 class="web-page-title" tabindex="-1">NetAI.TestGenerator</h1>
+        <p class="web-lead">तुमच्या C# कोडसाठी आधीच कंपाइल होणाऱ्या, LLM ने लिहिलेल्या युनिट टेस्ट.</p>
+
+        <div class="web-product-tags mb-4"><span>NuGet</span><span>CLI</span><span>MIT</span></div>
+
+        <div class="web-hero-actions"><a href="https://github.com/emineo-net/NetAI.TestGenerator" class="btn btn-primary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub वर पाहा</span></a><a href="https://www.nuget.org/packages/NetAI.TestGenerator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></section>
+
+<section class="web-section"><div class="web-container web-narrow web-prose"><h2>समस्या</h2>
+        <p>कोणत्या मेथडसाठी टेस्ट हव्यात हे तुम्हाला माहीत असते, पण त्या लिहिणे इतर कामांमुळे मागे पडते. टेम्पलेट जनरेटर काहीही न तपासणाऱ्या टेस्ट तयार करतात. थेट LLM ला विचारल्यास तुम्हाला काल्पनिक टाइप, चुकीचे using आणि बिल्ड न होणारा कोड मिळतो. NetAI.TestGenerator मॉडेलला ठरावीक टेस्ट सांगाडा देतो आणि फक्त कंपाइल होणाऱ्या टेस्ट ठेवतो.</p>
+
+        <h2>ते काय करते</h2>
+        <ul class="web-check-list"><li><strong>प्रत्येक मेथड तपासते</strong> आणि ती थेट टेस्ट करता येते का, फक्त रिफ्लेक्शनद्वारे, की आधी रिफॅक्टरिंग हवे, आणि का, हे सांगते.</li>
+            <li><strong>टेस्ट लिहिते</strong> xUnit, NUnit किंवा MSTest साठी, Moq, NSubstitute किंवा FakeItEasy सह, आणि गहाळ using व NuGet पॅकेज जोडते.</li>
+            <li><strong>फक्त कंपाइल होणाऱ्या टेस्ट ठेवते:</strong> बिल्ड त्रुटी दुरुस्तीसाठी मॉडेलकडे परत जातात आणि तरीही बिघडलेले राहिलेले टाकून दिले जाते.</li>
+            <li><strong>आधीच टेस्ट असलेल्या मेथड वगळते,</strong> त्यामुळे तुम्ही ते केव्हाही पुन्हा चालवू शकता.</li>
+            <li><strong>प्रत्येक बिल्डवर चालते</strong> तुम्हाला हवे असल्यास (NuGet पॅकेज), किंवा गरजेनुसार (netai कमांड लाइन).</li></ul>
+
+        <h2>उदाहरण</h2>
+        <p>Divide मेथड असलेल्या Calculator क्लाससाठी तुम्ही चालवता:</p>
+        <pre class="web-code"><code>netai generate src/MyApp/Calculator.cs</code></pre>
+        <p>तुम्हाला tests/UnitTests/MyApp.Tests/CalculatorTests.cs मिळते, जे तुमच्या कोडसह आधीच कंपाइल झालेले असते. हा एक नमुनेदार निकाल आहे; नेमका मजकूर तुमच्या मॉडेलवर अवलंबून असतो:</p>
+        <pre class="web-code"><code>[Fact]
+public void Divide_ByZero_ThrowsDivideByZeroException()
+{
+    var sut = new Calculator();
+    Action act = () =&gt; sut.Divide(1, 0);
+    act.Should().Throw&lt;DivideByZeroException&gt;();
+}</code></pre>
+
+        <h2>झटपट सुरुवात</h2>
+        <p>तुम्हाला .NET 11 SDK, तुमच्या प्रकल्पाच्या वरच्या फोल्डरमध्ये .sln किंवा .slnx फाइल आणि OpenAI-सुसंगत LLM एंडपॉइंट आवश्यक आहे.</p>
+        <ol class="web-numbered"><li>ज्या प्रकल्पासाठी टेस्ट हव्यात त्यात पॅकेज जोडा:
+                <pre class="web-code"><code>dotnet add package NetAI.TestGenerator.Tasks</code></pre></li>
+            <li>एकदा बिल्ड करा. यामुळे तुमच्या प्रकल्पाशेजारी aisettings.json तयार होते.
+                <pre class="web-code"><code>dotnet build</code></pre></li>
+            <li>aisettings.json मधील aiConfiguration तुमच्या मॉडेलकडे निर्देशित करा, उदाहरणार्थ स्थानिक Ollama सर्व्हर:
+                <pre class="web-code"><code>"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b", "temperature": 0.2 }</code></pre></li>
+            <li>पुन्हा बिल्ड करा. नवीन टेस्ट tests/UnitTests/[YourProject].Tests मध्ये दिसतात.</li></ol>
+
+        <h2>गोपनीयता आणि मर्यादा</h2>
+        <ul><li>टेस्ट केल्या जाणाऱ्या प्रत्येक मेथडचा सोर्स कोड कॉन्फिगर केलेल्या एंडपॉइंटकडे पाठवला जातो. स्थानिक सर्व्हर वापरल्यास काहीही तुमच्या मशीनबाहेर जात नाही.</li>
+            <li>फक्त C#. तुमच्या प्रकल्पासाठी वरच्या फोल्डरमध्ये .sln किंवा .slnx फाइल आवश्यक आहे.</li>
+            <li>टेस्टची गुणवत्ता मॉडेलवर अवलंबून असते. तयार झालेल्या टेस्टवर विसंबण्यापूर्वी त्या वाचा.</li></ul>
+
+        <p class="web-pricing-note mt-4"><i class="bi bi-file-earmark-text"></i>
+            पूर्ण दस्तऐवज, CLI पर्याय आणि कॉन्फिगरेशन संदर्भ GitHub वरील README मध्ये आहे.</p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mr/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows आणि .NET साठी व्यावहारिक AI साधने. रास्त एकरकमी किंमती आणि MIT अंतर्गत ओपन सोर्स.</p></div>
+
+            <div class="web-footer-col"><h4>अॅप्स</h4>
+                <ul><li><a href="/mr/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mr/letterloom/">LetterLoom</a></li><li><a href="/mr/pricing/">किंमत</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mr/smartmediaorganizer/activate/">परवाना सक्रिय करा (SmartMediaOrganizer)</a></li><li><a href="/mr/letterloom/activate/">परवाना सक्रिय करा (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ओपन सोर्स</h4>
+                <ul><li><a href="/mr/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mr/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>कायदेशीर</h4>
+                <ul><li><a href="/mr/legal/imprint/">कायदेशीर सूचना</a></li>
+                    <li><a href="/mr/legal/privacy/">गोपनीयता</a></li>
+                    <li><a href="/mr/legal/terms/">अटी आणि शर्ती</a></li>
+                    <li><a href="/mr/legal/withdrawal/">माघार घेण्याचा अधिकार</a></li>
+                    <li><a href="/mr/contact/">संपर्क फॉर्म</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 आणि Blazor WASM सह बनवलेले</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

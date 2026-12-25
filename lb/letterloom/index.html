@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lb/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/lb/" class="web-nav-link">Startsäit</a><a href="/lb/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/lb/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/lb/opensource/" class="web-nav-link">Open Source</a>
+            <a href="/lb/pricing/" class="web-nav-link">Präisser</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Sprooch"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Sprooch"><optgroup label="Proposéiert"><option value="lb" lang="lb" selected="">Lëtzebuergesch</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="All Sproochen"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Hell / däischter wiesselen" aria-label="Faarfschema wiesselen"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lb/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom testen</span>
+                <span class="d-inline d-sm-none">Eroflueden</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Bewerbunge mat KI-Ënnerstëtzung</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivatiounsbréiwer, déi <span class="text-accent">wierklech passen</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analyséiert d'Stellenannonce, vergläicht se mat Ärem CV an erstellt en individuellen, professionelle Motivatiounsbréif - lokal op Ärem PC oder iwwer Är eegen API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Gratis eroflueden</span></a>
+
+                    <a href="/lb/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Präis kucken - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Oder luet déi portabel Versioun erof (keng Installatioun néideg)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - gratis testen - keng Registréierung néideg</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/lb/letterloom/#how-it-works" class="web-hero-shot" aria-label="Demo-Video kucken"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Beispill vun engem Motivatiounsbréif<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Beispill vun engem Motivatiounsbréif" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Demo kucken</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom op ee Bléck"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Gratis testen</strong>
+                    <span>2 Cloud-Motivatiounsbréiwer pro Dag abegraff</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 eemoleg</strong>
+                    <span>keen Abonnement, keng verstoppte Käschten</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM ginn duer</strong>
+                    <span>oder souguer ouni GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Ronn 80 Sproochen</strong>
+                    <span>fir d'Interface – Bréiwer an der Sprooch vun der Stellenannonce</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Säitennavigatioun"><div class="web-container web-section-nav-inner"><a href="/lb/letterloom/#features">Funktiounen</a>
+        <a href="/lb/letterloom/#example">Beispill</a>
+        <a href="/lb/letterloom/#trial">Gratis testen</a>
+        <a href="/lb/letterloom/#how-it-works">Sou funktionéiert et</a>
+        <a href="/lb/letterloom/#screenshots">Abléck</a>
+        <a href="/lb/letterloom/#compare">Lokal oder API</a>
+        <a href="/lb/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/lb/letterloom/#setup">Ariichtung</a>
+        <a href="/lb/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Alles, wat Dir fir eng iwwerzeegend Bewerbung braucht</h2>
+            <p>Schluss mat Copy-Paste. LetterLoom mécht de Verglach a schreift de Motivatiounsbréif.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Stellenannonce asetzen</h3>
+                <p>Setzt eng URL oder den Text vun der Annonce an - LetterLoom extrahéiert d'Ufuerderungen automatesch.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV vergläichen</h3>
+                <p>Den CV gëtt mat der Stell verglach. Feelend Kompetenze ginn erkannt a kënnen derbäigesat ginn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Mécht Lücken am CV zou</h3>
+                <p>Kuerz Froen zu feelende Kompetenzen ergänzen Äre CV. Dir kënnt an all Sprooch äntweren.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Sammelt Stellen op enger Plaz</h3>
+                <p>Setzt e puer Stellelinks op eemol derbäi. Schreift ee Bréif pro Stell oder all Bréiwer aus der Waardeschlaang an engem Duerchgang.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importéiert Äre CV</h3>
+                <p>Lued Äre CV aus PDF, DOCX oder TXT. D'KI bréngt en an eng propper Struktur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Motivatiounsbréif generéieren</h3>
+                <p>An der Sprooch vun der Stellenannonce, ouni Klischeeën, mat de relevantste Projeten.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokal oder API</h3>
+                <p>Voll Kontroll: lokal Modeller op Ärem PC oder Ären eegenen OpenAI-kompatibelen Endpunkt.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Beispill</h2>
+        <p>Dir setzt eng däitsch Stellenannonce fir e Backend-Entwéckler an. LetterLoom äntwert:</p>
+        <pre class="web-code"><code>Deelweis Iwwereneestëmmung. Feelend Kompetenzen: Kubernetes.</code></pre>
+        <p>Op der Säit CV beäntwert Dir eng kuerz Fro („Zwee Joer Kubernetes bei mengem leschten Employeur“) a setzt d'Äntwert an Äre CV. Zréck op Vakant Stellen klickt Dir op Motivatiounsbréif erstellen a kritt en däitsche Bréif, deen d'Stell nennt, d'Ufuerderunge vun der Annonce ophëlt a mat Ärem Numm, Ärer E-Mail an Ärem Uert ënnerschriwwen ass.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Fir d'éischt testen, duerno entscheeden</h2>
+                <p>Luet LetterLoom erof a benotzt et ouni Lizenz, soulaang Dir wëllt. Ouni Lizenz gesitt Dir vun all Motivatiounsbréif just eng
+                    <strong>deelweis geschwäerzt Virschau mat Waasserzeechen</strong>.
+                    Zousätzlech kritt Dir
+                    <strong>2 Motivatiounsbréiwer pro Dag iwwer déi gratis Cloud</strong>
+                    - ouni API-Schlëssel, ouni lokale Modell. Sou kënnt Dir kucken, wat LetterLoom kann, an duerno entscheeden, ob Dir de komplette Text eemoleg fir EUR 39 fräischalte wëllt.</p>
+                <p>Klickt dofir an der App nieft enger Stellenannonce op Gratis testen, fir e Bréif iwwer d'Cloud ze erstellen.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Elo eroflueden</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portabel Versioun</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Sou funktionéiert et</h2>
+            <p>Vun der Stellenannonce zum fäerdege Motivatiounsbréif - an ënner enger Minutt.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Demo-Video kucken" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Äre Browser kann dëse Video net ofspillen.
+        <a href="video/letterloom-en.mp4">Video eroflueden</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Kuerze Video ouni Toun. Nimm a Beispilldonnéeë sinn erfonnt, d'Waardezäite gekierzt.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Stellenannonce asetzen</h3>
+                <p>Setzt eng URL oder den Text vun der Annonce an. LetterLoom extrahéiert de relevanten Inhalt.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV vergläichen</h3>
+                <p>LetterLoom iwwerpréift, wéi eng Ufuerderungen Ären CV erfëllt - a wéi eng feelen.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Motivatiounsbréif kréien</h3>
+                <p>An der Sprooch vun der Stell, mat Äre stäerkste Projeten - direkt an de Bewerbungsformulaire ze kopéieren.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>E Bléck an d'App</h2>
+            <p>Sou gesäit den Oflaf am LetterLoom aus - vun der Stellenannonce zum fäerdege Motivatiounsbréif.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Usiicht vun de vakante Stelle mat Stellenannonce, Phasen 1 an 2 a generéiertem Motivatiounsbréif" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergréisseren</span></button>
+            <figcaption><strong>Stellenannonce a Motivatiounsbréif</strong>
+                <span>Setzt eng URL oder den Text vun der Annonce an - LetterLoom erkennt d'Phasen a generéiert de Motivatiounsbréif.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Lückenanalys vum CV mat feelende Kompetenzen an oppene Froen" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergréisseren</span></button>
+            <figcaption><strong>Verglach vum CV mat oppene Froen</strong>
+                <span>Feelend Kompetenze ginn erkannt a kënnen an engem Schrëtt derbäigesat ginn.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Ariichtungsassistent mat Hardware-Check an Auswiel vun der Virastellung" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergréisseren</span></button>
+            <figcaption><strong>Ariichtungsassistent</strong>
+                <span>Hardware-Check, Auswiel vun der Virastellung a Modelldownload - an engem gefouerte Prozess.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Stellenannonce a Motivatiounsbréif" _bl_2=""><div class="web-lightbox-bar"><strong>Stellenannonce a Motivatiounsbréif</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Zoumaachen</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Usiicht vun de vakante Stelle mat Stellenannonce, Phasen 1 an 2 a generéiertem Motivatiounsbréif" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Virdrun" title="Virdrun"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Setzt eng URL oder den Text vun der Annonce an - LetterLoom erkennt d'Phasen a generéiert de Motivatiounsbréif.</span>
+        <button type="button" class="btn btn-light" aria-label="Weider" title="Weider"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            D'Screenshots si vun der Versioun 1.0 a weisen erfonnte Beispilldonnéeën.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Lokal KI oder Är eegen API - Dir entscheet</h2>
+            <p>LetterLoom ënnerstëtzt béid Weeër. Béid hu Stäerkten a Schwächten - den Ariichtungsassistent hëlleft Iech, richteg ze wielen.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Lokal KI</h3>
+                    <p>D'Modeller lafen direkt op Ärem PC. Vollen Dateschutz.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maximalen Dateschutz</strong>
+                            <span>Ären CV an d'Stellenannonce verloossen ni Äre Computer. Keng Weiderginn un Drëttpersounen.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Keng lafend Käschten</strong>
+                            <span>Keng Tokenkäschten. Onbegrenzt Notzung nom Kaf.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Funktionéiert offline</strong>
+                            <span>Keen Internet, keen API-Schlëssel, keng Umeldung néideg.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Bëssen Hardware néideg</strong>
+                            <span>Déi lokal Modeller lafe flësseg mat just 8 GB VRAM a 16 GB RAM - et geet och ouni GPU, just méi lues.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Méi lues</strong>
+                            <span>E Motivatiounsbréif dauert jee no Hardware 1-5 Minutten.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Är eegen API</h3>
+                    <p>OpenAI-kompatibelen Endpunkt. Bréngt Ären eegene mat.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ganz séier</strong>
+                            <span>Motivatiounsbréif a Sekonne statt a Minutten.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Keng Hardware néideg</strong>
+                            <span>Leeft op all PC mat Internetverbindung.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Héchstméiglech Qualitéit</strong>
+                            <span>GPT-4, Claude oder aner staark Modeller.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenkäschten</strong>
+                            <span>Jee no Ubidder e puer Cent bis e puer Euro pro Motivatiounsbréif.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>D'Donnéeë ginn un den Ubidder</strong>
+                            <span>CV an Annonce ginn un den API-Endpunkt geschéckt.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet an API-Schlëssel néideg</strong>
+                            <span>Ouni Verbindung keng Generéierung.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Eis Empfielung:</strong>
+                Déi lokal KI leeft scho mat
+                <strong>8 GB VRAM</strong>
+                (oder souguer ouni GPU, just méi lues) an
+                <strong>16 GB RAM</strong>.
+                Wien 32 GB RAM an 20 GB fräie Späicher huet, kann dat méi grousst Qwen3 30B benotzen a kritt nach besser Motivatiounsbréiwer. Fir maximal Vitess ouni eegen Hardware ass en API-Endpunkt gëeegent (z. B. OpenAI, OpenRouter, Azure OpenAI oder e lokalen Ollama). Den Ariichtungsassistent erkennt Är Hardware automatesch a proposéiert déi richteg Virastellung.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Firwat net einfach ChatGPT?</h2>
+            <p>Vun Hand schreiwen, ChatGPT oder LetterLoom - en éierleche Verglach.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Vun Hand</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Zäit pro Motivatiounsbréif</td>
+                    <td>30-60 Min.</td>
+                    <td>5-15 Min.</td>
+                    <td class="web-vs-highlight">1–5 Min.</td></tr>
+                <tr><td>Automatesche Verglach mam CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Erkennung vu feelende Kompetenzen</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Motivatiounsbréiwer ouni Klischeeën</td>
+                    <td class="web-vs-mid">schwéier</td>
+                    <td class="web-vs-mid">variéiert</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>D'Donnéeë bleiwe lokal</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nee (Server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> optional</td></tr>
+                <tr><td>Käschten</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/Mount</td>
+                    <td class="web-vs-highlight">EUR 39 eemoleg</td></tr>
+                <tr><td>Virum Kaf testen</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">De Prompt selwer bauen</td>
+                    <td class="web-vs-highlight">Gratis Virschau, ouni Zäitlimit</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT ka gutt Motivatiounsbréiwer liwweren - wann Dir déi richteg Prompte schreift. LetterLoom iwwerhëlt de ganzen Oflaf: Annonce asetzen, CV vergläichen, Motivatiounsbréif schreiwen. Wann Dir wëllt komplett lokal, ouni datt Är Donnéeën ee Server erreechen.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installatioun an Ariichtung</h2>
+            <p>A wéinege Minutte prett. Leeft mat just 8 GB VRAM (oder ouni GPU). Den Ariichtungsassistent féiert Iech Schrëtt fir Schrëtt duerch d'Konfiguratioun - mat Hardware-Check a Modelldownload.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Eroflueden a starten</h3>
+                <p>Start den Installer oder déi portabel Versioun. Alles, wat d'App brauch, ass dobäi.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Ariichtungsassistent ausféieren</h3>
+                <p>Den Assistent erkennt Är Hardware (CPU, RAM, VRAM, Späicher) a proposéiert déi richteg Virastellung.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Modeller konfiguréieren</h3>
+                <p>Lokal Modeller ginn automatesch erofgelueden (10–20 GB), duerno start Dir d'Engine an der Säiteleescht. Oder Dir gitt Ären eegenen API-Endpunkt an.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Lassleeën</h3>
+                <p>Gitt ënner Astellungen → Perséinlech Donnéeën Ären Numm, Är E-Mail an Ären Uert fir d'Ënnerschrëft an. Dann setzt Dir Äre CV an eng Stellenannonce derbäi a erstellt de Motivatiounsbréif.</p></div></div>
+
+        <h3 class="web-setup-subhead">Déi véier Ariichtungsvarianten</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Recommandéiert fir staark PCen</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokal - Qwen3 30B</h4>
+                <p>Déi bescht lokal Qualitéit. Leeft och mat 8 GB VRAM - méi lues, mee voll funktionsfäeg.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB fräi</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fir Hardware vun der Mëttelklass</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokal - Qwen2.5 14B</h4>
+                <p>Méi séier a manner usprochsvoll. Gutt Qualitéit fir déi meescht Bewerbungen.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB fräi</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fir RTX- a rezent AMD-Kaarten</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokal - Inkling 2 Mini (Strata)</h4>
+                <p>Leeft mat der separater App Strata. Benotzt d'Grafikkaart, de Rescht leeft aus dem RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA-RTX- oder rezent AMD-Kaart, 4+ GB VRAM (12 GB recommandéiert)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB fräi</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fir méi schwaach PCen</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Är eegen API</h4>
+                <p>Bréngt Är eege Léisung mat: OpenAI-kompatibelen Endpunkt. Keng lokal Hardware néideg.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetverbindung</li>
+                    <li><i class="bi bi-key"></i> API-Schlëssel</li>
+                    <li><i class="bi bi-speedometer2"></i> Maximal Vitess</li></ul>
+                <p class="web-setup-models">z. B. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Systemufuerderungen</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-Bit) oder méi nei</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU-Kären</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB fräi Plaz op der Disk</li>
+                        <li><i class="bi bi-cloud"></i> Internet (fir Download an API-Modus)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Recommandéiert</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-Bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU-Kären</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB fräi Plaz op der Disk (fir Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Ouni dedizéiert GPU lafen déi lokal Modeller och – just méi lues. Fir maximal Vitesse funktionéiert en API-Endpunkt och op méi schwaacher Hardware.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Ronn 80 Sproochen</strong>
+                    <span>De generéierte Motivatiounsbréif benotzt automatesch d'Sprooch vun der Stellenannonce - onofhängeg vun der agestallter Sprooch vun der Uewerfläch.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lokal Späicherung</strong>
+                    <span>All Donnéeën (CV, Motivatiounsbréiwer, Astellungen) ginn an enger lokaler SQLite-Datebank op Ärem PC gespäichert. Déi portabel Versioun leet alles nieft d'Programmdatei.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Jidderzäit wiesselen</strong>
+                    <span>Dir kënnt tëschent lokal an API wiesselen, ouni d'App nei z'installéieren.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Dacks gestallte Froen</h2>
+            <p>Alles, wat Dir virum Kaf wësse wëllt.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Kann een LetterLoom wierklech gratis testen?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jo. Dir kënnt LetterLoom eroflueden an ouni Zäitlimit benotzen. Ouni Lizenz gesitt Dir d'Motivatiounsbréiwer just als
+                    <strong>deelweis geschwäerzt Virschau mat Waasserzeechen</strong>, an d'Kopéiere vum komplette Text ass gespaart. Iwwer déi gratis Cloud kënnt Dir 2 Motivatiounsbréiwer pro Dag ouni eegent Modell erstellen. Si benotzt gratis gehost Modeller, dofir kënne Vitess a Qualitéit variéieren. Mat enger Lizenz fir EUR 39 kritt Dir de komplette Text.</div></details>
+
+            <details class="web-faq-item"><summary><span>Brauch ech eng staark Grafikkaart?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nee. Déi lokal Modeller lafe flësseg mat
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Et geet och komplett ouni dedizéiert GPU - dann dauert e Motivatiounsbréif e bësse méi laang. Wann Dir maximal Vitess wëllt, kënnt Dir amplaz Är eegen API verbannen (OpenAI, OpenRouter, Ollama ...) a braucht guer keng lokal Rechenleeschtung.</div></details>
+
+            <details class="web-faq-item"><summary><span>Wou ginn meng Donnéeën hin (CV, Stellenannonce, Motivatiounsbréif)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bei lokaler Notzung verloossen Är Donnéeën
+                    <strong>ni Äre PC</strong>. CV, Stellenannoncen a Motivatiounsbréiwer ginn an enger lokaler SQLite-Datebank op Ärer Festplack gespäichert. Et gëtt keng Registréierung. Eemol am Dag freet LetterLoom op der Produktwebsäit no enger neier Versioun; dobäi ginn keng Donnéeën iwwer Iech geschéckt, an Dir kënnt dat an den Astellungen ausschalten. Wann Dir déi gratis Cloud benotzt oder Är eege API verbannt, ginn de CV an d'Stellenannonce un dee KI-Ubidder geschéckt.</div></details>
+
+            <details class="web-faq-item"><summary><span>Wat ass den Ënnerscheed zu ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom ass
+                    <strong>speziell fir Bewerbunge gebaut</strong>: Et vergläicht Ären CV automatesch mat der Stellenannonce, fënnt feelend Qualifikatiounen, filtert redundant Kompetenzen eraus a formuléiert de Motivatiounsbréif no feste Reegele géint Klischeeën. Bei ChatGPT musst Dir dës Schrëtt all Kéier selwer organiséieren an de Prompt selwer schreiwen. LetterLoom mécht dat an engem Oflaf - an op Wonsch lokal, ouni Daten ze iwwerdroen. En direkte Verglach fannt Dir an der Sektioun uewen.</div></details>
+
+            <details class="web-faq-item"><summary><span>Wat maachen, wann eng Jobsäit net gelies ka ginn?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">E puer Jobsäiten, zum Beispill LinkedIn, blockéieren d'automatescht Liesen. LetterLoom seet Iech, wann dat geschitt. Maacht d'Annonce am Browser op, kopéiert den Text a benotzt Stellenannonce asetzen.</div></details>
+
+            <details class="web-faq-item"><summary><span>A wéi enge Sprooche funktionéiert LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">D'Benotzeruewerfläch gëtt et op
+                    <strong>ronn 80 Sproochen</strong>. De generéierte Motivatiounsbréif benotzt automatesch d'Sprooch vun der Stellenannonce - onofhängeg vun der agestallter Sprooch vun der Uewerfläch.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kann ech d'Lizenz op méi PCe benotzen?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jo. Eng Lizenz gëllt fir ee Benotzer, an Dir dierft LetterLoom op all Apparater installéieren, iwwer déi Dir verfügt. De Lizenzschlëssel dierft Dir net un anerer weiderginn.</div></details>
+
+            <details class="web-faq-item"><summary><span>Gëtt et eng Réckbezuelung?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">De Kaf gëtt iwwer Paddle (Merchant of Record) ofgewéckelt. Et gëllen déi gesetzlech Widderrufsregelen - Detailer fannt Dir an eiser
+                    <a href="/lb/legal/withdrawal/">Widderrufsbeléierung</a>. Fir Konsumente gëllt d'Widderrufsrecht vu 14 Deeg. Well Dir LetterLoom virdru gratis teste kënnt, roden mir Iech, virum Kaf d'Testméiglechkeet ze notzen.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kréien ech Updates gratis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jo. Updates bannent der aktueller Haaptversioun (1.x) sinn
+                    <strong>gratis</strong>. Sollt jeemools eng nei Haaptversioun erauskommen, informéiere mir Iech am Viraus per E-Mail.</div></details></div>
+
+        <p class="web-faq-footer">Är Fro steet net dobäi?
+            <a href="/lb/contact/">Kontaktformulaire</a>
+            - mir äntweren normalerweis bannent 1-2 Aarbechtsdeeg.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Eemoleg EUR 39. Keen Abonnement.</h2>
+                <p>Testt LetterLoom, soulaang Dir wëllt, a schalt jidderzäit déi komplett Motivatiounsbréiwer mat enger eemoleger Bezuelung fräi - mat allen Updates bannent der Haaptversioun. Keng monatlech Käschten, keng Vertragsbindung.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/lb/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Präisdetailer</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Prett, et auszeprobéieren?</h2>
+            <p>Luet LetterLoom erof a testt et gratis - ouni Registréierung, ouni Zäitlimit.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Gratis eroflueden</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Oder luet déi portabel Versioun erof (keng Installatioun néideg)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lb/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktesch KI-Tools fir Windows an .NET. Fair eemoleg Präisser an Open Source ënner MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Appen</h4>
+                <ul><li><a href="/lb/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/lb/letterloom/">LetterLoom</a></li><li><a href="/lb/pricing/">Präisser</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lb/smartmediaorganizer/activate/">Lizenz aktivéieren (SmartMediaOrganizer)</a></li><li><a href="/lb/letterloom/activate/">Lizenz aktivéieren (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open Source</h4>
+                <ul><li><a href="/lb/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lb/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Juristeches</h4>
+                <ul><li><a href="/lb/legal/imprint/">Impressum</a></li>
+                    <li><a href="/lb/legal/privacy/">Dateschutz</a></li>
+                    <li><a href="/lb/legal/terms/">Allgemeng Geschäftsbedéngungen</a></li>
+                    <li><a href="/lb/legal/withdrawal/">Widderrufsrecht</a></li>
+                    <li><a href="/lb/contact/">Kontaktformulaire</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Mat .NET 11 a Blazor WASM gemaach</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

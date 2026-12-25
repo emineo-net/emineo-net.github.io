@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/vi/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/vi/" class="web-nav-link">Trang chủ</a><a href="/vi/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/vi/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/vi/opensource/" class="web-nav-link">Mã nguồn mở</a>
+            <a href="/vi/pricing/" class="web-nav-link">Bảng giá</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Ngôn ngữ"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Ngôn ngữ"><optgroup label="Gợi ý"><option value="vi" lang="vi" selected="">Tiếng Việt</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Tất cả ngôn ngữ"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Chuyển sáng / tối" aria-label="Đổi bảng màu"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/vi/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Dùng thử LetterLoom</span>
+                <span class="d-inline d-sm-none">Tải xuống</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Ứng tuyển với sự hỗ trợ của AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Thư xin việc <span class="text-accent">thật sự phù hợp</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom phân tích tin tuyển dụng, đối chiếu với CV của bạn và tạo một thư xin việc riêng, chuyên nghiệp - cục bộ trên PC hoặc qua API của bạn.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Tải xuống miễn phí</span></a>
+
+                    <a href="/vi/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Xem giá - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Hoặc tải phiên bản portable (không cần cài đặt)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - dùng thử miễn phí - không cần đăng ký</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/vi/letterloom/#how-it-works" class="web-hero-shot" aria-label="Xem video demo"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Thư xin việc mẫu<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Thư xin việc mẫu" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Xem demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom trong nháy mắt"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Dùng thử miễn phí</strong>
+                    <span>Bao gồm 2 thư xin việc qua đám mây mỗi ngày</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR trả một lần</strong>
+                    <span>không thuê bao, không chi phí ẩn</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM là đủ</strong>
+                    <span>hoặc thậm chí không cần GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Khoảng 80 ngôn ngữ</strong>
+                    <span>cho giao diện – thư viết bằng ngôn ngữ của tin tuyển dụng</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Điều hướng trang"><div class="web-container web-section-nav-inner"><a href="/vi/letterloom/#features">Tính năng</a>
+        <a href="/vi/letterloom/#example">Ví dụ</a>
+        <a href="/vi/letterloom/#trial">Dùng thử miễn phí</a>
+        <a href="/vi/letterloom/#how-it-works">Cách hoạt động</a>
+        <a href="/vi/letterloom/#screenshots">Hình ảnh</a>
+        <a href="/vi/letterloom/#compare">Cục bộ và API</a>
+        <a href="/vi/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/vi/letterloom/#setup">Thiết lập</a>
+        <a href="/vi/letterloom/#faq">Câu hỏi thường gặp</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Mọi thứ bạn cần để ứng tuyển thuyết phục</h2>
+            <p>Không còn sao chép dán. LetterLoom đối chiếu và viết thư xin việc cho bạn.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Chèn tin tuyển dụng</h3>
+                <p>Dán URL hoặc nội dung tin - LetterLoom tự động trích xuất các yêu cầu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Đối chiếu CV</h3>
+                <p>CV được đối chiếu với công việc. Các kỹ năng còn thiếu được chỉ ra và có thể bổ sung.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Lấp chỗ trống trong CV</h3>
+                <p>Các câu hỏi ngắn về kỹ năng còn thiếu giúp bổ sung CV của bạn. Bạn có thể trả lời bằng bất kỳ ngôn ngữ nào.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Gom việc làm về một chỗ</h3>
+                <p>Thêm nhiều liên kết việc làm cùng lúc. Viết mỗi việc một thư, hoặc viết tất cả thư trong hàng đợi một lượt.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Nhập CV của bạn</h3>
+                <p>Tải CV từ PDF, DOCX hoặc TXT. AI sắp xếp lại thành cấu trúc gọn gàng.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Tạo thư xin việc</h3>
+                <p>Bằng ngôn ngữ của tin tuyển dụng, không sáo rỗng, với những dự án liên quan nhất.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Cục bộ hoặc API</h3>
+                <p>Toàn quyền kiểm soát: mô hình cục bộ trên PC hoặc endpoint tương thích OpenAI của riêng bạn.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Ví dụ</h2>
+        <p>Bạn dán một tin tuyển dụng tiếng Đức cho vị trí lập trình viên backend. LetterLoom trả lời:</p>
+        <pre class="web-code"><code>Phù hợp một phần. Kỹ năng còn thiếu: Kubernetes.</code></pre>
+        <p>Trên trang CV, bạn trả lời một câu hỏi ngắn ("Hai năm Kubernetes ở nơi làm việc gần nhất") và thêm vào CV. Quay lại Việc làm, bạn bấm Tạo thư xin việc và nhận được một bức thư tiếng Đức nêu đúng vị trí, đáp ứng các yêu cầu trong tin và được ký bằng tên, email và thành phố của bạn.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Thử trước, quyết định sau</h2>
+                <p>Tải LetterLoom và dùng không cần giấy phép bao lâu tùy thích. Khi chưa có giấy phép, mọi thư xin việc được hiển thị dưới dạng
+                    <strong>ảnh xem trước bị che một phần, có hình mờ</strong>.
+                    Ngoài ra, bạn có thể tạo
+                    <strong>2 thư xin việc mỗi ngày qua đám mây miễn phí</strong>
+                    - không cần khóa API, không cần mô hình cục bộ. Nhờ vậy bạn có thể xem LetterLoom làm được gì rồi mới quyết định có mở khóa toàn bộ nội dung với giá 39 EUR trả một lần hay không.</p>
+                <p>Trong ứng dụng, bấm Dùng thử miễn phí bên cạnh tin tuyển dụng để tạo thư qua đám mây.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Tải ngay</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Phiên bản portable</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Cách hoạt động</h2>
+            <p>Từ tin tuyển dụng đến thư xin việc hoàn chỉnh - chưa đến một phút.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Xem video demo" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Trình duyệt của bạn không phát được video này.
+        <a href="video/letterloom-en.mp4">Tải video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Video ngắn không có âm thanh. Tên và dữ liệu mẫu là hư cấu, thời gian chờ đã được rút ngắn.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Chèn tin tuyển dụng</h3>
+                <p>Dán URL hoặc nội dung tin. LetterLoom trích xuất phần nội dung liên quan.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Đối chiếu CV</h3>
+                <p>LetterLoom kiểm tra CV của bạn đáp ứng những yêu cầu nào - và còn thiếu gì.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Nhận thư xin việc</h3>
+                <p>Bằng ngôn ngữ của tin tuyển dụng, với những dự án mạnh nhất của bạn - sao chép thẳng vào biểu mẫu ứng tuyển.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Khám phá ứng dụng</h2>
+            <p>Đây là quy trình làm việc trong LetterLoom - từ tin tuyển dụng đến thư xin việc hoàn chỉnh.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Màn hình việc làm với tin tuyển dụng, giai đoạn 1 và 2 cùng thư xin việc đã tạo" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Tin tuyển dụng và thư xin việc</strong>
+                <span>Dán URL hoặc nội dung tin - LetterLoom nhận biết các giai đoạn và tạo thư xin việc.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Phân tích thiếu sót của CV với các kỹ năng còn thiếu và câu hỏi mở" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Đối chiếu CV với các câu hỏi mở</strong>
+                <span>Các kỹ năng còn thiếu được chỉ ra và có thể bổ sung chỉ trong một bước.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Trình hướng dẫn thiết lập với kiểm tra phần cứng và chọn cấu hình sẵn" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Trình hướng dẫn thiết lập</strong>
+                <span>Kiểm tra phần cứng, chọn cấu hình sẵn và tải mô hình - trong một quy trình có hướng dẫn.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Tin tuyển dụng và thư xin việc" _bl_2=""><div class="web-lightbox-bar"><strong>Tin tuyển dụng và thư xin việc</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Đóng</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Màn hình việc làm với tin tuyển dụng, giai đoạn 1 và 2 cùng thư xin việc đã tạo" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Trước" title="Trước"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Dán URL hoặc nội dung tin - LetterLoom nhận biết các giai đoạn và tạo thư xin việc.</span>
+        <button type="button" class="btn btn-light" aria-label="Tiếp" title="Tiếp"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ảnh chụp màn hình từ phiên bản 1.0 và hiển thị dữ liệu mẫu hư cấu.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI cục bộ hay API riêng - bạn quyết định</h2>
+            <p>LetterLoom hỗ trợ cả hai cách. Mỗi cách đều có ưu và nhược điểm - trình hướng dẫn thiết lập giúp bạn chọn đúng.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI cục bộ</h3>
+                    <p>Mô hình chạy trực tiếp trên PC của bạn. Hoàn toàn riêng tư.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Riêng tư tối đa</strong>
+                            <span>CV và tin tuyển dụng không bao giờ rời khỏi máy tính của bạn. Không truyền dữ liệu cho bên thứ ba.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Không chi phí phát sinh</strong>
+                            <span>Không có phí token. Dùng không giới hạn sau khi mua.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Hoạt động ngoại tuyến</strong>
+                            <span>Không cần internet, không cần khóa API, không cần đăng ký.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Cần phần cứng nhất định</strong>
+                            <span>Các mô hình cục bộ chạy mượt chỉ với 8 GB VRAM và 16 GB RAM - không có GPU vẫn chạy được, chỉ chậm hơn.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Chậm hơn</strong>
+                            <span>Một thư xin việc mất 1-5 phút tùy phần cứng.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API của riêng bạn</h3>
+                    <p>Endpoint tương thích OpenAI. Dùng dịch vụ của bạn.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Rất nhanh</strong>
+                            <span>Có thư xin việc sau vài giây thay vì vài phút.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Không yêu cầu phần cứng</strong>
+                            <span>Chạy trên mọi PC có kết nối internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Có thể đạt chất lượng cao nhất</strong>
+                            <span>GPT-4, Claude hoặc các mô hình mạnh khác.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Chi phí token</strong>
+                            <span>Tùy nhà cung cấp, từ vài cent đến vài euro cho mỗi thư xin việc.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Dữ liệu được gửi cho nhà cung cấp</strong>
+                            <span>CV và tin tuyển dụng được gửi đến endpoint API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Cần internet + khóa API</strong>
+                            <span>Không có kết nối thì không tạo được thư.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Đề xuất của chúng tôi:</strong>
+                AI cục bộ chạy được chỉ với
+                <strong>8 GB VRAM</strong>
+                (hoặc thậm chí không cần GPU, chỉ chậm hơn) và
+                <strong>16 GB RAM</strong>.
+                Nếu có 32 GB RAM và 20 GB dung lượng trống, bạn có thể dùng Qwen3 30B lớn hơn để có thư xin việc còn tốt hơn. Để đạt tốc độ tối đa mà không cần phần cứng riêng, endpoint API là lựa chọn phù hợp (ví dụ OpenAI, OpenRouter, Azure OpenAI hoặc Ollama cục bộ). Trình hướng dẫn thiết lập tự động nhận biết phần cứng và gợi ý cấu hình sẵn phù hợp.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Sao không dùng luôn ChatGPT?</h2>
+            <p>Tự viết, dùng ChatGPT hay LetterLoom - một so sánh trung thực.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Tự viết</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Thời gian cho mỗi thư xin việc</td>
+                    <td>30-60 phút</td>
+                    <td>5-15 phút</td>
+                    <td class="web-vs-highlight">1–5 phút</td></tr>
+                <tr><td>Tự động đối chiếu CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Phát hiện kỹ năng còn thiếu</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Thư xin việc không sáo rỗng</td>
+                    <td class="web-vs-mid">khó</td>
+                    <td class="web-vs-mid">tùy trường hợp</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Dữ liệu ở lại trên máy</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">không (máy chủ)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> tùy chọn</td></tr>
+                <tr><td>Chi phí</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/tháng</td>
+                    <td class="web-vs-highlight">39 EUR trả một lần</td></tr>
+                <tr><td>Dùng thử trước</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Tự soạn prompt</td>
+                    <td class="web-vs-highlight">Xem trước miễn phí, không giới hạn thời gian</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT có thể viết thư xin việc tốt - nếu bạn viết đúng prompt. LetterLoom lo toàn bộ quy trình: chèn tin tuyển dụng, đối chiếu CV, viết thư xin việc. Nếu muốn thì hoàn toàn cục bộ, dữ liệu của bạn không bao giờ chạm đến máy chủ nào.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Cài đặt và thiết lập</h2>
+            <p>Sẵn sàng sử dụng sau vài phút. Chạy được chỉ với 8 GB VRAM (hoặc không cần GPU). Trình hướng dẫn thiết lập dẫn bạn qua từng bước cấu hình - gồm cả kiểm tra phần cứng và tải mô hình.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Tải xuống và khởi động</h3>
+                <p>Chạy trình cài đặt hoặc khởi động phiên bản di động. Mọi thứ ứng dụng cần đều đã có sẵn.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Chạy trình hướng dẫn thiết lập</h3>
+                <p>Trình hướng dẫn nhận biết phần cứng (CPU, RAM, VRAM, dung lượng) và gợi ý cấu hình sẵn phù hợp.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Cấu hình mô hình</h3>
+                <p>Các mô hình cục bộ được tải tự động (10–20 GB); sau đó bạn khởi động engine ở thanh bên. Hoặc nhập endpoint API của riêng bạn.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Bắt đầu sử dụng</h3>
+                <p>Nhập tên, email và thành phố cho chữ ký trong Cài đặt → Dữ liệu cá nhân. Sau đó thêm CV và tin tuyển dụng rồi tạo thư xin việc.</p></div></div>
+
+        <h3 class="web-setup-subhead">Bốn phương án thiết lập</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Đề xuất cho PC mạnh</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Cục bộ - Qwen3 30B</h4>
+                <p>Chất lượng cục bộ tốt nhất. Cũng chạy được với 8 GB VRAM - chậm hơn nhưng đầy đủ chức năng.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (tùy chọn)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB trống</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Cho phần cứng tầm trung</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Cục bộ - Qwen2.5 14B</h4>
+                <p>Nhanh hơn và ít đòi hỏi hơn. Chất lượng tốt cho hầu hết trường hợp ứng tuyển.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (tùy chọn)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB trống</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Cho card RTX và AMD đời mới</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Cục bộ - Inkling 2 Mini (Strata)</h4>
+                <p>Chạy với ứng dụng Strata riêng. Dùng card đồ họa, phần còn lại chạy từ RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> Card NVIDIA RTX hoặc AMD đời mới, 4+ GB VRAM (khuyên dùng 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB trống</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Cho PC yếu hơn</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API của riêng bạn</h4>
+                <p>Dùng dịch vụ của bạn: endpoint tương thích OpenAI. Không cần phần cứng cục bộ.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Kết nối internet</li>
+                    <li><i class="bi bi-key"></i> Khóa API</li>
+                    <li><i class="bi bi-speedometer2"></i> Tốc độ tối đa</li></ul>
+                <p class="web-setup-models">ví dụ GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Yêu cầu hệ thống</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Tối thiểu</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) trở lên</li>
+                        <li><i class="bi bi-cpu"></i> CPU 4 nhân</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB dung lượng ổ đĩa trống</li>
+                        <li><i class="bi bi-cloud"></i> Internet (để tải xuống và cho chế độ API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Đề xuất</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> CPU 8+ nhân</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB dung lượng ổ đĩa trống (cho Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Không có card đồ họa rời, các mô hình cục bộ vẫn chạy – chỉ chậm hơn. Để có tốc độ tối đa, endpoint API cũng chạy được trên phần cứng yếu hơn.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Khoảng 80 ngôn ngữ</strong>
+                    <span>Thư xin việc được tạo tự động dùng ngôn ngữ của tin tuyển dụng - bất kể bạn đặt ngôn ngữ giao diện nào.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lưu trữ cục bộ</strong>
+                    <span>Mọi dữ liệu (CV, thư xin việc, cài đặt) được lưu trong cơ sở dữ liệu SQLite cục bộ trên máy tính của bạn. Phiên bản di động lưu mọi thứ cạnh tệp chương trình.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Chuyển đổi bất cứ lúc nào</strong>
+                    <span>Bạn có thể chuyển giữa cục bộ và API mà không cần cài lại ứng dụng.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Câu hỏi thường gặp</h2>
+            <p>Mọi điều bạn muốn biết trước khi mua.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom có thật sự được dùng thử miễn phí không?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Có. Bạn có thể tải LetterLoom và dùng không giới hạn thời gian. Khi chưa có giấy phép, thư xin việc được hiển thị dưới dạng
+                    <strong>bản xem trước bị che một phần, có hình mờ</strong>, và không thể sao chép toàn bộ nội dung. Đám mây miễn phí cho phép bạn tạo 2 thư xin việc mỗi ngày mà không cần mô hình riêng. Dịch vụ này dùng các mô hình miễn phí trên máy chủ, vì vậy tốc độ và chất lượng có thể thay đổi. Với giấy phép giá 39 EUR, bạn nhận được toàn bộ nội dung.</div></details>
+
+            <details class="web-faq-item"><summary><span>Tôi có cần card đồ họa mạnh không?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Không. Các mô hình cục bộ chạy mượt với
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Ứng dụng cũng hoạt động hoàn toàn không cần GPU rời - khi đó mỗi thư xin việc mất nhiều thời gian hơn một chút. Nếu muốn tốc độ tối đa, bạn có thể kết nối API của mình (OpenAI, OpenRouter, Ollama ...) và hoàn toàn không cần sức mạnh tính toán cục bộ.</div></details>
+
+            <details class="web-faq-item"><summary><span>Dữ liệu của tôi (CV, tin tuyển dụng, thư xin việc) đi đâu?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Khi dùng cục bộ, dữ liệu của bạn
+                    <strong>không bao giờ rời khỏi PC</strong>. CV, tin tuyển dụng và thư xin việc được lưu trong cơ sở dữ liệu SQLite cục bộ trên ổ cứng của bạn. Không cần đăng ký. Mỗi ngày một lần, LetterLoom hỏi trang web sản phẩm về phiên bản mới; không gửi dữ liệu nào về bạn, và bạn có thể tắt tính năng này trong Cài đặt. Nếu bạn dùng đám mây miễn phí hoặc kết nối API của riêng mình, CV và tin tuyển dụng sẽ được gửi đến nhà cung cấp AI đó.</div></details>
+
+            <details class="web-faq-item"><summary><span>Khác gì so với ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom được
+                    <strong>thiết kế riêng cho việc ứng tuyển</strong>: Ứng dụng tự động đối chiếu CV với tin tuyển dụng, chỉ ra những năng lực còn thiếu, lọc các kỹ năng trùng lặp và soạn thư xin việc theo các quy tắc cố định chống sáo rỗng. Với ChatGPT, mỗi lần bạn phải tự điều phối các bước này và tự viết prompt. LetterLoom làm việc đó trong một quy trình - và nếu muốn thì cục bộ, không truyền dữ liệu. Bạn có thể xem so sánh trực tiếp ở phần trên.</div></details>
+
+            <details class="web-faq-item"><summary><span>Nếu không đọc được một trang tuyển dụng thì sao?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Một số trang tuyển dụng, ví dụ LinkedIn, chặn việc đọc tự động. LetterLoom sẽ báo cho bạn khi điều đó xảy ra. Mở tin trong trình duyệt, sao chép văn bản rồi dùng Dán tin tuyển dụng.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom hoạt động bằng những ngôn ngữ nào?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Giao diện người dùng có các ngôn ngữ:
+                    <strong>khoảng 80 ngôn ngữ</strong>. Thư xin việc được tạo tự động dùng ngôn ngữ của tin tuyển dụng - bất kể bạn đặt ngôn ngữ giao diện nào.</div></details>
+
+            <details class="web-faq-item"><summary><span>Tôi có thể dùng giấy phép trên nhiều PC không?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Có. Một giấy phép dành cho một người dùng, và bạn có thể cài LetterLoom trên mọi thiết bị do bạn quản lý. Bạn không được chuyển khóa giấy phép cho người khác.</div></details>
+
+            <details class="web-faq-item"><summary><span>Có được hoàn tiền không?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Giao dịch mua được xử lý qua Paddle (Merchant of Record). Áp dụng các quy định pháp luật về quyền rút khỏi hợp đồng - xem chi tiết trong
+                    <a href="/vi/legal/withdrawal/">chính sách rút khỏi hợp đồng</a>. Người tiêu dùng có quyền rút khỏi hợp đồng trong 14 ngày. Vì bạn có thể thử LetterLoom miễn phí trước, chúng tôi khuyên bạn nên dùng thử trước khi mua.</div></details>
+
+            <details class="web-faq-item"><summary><span>Tôi có được cập nhật miễn phí không?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Có. Các bản cập nhật trong phiên bản chính hiện tại (1.x) đều
+                    <strong>miễn phí</strong>. Nếu có phiên bản chính mới, chúng tôi sẽ thông báo trước cho bạn qua email.</div></details></div>
+
+        <p class="web-faq-footer">Không thấy câu hỏi của bạn?
+            <a href="/vi/contact/">Biểu mẫu liên hệ</a>
+            - chúng tôi thường trả lời trong vòng 1-2 ngày làm việc.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Trả một lần 39 EUR. Không thuê bao.</h2>
+                <p>Hãy thử LetterLoom bao lâu tùy thích và mở khóa thư xin việc đầy đủ bất cứ lúc nào bằng một khoản thanh toán một lần - bao gồm mọi bản cập nhật trong phiên bản chính. Không chi phí hằng tháng, không ràng buộc hợp đồng.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/vi/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Chi tiết giá</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sẵn sàng dùng thử?</h2>
+            <p>Tải LetterLoom và dùng thử miễn phí - không cần đăng ký, không giới hạn thời gian.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Tải xuống miễn phí</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Hoặc tải phiên bản portable (không cần cài đặt)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/vi/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Công cụ AI thiết thực cho Windows và .NET. Giá hợp lý trả một lần và mã nguồn mở theo giấy phép MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Ứng dụng</h4>
+                <ul><li><a href="/vi/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/vi/letterloom/">LetterLoom</a></li><li><a href="/vi/pricing/">Bảng giá</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/vi/smartmediaorganizer/activate/">Kích hoạt giấy phép (SmartMediaOrganizer)</a></li><li><a href="/vi/letterloom/activate/">Kích hoạt giấy phép (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Mã nguồn mở</h4>
+                <ul><li><a href="/vi/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/vi/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Pháp lý</h4>
+                <ul><li><a href="/vi/legal/imprint/">Thông tin nhà cung cấp</a></li>
+                    <li><a href="/vi/legal/privacy/">Quyền riêng tư</a></li>
+                    <li><a href="/vi/legal/terms/">Điều khoản và điều kiện</a></li>
+                    <li><a href="/vi/legal/withdrawal/">Quyền rút khỏi hợp đồng</a></li>
+                    <li><a href="/vi/contact/">Biểu mẫu liên hệ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Tạo bằng .NET 11 và Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

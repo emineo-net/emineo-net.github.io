@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mt/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mt/" class="web-nav-link">Paġna ewlenija</a><a href="/mt/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/mt/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/mt/opensource/" class="web-nav-link">Sors miftuħ</a>
+            <a href="/mt/pricing/" class="web-nav-link">Prezzijiet</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Lingwa"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Lingwa"><optgroup label="Issuġġeriti"><option value="mt" lang="mt" selected="">Malti</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Il-lingwi kollha"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Aqleb bejn ċar u skur" aria-label="Ibdel l-iskema tal-kuluri"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mt/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Ipprova LetterLoom</span>
+                <span class="d-inline d-sm-none">Niżżel</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Applikazzjonijiet imħaddma bl-AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Ittri ta' akkumpanjament li <span class="text-accent">tassew jgħoddu</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom janalizza r-reklam tax-xogħol, iqabblu mas-CV tiegħek u joħloq ittra ta' akkumpanjament individwali u professjonali - lokalment fuq il-PC tiegħek jew permezz tal-API tiegħek.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Niżżel b'xejn</span></a>
+
+                    <a href="/mt/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ara l-prezz - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Jew niżżel il-verżjoni portabbli (m'hemmx bżonn installazzjoni)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - ipprovah b'xejn - mingħajr reġistrazzjoni</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/mt/letterloom/#how-it-works" class="web-hero-shot" aria-label="Ara l-vidjow ta' dimostrazzjoni"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Eżempju ta' ittra ta' akkumpanjament<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Eżempju ta' ittra ta' akkumpanjament" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Ara d-dimostrazzjoni</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom f'daqqa t'għajn"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Ipprova b'xejn</strong>
+                    <span>Inklużi 2 ittri tal-cloud kuljum</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 darba biss</strong>
+                    <span>mingħajr abbonament, mingħajr spejjeż moħbija</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM huma biżżejjed</strong>
+                    <span>jew saħansitra mingħajr GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Madwar 80 lingwa</strong>
+                    <span>għall-interfaċċja – ittri bil-lingwa tar-reklam</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigazzjoni tal-paġna"><div class="web-container web-section-nav-inner"><a href="/mt/letterloom/#features">Karatteristiċi</a>
+        <a href="/mt/letterloom/#example">Eżempju</a>
+        <a href="/mt/letterloom/#trial">Ipprova b'xejn</a>
+        <a href="/mt/letterloom/#how-it-works">Kif taħdem</a>
+        <a href="/mt/letterloom/#screenshots">Ħarsa mill-qrib</a>
+        <a href="/mt/letterloom/#compare">Lokali vs. API</a>
+        <a href="/mt/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/mt/letterloom/#setup">Konfigurazzjoni</a>
+        <a href="/mt/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Dak kollu li għandek bżonn għal applikazzjoni konvinċenti</h2>
+            <p>Biżżejjed copy-paste. LetterLoom jagħmel it-tqabbil u jikteb l-ittra ta' akkumpanjament.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Daħħal ir-reklam tax-xogħol</h3>
+                <p>Waħħal URL jew it-test tar-reklam - LetterLoom jestratta r-rekwiżiti awtomatikament.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Qabbel is-CV</h3>
+                <p>Is-CV jiġi ċċekkjat mal-impjieg. Il-ħiliet nieqsa jiġu identifikati u jistgħu jiżdiedu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Jimla l-lakuni fis-CV tiegħek</h3>
+                <p>Mistoqsijiet qosra dwar ħiliet nieqsa jestendu s-CV tiegħek. Tista' twieġeb bi kwalunkwe lingwa.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Jiġbor ix-xogħlijiet f'post wieħed</h3>
+                <p>Żid diversi links ta' xogħlijiet f'daqqa. Ikteb ittra waħda għal kull xogħol jew l-ittri kollha fil-kju f'daqqa.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Jimporta s-CV tiegħek</h3>
+                <p>Tella' s-CV tiegħek minn PDF, DOCX jew TXT. L-AI tagħtih struttura ordnata.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Iġġenera l-ittra ta' akkumpanjament</h3>
+                <p>Fil-lingwa tar-reklam tax-xogħol, mingħajr klixejs, bil-proġetti l-aktar rilevanti.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokali jew API</h3>
+                <p>Kontroll sħiħ: mudelli lokali fuq il-PC tiegħek jew l-endpoint tiegħek kompatibbli ma' OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Eżempju</h2>
+        <p>Twaħħal reklam tax-xogħol bil-Ġermaniż għal żviluppatur backend. LetterLoom iwieġeb:</p>
+        <pre class="web-code"><code>Qbil parzjali. Ħiliet nieqsa: Kubernetes.</code></pre>
+        <p>Fil-paġna CV twieġeb mistoqsija qasira waħda ('Sentejn ta' Kubernetes mal-aħħar employer tiegħi') u żżidha mas-CV tiegħek. Lura f'Vakanzi, tikklikkja Oħloq ittra ta' akkumpanjament u tikseb ittra bil-Ġermaniż li ssemmi r-rwol, tieħu r-rekwiżiti mir-reklam u hija ffirmata b'ismek, l-email u l-belt tiegħek.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>L-ewwel ipprova, imbagħad iddeċiedi</h2>
+                <p>Niżżel LetterLoom u użah mingħajr liċenzja kemm trid. Mingħajr liċenzja, kull ittra ta' akkumpanjament tintwera bħala
+                    <strong>dehra minn qabel moħbija parzjalment b'watermark</strong>.
+                    Barra minn hekk, tista' toħloq
+                    <strong>2 ittri ta' akkumpanjament kuljum permezz tal-cloud b'xejn</strong>
+                    - mingħajr ċavetta API u mingħajr mudell lokali. B'hekk tista' tara x'jista' jagħmel LetterLoom u mbagħad tiddeċiedi jekk tridx tiftaħ it-test sħiħ għal EUR 39 darba biss.</p>
+                <p>Fl-app, ikklikkja Prova b'xejn ħdejn reklam tax-xogħol biex toħloq ittra permezz tal-cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Niżżel issa</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Verżjoni portabbli</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Kif taħdem</h2>
+            <p>Mir-reklam tax-xogħol għall-ittra lesta - f'inqas minn minuta.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Ara l-vidjow ta' dimostrazzjoni" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Il-browżer tiegħek ma jistax idoqq dan il-vidjow.
+        <a href="video/letterloom-en.mp4">Niżżel il-vidjow</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Vidjow qasir mingħajr ħoss. L-ismijiet u d-data ta' eżempju huma fittizji, il-ħinijiet ta' stennija tqassru.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Daħħal ir-reklam tax-xogħol</h3>
+                <p>Waħħal URL jew it-test tar-reklam. LetterLoom jestratta l-kontenut rilevanti.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Qabbel is-CV</h3>
+                <p>LetterLoom jiċċekkja liema rekwiżiti jissodisfa s-CV tiegħek - u liema huma nieqsa.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Ikseb l-ittra ta' akkumpanjament</h3>
+                <p>Fil-lingwa tal-impjieg, bil-proġetti l-aktar b'saħħithom tiegħek - tista' tikkopjaha direttament fil-formola tal-applikazzjoni.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ħarsa lejn l-app</h2>
+            <p>Hekk jidher il-fluss tax-xogħol f'LetterLoom - mir-reklam tax-xogħol sal-ittra lesta.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Dehra tal-vakanza bir-reklam tax-xogħol, il-fażijiet 1 u 2 u l-ittra ta' akkumpanjament iġġenerata" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kabbar</span></button>
+            <figcaption><strong>Reklam tax-xogħol u ittra ta' akkumpanjament</strong>
+                <span>Waħħal URL jew it-test tar-reklam - LetterLoom jagħraf il-fażijiet u jiġġenera l-ittra.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Analiżi tal-lakuni fis-CV bil-ħiliet nieqsa u l-mistoqsijiet miftuħa" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kabbar</span></button>
+            <figcaption><strong>Tqabbil tas-CV b'mistoqsijiet miftuħa</strong>
+                <span>Il-ħiliet nieqsa jiġu identifikati u jistgħu jiżdiedu f'pass wieħed.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Gwida tal-konfigurazzjoni b'kontroll tal-ħardwer u għażla ta' preset" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kabbar</span></button>
+            <figcaption><strong>Gwida tal-konfigurazzjoni</strong>
+                <span>Kontroll tal-ħardwer, għażla ta' preset u tniżżil tal-mudell - fi proċess iggwidat.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Reklam tax-xogħol u ittra ta' akkumpanjament" _bl_2=""><div class="web-lightbox-bar"><strong>Reklam tax-xogħol u ittra ta' akkumpanjament</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Agħlaq</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Dehra tal-vakanza bir-reklam tax-xogħol, il-fażijiet 1 u 2 u l-ittra ta' akkumpanjament iġġenerata" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Preċedenti" title="Preċedenti"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Waħħal URL jew it-test tar-reklam - LetterLoom jagħraf il-fażijiet u jiġġenera l-ittra.</span>
+        <button type="button" class="btn btn-light" aria-label="Li jmiss" title="Li jmiss"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Il-screenshots huma mill-verżjoni 1.0 u juru data ta' eżempju fittizja.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI lokali jew l-API tiegħek - tiddeċiedi int</h2>
+            <p>LetterLoom jappoġġa ż-żewġ toroq. It-tnejn għandhom il-punti b'saħħithom u d-dgħufijiet tagħhom - il-gwida tal-konfigurazzjoni tgħinek tagħżel tajjeb.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI lokali</h3>
+                    <p>Il-mudelli jaħdmu direttament fuq il-PC tiegħek. Privatezza sħiħa.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Privatezza massima</strong>
+                            <span>Is-CV u r-reklam tax-xogħol tiegħek qatt ma jitilqu mill-kompjuter. L-ebda trasferiment ta' data lil partijiet terzi.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>L-ebda spejjeż kontinwi</strong>
+                            <span>L-ebda miżata għat-tokens. Użu bla limitu wara x-xiri.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Jaħdem offline</strong>
+                            <span>M'hemmx bżonn internet, ċavetta API jew reġistrazzjoni.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Meħtieġ xi ħardwer</strong>
+                            <span>Il-mudelli lokali jaħdmu bla xkiel b'8 GB VRAM u 16 GB RAM biss - jaħdem ukoll mingħajr GPU, sempliċiment aktar bil-mod.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Aktar bil-mod</strong>
+                            <span>Ittra ta' akkumpanjament tieħu 1-5 minuti skont il-ħardwer.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>L-API tiegħek</h3>
+                    <p>Endpoint kompatibbli ma' OpenAI. Ġib tiegħek.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mgħaġġel ħafna</strong>
+                            <span>Ittra ta' akkumpanjament f'sekondi minflok minuti.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>M'hemmx bżonn ħardwer</strong>
+                            <span>Jaħdem fuq kwalunkwe PC b'konnessjoni tal-internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>L-ogħla kwalità possibbli</strong>
+                            <span>GPT-4, Claude jew mudelli b'saħħithom oħra.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Spejjeż tat-tokens</strong>
+                            <span>Skont il-fornitur, minn ftit ċenteżmi sa ftit euro għal kull ittra.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Id-data tmur għand il-fornitur</strong>
+                            <span>Is-CV u r-reklam jintbagħtu lill-endpoint tal-API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Meħtieġa internet u ċavetta API</strong>
+                            <span>Mingħajr konnessjoni, m'hemmx ġenerazzjoni.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Ir-rakkomandazzjoni tagħna:</strong>
+                L-AI lokali taħdem bi
+                <strong>8 GB VRAM</strong>
+                (jew saħansitra mingħajr GPU, sempliċiment aktar bil-mod) u
+                <strong>16 GB RAM</strong>.
+                Min għandu 32 GB RAM u 20 GB spazju liberu jista' juża l-mudell akbar Qwen3 30B u jikseb ittri ta' akkumpanjament aħjar. Għall-ogħla veloċità mingħajr ħardwer tiegħek, endpoint tal-API huwa adattat (eż. OpenAI, OpenRouter, Azure OpenAI jew Ollama lokali). Il-gwida tal-konfigurazzjoni tagħraf il-ħardwer tiegħek awtomatikament u tissuġġerixxi l-preset it-tajjeb.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Għaliex mhux sempliċiment ChatGPT?</h2>
+            <p>Kitba bl-idejn, ChatGPT jew LetterLoom - tqabbil onest.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Bl-idejn</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Ħin għal kull ittra</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Tqabbil awtomatiku tas-CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Skoperta ta' ħiliet nieqsa</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Ittri ta' akkumpanjament mingħajr klixejs</td>
+                    <td class="web-vs-mid">diffiċli</td>
+                    <td class="web-vs-mid">ivarja</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Id-data tibqa' lokali</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">le (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> mhux obbligatorju</td></tr>
+                <tr><td>Spejjeż</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20 fix-xahar</td>
+                    <td class="web-vs-highlight">EUR 39 darba biss</td></tr>
+                <tr><td>Prova qabel</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Ibni l-prompt int stess</td>
+                    <td class="web-vs-highlight">Dehra minn qabel b'xejn, mingħajr limitu ta' żmien</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT jista' jagħti ittri ta' akkumpanjament tajbin - jekk tikteb il-prompts it-tajbin. LetterLoom jieħu ħsieb il-fluss tax-xogħol kollu: daħħal ir-reklam, qabbel is-CV, ikteb l-ittra. Kompletament lokali jekk tixtieq, mingħajr ma d-data tiegħek qatt tmiss server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installazzjoni u konfigurazzjoni</h2>
+            <p>Lest għall-użu fi ftit minuti. Jaħdem bi 8 GB VRAM biss (jew mingħajr GPU). Il-gwida tal-konfigurazzjoni tmexxik pass pass - inklużi l-kontroll tal-ħardwer u t-tniżżil tal-mudell.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Niżżel u ibda</h3>
+                <p>Ħaddem l-installatur jew ibda l-verżjoni portabbli. Kull ma teħtieġ l-app huwa inkluż.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Ħaddem il-gwida tal-konfigurazzjoni</h3>
+                <p>Il-gwida tagħraf il-ħardwer tiegħek (CPU, RAM, VRAM, ħażna) u tissuġġerixxi l-preset it-tajjeb.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Ikkonfigura l-mudelli</h3>
+                <p>Il-mudelli lokali jitniżżlu awtomatikament (10–20 GB); imbagħad tibda l-magna fil-sidebar. Jew iddaħħal l-endpoint tal-API tiegħek.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Ibda</h3>
+                <p>Daħħal ismek, l-email u l-belt tiegħek taħt Issettjar → Data personali għall-firma. Imbagħad żid is-CV tiegħek u reklam tax-xogħol u oħloq l-ittra ta' akkumpanjament.</p></div></div>
+
+        <h3 class="web-setup-subhead">L-erba' varjanti tal-konfigurazzjoni</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Rakkomandat għal PCs qawwija</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokali - Qwen3 30B</h4>
+                <p>L-aħjar kwalità lokali. Jaħdem ukoll bi 8 GB VRAM - aktar bil-mod, iżda jiffunzjona kompletament.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (mhux obbligatorju)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB liberu</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Għal ħardwer ta' firxa medja</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokali - Qwen2.5 14B</h4>
+                <p>Aktar mgħaġġel u inqas esiġenti. Kwalità tajba għall-biċċa l-kbira tal-applikazzjonijiet.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (mhux obbligatorju)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB liberu</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Għal karti RTX u AMD reċenti</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokali - Inkling 2 Mini (Strata)</h4>
+                <p>Jaħdem bl-app separata Strata. Juża l-karta grafika, il-bqija jaħdem mir-RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> Karta NVIDIA RTX jew AMD reċenti, 4+ GB VRAM (rakkomandati 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB liberu</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Għal PCs aktar dgħajfa</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>L-API tiegħek</h4>
+                <p>Ġib tiegħek: endpoint kompatibbli ma' OpenAI. M'hemmx bżonn ħardwer lokali.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Konnessjoni tal-internet</li>
+                    <li><i class="bi bi-key"></i> Ċavetta API</li>
+                    <li><i class="bi bi-speedometer2"></i> Veloċità massima</li></ul>
+                <p class="web-setup-models">eż. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Rekwiżiti tas-sistema</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimu</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) jew aktar ġdid</li>
+                        <li><i class="bi bi-cpu"></i> 4 cores tas-CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB spazju liberu fuq id-diska</li>
+                        <li><i class="bi bi-cloud"></i> Internet (għat-tniżżil u l-modalità API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Rakkomandat</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ cores tas-CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB spazju liberu fuq id-diska (għal Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Mingħajr GPU dedikat, il-mudelli lokali jaħdmu wkoll – iżda aktar bil-mod. Għall-akbar veloċità, endpoint tal-API jaħdem ukoll fuq hardware aktar dgħajjef.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Madwar 80 lingwa</strong>
+                    <span>L-ittra ta' akkumpanjament iġġenerata tuża awtomatikament il-lingwa tar-reklam tax-xogħol - irrispettivament mil-lingwa tal-interface issettjata.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Ħażna lokali</strong>
+                    <span>Id-data kollha (CV, ittri ta' akkumpanjament, issettjar) tinħażen f'database SQLite lokali fuq il-PC tiegħek. Il-verżjoni portabbli żżomm kollox ħdejn il-fajl tal-programm.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Aqleb meta trid</strong>
+                    <span>Tista' taqleb bejn lokali u API mingħajr ma terġa' tinstalla l-app.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Mistoqsijiet frekwenti</h2>
+            <p>Dak kollu li trid tkun taf qabel tixtri.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Vera tista' tipprova LetterLoom b'xejn?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Iva. Tista' tniżżel LetterLoom u tużah mingħajr limitu ta' żmien. Mingħajr liċenzja, l-ittri ta' akkumpanjament jintwerew bħala
+                    <strong>dehra minn qabel moħbija parzjalment b'watermark</strong>, u l-ikkupjar tat-test sħiħ huwa msakkar. Il-cloud b'xejn iħallik toħloq 2 ittri ta' akkumpanjament kuljum mingħajr mudell tiegħek. Juża mudelli ospitati b'xejn, għalhekk il-veloċità u l-kwalità jistgħu jvarjaw. B'liċenzja ta' EUR 39 tikseb it-test sħiħ.</div></details>
+
+            <details class="web-faq-item"><summary><span>Għandi bżonn karta grafika qawwija?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Le. Il-mudelli lokali jaħdmu bla xkiel bi
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Jaħdem ukoll kompletament mingħajr GPU dedikata - imbagħad ittra tieħu ftit aktar. Jekk trid l-ogħla veloċità, tista' minflok tqabbad l-API tiegħek (OpenAI, OpenRouter, Ollama ...) u m'għandek bżonn l-ebda qawwa ta' komputazzjoni lokali.</div></details>
+
+            <details class="web-faq-item"><summary><span>Fejn tmur id-data tiegħi (CV, reklam tax-xogħol, ittra ta' akkumpanjament)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">B'użu lokali, id-data tiegħek
+                    <strong>qatt ma titlaq mill-PC tiegħek</strong>. Is-CV, ir-reklami tax-xogħol u l-ittri ta' akkumpanjament jinħażnu f'database SQLite lokali fuq il-hard disk tiegħek. M'hemmx bżonn ta' reġistrazzjoni. Darba kuljum, LetterLoom jistaqsi lis-sit tal-prodott jekk hemmx verżjoni ġdida; ma tintbagħat l-ebda data dwarek, u tista' titfi dan fl-Issettjar. Jekk tuża l-cloud b'xejn jew tqabbad l-API tiegħek, is-CV u r-reklam jintbagħtu lil dak il-fornitur tal-AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>X'inhi d-differenza minn ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom huwa
+                    <strong>maħsub speċifikament għall-applikazzjonijiet</strong>: Iqabbel awtomatikament is-CV tiegħek mar-reklam tax-xogħol, jidentifika l-kwalifiki nieqsa, jiffiltra l-ħiliet żejda u jifformula l-ittra ta' akkumpanjament skont regoli fissi kontra l-klixejs. B'ChatGPT ikollok torganizza dawn il-passi int stess kull darba u tikteb il-prompt int. LetterLoom jagħmel dan fi fluss tax-xogħol wieħed - u jekk trid lokalment, mingħajr trasferiment ta' data. Tqabbil dirett tinsab fit-taqsima ta' fuq.</div></details>
+
+            <details class="web-faq-item"><summary><span>X'jiġri jekk sit tax-xogħol ma jistax jinqara?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Xi siti tax-xogħol, pereżempju LinkedIn, jimblukkaw il-qari awtomatiku. LetterLoom jgħidlek meta jiġri dan. Iftaħ ir-reklam fil-browser, ikkopja t-test u uża Waħħal ir-reklam.</div></details>
+
+            <details class="web-faq-item"><summary><span>F'liema lingwi jaħdem LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">L-interface tal-utent hija disponibbli f'dawn il-lingwi:
+                    <strong>madwar 80 lingwa</strong>. L-ittra ta' akkumpanjament iġġenerata tuża awtomatikament il-lingwa tar-reklam tax-xogħol - irrispettivament mil-lingwa tal-interface issettjata.</div></details>
+
+            <details class="web-faq-item"><summary><span>Nista' nuża l-liċenzja fuq diversi PCs?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Iva. Liċenzja hija għal utent wieħed, u tista' tinstalla LetterLoom fuq l-apparati kollha taħt il-kontroll tiegħek. Ma tistax tgħaddi ċ-ċavetta tal-liċenzja lil ħaddieħor.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hemm rifużjoni tal-flus?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ix-xiri jiġi pproċessat permezz ta' Paddle (Merchant of Record). Japplikaw ir-regoli legali dwar l-irtirar - id-dettalji jinsabu hawn:
+                    <a href="/mt/legal/withdrawal/">politika dwar l-irtirar</a>. Għall-konsumaturi japplika d-dritt ta' rtirar ta' 14-il jum. Peress li tista' tittestja LetterLoom b'xejn minn qabel, nirrakkomandaw li tuża l-prova qabel tixtri.</div></details>
+
+            <details class="web-faq-item"><summary><span>Nirċievi l-aġġornamenti b'xejn?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Iva. L-aġġornamenti fi ħdan il-verżjoni maġġuri attwali (1.x) huma
+                    <strong>b'xejn</strong>. Jekk xi darba tidher verżjoni maġġuri ġdida, ninfurmawk minn qabel bl-email.</div></details></div>
+
+        <p class="web-faq-footer">Il-mistoqsija tiegħek mhix fil-lista?
+            <a href="/mt/contact/">Formola ta' kuntatt</a>
+            - normalment inwieġbu fi żmien 1-2 ijiem tax-xogħol.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>EUR 39 darba biss. Mingħajr abbonament.</h2>
+                <p>Ittestja LetterLoom kemm trid u iftaħ l-ittri ta' akkumpanjament sħaħ meta trid bi ħlas ta' darba - inklużi l-aġġornamenti kollha fi ħdan il-verżjoni maġġuri. L-ebda spiża ta' kull xahar, l-ebda rabta kuntrattwali.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/mt/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Dettalji tal-prezz</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Lest biex tipprovah?</h2>
+            <p>Niżżel LetterLoom u pprovah b'xejn - mingħajr reġistrazzjoni, mingħajr limitu ta' żmien.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Niżżel b'xejn</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Jew niżżel il-verżjoni portabbli (m'hemmx bżonn installazzjoni)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mt/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Għodod AI prattiċi għal Windows u .NET. Prezzijiet ġusti ta' darba u sors miftuħ taħt MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Apps</h4>
+                <ul><li><a href="/mt/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mt/letterloom/">LetterLoom</a></li><li><a href="/mt/pricing/">Prezzijiet</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mt/smartmediaorganizer/activate/">Attiva l-liċenzja (SmartMediaOrganizer)</a></li><li><a href="/mt/letterloom/activate/">Attiva l-liċenzja (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Sors miftuħ</h4>
+                <ul><li><a href="/mt/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mt/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legali</h4>
+                <ul><li><a href="/mt/legal/imprint/">Informazzjoni legali</a></li>
+                    <li><a href="/mt/legal/privacy/">Privatezza</a></li>
+                    <li><a href="/mt/legal/terms/">Termini u Kundizzjonijiet</a></li>
+                    <li><a href="/mt/legal/withdrawal/">Dritt ta' rtirar</a></li>
+                    <li><a href="/mt/contact/">Formola ta' kuntatt</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Magħmul b'.NET 11 u Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/zh/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/zh/" class="web-nav-link">首页</a><a href="/zh/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/zh/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/zh/opensource/" class="web-nav-link">开源</a>
+            <a href="/zh/pricing/" class="web-nav-link">价格</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="语言"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="语言"><optgroup label="建议"><option value="zh" lang="zh" selected="">中文</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="所有语言"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="切换浅色/深色" aria-label="切换配色方案"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/zh/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">试用 LetterLoom</span>
+                <span class="d-inline d-sm-none">下载</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI 助力求职</span>
+                <h1 class="web-hero-title" tabindex="-1">写出与职位 <span class="text-accent">真正契合的求职信</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom 会分析招聘信息，将其与您的简历进行比对，并生成量身定制的专业求职信 - 在您的电脑上本地运行，或通过您自己的 API。</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>免费下载</span></a>
+
+                    <a href="/zh/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>查看价格 - 39 欧元</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            或下载便携版（无需安装）</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - 免费试用 - 无需注册</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/zh/letterloom/#how-it-works" class="web-hero-shot" aria-label="观看演示视频"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>求职信示例<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="求职信示例" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>观看演示</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom 概览"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>免费试用</strong>
+                    <span>每天包含 2 封云端求职信</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>一次性支付 39 欧元</strong>
+                    <span>没有订阅，没有隐藏费用</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB 显存即可</strong>
+                    <span>甚至无需 GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>约 80 种语言</strong>
+                    <span>用于界面 – 信件使用招聘信息的语言</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="页面导航"><div class="web-container web-section-nav-inner"><a href="/zh/letterloom/#features">功能</a>
+        <a href="/zh/letterloom/#example">示例</a>
+        <a href="/zh/letterloom/#trial">免费试用</a>
+        <a href="/zh/letterloom/#how-it-works">使用方法</a>
+        <a href="/zh/letterloom/#screenshots">界面预览</a>
+        <a href="/zh/letterloom/#compare">本地与 API 对比</a>
+        <a href="/zh/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/zh/letterloom/#setup">配置</a>
+        <a href="/zh/letterloom/#faq">常见问题</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>打造有说服力的求职申请所需的一切</h2>
+            <p>告别复制粘贴。LetterLoom 负责比对并撰写求职信。</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>插入招聘信息</h3>
+                <p>粘贴 URL 或招聘文本 - LetterLoom 会自动提取要求。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>比对简历</h3>
+                <p>将简历与职位进行比对。找出缺少的技能，并可进行补充。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>补全简历中的空白</h3>
+                <p>关于缺少技能的简短问题会帮您扩充简历。您可以用任何语言回答。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>集中管理职位</h3>
+                <p>一次添加多个职位链接。可以每个职位写一封信，也可以一次性写完队列中的所有信件。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>导入您的简历</h3>
+                <p>从 PDF、DOCX 或 TXT 载入简历。AI 会将其整理成清晰的结构。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>生成求职信</h3>
+                <p>使用招聘信息所用的语言，没有套话，突出最相关的项目。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>本地或 API</h3>
+                <p>完全掌控：使用您电脑上的本地模型，或您自己的兼容 OpenAI 的端点。</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>示例</h2>
+        <p>您粘贴一则后端开发人员的德语招聘信息。LetterLoom 回复：</p>
+        <pre class="web-code"><code>部分匹配。缺少的技能：Kubernetes。</code></pre>
+        <p>在 简历 页面上，您回答一个简短问题（“在上一家雇主处使用 Kubernetes 两年”），并将其添加到简历中。回到 职位 页面，点击 生成求职信，即可得到一封德语求职信：信中提到该职位，回应招聘信息中的要求，并以您的姓名、电子邮件和城市署名。</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>先试用，再决定</h2>
+                <p>下载 LetterLoom，无需许可证，想用多久就用多久。没有许可证时，每封求职信都会显示为
+                    <strong>部分遮盖并带水印的预览图片</strong>.
+                    此外，您还可以通过免费云端
+                    <strong>每天生成 2 封求职信</strong>
+                    - 无需 API 密钥，无需本地模型。这样您可以了解 LetterLoom 的功能，然后再决定是否一次性支付 39 欧元解锁全文。</p>
+                <p>在应用中，点击招聘信息旁的 免费试用，即可通过云端生成求职信。</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>立即下载</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            便携版</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>使用方法</h2>
+            <p>从招聘信息到完成的求职信 - 不到一分钟。</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="观看演示视频" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        您的浏览器无法播放此视频。
+        <a href="video/letterloom-en.mp4">下载视频</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    无声短视频。姓名和示例数据均为虚构，等待时间已缩短。</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>插入招聘信息</h3>
+                <p>粘贴 URL 或招聘文本。LetterLoom 会提取相关内容。</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>比对简历</h3>
+                <p>LetterLoom 会检查您的简历满足哪些要求 - 以及还缺少哪些。</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>获取求职信</h3>
+                <p>使用职位所用的语言，突出您最出色的项目 - 可直接复制到申请表中。</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>应用一览</h2>
+            <p>这就是 LetterLoom 的工作流程 - 从招聘信息到完成的求职信。</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="职位视图，包含招聘信息、第 1 和第 2 阶段以及生成的求职信" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 放大</span></button>
+            <figcaption><strong>招聘信息和求职信</strong>
+                <span>粘贴 URL 或招聘文本 - LetterLoom 会识别各个阶段并生成求职信。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="简历差距分析，包含缺少的技能和待回答问题" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 放大</span></button>
+            <figcaption><strong>简历比对与待回答问题</strong>
+                <span>找出缺少的技能，并可一步完成补充。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="配置向导，包含硬件检测和预设选择" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 放大</span></button>
+            <figcaption><strong>配置向导</strong>
+                <span>硬件检测、预设选择和模型下载 - 全程引导。</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="招聘信息和求职信" _bl_2=""><div class="web-lightbox-bar"><strong>招聘信息和求职信</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>关闭</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="职位视图，包含招聘信息、第 1 和第 2 阶段以及生成的求职信" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="上一个" title="上一个"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">粘贴 URL 或招聘文本 - LetterLoom 会识别各个阶段并生成求职信。</span>
+        <button type="button" class="btn btn-light" aria-label="下一步" title="下一步"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            截图来自 1.0 版本，显示的是虚构的示例数据。</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>本地 AI 或您自己的 API - 由您决定</h2>
+            <p>LetterLoom 支持两种方式。两者各有优缺点 - 配置向导会帮助您做出合适的选择。</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>本地 AI</h3>
+                    <p>模型直接在您的电脑上运行。充分保护隐私。</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>最大程度保护隐私</strong>
+                            <span>您的简历和招聘信息绝不会离开您的电脑。不会向第三方传输数据。</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>没有持续费用</strong>
+                            <span>没有 Token 费用。购买后可无限使用。</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>可离线使用</strong>
+                            <span>无需互联网，无需 API 密钥，无需注册。</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>需要一定的硬件</strong>
+                            <span>仅需 8 GB 显存和 16 GB 内存，本地模型即可流畅运行 - 没有 GPU 也可以运行，只是速度较慢。</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>速度较慢</strong>
+                            <span>根据硬件不同，生成一封求职信需要 1-5 分钟。</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>您自己的 API</h3>
+                    <p>兼容 OpenAI 的端点。由您自行提供。</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>速度很快</strong>
+                            <span>几秒钟即可生成求职信，无需等待几分钟。</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>没有硬件要求</strong>
+                            <span>可在任何联网的电脑上运行。</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>可达到最高质量</strong>
+                            <span>GPT-4、Claude 或其他强大的模型。</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token 费用</strong>
+                            <span>根据提供商不同，每封求职信的费用从几欧分到几欧元不等。</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>数据会发送给提供商</strong>
+                            <span>简历和招聘信息会发送到 API 端点。</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>需要互联网和 API 密钥</strong>
+                            <span>没有网络连接就无法生成。</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>我们的建议：</strong>
+                本地 AI 仅需
+                <strong>8 GB VRAM</strong>
+                （甚至无需 GPU，只是速度较慢）和
+                <strong>16 GB RAM</strong>.
+                如果您有 32 GB 内存和 20 GB 可用存储空间，可以使用更大的 Qwen3 30B，获得更出色的求职信。如果没有合适的硬件又希望获得最快速度，可以使用 API 端点（例如 OpenAI、OpenRouter、Azure OpenAI 或本地 Ollama）。配置向导会自动检测您的硬件并推荐合适的预设。</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>为什么不直接用 ChatGPT？</h2>
+            <p>手动撰写、使用 ChatGPT 或 LetterLoom - 客观比较。</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>手动</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>每封求职信所需时间</td>
+                    <td>30-60 分钟</td>
+                    <td>5-15 分钟</td>
+                    <td class="web-vs-highlight">1–5 分钟</td></tr>
+                <tr><td>自动比对简历</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>识别缺少的技能</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>没有套话的求职信</td>
+                    <td class="web-vs-mid">困难</td>
+                    <td class="web-vs-mid">不一定</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>数据保留在本地</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">否（服务器）</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> 可选</td></tr>
+                <tr><td>费用</td>
+                    <td>0 欧元</td>
+                    <td>0-20 欧元/月</td>
+                    <td class="web-vs-highlight">一次性支付 39 欧元</td></tr>
+                <tr><td>先试后买</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">自己编写提示词</td>
+                    <td class="web-vs-highlight">免费预览，没有时间限制</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            只要您写对提示词，ChatGPT 也能写出不错的求职信。LetterLoom 则负责整个流程：插入招聘信息、比对简历、撰写求职信。如有需要可完全在本地运行，您的数据不会到达任何服务器。</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>安装与配置</h2>
+            <p>几分钟即可开始使用。仅需 8 GB 显存（或无需 GPU）即可运行。配置向导会一步步引导您完成配置 - 包括硬件检测和模型下载。</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>下载并启动</h3>
+                <p>运行安装程序或启动便携版。应用所需的一切均已包含。</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>运行配置向导</h3>
+                <p>向导会检测您的硬件（CPU、内存、显存、存储空间）并推荐合适的预设。</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>配置模型</h3>
+                <p>本地模型会自动下载（10–20 GB）；之后在侧边栏中启动引擎。或者输入您自己的 API 端点。</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>开始使用</h3>
+                <p>在 设置 → 个人信息 中填写用于署名的姓名、电子邮件和城市。然后添加简历和招聘信息，生成求职信。</p></div></div>
+
+        <h3 class="web-setup-subhead">四种配置方案</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">推荐用于高性能电脑</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>本地 - Qwen3 30B</h4>
+                <p>最佳本地质量。8 GB 显存也可运行 - 速度较慢，但功能完整。</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (可选)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB 可用</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">适合中端硬件</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>本地 - Qwen2.5 14B</h4>
+                <p>速度更快，要求更低。对大多数求职申请而言质量良好。</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (可选)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB 可用</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">适合 RTX 和较新的 AMD 显卡</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>本地 - Inkling 2 Mini (Strata)</h4>
+                <p>通过单独的 Strata 应用运行。使用显卡，其余部分在内存中运行。</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX 或较新的 AMD 显卡，4+ GB 显存（建议 12 GB）</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB 可用</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">适合性能较低的电脑</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>您自己的 API</h4>
+                <p>自行提供：兼容 OpenAI 的端点。不需要本地硬件。</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> 互联网连接</li>
+                    <li><i class="bi bi-key"></i> API 密钥</li>
+                    <li><i class="bi bi-speedometer2"></i> 最快速度</li></ul>
+                <p class="web-setup-models">例如 GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>系统要求</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>最低配置</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10（64 位）或更高版本</li>
+                        <li><i class="bi bi-cpu"></i> 4 个 CPU 核心</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB 可用磁盘空间</li>
+                        <li><i class="bi bi-cloud"></i> 互联网（用于下载和 API 模式）</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>推荐</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11（64 位）</li>
+                        <li><i class="bi bi-cpu"></i> 8+ 个 CPU 核心</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB 可用磁盘空间（用于 Qwen3 30B）</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                没有独立显卡，本地模型也能运行，只是速度较慢。若要最快速度，API 端点在配置较低的硬件上同样可用。</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>约 80 种语言</strong>
+                    <span>生成的求职信会自动使用招聘信息所用的语言 - 与所设置的界面语言无关。</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>本地存储</strong>
+                    <span>所有数据（简历、求职信、设置）都保存在您电脑上的本地 SQLite 数据库中。便携版会把所有内容保存在程序文件旁边。</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>随时切换</strong>
+                    <span>您可以在本地和 API 之间切换，无需重新安装应用。</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>常见问题</h2>
+            <p>购买前您想了解的一切。</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom 真的可以免费试用吗？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">是的。您可以下载 LetterLoom 并无限期使用。没有许可证时，求职信会显示为
+                    <strong>部分遮盖并带水印的预览</strong>，且无法复制全文。通过免费云端，您无需自己的模型即可每天生成 2 封求职信。它使用免费的托管模型，因此速度和质量可能有所波动。购买 39 欧元的许可证后，您即可获得全文。</div></details>
+
+            <details class="web-faq-item"><summary><span>我需要高性能显卡吗？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">不需要。本地模型流畅运行仅需
+                    <strong>8 GB VRAM and 16 GB RAM</strong>。即使完全没有独立 GPU 也可以运行 - 只是生成求职信的时间会稍长一些。如果您追求最快速度，可以改为连接自己的 API（OpenAI、OpenRouter、Ollama ...），完全不需要本地算力。</div></details>
+
+            <details class="web-faq-item"><summary><span>我的数据（简历、招聘信息、求职信）会去哪里？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">在本地使用时，您的数据
+                    <strong>绝不会离开您的电脑</strong>。简历、招聘信息和求职信保存在您硬盘上的本地 SQLite 数据库中。无需注册。LetterLoom 每天向产品网站查询一次是否有新版本；不会发送任何关于您的数据，您可以在设置中关闭此功能。如果您使用免费云服务或连接自己的 API，简历和招聘信息会发送给该 AI 提供商。</div></details>
+
+            <details class="web-faq-item"><summary><span>与 ChatGPT 有什么区别？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom 是
+                    <strong>专为求职申请打造的</strong>：它会自动将您的简历与招聘信息进行比对，找出缺少的资质，过滤重复的技能，并按照固定的防套话规则撰写求职信。使用 ChatGPT 时，您每次都必须自己协调这些步骤并编写提示词。LetterLoom 在一个流程中完成这一切 - 还可以选择在本地运行，不传输任何数据。直接对比请参阅上方的相应部分。</div></details>
+
+            <details class="web-faq-item"><summary><span>如果无法读取某个招聘网站怎么办？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">部分招聘网站（例如 LinkedIn）会阻止自动读取。发生这种情况时，LetterLoom 会提示您。请在浏览器中打开招聘信息，复制文字，然后使用 粘贴招聘信息。</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom 支持哪些语言？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">用户界面提供以下语言：
+                    <strong>约 80 种语言</strong>。生成的求职信会自动使用招聘信息所用的语言 - 与所设置的界面语言无关。</div></details>
+
+            <details class="web-faq-item"><summary><span>许可证可以在多台电脑上使用吗？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">可以。一份许可证供一位用户使用，您可以将 LetterLoom 安装在您掌控的所有设备上。不得将许可证密钥转交他人。</div></details>
+
+            <details class="web-faq-item"><summary><span>可以退款吗？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">购买由 Paddle（Merchant of Record，登记商家）处理。适用法定的撤回规则 - 详情请参阅我们的
+                    <a href="/zh/legal/withdrawal/">撤回权说明</a>。消费者享有 14 天撤回权。由于您可以事先免费测试 LetterLoom，我们建议在购买前先试用。</div></details>
+
+            <details class="web-faq-item"><summary><span>更新是免费的吗？</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">是的。当前主版本 (1.x) 内的更新均
+                    <strong>免费</strong>。如果将来推出新的主版本，我们会提前通过电子邮件通知您。</div></details></div>
+
+        <p class="web-faq-footer">没有找到您的问题？
+            <a href="/zh/contact/">联系表单</a>
+            - 我们通常会在 1-2 个工作日内回复。</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>一次性支付 39 欧元。无需订阅。</h2>
+                <p>您可以无限期测试 LetterLoom，并随时通过一次性付款解锁完整求职信 - 包含该主版本内的所有更新。没有月费，没有合同约束。</p></div>
+            <div class="web-pricing-teaser-right"><a href="/zh/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>价格详情</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>准备好试用了吗？</h2>
+            <p>下载 LetterLoom 免费试用 - 无需注册，没有时间限制。</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>免费下载</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        或下载便携版（无需安装）</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/zh/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>面向 Windows 和 .NET 的实用 AI 工具。合理的一次性价格，以及采用 MIT 许可证的开源项目。</p></div>
+
+            <div class="web-footer-col"><h4>应用</h4>
+                <ul><li><a href="/zh/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/zh/letterloom/">LetterLoom</a></li><li><a href="/zh/pricing/">价格</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/zh/smartmediaorganizer/activate/">激活许可证 (SmartMediaOrganizer)</a></li><li><a href="/zh/letterloom/activate/">激活许可证 (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>开源</h4>
+                <ul><li><a href="/zh/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/zh/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>法律信息</h4>
+                <ul><li><a href="/zh/legal/imprint/">网站运营者信息</a></li>
+                    <li><a href="/zh/legal/privacy/">隐私</a></li>
+                    <li><a href="/zh/legal/terms/">条款与条件</a></li>
+                    <li><a href="/zh/legal/withdrawal/">撤回权</a></li>
+                    <li><a href="/zh/contact/">联系表单</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>使用 .NET 11 和 Blazor WASM 构建</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

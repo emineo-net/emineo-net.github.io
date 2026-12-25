@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,123 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/bn/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/bn/" class="web-nav-link active" aria-current="page">হোম</a><a href="/bn/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/bn/letterloom/" class="web-nav-link">LetterLoom</a><a href="/bn/opensource/" class="web-nav-link">ওপেন সোর্স</a>
+            <a href="/bn/pricing/" class="web-nav-link">মূল্য</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ভাষা"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ভাষা"><optgroup label="প্রস্তাবিত"><option value="bn" lang="bn" selected="">বাংলা</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="সব ভাষা"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="হালকা / গাঢ় মোড পরিবর্তন করুন" aria-label="রঙের স্কিম পরিবর্তন করুন"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/bn/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer চেষ্টা করুন</span>
+                <span class="d-inline d-sm-none">ডাউনলোড</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">আপনার ছবি এবং ভিডিও খুঁজুন <span class="text-accent">যেভাবে আপনি সেগুলো মনে রেখেছেন</span>.
+                </h1>
+                <p class="web-hero-subtitle">আপনি যেভাবে বর্ণনা করবেন সেভাবেই আপনার ছবি ও ভিডিও অনুসন্ধান করুন। মুখ, কনটেন্ট এবং স্থান আপনার PC-তে বিশ্লেষণ করা হয়; একটি AI মডেল ঐচ্ছিক।</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
+                        <span>বিনামূল্যে ডাউনলোড করুন</span></a>
+                    <a href="/bn/smartmediaorganizer/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
+                        <span>আরও জানুন</span></a></div>
+                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>আপনার PC-তে বিশ্লেষণ করা হয় - কোনো ক্লাউড অ্যাকাউন্ট নেই, কোনো সাবস্ক্রিপশন নেই</span></div></div>
+
+            <div class="web-hero-visual"><a href="/bn/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ডেমো ভিডিও দেখুন"><img src="img/screenshots/smo-search-content.webp" alt="জুলাইয়ের সমুদ্রসৈকতের ছবিসহ অনুসন্ধান পৃষ্ঠা" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ডেমো দেখুন</span></span></a></div></div></div></section>
+
+
+
+
+<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>অ্যাপ</h2>
+            <p>Windows অ্যাপ্লিকেশন যা আপনি বিনামূল্যে চেষ্টা করতে পারেন এবং এককালীন পেমেন্টে আনলক করতে পারেন।</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>এককালীন</small></span></div>
+
+        <h3>SmartMediaOrganizer</h3>
+        <p class="web-product-tagline">কে সেখানে আছে, কখন ও কোথায় তোলা হয়েছে এবং এতে কী দেখানো হয়েছে তা দিয়ে যেকোনো ছবি বা ভিডিও খুঁজুন।</p><p class="web-product-summary">আপনি যেভাবে বর্ণনা করবেন সেভাবেই আপনার ছবি ও ভিডিও অনুসন্ধান করুন। মুখ, কনটেন্ট এবং স্থান আপনার PC-তে বিশ্লেষণ করা হয়; একটি AI মডেল ঐচ্ছিক।</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ব্যক্তি, স্থান, তারিখ ও কনটেন্ট অনুযায়ী অনুসন্ধান</li><li><i class="bi bi-check2"></i> মুখ শনাক্তকরণ আপনার PC-তে চলে</li><li><i class="bi bi-check2"></i> ভিডিও সাজায়, সিরিজ ও সিনেমা শনাক্ত করে</li><li><i class="bi bi-check2"></i> ৫০০ ফাইল পর্যন্ত বিনামূল্যে, EUR 39 এককালীনে আনলিমিটেড</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/bn/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>আরও জানুন</span></a>
+                    <a href="/bn/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>মূল্য</span></a></div></div><a href="/bn/smartmediaorganizer/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="জুলাইয়ের সমুদ্রসৈকতের ছবিসহ অনুসন্ধান পৃষ্ঠা" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>এককালীন</small></span></div>
+
+        <h3>LetterLoom</h3>
+        <p class="web-product-tagline">চাকরির বিজ্ঞাপন এবং আপনার CV থেকে উপযোগী কভার লেটার।</p><p class="web-product-summary">LetterLoom চাকরির বিজ্ঞাপনের সাথে আপনার CV তুলনা করে, অনুপস্থিত দক্ষতা দেখায় এবং সেই নির্দিষ্ট ভূমিকার জন্য একটি কভার লেটার লেখে - আপনার PC-তে স্থানীয় AI বা আপনার নিজের API দিয়ে।</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> লেখার আগে মানানসইতা পরীক্ষা এবং অনুপস্থিত দক্ষতা</li><li><i class="bi bi-check2"></i> ফাঁক প্রশ্ন আপনার CV সম্প্রসারিত করে</li><li><i class="bi bi-check2"></i> লোকাল AI, বিনামূল্যে ক্লাউড ট্রায়াল বা আপনার নিজের API</li><li><i class="bi bi-check2"></i> চেষ্টা করতে বিনামূল্যে, পূর্ণ টেক্সটের জন্য EUR 39 এককালীন</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/bn/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>আরও জানুন</span></a>
+                    <a href="/bn/letterloom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>মূল্য</span></a></div></div></article></div></div></section>
+
+
+
+
+<section id="opensource" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>.NET ডেভেলপারদের জন্য ওপেন সোর্স</h2>
+            <p>MIT লাইসেন্সের অধীনে বিল্ড টুল। ব্যবহারে বিনামূল্যে, পরিবর্তনে বিনামূল্যে, NuGet এবং GitHub-এ উপলব্ধ।</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-translate"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.ResxTranslator</h3>
+        <p class="web-product-tagline">প্রতিবার বিল্ড করার সময় আপনার .resx ফাইলের অনুপস্থিত অনুবাদ পূরণ করে।</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> অনুপস্থিত স্যাটেলাইট .resx ফাইল তৈরি করে</li><li><i class="bi bi-check2"></i> শুধুমাত্র খালি বা অনুপস্থিত এন্ট্রি অনুবাদ করে</li><li><i class="bi bi-check2"></i> ভাঙা প্লেসহোল্ডারসহ অনুবাদ বাতিল করে</li><li><i class="bi bi-check2"></i> স্থানীয় সার্ভার বা হোস্ট করা API</li></ul><div class="web-product-tags"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div><div class="web-product-actions"><a href="/bn/opensource/resx-translator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>আরও জানুন</span></a><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-check2-square"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.TestGenerator</h3>
+        <p class="web-product-tagline">আপনার C# কোডের জন্য ইউনিট টেস্ট যা ইতিমধ্যে কম্পাইল হয়, একটি LLM দ্বারা লেখা।</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> xUnit, NUnit বা MSTest, Moq, NSubstitute বা FakeItEasy-সহ</li><li><i class="bi bi-check2"></i> বিল্ড ত্রুটি মেরামতের জন্য মডেলে ফিরে যায়</li><li><i class="bi bi-check2"></i> যেসব মেথডের ইতিমধ্যে টেস্ট আছে সেগুলো বাদ দেয়</li><li><i class="bi bi-check2"></i> প্রতিটি বিল্ডে বা চাহিদামতো চলে</li></ul><div class="web-product-tags"><span>NuGet</span><span>CLI</span><span>MIT</span></div><div class="web-product-actions"><a href="/bn/opensource/test-generator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>আরও জানুন</span></a><a href="https://github.com/emineo-net/NetAI.TestGenerator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.TestGenerator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>NetAi কীভাবে সফটওয়্যার তৈরি করে</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>স্থানীয় প্রথম</h3>
+                <p>প্রতিটি AI টুল একটি স্থানীয় মডেলের বিরুদ্ধে চলতে পারে, তাই আপনার ডেটা আপনার মেশিনে থাকতে পারে।</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-plug"></i></div>
+                <h3>যেকোনো OpenAI-সামঞ্জস্যপূর্ণ এন্ডপয়েন্ট</h3>
+                <p>Ollama, LM Studio, llama.cpp বা একটি হোস্ট করা API - মডেল আপনি বেছে নিন।</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
+                <h3>কোনো সাবস্ক্রিপশন নেই</h3>
+                <p>প্রদত্ত অ্যাপগুলো এককালীন ক্রয়। প্রথমে সেগুলো চেষ্টা করুন, শুধুমাত্র তখনই অর্থ দিন যদি সেগুলো আপনার কাজে লাগে।</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
+                <h3>.NET দিয়ে তৈরি</h3>
+                <p>C#-এ লেখা ডেস্কটপ অ্যাপ ও লাইব্রেরি, WPF এবং Blazor-সহ।</p></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>প্রশ্ন বা ধারণা?</h2>
+            <p>মতামত, বাগ রিপোর্ট এবং ফিচার অনুরোধ স্বাগত।</p>
+            <a href="/bn/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
+                <span>যোগাযোগ ফর্ম</span></a></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/bn/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows এবং .NET-এর জন্য ব্যবহারিক AI টুল। ন্যায্য এককালীন মূল্য এবং MIT-এর অধীনে ওপেন সোর্স।</p></div>
+
+            <div class="web-footer-col"><h4>অ্যাপ</h4>
+                <ul><li><a href="/bn/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/bn/letterloom/">LetterLoom</a></li><li><a href="/bn/pricing/">মূল্য</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/bn/smartmediaorganizer/activate/">লাইসেন্স সক্রিয় করুন (SmartMediaOrganizer)</a></li><li><a href="/bn/letterloom/activate/">লাইসেন্স সক্রিয় করুন (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ওপেন সোর্স</h4>
+                <ul><li><a href="/bn/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/bn/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>আইনি</h4>
+                <ul><li><a href="/bn/legal/imprint/">ইমপ্রিন্ট</a></li>
+                    <li><a href="/bn/legal/privacy/">গোপনীয়তা</a></li>
+                    <li><a href="/bn/legal/terms/">শর্তাবলি</a></li>
+                    <li><a href="/bn/legal/withdrawal/">প্রত্যাহারের অধিকার</a></li>
+                    <li><a href="/bn/contact/">যোগাযোগ ফর্ম</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 এবং Blazor WASM দিয়ে তৈরি</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

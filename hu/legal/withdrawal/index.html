@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Praktikus AI-eszközök Windowshoz és .NET-hez</title>
-    <meta name="description" content="Asztali alkalmazások mindennapi feladatokhoz és nyílt forráskódú eszközök .NET-fejlesztőknek. Helyi AI, ahol lehetséges, saját API, ahol Ön ezt szeretné - és tisztességes árak előfizetés nélkül."/>
+    <title>Right of Withdrawal - NetAi</title>
+    <meta name="description" content="Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -25,88 +25,12 @@
 
     <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
          see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
-    <link rel="canonical" href="https://emineo-net.com/hu/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="en" href="https://emineo-net.com/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/legal/withdrawal/"/>
-    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/legal/withdrawal/"/>
+    <link rel="canonical" href="https://emineo-net.com/legal/withdrawal/"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
-    <meta property="og:url" content="https://emineo-net.com/hu/legal/withdrawal/"/>
-    <meta property="og:title" content="NetAi - Praktikus AI-eszközök Windowshoz és .NET-hez"/>
-    <meta property="og:description" content="Asztali alkalmazások mindennapi feladatokhoz és nyílt forráskódú eszközök .NET-fejlesztőknek. Helyi AI, ahol lehetséges, saját API, ahol Ön ezt szeretné - és tisztességes árak előfizetés nélkül."/>
+    <meta property="og:url" content="https://emineo-net.com/legal/withdrawal/"/>
+    <meta property="og:title" content="Right of Withdrawal - NetAi"/>
+    <meta property="og:description" content="Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +38,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="hu"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Praktikus AI-eszközök Windowshoz és .NET-hez"/>
-    <meta name="twitter:description" content="Asztali alkalmazások mindennapi feladatokhoz és nyílt forráskódú eszközök .NET-fejlesztőknek. Helyi AI, ahol lehetséges, saját API, ahol Ön ezt szeretné - és tisztességes árak előfizetés nélkül."/>
+    <meta name="twitter:title" content="Right of Withdrawal - NetAi"/>
+    <meta name="twitter:description" content="Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +104,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +124,112 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/hu/" class="web-nav-link">Kezdőlap</a><a href="/hu/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/hu/letterloom/" class="web-nav-link">LetterLoom</a><a href="/hu/opensource/" class="web-nav-link">Nyílt forráskód</a>
+            <a href="/hu/pricing/" class="web-nav-link">Árak</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Nyelv"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Nyelv"><optgroup label="Javasolt"><option value="hu" lang="hu" selected="">Magyar</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Minden nyelv"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Váltás világos és sötét között" aria-label="Színséma váltása"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/hu/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer kipróbálása</span>
+                <span class="d-inline d-sm-none">Letöltés</span></a></div></div></header>
+    <main class="web-main">
+
+
+<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Right of Withdrawal and Refunds</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 25, 2026</p><section><h2 class="h4 mb-3">1. Who You Buy From</h2>
+            <p class="mb-0">
+                LetterLoom and SmartMediaOrganizer are sold through <strong>Paddle.com Market Ltd</strong> (“Paddle”) as Merchant of Record.
+                Paddle is the legal seller for consumer-law purposes. The purchase contract is concluded between you
+                and Paddle. Paddle’s
+                <a href="https://www.paddle.com/legal/buyer-terms" class="link-primary" target="_blank" rel="noopener noreferrer">
+                    Buyer Terms
+                </a>
+                and Paddle’s refund policy apply to the transaction.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">2. Statutory Right of Withdrawal (Consumers)</h2>
+            <p>
+                As a consumer in the EU/EEA, you generally have a <strong>14-day right of withdrawal</strong>
+                from the date of contract conclusion. To exercise this right, you must inform Paddle (as the seller)
+                or us by means of a clear statement (e.g. email) of your decision to withdraw.
+            </p>
+            <p class="mb-0">
+                Contact for withdrawal requests:
+                <span>stephan.emmermann[at]gmail.com</span>
+                or Paddle’s buyer support at
+                <a href="https://paddle.net" class="link-primary" target="_blank" rel="noopener noreferrer">paddle.net</a>.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">3. Early Expiry for Digital Content</h2>
+            <p>
+                LetterLoom and SmartMediaOrganizer are digital content supplied immediately.
+                <strong>
+                    The right of withdrawal expires
+                    once performance has begun
+                </strong> - in particular when the license key is activated or the
+                software is downloaded and made available to you - provided that:
+            </p>
+            <ul><li>you have given your express consent to immediate performance during checkout, and</li>
+                <li>you have confirmed your awareness that you thereby lose your right of withdrawal.</li></ul>
+            <p class="mb-0">
+                At checkout, Paddle will obtain the required consent and confirmation. If you do not provide the
+                consent, performance will not begin immediately and the statutory withdrawal right continues to apply.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">4. Consequences of Withdrawal</h2>
+            <p class="mb-0">
+                If a valid withdrawal is exercised, Paddle will reimburse the payments received without undue delay
+                and at the latest within 14 days of receiving the withdrawal notice, using the same payment method
+                unless otherwise agreed. If performance has already begun and the statutory requirements for early
+                expiry are not met, statutory rules on partial performance apply.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">5. Refunds and Defective Products</h2>
+            <p class="mb-0">
+                Paddle’s refund policy applies to the transaction. Your statutory rights for defective digital
+                products (e.g. if the software is not as described, is faulty, or is not fit for purpose) remain
+                unaffected and take precedence over any discretionary refund policy.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">6. B2B Customers</h2>
+            <p class="mb-0">
+                The statutory right of withdrawal applies only to consumers. Business customers do not have a
+                statutory withdrawal right. Refunds for business customers are at the discretion of Paddle under
+                its Buyer Terms.
+            </p></section></div></div></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktikus AI-eszközök Windowshoz és .NET-hez. Tisztességes egyszeri árak és nyílt forráskód MIT-licenccel.</p></div>
+
+            <div class="web-footer-col"><h4>Alkalmazások</h4>
+                <ul><li><a href="/hu/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/hu/letterloom/">LetterLoom</a></li><li><a href="/hu/pricing/">Árak</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/hu/smartmediaorganizer/activate/">Licenc aktiválása (SmartMediaOrganizer)</a></li><li><a href="/hu/letterloom/activate/">Licenc aktiválása (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Nyílt forráskód</h4>
+                <ul><li><a href="/hu/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/hu/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Jogi információk</h4>
+                <ul><li><a href="/hu/legal/imprint/">Impresszum</a></li>
+                    <li><a href="/hu/legal/privacy/">Adatvédelem</a></li>
+                    <li><a href="/hu/legal/terms/">Általános Szerződési Feltételek</a></li>
+                    <li><a href="/hu/legal/withdrawal/">Elállási jog</a></li>
+                    <li><a href="/hu/contact/">Kapcsolatfelvételi űrlap</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 és Blazor WASM használatával készült</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

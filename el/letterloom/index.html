@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/el/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/el/" class="web-nav-link">Αρχική</a><a href="/el/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/el/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/el/opensource/" class="web-nav-link">Ανοιχτός κώδικας</a>
+            <a href="/el/pricing/" class="web-nav-link">Τιμές</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Γλώσσα"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Γλώσσα"><optgroup label="Προτεινόμενες"><option value="el" lang="el" selected="">Ελληνικά</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Όλες οι γλώσσες"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Εναλλαγή φωτεινού / σκούρου" aria-label="Αλλαγή συνδυασμού χρωμάτων"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/el/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Δοκιμάστε το LetterLoom</span>
+                <span class="d-inline d-sm-none">Λήψη</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Αιτήσεις εργασίας με τη βοήθεια AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Συνοδευτικές επιστολές που <span class="text-accent">ταιριάζουν πραγματικά</span>.
+                </h1>
+                <p class="web-hero-subtitle">Το LetterLoom αναλύει την αγγελία, τη συγκρίνει με το βιογραφικό σας και δημιουργεί μια εξατομικευμένη, επαγγελματική συνοδευτική επιστολή - τοπικά στον υπολογιστή σας ή μέσω του δικού σας API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Δωρεάν λήψη</span></a>
+
+                    <a href="/el/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Δείτε την τιμή - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Ή κατεβάστε τη φορητή έκδοση (χωρίς εγκατάσταση)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - δοκιμάστε το δωρεάν - χωρίς εγγραφή</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/el/letterloom/#how-it-works" class="web-hero-shot" aria-label="Δείτε το βίντεο επίδειξης"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Δείγμα συνοδευτικής επιστολής<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Δείγμα συνοδευτικής επιστολής" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Δείτε την επίδειξη</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="Το LetterLoom με μια ματιά"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Δοκιμάστε δωρεάν</strong>
+                    <span>Περιλαμβάνονται 2 συνοδευτικές επιστολές την ημέρα μέσω cloud</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR εφάπαξ</strong>
+                    <span>χωρίς συνδρομή, χωρίς κρυφές χρεώσεις</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Αρκούν 8 GB VRAM</strong>
+                    <span>ή ακόμη και χωρίς GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Περίπου 80 γλώσσες</strong>
+                    <span>για το περιβάλλον – επιστολές στη γλώσσα της αγγελίας</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Πλοήγηση σελίδας"><div class="web-container web-section-nav-inner"><a href="/el/letterloom/#features">Δυνατότητες</a>
+        <a href="/el/letterloom/#example">Παράδειγμα</a>
+        <a href="/el/letterloom/#trial">Δοκιμάστε δωρεάν</a>
+        <a href="/el/letterloom/#how-it-works">Πώς λειτουργεί</a>
+        <a href="/el/letterloom/#screenshots">Εικόνες από την εφαρμογή</a>
+        <a href="/el/letterloom/#compare">Τοπικά ή API</a>
+        <a href="/el/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/el/letterloom/#setup">Διαμόρφωση</a>
+        <a href="/el/letterloom/#faq">Συχνές ερωτήσεις</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Όλα όσα χρειάζεστε για μια πειστική αίτηση</h2>
+            <p>Τέλος στην αντιγραφή και επικόλληση. Το LetterLoom κάνει την αντιστοίχιση και γράφει τη συνοδευτική επιστολή.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Εισαγωγή αγγελίας</h3>
+                <p>Επικολλήστε ένα URL ή το κείμενο της αγγελίας - το LetterLoom εξάγει αυτόματα τις απαιτήσεις.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Αντιστοίχιση βιογραφικού</h3>
+                <p>Το βιογραφικό ελέγχεται σε σχέση με τη θέση. Οι δεξιότητες που λείπουν εντοπίζονται και μπορούν να προστεθούν.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Καλύπτει κενά στο βιογραφικό σας</h3>
+                <p>Σύντομες ερωτήσεις για δεξιότητες που λείπουν συμπληρώνουν το βιογραφικό σας. Μπορείτε να απαντήσετε σε οποιαδήποτε γλώσσα.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Συγκεντρώνει τις θέσεις σε ένα σημείο</h3>
+                <p>Προσθέστε πολλούς συνδέσμους θέσεων μαζί. Γράψτε μία επιστολή ανά θέση ή όλες τις επιστολές της ουράς με μία κίνηση.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Εισάγει το βιογραφικό σας</h3>
+                <p>Φορτώστε το βιογραφικό σας από PDF, DOCX ή TXT. Το AI του δίνει μια τακτοποιημένη δομή.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Δημιουργία επιστολής</h3>
+                <p>Στη γλώσσα της αγγελίας, χωρίς κλισέ, με τα πιο σχετικά έργα σας.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Τοπικά ή με API</h3>
+                <p>Πλήρης έλεγχος: τοπικά μοντέλα στον υπολογιστή σας ή το δικό σας τελικό σημείο συμβατό με OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Παράδειγμα</h2>
+        <p>Επικολλάτε μια γερμανική αγγελία για προγραμματιστή backend. Το LetterLoom απαντά:</p>
+        <pre class="web-code"><code>Μερική αντιστοιχία. Δεξιότητες που λείπουν: Kubernetes.</code></pre>
+        <p>Στη σελίδα Βιογραφικό απαντάτε σε μια σύντομη ερώτηση («Δύο χρόνια Kubernetes στον τελευταίο μου εργοδότη») και την προσθέτετε στο βιογραφικό σας. Πίσω στις Θέσεις εργασίας, κάνετε κλικ στη Δημιουργία συνοδευτικής επιστολής και παίρνετε μια γερμανική επιστολή που αναφέρει τη θέση, υιοθετεί τις απαιτήσεις της αγγελίας και είναι υπογεγραμμένη με το όνομα, το email και την πόλη σας.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Πρώτα δοκιμάστε, μετά αποφασίστε</h2>
+                <p>Κατεβάστε το LetterLoom και χρησιμοποιήστε το χωρίς άδεια για όσο θέλετε. Χωρίς άδεια, κάθε συνοδευτική επιστολή εμφανίζεται ως
+                    <strong>μερικώς καλυμμένη εικόνα προεπισκόπησης με υδατογράφημα</strong>.
+                    Επιπλέον, μπορείτε να δημιουργείτε
+                    <strong>2 συνοδευτικές επιστολές την ημέρα μέσω του δωρεάν cloud</strong>
+                    - χωρίς κλειδί API, χωρίς τοπικό μοντέλο. Έτσι μπορείτε να δείτε τι μπορεί να κάνει το LetterLoom και μετά να αποφασίσετε αν θέλετε να ξεκλειδώσετε το πλήρες κείμενο με εφάπαξ 39 EUR.</p>
+                <p>Στην εφαρμογή, κάντε κλικ στη Δωρεάν δοκιμή δίπλα σε μια αγγελία για να δημιουργήσετε μια επιστολή μέσω του cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Λήψη τώρα</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Φορητή έκδοση</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Πώς λειτουργεί</h2>
+            <p>Από την αγγελία στην έτοιμη συνοδευτική επιστολή - σε λιγότερο από ένα λεπτό.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Δείτε το βίντεο επίδειξης" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαραγάγει αυτό το βίντεο.
+        <a href="video/letterloom-en.mp4">Λήψη βίντεο</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Σύντομο βίντεο χωρίς ήχο. Τα ονόματα και τα δείγματα δεδομένων είναι φανταστικά, οι χρόνοι αναμονής έχουν συντομευτεί.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Εισαγωγή αγγελίας</h3>
+                <p>Επικολλήστε ένα URL ή το κείμενο της αγγελίας. Το LetterLoom εξάγει το σχετικό περιεχόμενο.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Αντιστοίχιση βιογραφικού</h3>
+                <p>Το LetterLoom ελέγχει ποιες απαιτήσεις καλύπτει το βιογραφικό σας - και ποιες λείπουν.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Λήψη της επιστολής</h3>
+                <p>Στη γλώσσα της αγγελίας, με τα πιο δυνατά έργα σας - έτοιμη για αντιγραφή απευθείας στη φόρμα αίτησης.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Μια ματιά στην εφαρμογή</h2>
+            <p>Έτσι είναι η ροή εργασίας στο LetterLoom - από την αγγελία στην έτοιμη συνοδευτική επιστολή.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Προβολή θέσεων εργασίας με αγγελία, φάσεις 1 και 2 και έτοιμη συνοδευτική επιστολή" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Μεγέθυνση</span></button>
+            <figcaption><strong>Αγγελία και συνοδευτική επιστολή</strong>
+                <span>Επικολλήστε ένα URL ή το κείμενο της αγγελίας - το LetterLoom αναγνωρίζει τις φάσεις και δημιουργεί τη συνοδευτική επιστολή.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Ανάλυση κενών βιογραφικού με δεξιότητες που λείπουν και ανοιχτές ερωτήσεις" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Μεγέθυνση</span></button>
+            <figcaption><strong>Αντιστοίχιση βιογραφικού με ανοιχτές ερωτήσεις</strong>
+                <span>Οι δεξιότητες που λείπουν εντοπίζονται και μπορούν να προστεθούν σε ένα βήμα.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Οδηγός διαμόρφωσης με έλεγχο υλικού και επιλογή προρύθμισης" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Μεγέθυνση</span></button>
+            <figcaption><strong>Οδηγός διαμόρφωσης</strong>
+                <span>Έλεγχος υλικού, επιλογή προρύθμισης και λήψη μοντέλου - σε μια καθοδηγούμενη διαδικασία.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Αγγελία και συνοδευτική επιστολή" _bl_2=""><div class="web-lightbox-bar"><strong>Αγγελία και συνοδευτική επιστολή</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Κλείσιμο</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Προβολή θέσεων εργασίας με αγγελία, φάσεις 1 και 2 και έτοιμη συνοδευτική επιστολή" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Προηγούμενο" title="Προηγούμενο"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Επικολλήστε ένα URL ή το κείμενο της αγγελίας - το LetterLoom αναγνωρίζει τις φάσεις και δημιουργεί τη συνοδευτική επιστολή.</span>
+        <button type="button" class="btn btn-light" aria-label="Επόμενο" title="Επόμενο"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Τα στιγμιότυπα οθόνης είναι από την έκδοση 1.0 και δείχνουν φανταστικά δείγματα δεδομένων.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Τοπική AI ή δικό σας API - εσείς αποφασίζετε</h2>
+            <p>Το LetterLoom υποστηρίζει και τους δύο τρόπους. Και οι δύο έχουν πλεονεκτήματα και μειονεκτήματα - ο οδηγός διαμόρφωσης σάς βοηθά να κάνετε τη σωστή επιλογή.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Τοπική AI</h3>
+                    <p>Τα μοντέλα εκτελούνται απευθείας στον υπολογιστή σας. Πλήρες απόρρητο.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Μέγιστο απόρρητο</strong>
+                            <span>Το βιογραφικό σας και η αγγελία δεν φεύγουν ποτέ από τον υπολογιστή σας. Καμία διαβίβαση δεδομένων σε τρίτους.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Χωρίς τρέχοντα έξοδα</strong>
+                            <span>Χωρίς χρεώσεις token. Απεριόριστη χρήση μετά την αγορά.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Λειτουργεί εκτός σύνδεσης</strong>
+                            <span>Χωρίς διαδίκτυο, χωρίς κλειδί API, χωρίς εγγραφή.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Απαιτείται κάποιο υλικό</strong>
+                            <span>Τα τοπικά μοντέλα λειτουργούν ομαλά με μόλις 8 GB VRAM και 16 GB RAM - λειτουργούν και χωρίς GPU, απλώς πιο αργά.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Πιο αργό</strong>
+                            <span>Μια συνοδευτική επιστολή χρειάζεται 1-5 λεπτά ανάλογα με το υλικό.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Το δικό σας API</h3>
+                    <p>Τελικό σημείο συμβατό με OpenAI. Φέρτε το δικό σας.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Πολύ γρήγορο</strong>
+                            <span>Συνοδευτική επιστολή σε δευτερόλεπτα αντί για λεπτά.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Χωρίς απαιτήσεις σε υλικό</strong>
+                            <span>Λειτουργεί σε κάθε υπολογιστή με σύνδεση στο διαδίκτυο.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Η υψηλότερη δυνατή ποιότητα</strong>
+                            <span>GPT-4, Claude ή άλλα ισχυρά μοντέλα.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Κόστος token</strong>
+                            <span>Ανάλογα με τον πάροχο, από λεπτά έως ευρώ ανά συνοδευτική επιστολή.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Τα δεδομένα πηγαίνουν στον πάροχο</strong>
+                            <span>Το βιογραφικό και η αγγελία αποστέλλονται στο τελικό σημείο API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Απαιτούνται διαδίκτυο και κλειδί API</strong>
+                            <span>Χωρίς σύνδεση δεν γίνεται δημιουργία.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Η σύστασή μας:</strong>
+                Η τοπική AI λειτουργεί με μόλις
+                <strong>8 GB VRAM</strong>
+                (ή ακόμη και χωρίς GPU, απλώς πιο αργά) και
+                <strong>16 GB RAM</strong>.
+                Όσοι διαθέτουν 32 GB RAM και 20 GB ελεύθερο χώρο μπορούν να χρησιμοποιήσουν το μεγαλύτερο Qwen3 30B και να έχουν ακόμη καλύτερες συνοδευτικές επιστολές. Για μέγιστη ταχύτητα χωρίς δικό σας υλικό, ενδείκνυται ένα τελικό σημείο API (π.χ. OpenAI, OpenRouter, Azure OpenAI ή ένα τοπικό Ollama). Ο οδηγός διαμόρφωσης εντοπίζει αυτόματα το υλικό σας και προτείνει την κατάλληλη προρύθμιση.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Γιατί όχι απλώς ChatGPT;</h2>
+            <p>Γράψιμο με το χέρι, ChatGPT ή LetterLoom - μια ειλικρινής σύγκριση.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Με το χέρι</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Χρόνος ανά συνοδευτική επιστολή</td>
+                    <td>30-60 λεπτά</td>
+                    <td>5-15 λεπτά</td>
+                    <td class="web-vs-highlight">1–5 λεπτά</td></tr>
+                <tr><td>Αυτόματη αντιστοίχιση βιογραφικού</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Εντοπισμός δεξιοτήτων που λείπουν</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Συνοδευτικές επιστολές χωρίς κλισέ</td>
+                    <td class="web-vs-mid">δύσκολο</td>
+                    <td class="web-vs-mid">ποικίλλει</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Τα δεδομένα μένουν τοπικά</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">όχι (διακομιστής)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> προαιρετικά</td></tr>
+                <tr><td>Κόστος</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/μήνα</td>
+                    <td class="web-vs-highlight">39 EUR εφάπαξ</td></tr>
+                <tr><td>Δοκιμή πριν την αγορά</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Συντάσσετε το prompt μόνοι σας</td>
+                    <td class="web-vs-highlight">Δωρεάν προεπισκόπηση, χωρίς χρονικό όριο</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            Το ChatGPT μπορεί να γράψει καλές συνοδευτικές επιστολές - αν του δώσετε τα σωστά prompt. Το LetterLoom αναλαμβάνει όλη τη ροή εργασίας: εισαγωγή αγγελίας, αντιστοίχιση βιογραφικού, σύνταξη επιστολής. Εντελώς τοπικά, αν το θέλετε, χωρίς τα δεδομένα σας να φτάνουν ποτέ σε διακομιστή.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Εγκατάσταση και διαμόρφωση</h2>
+            <p>Έτοιμο για χρήση σε λίγα λεπτά. Λειτουργεί με μόλις 8 GB VRAM (ή χωρίς GPU). Ο οδηγός διαμόρφωσης σάς καθοδηγεί βήμα προς βήμα - μαζί με έλεγχο υλικού και λήψη μοντέλου.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Λήψη και εκκίνηση</h3>
+                <p>Εκτελέστε το πρόγραμμα εγκατάστασης ή ξεκινήστε τη φορητή έκδοση. Ό,τι χρειάζεται η εφαρμογή περιλαμβάνεται.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Εκτέλεση του οδηγού διαμόρφωσης</h3>
+                <p>Ο οδηγός εντοπίζει το υλικό σας (CPU, RAM, VRAM, αποθηκευτικό χώρο) και προτείνει την κατάλληλη προρύθμιση.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Ρύθμιση μοντέλων</h3>
+                <p>Τα τοπικά μοντέλα κατεβαίνουν αυτόματα (10–20 GB)· έπειτα ξεκινάτε τη μηχανή στην πλαϊνή στήλη. Ή εισάγετε το δικό σας endpoint API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Ξεκινήστε</h3>
+                <p>Εισαγάγετε το όνομα, το email και την πόλη σας στις Ρυθμίσεις → Προσωπικά στοιχεία για την υπογραφή. Έπειτα προσθέστε το βιογραφικό σας και μια αγγελία και δημιουργήστε τη συνοδευτική επιστολή.</p></div></div>
+
+        <h3 class="web-setup-subhead">Οι τέσσερις παραλλαγές διαμόρφωσης</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Συνιστάται για ισχυρούς υπολογιστές</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Τοπικό - Qwen3 30B</h4>
+                <p>Η καλύτερη τοπική ποιότητα. Λειτουργεί και με 8 GB VRAM - πιο αργά, αλλά πλήρως.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (προαιρετικά)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ελεύθερα</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Για υπολογιστές μεσαίας κατηγορίας</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Τοπικό - Qwen2.5 14B</h4>
+                <p>Πιο γρήγορο και με λιγότερες απαιτήσεις. Καλή ποιότητα για τις περισσότερες αιτήσεις.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (προαιρετικά)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ελεύθερα</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Για RTX και πρόσφατες κάρτες AMD</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Τοπικό - Inkling 2 Mini (Strata)</h4>
+                <p>Λειτουργεί με την ξεχωριστή εφαρμογή Strata. Χρησιμοποιεί την κάρτα γραφικών, το υπόλοιπο εκτελείται από τη RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX ή πρόσφατη κάρτα AMD, 4+ GB VRAM (συνιστώνται 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ελεύθερα</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Για λιγότερο ισχυρούς υπολογιστές</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Το δικό σας API</h4>
+                <p>Φέρτε το δικό σας: τελικό σημείο συμβατό με OpenAI. Χωρίς απαιτήσεις σε τοπικό υλικό.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Σύνδεση στο διαδίκτυο</li>
+                    <li><i class="bi bi-key"></i> Κλειδί API</li>
+                    <li><i class="bi bi-speedometer2"></i> Μέγιστη ταχύτητα</li></ul>
+                <p class="web-setup-models">π.χ. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Απαιτήσεις συστήματος</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Ελάχιστες</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bit) ή νεότερα</li>
+                        <li><i class="bi bi-cpu"></i> 4 πυρήνες CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB ελεύθερος χώρος στον δίσκο</li>
+                        <li><i class="bi bi-cloud"></i> Διαδίκτυο (για λήψη και λειτουργία API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Συνιστάται</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ πυρήνες CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB ελεύθερος χώρος στον δίσκο (για Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Χωρίς αποκλειστική GPU, τα τοπικά μοντέλα λειτουργούν επίσης – απλώς πιο αργά. Για μέγιστη ταχύτητα, ένα endpoint API λειτουργεί και σε πιο αδύναμο υλικό.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Περίπου 80 γλώσσες</strong>
+                    <span>Η συνοδευτική επιστολή χρησιμοποιεί αυτόματα τη γλώσσα της αγγελίας - ανεξάρτητα από τη γλώσσα του περιβάλλοντος χρήστη.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Τοπική αποθήκευση</strong>
+                    <span>Όλα τα δεδομένα (βιογραφικό, συνοδευτικές επιστολές, ρυθμίσεις) αποθηκεύονται σε μια τοπική βάση δεδομένων SQLite στον υπολογιστή σας. Η φορητή έκδοση κρατά τα πάντα δίπλα στο αρχείο του προγράμματος.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Αλλαγή ανά πάσα στιγμή</strong>
+                    <span>Μπορείτε να αλλάζετε μεταξύ τοπικής λειτουργίας και API χωρίς νέα εγκατάσταση της εφαρμογής.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Συχνές ερωτήσεις</h2>
+            <p>Όλα όσα θέλετε να ξέρετε πριν από την αγορά.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Είναι πράγματι δωρεάν η δοκιμή του LetterLoom;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ναι. Μπορείτε να κατεβάσετε το LetterLoom και να το χρησιμοποιείτε χωρίς χρονικό όριο. Χωρίς άδεια, οι συνοδευτικές επιστολές εμφανίζονται ως
+                    <strong>μερικώς καλυμμένη προεπισκόπηση με υδατογράφημα</strong>, και η αντιγραφή του πλήρους κειμένου είναι κλειδωμένη. Με το δωρεάν cloud μπορείτε να δημιουργείτε 2 συνοδευτικές επιστολές την ημέρα χωρίς δικό σας μοντέλο. Χρησιμοποιεί δωρεάν φιλοξενούμενα μοντέλα, οπότε η ταχύτητα και η ποιότητα μπορεί να διαφέρουν. Με άδεια για 39 EUR έχετε το πλήρες κείμενο.</div></details>
+
+            <details class="web-faq-item"><summary><span>Χρειάζομαι ισχυρή κάρτα γραφικών;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Όχι. Τα τοπικά μοντέλα λειτουργούν ομαλά με
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Λειτουργούν και εντελώς χωρίς ξεχωριστή GPU - τότε μια συνοδευτική επιστολή χρειάζεται λίγο περισσότερο χρόνο. Αν θέλετε μέγιστη ταχύτητα, μπορείτε να συνδέσετε το δικό σας API (OpenAI, OpenRouter, Ollama ...) και δεν χρειάζεστε καθόλου τοπική υπολογιστική ισχύ.</div></details>
+
+            <details class="web-faq-item"><summary><span>Πού πηγαίνουν τα δεδομένα μου (βιογραφικό, αγγελία, συνοδευτική επιστολή);</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Με την τοπική χρήση, τα δεδομένα σας
+                    <strong>δεν φεύγουν ποτέ από τον υπολογιστή σας</strong>. Το βιογραφικό, οι αγγελίες και οι συνοδευτικές επιστολές αποθηκεύονται σε μια τοπική βάση δεδομένων SQLite στον σκληρό σας δίσκο. Δεν απαιτείται εγγραφή. Μία φορά την ημέρα, το LetterLoom ρωτά τον ιστότοπο του προϊόντος αν υπάρχει νέα έκδοση· δεν αποστέλλονται δεδομένα για εσάς και μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις. Αν χρησιμοποιείτε το δωρεάν cloud ή συνδέσετε το δικό σας API, το βιογραφικό και η αγγελία αποστέλλονται σε αυτόν τον πάροχο AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ποια είναι η διαφορά από το ChatGPT;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Το LetterLoom είναι
+                    <strong>φτιαγμένο ειδικά για αιτήσεις εργασίας</strong>: Συγκρίνει αυτόματα το βιογραφικό σας με την αγγελία, εντοπίζει τα προσόντα που λείπουν, φιλτράρει τις περιττές δεξιότητες και συντάσσει τη συνοδευτική επιστολή με σταθερούς κανόνες κατά των κλισέ. Με το ChatGPT πρέπει να οργανώνετε κάθε φορά μόνοι σας αυτά τα βήματα και να γράφετε το prompt. Το LetterLoom τα κάνει σε μία ροή εργασίας - και προαιρετικά τοπικά, χωρίς διαβίβαση δεδομένων. Άμεση σύγκριση θα βρείτε στην παραπάνω ενότητα.</div></details>
+
+            <details class="web-faq-item"><summary><span>Τι γίνεται αν ένας ιστότοπος εργασίας δεν μπορεί να διαβαστεί;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ορισμένοι ιστότοποι εργασίας, για παράδειγμα το LinkedIn, μπλοκάρουν την αυτόματη ανάγνωση. Το LetterLoom σάς ενημερώνει όταν συμβαίνει αυτό. Ανοίξτε την αγγελία στο πρόγραμμα περιήγησης, αντιγράψτε το κείμενο και χρησιμοποιήστε την Επικόλληση αγγελίας.</div></details>
+
+            <details class="web-faq-item"><summary><span>Σε ποιες γλώσσες λειτουργεί το LetterLoom;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Το περιβάλλον χρήστη είναι διαθέσιμο στις εξής γλώσσες:
+                    <strong>περίπου 80 γλώσσες</strong>. Η συνοδευτική επιστολή χρησιμοποιεί αυτόματα τη γλώσσα της αγγελίας - ανεξάρτητα από τη γλώσσα του περιβάλλοντος χρήστη.</div></details>
+
+            <details class="web-faq-item"><summary><span>Μπορώ να χρησιμοποιήσω την άδεια σε πολλούς υπολογιστές;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ναι. Μια άδεια ισχύει για έναν χρήστη, και μπορείτε να εγκαταστήσετε το LetterLoom σε όλες τις συσκευές που ελέγχετε. Δεν επιτρέπεται να δώσετε το κλειδί άδειας σε άλλους.</div></details>
+
+            <details class="web-faq-item"><summary><span>Υπάρχει δυνατότητα επιστροφής χρημάτων;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Η αγορά διεκπεραιώνεται μέσω της Paddle (Merchant of Record). Ισχύουν οι νόμιμοι κανόνες υπαναχώρησης - λεπτομέρειες θα βρείτε στην
+                    <a href="/el/legal/withdrawal/">πολιτική υπαναχώρησής μας</a>. Για τους καταναλωτές ισχύει το δικαίωμα υπαναχώρησης 14 ημερών. Επειδή μπορείτε να δοκιμάσετε δωρεάν το LetterLoom εκ των προτέρων, σας συνιστούμε να κάνετε τη δοκιμή πριν από την αγορά.</div></details>
+
+            <details class="web-faq-item"><summary><span>Οι ενημερώσεις είναι δωρεάν;</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ναι. Οι ενημερώσεις εντός της τρέχουσας κύριας έκδοσης (1.x) είναι
+                    <strong>δωρεάν</strong>. Αν κυκλοφορήσει κάποτε νέα κύρια έκδοση, θα σας ενημερώσουμε εκ των προτέρων με email.</div></details></div>
+
+        <p class="web-faq-footer">Δεν βρήκατε την ερώτησή σας;
+            <a href="/el/contact/">Φόρμα επικοινωνίας</a>
+            - συνήθως απαντάμε εντός 1-2 εργάσιμων ημερών.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Εφάπαξ 39 EUR. Χωρίς συνδρομή.</h2>
+                <p>Δοκιμάστε το LetterLoom για όσο θέλετε και ξεκλειδώστε τις πλήρεις συνοδευτικές επιστολές ανά πάσα στιγμή με μία εφάπαξ πληρωμή - μαζί με όλες τις ενημερώσεις εντός της κύριας έκδοσης. Χωρίς μηνιαία έξοδα, χωρίς συμβατική δέσμευση.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/el/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Λεπτομέρειες τιμής</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Έτοιμοι να το δοκιμάσετε;</h2>
+            <p>Κατεβάστε το LetterLoom και δοκιμάστε το δωρεάν - χωρίς εγγραφή, χωρίς χρονικό όριο.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Δωρεάν λήψη</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Ή κατεβάστε τη φορητή έκδοση (χωρίς εγκατάσταση)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/el/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Πρακτικά εργαλεία AI για Windows και .NET. Δίκαιες εφάπαξ τιμές και ανοιχτός κώδικας με άδεια MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Εφαρμογές</h4>
+                <ul><li><a href="/el/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/el/letterloom/">LetterLoom</a></li><li><a href="/el/pricing/">Τιμές</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/el/smartmediaorganizer/activate/">Ενεργοποίηση άδειας (SmartMediaOrganizer)</a></li><li><a href="/el/letterloom/activate/">Ενεργοποίηση άδειας (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Ανοιχτός κώδικας</h4>
+                <ul><li><a href="/el/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/el/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Νομικά</h4>
+                <ul><li><a href="/el/legal/imprint/">Στοιχεία εκδότη</a></li>
+                    <li><a href="/el/legal/privacy/">Απόρρητο</a></li>
+                    <li><a href="/el/legal/terms/">Όροι και προϋποθέσεις</a></li>
+                    <li><a href="/el/legal/withdrawal/">Δικαίωμα υπαναχώρησης</a></li>
+                    <li><a href="/el/contact/">Φόρμα επικοινωνίας</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Φτιαγμένο με .NET 11 και Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

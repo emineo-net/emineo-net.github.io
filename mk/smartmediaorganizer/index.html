@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mk/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mk/" class="web-nav-link">Почетна</a><a href="/mk/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/mk/letterloom/" class="web-nav-link">LetterLoom</a><a href="/mk/opensource/" class="web-nav-link">Отворен код</a>
+            <a href="/mk/pricing/" class="web-nav-link">Цени</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Јазик"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Јазик"><optgroup label="Предложени"><option value="mk" lang="mk" selected="">Македонски</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Сите јазици"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Префрли светла / темна тема" aria-label="Смени шема на бои"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mk/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Испробајте го SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Преземи</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">Пронајдете ги вашите фотографии и видеа <span class="text-accent">онака како што ги паметите</span>.
+                </h1>
+                <p class="web-hero-subtitle">Пронајдете која било фотографија или видео според тоа кој е на неа, кога и каде е снимена и што прикажува.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Преземете бесплатно</span></a>
+                    <a href="/mk/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Погледнете ја цената - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Или преземете ја преносливата верзија (не е потребна инсталација)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Анализа на вашиот компјутер - без сметка во облак, без претплата</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (верзија 1809) или понов - ништо не се брише без ваша потврда</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/mk/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Гледајте демо видео"><img src="video/smartmediaorganizer-en.webp" alt="Гледајте демо видео" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Гледајте демо</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Навигација на страницата"><div class="web-container web-section-nav-inner"><a href="/mk/smartmediaorganizer/#video">Видео</a>
+        <a href="/mk/smartmediaorganizer/#example">Пример</a>
+        <a href="/mk/smartmediaorganizer/#screenshots">Увиди</a>
+        <a href="/mk/smartmediaorganizer/#features">Функции</a>
+        <a href="/mk/smartmediaorganizer/#organize">Средување</a>
+        <a href="/mk/smartmediaorganizer/#setup">Брз почеток</a>
+        <a href="/mk/smartmediaorganizer/#versions">Испробајте бесплатно</a>
+        <a href="/mk/smartmediaorganizer/#privacy">Приватност</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer за 20 секунди</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Гледајте демо видео" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        Вашиот прелистувач не може да го репродуцира ова видео.
+        <a href="video/smartmediaorganizer-en.mp4">Преземи видео</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Кратко видео без звук. Имињата и примерните податоци се измислени, времињата на чекање се скратени.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Пример</h2>
+        <p>Притиснете Ctrl+K и напишете:</p>
+        <pre class="web-code"><code>Sabine на летен одмор</code></pre>
+        <p>Откако ќе му дадете име на лицето на Sabine, апликацијата покажува што разбрала: личноста, летните месеци и содржината. Подолу ги наведува фотографиите и видеата што одговараат. Ако ништо не одговара добро, ви кажува и ги нуди најблиските ставки.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Поглед во апликацијата</h2>
+            <p>Вистински резултати од пребарување од бесплатната верзија, без поставен AI модел.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Страница за пребарување со фотографии од плажа од јули" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Пребарувајте по она што е на сликата</strong>
+                <span>Апликацијата ја препознава плажата на фотографијата и го чита датумот. Никој не морал да додава ознаки.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Јазичето Луѓе со групи слични лица" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Именувајте лице еднаш</strong>
+                <span>Апликацијата ги групира сличните лица. Дајте ѝ име на групата и погледнете ги сите нејзини фотографии.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Страница за пребарување со фотографии на Mia и Ben во декември" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Пребарувајте по луѓе и време</strong>
+                <span>Доволни се две имиња и еден месец. Апликацијата ги наоѓа фотографиите на кои се двете особи.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Страницата Видеа со осум епизоди од серија" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Сите епизоди на еден поглед</strong>
+                <span>Апликацијата по името на датотеката гледа дека ова се епизоди. Филтрирајте по вид за да ги видите само вашите серии.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Табела со име на датотека, наслов, траење и вид на секоја епизода" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Име на датотека и наслов едно до друго</strong>
+                <span>Тука насловите се внесени рачно. Со AI модел апликацијата може да ги предложи.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Страница за пребарување со зимски фотографии и видео" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Зголеми</span></button>
+            <figcaption><strong>Фотографии и видеа во едно пребарување</strong>
+                <span>„Снег и дрвја“ ги наоѓа зимските фотографии и соодветната епизода од серија.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Пребарувајте по она што е на сликата" _bl_2=""><div class="web-lightbox-bar"><strong>Пребарувајте по она што е на сликата</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Затвори</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Страница за пребарување со фотографии од плажа од јули" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Претходно" title="Претходно"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Апликацијата ја препознава плажата на фотографијата и го чита датумот. Никој не морал да додава ознаки.</span>
+        <button type="button" class="btn btn-light" aria-label="Следно" title="Следно"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Сликите од екранот се од верзија 1.0. Имињата, датумите и серијата се измислени. Фотографии: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Што прави</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Пронаоѓа содржина</h3>
+                <p>Напишете што сакате да видите, на пример „снег 2021“, на вашиот јазик.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Пронаоѓа луѓе</h3>
+                <p>Сличните лица се групираат. Вие ѝ давате име на групата и потврдувате понатамошни предлози.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Пронаоѓа места</h3>
+                <p>GPS положбата зачувана во датотеката станува име на место, па „Рим“ ги наоѓа вашите фотографии од Рим.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Ги подредува вашите видеа</h3>
+                <p>Епизодите, филмовите, кратките видеа, документарците, VR 180/360 и вашите сопствени снимки се чуваат одделно.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Препознава серии и филмови</h3>
+                <p>Додава наслов, сезона и епизода. Ова најдобро работи со AI модел.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Чита текст во фотографии</h3>
+                <p>Пребарувајте сметки, табли, билети и слики од екранот според текстот на нив. Апликацијата предлага и албуми за картички за лојалност, билети и сметки. За ова е потребно опционално преземање од околу 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Ги прикажува вашите фотографии на светска мапа</h3>
+                <p>Преземете ја мапата еднаш (околу 190 MB) и користете ја без интернет. Рачно поставете го местото на фотографии без GPS и видете што е снимено во близина.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Средете и покажете ги најдобрите снимки</h2>
+            <p>Оценките, ознаките и албумите се чуваат во сопствената библиотека на апликацијата. Вашите датотеки остануваат какви што се.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Наоѓа дупликати</h3>
+                <p>Апликацијата наоѓа дупликати и предлага која датотека да ја задржите. Без ваша потврда не брише ништо.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Ѕвезди, срца и ознаки</h3>
+                <p>Оценувајте ги фотографиите и видеата и составувајте албуми рачно или според правила.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Слајдшоу и плејлисти</h3>
+                <p>Пуштете слајдшоу на цел екран со музика или создајте плејлисти за вашиот видеоплеер.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Копирај избор</h3>
+                <p>Копирајте ги избраните фотографии во папка, на пример за дигитална фоторамка.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Брз почеток</h2>
+        <ol class="web-numbered"><li>Преземете и извршете го инсталерот или преносливата верзија.</li>
+            <li>На страницата Слики кликнете „Преземи AI компоненти“. Ова е еднократно преземање од околу половина гигабајт.</li>
+            <li>Повлечете папка во прозорецот или додајте ја под Колекции. Потпапките се вклучени.</li>
+            <li>Кога ќе заврши анализата, отворете го јазичето Луѓе и дајте имиња на неколку лица.</li>
+            <li>Притиснете Ctrl+K и пребарувајте.</li></ol>
+        <p>Опционално: отворете AI и модели и изберете AI модел. Тогаш апликацијата разбира подолги пребарувања и препознава повеќе видеа. Пребарувањето работи и без него.</p>
+        <p>Ако го затворите прозорецот за време на анализа, апликацијата продолжува да работи во областа за известувања до часовникот на Windows.</p><p>Нема интернет на тој компјутер? Распакувајте го офлајн пакетот и ставете ја неговата папка offline до датотеката за инсталација пред да ја стартувате. Инсталацијата потоа ќе понуди да ги копира AI компонентите.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Преземи офлајн пакет</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Прво испробајте, потоа одлучете</h2>
+            <p>Кога ќе го достигнете бесплатното ограничување, сè што веќе е во вашата библиотека останува достапно.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Бесплатна верзија</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> До 2 колекции (папки што ги додавате)</li>
+                    <li><i class="bi bi-images"></i> Вкупно 500 фотографии и видеа</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Целосна верзија - EUR 39 еднократно</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Неограничени колекции, фотографии и видеа</li>
+                    <li><i class="bi bi-person-check"></i> Доживотна лиценца за еден корисник</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Сите ажурирања во рамките на истата главна верзија</li></ul>
+                <a href="/mk/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Цени</span></a>
+                <p class="small mt-3 mb-0"><a href="/mk/smartmediaorganizer/activate/">Активирај лиценца</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Приватност и ограничувања</h2>
+        <ul><li><strong>Вашите датотеки никогаш не се менуваат.</strong> Имињата, ѕвездите и ознаките се чуваат во сопствената библиотека на апликацијата. Таа ги брише само датотеките што сте ги означиле и потврдиле и ги преместува во корпата. Ако дискот нема корпа, прво повторно прашува.</li>
+            <li><strong>Стандардно локално.</strong> Препознавањето лица, пребарувањето по содржина, имињата на места и текстот во фотографиите работат на вашиот компјутер. Текстот на препознаени лични документи и банкарски картички не се чува, а броевите на сметки и картички се затемнуваат. Читањето текст можете да го исклучите во поставките.</li>
+            <li><strong>Онлајн AI модел, само ако поставите таков:</strong> Давателот го добива текстот на вашето пребарување и, за препознавање датотеки, детали како имиња на датотеки и папки, натписи и почетокот на преводите во титловите. Новите видеа се испраќаат автоматски по секое скенирање; ова можете да го исклучите во Поставки. Кадрите се испраќаат само ако го вклучите тоа.</li>
+            <li><strong>Веб пребарување, само со ваш клуч за Brave Search или Tavily:</strong> Услугата добива термини за пребарување составени од наслови, имиња на изведувачи, натписи и клучни зборови.</li>
+            <li><strong>Имиња на луѓе:</strong> Вашата листа на приватни лица не се испраќа до онлајн услуги. Име сепак може да се испрати ако го напишете во пребарување со онлајн модел или ако се појавува во име на датотека, име на папка или натпис. За лицата означени како јавни, апликацијата може да го побара датумот на раѓање на Wikidata.</li>
+            <li><strong>Ажурирања:</strong> Еднаш дневно апликацијата ја прашува веб-страницата на производот за најновата верзија. Не испраќа податоци за вас или вашата библиотека и не инсталира ништо без ваша согласност. Ова можете да го исклучите во Поставки.</li>
+            <li><strong>Резервни копии:</strong> Апликацијата ја копира својата библиотека еднаш дневно и ги чува последните 3 копии. За да се вратите, изберете копија во Поставки → Резервни копии на библиотеката и рестартирајте ја апликацијата.</li>
+            <li><strong>Хардвер:</strong> На локален AI модел му требаат најмалку 16 GB меморија и 10 GB слободен простор на дискот. На некои им треба и соодветна графичка картичка и посебната апликација Strata. Страницата AI и модели го проверува вашиот компјутер и покажува што одговара.</li>
+            <li><strong>Препознавањето греши.</strong> Имињата, насловите и видовите видеа можете рачно да ги поправите.</li>
+            <li><strong>Јазици на интерфејсот:</strong> околу 80 јазици</li></ul>
+        <p><a href="/mk/legal/privacy/">Приватност</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mk/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Практични AI алатки за Windows и .NET. Фер еднократни цени и отворен код под MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Апликации</h4>
+                <ul><li><a href="/mk/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mk/letterloom/">LetterLoom</a></li><li><a href="/mk/pricing/">Цени</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mk/smartmediaorganizer/activate/">Активирај лиценца (SmartMediaOrganizer)</a></li><li><a href="/mk/letterloom/activate/">Активирај лиценца (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Отворен код</h4>
+                <ul><li><a href="/mk/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mk/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Правни информации</h4>
+                <ul><li><a href="/mk/legal/imprint/">Импресум</a></li>
+                    <li><a href="/mk/legal/privacy/">Приватност</a></li>
+                    <li><a href="/mk/legal/terms/">Услови за користење</a></li>
+                    <li><a href="/mk/legal/withdrawal/">Право на откажување</a></li>
+                    <li><a href="/mk/contact/">Формулар за контакт</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Направено со .NET 11 и Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

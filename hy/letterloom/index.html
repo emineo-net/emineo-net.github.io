@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hy/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/hy/" class="web-nav-link">Գլխավոր</a><a href="/hy/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/hy/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/hy/opensource/" class="web-nav-link">Բաց կոդ</a>
+            <a href="/hy/pricing/" class="web-nav-link">Գնագոյացում</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Լեզու"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Լեզու"><optgroup label="Առաջարկվող"><option value="hy" lang="hy" selected="">Հայերեն</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Բոլոր լեզուները"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Փոխել լույս / մութ" aria-label="Փոխել գունային սխեման"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/hy/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Փորձեք LetterLoom-ը</span>
+                <span class="d-inline d-sm-none">Ներբեռնել</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI-ով աշխատող հավելվածներ</span>
+                <h1 class="web-hero-title" tabindex="-1">Ուղեկցող նամակներ, որոնք <span class="text-accent">իսկապես համապատասխանում են</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom-ը վերլուծում է աշխատանքի հայտարարությունը, համեմատում այն ձեր ինքնակենսագրության հետ և ստեղծում անհատական, պրոֆեսիոնալ ուղեկցող նամակ - տեղական ռեժիմում ձեր համակարգչում կամ ձեր սեփական API-ի միջոցով:</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ներբեռնել անվճար</span></a>
+
+                    <a href="/hy/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Տեսնել գինը - 39 եվրո</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Կամ ներբեռնեք պորտատիվ տարբերակը (տեղադրում չի պահանջվում)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - փորձեք անվճար - գրանցում չի պահանջվում</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/hy/letterloom/#how-it-works" class="web-hero-shot" aria-label="Դիտել դեմո տեսանյութը"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Ուղեկցող նամակի օրինակ<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Ուղեկցող նամակի օրինակ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Դիտել դեմոն</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom-ը մի հայացքով"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Փորձեք անվճար</strong>
+                    <span>Ներառված է 2 ամպային ուղեկցող նամակ օրական</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 եվրո մեկանգամյա</strong>
+                    <span>առանց բաժանորդագրության, առանց թաքնված վճարների</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 ԳԲ VRAM-ը բավարար է</strong>
+                    <span>կամ նույնիսկ առանց GPU-ի</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Մոտ 80 լեզու</strong>
+                    <span>ինտերֆեյսի համար – նամակներ հայտարարության լեզվով</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Էջի նավիգացիա"><div class="web-container web-section-nav-inner"><a href="/hy/letterloom/#features">Հնարավորություններ</a>
+        <a href="/hy/letterloom/#example">Օրինակ</a>
+        <a href="/hy/letterloom/#trial">Փորձեք անվճար</a>
+        <a href="/hy/letterloom/#how-it-works">Ինչպես է այն աշխատում</a>
+        <a href="/hy/letterloom/#screenshots">Տեղեկատվություն</a>
+        <a href="/hy/letterloom/#compare">Տեղական ընդդեմ API</a>
+        <a href="/hy/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/hy/letterloom/#setup">Կարգավորում</a>
+        <a href="/hy/letterloom/#faq">ՀՏՀ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ամեն ինչ, ինչ անհրաժեշտ է համոզիչ դիմումի համար</h2>
+            <p>Այլևս ոչ մի պատճեն-տեղադրում: LetterLoom-ը կատարում է համապատասխանեցումը և գրում ուղեկցող նամակը:</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Տեղադրել աշխատանքի հայտարարություն</h3>
+                <p>Տեղադրեք URL կամ հայտարարության տեքստ - LetterLoom-ը ավտոմատ կերպով դուրս է բերում պահանջները:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Համապատասխանեցնել ինքնակենսագրությունը</h3>
+                <p>Ինքնակենսագրությունը ստուգվում է աշխատանքի համապատասխանությամբ: Բացակայող հմտությունները բացահայտվում են և կարող են ավելացվել:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Լրացնում է ինքնակենսագրության բացերը</h3>
+                <p>Բացակայող հմտությունների մասին կարճ հարցերը լրացնում են ձեր ինքնակենսագրությունը: Կարող եք պատասխանել ցանկացած լեզվով:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Հավաքում է աշխատանքները մեկ տեղում</h3>
+                <p>Ավելացրեք մի քանի աշխատանքի հղում միանգամից: Գրեք մեկ նամակ յուրաքանչյուր աշխատանքի համար կամ հերթի բոլոր նամակները մեկ անգամով:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Ներմուծում է ձեր ինքնակենսագրությունը</h3>
+                <p>Բեռնեք ձեր ինքնակենսագրությունը PDF, DOCX կամ TXT ֆայլից: AI-ն այն բերում է կոկիկ կառուցվածքի:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Գեներացնել ուղեկցող նամակ</h3>
+                <p>Աշխատանքի հայտարարության լեզվով, առանց կլիշեների, ամենաարդիական նախագծերով:</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Տեղական կամ API</h3>
+                <p>Լիարժեք վերահսկողություն. տեղական մոդելներ ձեր համակարգչում կամ ձեր սեփական OpenAI-ին համատեղելի վերջնակետ:</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Օրինակ</h2>
+        <p>Դուք տեղադրում եք գերմաներեն հայտարարություն backend ծրագրավորողի համար: LetterLoom-ը պատասխանում է.</p>
+        <pre class="web-code"><code>Մասնակի համապատասխանություն: Բացակայող հմտություններ. Kubernetes:</code></pre>
+        <p>Ինքնակենսագրություն էջում պատասխանում եք մեկ կարճ հարցի («Երկու տարի Kubernetes իմ նախորդ գործատուի մոտ») և ավելացնում այն ինքնակենսագրությանը: Վերադառնալով Թափուր տեղեր, սեղմում եք Ստեղծել ուղեկցող նամակ և ստանում գերմաներեն նամակ, որը նշում է պաշտոնը, արտացոլում հայտարարության պահանջները և ստորագրված է ձեր անունով, էլ. փոստով և քաղաքով:</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Նախ փորձեք, ապա որոշեք</h2>
+                <p>Ներբեռնեք LetterLoom-ը և օգտագործեք այն առանց լիցենզիայի այնքան ժամանակ, որքան ցանկանում եք: Առանց լիցենզիայի, յուրաքանչյուր ուղեկցող նամակ ցուցադրվում է որպես
+                    <strong>մասնակիորեն խմբագրված նախադիտման պատկեր ջրանիշով</strong>.
+                    Բացի այդ, դուք կարող եք ստեղծել
+                    <strong>2 ուղեկցող նամակ օրական անվճար ամպի միջոցով</strong>
+                    - API բանալի չի պահանջվում, տեղական մոդել չի պահանջվում: Այս կերպ դուք կարող եք տեսնել, թե ինչ կարող է անել LetterLoom-ը, և ապա որոշել, թե արդյոք ցանկանում եք բացել լիարժեք տեքստը մեկանգամյա 39 եվրոյով:</p>
+                <p>Հավելվածում սեղմեք Անվճար փորձարկում՝ հայտարարության կողքին, որպեսզի ամպի միջոցով նամակ ստեղծեք:</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Ներբեռնել հիմա</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Պորտատիվ տարբերակ</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Ինչպես է այն աշխատում</h2>
+            <p>Աշխատանքի հայտարարությունից մինչև պատրաստ ուղեկցող նամակ - մեկ րոպեից պակաս:</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Դիտել դեմո տեսանյութը" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Ձեր դիտարկիչը չի կարող նվագարկել այս տեսանյութը:
+        <a href="video/letterloom-en.mp4">Ներբեռնել տեսանյութը</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Կարճ տեսանյութ առանց ձայնի: Անունները և օրինակելի տվյալները հորինված են, սպասման ժամանակները կրճատված են:</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Տեղադրել աշխատանքի հայտարարություն</h3>
+                <p>Տեղադրեք URL կամ հայտարարության տեքստ: LetterLoom-ը դուրս է բերում համապատասխան բովանդակությունը:</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Համապատասխանեցնել ինքնակենսագրությունը</h3>
+                <p>LetterLoom-ը ստուգում է, թե որ պահանջներին է համապատասխանում ձեր ինքնակենսագրությունը - և որոնք են բացակայում:</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Ստանալ ուղեկցող նամակ</h3>
+                <p>Աշխատանքի լեզվով, ձեր ամենաուժեղ նախագծերով - կարելի է ուղղակիորեն պատճենել դիմումի ձևաթուղթ:</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Հայացք հավելվածի մեջ</h2>
+            <p>Ահա թե ինչպես է նայվում աշխատանքային հոսքը LetterLoom-ում - աշխատանքի հայտարարությունից մինչև պատրաստ ուղեկցող նամակ:</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Թափուր տեղի տեսք աշխատանքի հայտարարությամբ, 1 և 2 փուլերով և գեներացված ուղեկցող նամակով" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Խոշորացնել</span></button>
+            <figcaption><strong>Աշխատանքի հայտարարություն և ուղեկցող նամակ</strong>
+                <span>Տեղադրեք URL կամ հայտարարության տեքստ - LetterLoom-ը հայտնաբերում է փուլերը և գեներացնում ուղեկցող նամակը:</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Ինքնակենսագրության բացերի վերլուծություն բացակայող հմտություններով և բաց հարցերով" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Խոշորացնել</span></button>
+            <figcaption><strong>Ինքնակենսագրության համապատասխանեցում բաց հարցերով</strong>
+                <span>Բացակայող հմտությունները բացահայտվում են և կարող են ավելացվել մեկ քայլով:</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Կարգավորման վարդպետ սարքավորման ստուգմամբ և նախապես սահմանված ընտրությամբ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Խոշորացնել</span></button>
+            <figcaption><strong>Կարգավորման վարդպետ</strong>
+                <span>Սարքավորման ստուգում, նախապես սահմանված ընտրություն և մոդելի ներբեռնում - ուղղորդվող գործընթացում:</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Աշխատանքի հայտարարություն և ուղեկցող նամակ" _bl_2=""><div class="web-lightbox-bar"><strong>Աշխատանքի հայտարարություն և ուղեկցող նամակ</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Փակել</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Թափուր տեղի տեսք աշխատանքի հայտարարությամբ, 1 և 2 փուլերով և գեներացված ուղեկցող նամակով" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Նախորդ" title="Նախորդ"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Տեղադրեք URL կամ հայտարարության տեքստ - LetterLoom-ը հայտնաբերում է փուլերը և գեներացնում ուղեկցող նամակը:</span>
+        <button type="button" class="btn btn-light" aria-label="Հաջորդը" title="Հաջորդը"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Էկրանի պատկերները տարբերակ 1.0-ից են և ցուցադրում են հորինված օրինակելի տվյալներ:</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Տեղական AI կամ ձեր սեփական API - դուք որոշում եք</h2>
+            <p>LetterLoom-ը աջակցում է երկու ուղիներին: Երկուսն էլ ունեն ուժեղ և թույլ կողմեր - կարգավորման վարդպետը օգնում է ձեզ կատարել ճիշտ ընտրություն:</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Տեղական AI</h3>
+                    <p>Մոդելներն աշխատում են ուղղակիորեն ձեր համակարգչում: Լիարժեք գաղտնիություն:</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Առավելագույն գաղտնիություն</strong>
+                            <span>Ձեր ինքնակենսագրությունը և աշխատանքի հայտարարությունը երբեք չեն լքում ձեր համակարգիչը: Տվյալների փոխանցում երրորդ կողմերին չկա:</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Առանց ընթացիկ վճարների</strong>
+                            <span>Թոքենների վճար չկա: Անսահմանափակ օգտագործում գնումից հետո:</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Աշխատում է առանց ինտերնետի</strong>
+                            <span>Ինտերնետ չի պահանջվում, API բանալի չի պահանջվում, գրանցում չի պահանջվում:</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Որոշ սարքավորում է պահանջվում</strong>
+                            <span>Տեղական մոդելները հարթ են աշխատում ընդամենը 8 ԳԲ VRAM և 16 ԳԲ RAM-ով - այն աշխատում է նաև առանց GPU-ի, պարզապես ավելի դանդաղ:</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Ավելի դանդաղ</strong>
+                            <span>Ուղեկցող նամակի ստեղծումը տևում է 1-5 րոպե՝ կախված սարքավորումից:</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Ձեր սեփական API-ն</h3>
+                    <p>OpenAI-ին համատեղելի վերջնակետ: Բերեք ձեր սեփականը:</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Շատ արագ</strong>
+                            <span>Ուղեկցող նամակ վայրկյանների ընթացքում՝ րոպեների փոխարեն:</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Սարքավորում չի պահանջվում</strong>
+                            <span>Աշխատում է ցանկացած համակարգչում ինտերնետ կապով:</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Հնարավոր առավելագույն որակ</strong>
+                            <span>GPT-4, Claude կամ այլ հզոր մոդելներ:</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Թոքենների վճարներ</strong>
+                            <span>Կախված մատակարարից՝ ցենտերից մինչև եվրոներ մեկ ուղեկցող նամակի համար:</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Տվյալները ուղղվում են մատակարարին</strong>
+                            <span>Ինքնակենսագրությունը և հայտարարությունը ուղարկվում են API վերջնակետ:</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Պահանջվում է ինտերնետ + API բանալի</strong>
+                            <span>Կապ չկա, գեներացիա չկա:</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Մեր խորհուրդը.</strong>
+                Տեղական AI-ն աշխատում է ընդամենը
+                <strong>8 GB VRAM</strong>
+                (կամ նույնիսկ առանց GPU-ի, պարզապես ավելի դանդաղ) և
+                <strong>16 GB RAM</strong>.
+                Նրանք, ովքեր ունեն 32 ԳԲ RAM և 20 ԳԲ ազատ հիշողություն, կարող են օգտագործել ավելի մեծ Qwen3 30B-ն և ստանալ ավելի լավ ուղեկցող նամակներ: Առավելագույն արագության համար առանց սեփական սարքավորման հարմար է API վերջնակետը (օր. OpenAI, OpenRouter, Azure OpenAI կամ տեղական Ollama): Կարգավորման վարդպետը ավտոմատ կերպով հայտնաբերում է ձեր սարքավորումը և առաջարկում ճիշտ նախապես սահմանվածը:</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ինչու՞ ոչ պարզապես ChatGPT:</h2>
+            <p>Ձեռքով գրել, օգտագործել ChatGPT, թե LetterLoom - ազնիվ համեմատություն:</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Ձեռքով</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Ժամանակ մեկ ուղեկցող նամակի համար</td>
+                    <td>30-60 րոպե</td>
+                    <td>5-15 րոպե</td>
+                    <td class="web-vs-highlight">1–5 րոպե</td></tr>
+                <tr><td>Ավտոմատ ինքնակենսագրության համապատասխանեցում</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Բացակայող հմտությունների հայտնաբերում</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Ուղեկցող նամակներ առանց կլիշեների</td>
+                    <td class="web-vs-mid">դժվար</td>
+                    <td class="web-vs-mid">տարբերվում է</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Տվյալները մնում են տեղական</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ոչ (սերվեր)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> ըստ ցանկության</td></tr>
+                <tr><td>Ծախսեր</td>
+                    <td>0 եվրո</td>
+                    <td>0-20 եվրո/ամիս</td>
+                    <td class="web-vs-highlight">39 եվրո մեկանգամյա</td></tr>
+                <tr><td>Փորձեք նախքան</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Կառուցեք հրահանգը ինքներդ</td>
+                    <td class="web-vs-highlight">Անվճար նախադիտում, ժամանակի սահմանափակում չկա</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT-ը կարող է տալ լավ ուղեկցող նամակներ - եթե դուք գրեք ճիշտ հրահանգներ: LetterLoom-ը կառավարում է ամբողջական աշխատանքային հոսքը. տեղադրել հայտարարություն, համապատասխանեցնել ինքնակենսագրություն, գրել ուղեկցող նամակ: Ամբողջությամբ տեղական, եթե ցանկանում եք, առանց ձեր տվյալների սերվեր հասնելու:</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Տեղադրում և կարգավորում</h2>
+            <p>Պատրաստ է օգտագործման մի քանի րոպեում: Աշխատում է ընդամենը 8 ԳԲ VRAM-ով (կամ առանց GPU): Կարգավորման վարդպետը քայլ առ քայլ ուղղորդում է ձեզ կարգավորման միջոցով - ներառյալ սարքավորման ստուգում և մոդելի ներբեռնում:</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Ներբեռնել և միացնել</h3>
+                <p>Գործարկեք տեղադրիչը կամ բացեք շարժական տարբերակը: Այն ամենը, ինչ անհրաժեշտ է հավելվածին, ներառված է:</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Միացնել կարգավորման վարդպետը</h3>
+                <p>Վարդպետը հայտնաբերում է ձեր սարքավորումը (CPU, RAM, VRAM, հիշողություն) և առաջարկում ճիշտ նախապես սահմանվածը:</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Կարգավորել մոդելները</h3>
+                <p>Տեղային մոդելները ներբեռնվում են ավտոմատ (10–20 ԳԲ), այնուհետև շարժիչը գործարկում եք կողային վահանակում: Կամ մուտքագրում եք ձեր սեփական API վերջնակետը:</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Սկսել</h3>
+                <p>Ստորագրության համար մուտքագրեք ձեր անունը, էլ. փոստը և քաղաքը Կարգավորումներ → Անձնական տվյալներ բաժնում: Այնուհետև ավելացրեք ձեր ինքնակենսագրությունը և հայտարարություն և ստեղծեք ուղեկցող նամակը:</p></div></div>
+
+        <h3 class="web-setup-subhead">Չորս կարգավորման տարբերակներ</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Խորհուրդ տրվող է հզոր համակարգիչների համար</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Տեղական - Qwen3 30B</h4>
+                <p>Լավագույն տեղական որակ: Աշխատում է նաև 8 ԳԲ VRAM-ով - ավելի դանդաղ, բայց լիարժեք գործառուն:</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ըստ ցանկության)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ազատ</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Միջին մակարդակի սարքավորումների համար</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Տեղական - Qwen2.5 14B</h4>
+                <p>Ավելի արագ և պահանջկոտ չէ: Լավ որակ most դիմումների համար:</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ըստ ցանկության)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ազատ</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX և վերջին AMD քարտերի համար</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Տեղական - Inkling 2 Mini (Strata)</h4>
+                <p>Աշխատում է առանձին Strata հավելվածի հետ: Օգտագործում է գրաֆիկական քարտը, մնացածը աշխատում է RAM-ից:</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX կամ վերջին AMD քարտ, 4+ ԳԲ VRAM (խորհուրդ տրվող է 12 ԳԲ)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ազատ</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Ավելի թույլ համակարգիչների համար</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Ձեր սեփական API-ն</h4>
+                <p>Բերեք ձեր սեփականը. OpenAI-ին համատեղելի վերջնակետ: Տեղական սարքավորում չի պահանջվում:</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Ինտերնետ կապ</li>
+                    <li><i class="bi bi-key"></i> API բանալի</li>
+                    <li><i class="bi bi-speedometer2"></i> Առավելագույն արագություն</li></ul>
+                <p class="web-setup-models">օր. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Համակարգի պահանջներ</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Նվազագույն</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-բիթ) կամ ավելի նոր</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU միջուկ</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 ԳԲ ազատ սկավառակային տարածք</li>
+                        <li><i class="bi bi-cloud"></i> Ինտերնետ (ներբեռնման և API ռեժիմի համար)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Խորհուրդ տրվող</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-բիթ)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU միջուկ</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 ԳԲ ազատ սկավառակային տարածք (Qwen3 30B-ի համար)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Առանց առանձին GPU-ի տեղային մոդելները նույնպես աշխատում են – պարզապես ավելի դանդաղ: Առավելագույն արագության համար API վերջնակետն աշխատում է նաև ավելի թույլ սարքավորման վրա:</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Մոտ 80 լեզու</strong>
+                    <span>Գեներացված ուղեկցող նամակը ավտոմատ կերպով օգտագործում է աշխատանքի հայտարարության լեզուն - անկախ նրանից, թե որ UI լեզուն է սահմանված:</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Տեղական պահպանում</strong>
+                    <span>Բոլոր տվյալները (ինքնակենսագրություն, ուղեկցող նամակներ, կարգավորումներ) պահվում են տեղային SQLite տվյալների բազայում՝ ձեր համակարգչում: Շարժական տարբերակը ամեն ինչ պահում է ծրագրի ֆայլի կողքին:</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Փոխեք ցանկացած ժամանակ</strong>
+                    <span>Կարող եք փոխել տեղական և API ռեժիմների միջև առանց հավելվածը վերատեղադրելու:</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Հաճախ տրվող հարցեր</h2>
+            <p>Ամեն ինչ, ինչ ցանկանում եք իմանալ գնելուց առաջ:</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Արդյո՞ք LetterLoom-ը իսկապես անվճար է փորձելու համար:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Այո: Դուք կարող եք ներբեռնել LetterLoom-ը և օգտագործել այն առանց ժամանակի սահմանափակման: Առանց լիցենզիայի, ուղեկցող նամակները ցուցադրվում են որպես
+                    <strong>մասնակիորեն խմբագրված նախադիտում ջրանիշով</strong>, և լիարժեք տեքստը պատճենելը արգելափակված է: Անվճար ամպը թույլ է տալիս ստեղծել 2 ուղեկցող նամակ օրական առանց ձեր սեփական մոդելի: Այն օգտագործում է անվճար հյուրընկալվող մոդելներ, ուստի արագությունը և որակը կարող են տարբերվել: 39 եվրոյի լիցենզիայով դուք ստանում եք լիարժեք տեքստ:</div></details>
+
+            <details class="web-faq-item"><summary><span>Արդյո՞ք ինձ անհրաժեշտ է հզոր գրաֆիկական քարտ:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ոչ: Տեղական մոդելները հարթ են աշխատում
+                    <strong>8 GB VRAM and 16 GB RAM</strong>: Այն նաև աշխատում է ամբողջությամբ առանց նվիրված GPU-ի - այդ դեպքում ուղեկցող նամակը մի փոքր ավելի երկար է տևում: Եթե ցանկանում եք առավելագույն արագություն, կարող եք միացնել ձեր սեփական API-ն (OpenAI, OpenRouter, Ollama ...) և ընդհանրապես տեղական հաշվողական հզորություն չի պահանջվում:</div></details>
+
+            <details class="web-faq-item"><summary><span>Ու՞ր են գնում իմ տվյալները (ինքնակենսագրություն, աշխատանքի հայտարարություն, ուղեկցող նամակ):</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Տեղական օգտագործման դեպքում ձեր տվյալները
+                    <strong>երբեք չեն լքում ձեր համակարգիչը</strong>. Ինքնակենսագրությունը, աշխատանքի հայտարարությունները և ուղեկցող նամակները պահվում են տեղային SQLite տվյալների բազայում՝ ձեր կոշտ սկավառակի վրա: Գրանցում պետք չէ: Օրը մեկ անգամ LetterLoom-ը արտադրանքի կայքից հարցնում է նոր տարբերակի մասին. ձեր մասին տվյալներ չեն ուղարկվում, և դա կարող եք անջատել Կարգավորումներում: Եթե օգտագործում եք անվճար ամպը կամ միացնում եք ձեր սեփական API-ն, ինքնակենսագրությունը և հայտարարությունն ուղարկվում են այդ AI մատակարարին:</div></details>
+
+            <details class="web-faq-item"><summary><span>Ի՞նչ է տարբերությունը ChatGPT-ից:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom-ը
+                    <strong>հատուկ կառուցված է դիմումների համար</strong>: Այն ավտոմատ կերպով համեմատում է ձեր ինքնակենսագրությունը աշխատանքի հայտարարության հետ, բացահայտում է բացակայող որակավորումները, զտում է ավելորդ հմտությունները և ձևակերպում ուղեկցող նամակը ըստ ֆիքսված հակակլիշե կանոնների: ChatGPT-ի դեպքում դուք պետք է ինքներդ կազմակերպեք այս քայլերը ամեն անգամ և ինքներդ գրեք հրահանգը: LetterLoom-ը դա անում է մեկ աշխատանքային հոսքում - և ըստ ցանկության տեղական, առանց տվյալների փոխանցման: Ուղղակի համեմատությունը կարող եք գտնել վերևի բաժնում:</div></details>
+
+            <details class="web-faq-item"><summary><span>Ի՞նչ անել, եթե աշխատանքի կայքը հնարավոր չէ կարդալ:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Որոշ աշխատանքի կայքեր, օրինակ՝ LinkedIn-ը, արգելափակում են ավտոմատ ընթերցումը: LetterLoom-ը ձեզ կտեղեկացնի, երբ դա տեղի ունենա: Բացեք հայտարարությունը դիտարկիչում, պատճենեք տեքստը և օգտագործեք Տեղադրել աշխատանքի հայտարարություն:</div></details>
+
+            <details class="web-faq-item"><summary><span>Ո՞ր լեզուներով է աշխատում LetterLoom-ը:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Օգտատիրոջ ինտերֆեյսը հասանելի է
+                    <strong>մոտ 80 լեզու</strong>: Գեներացված ուղեկցող նամակը ավտոմատ կերպով օգտագործում է աշխատանքի հայտարարության լեզուն - անկախ նրանից, թե որ UI լեզուն է սահմանված:</div></details>
+
+            <details class="web-faq-item"><summary><span>Կարո՞ղ եմ օգտագործել լիցենզիան մի քանի համակարգիչներում:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Այո: Լիցենզիան նախատեսված է մեկ օգտատիրոջ համար, և դուք կարող եք LetterLoom-ը տեղադրել ձեր վերահսկողության տակ գտնվող բոլոր սարքերում: Լիցենզիայի բանալին չի կարելի փոխանցել ուրիշներին:</div></details>
+
+            <details class="web-faq-item"><summary><span>Արդյո՞ք կա վերադարձ:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Գնումը մշակվում է Paddle-ի միջոցով (Merchant of Record): Կիրառվում են օրենսդրական հետկանգման կանոնները - մանրամասները կարող եք գտնել մեր
+                    <a href="/hy/legal/withdrawal/">հետկանգման քաղաքականությունում</a>: Սպառողների համար կիրառվում է 14-օրյա հետկանգման իրավունքը: Քանի որ դուք կարող եք նախապես անվճար փորձել LetterLoom-ը, մենք խորհուրդ ենք տալիս օգտագործել փորձնական տարբերակը գնելուց առաջ:</div></details>
+
+            <details class="web-faq-item"><summary><span>Արդյո՞ք ես ստանում եմ թարմացումներ անվճար:</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Այո: Ընթացիկ հիմնական տարբերակի (1.x) շրջանակներում թարմացումները
+                    <strong>անվճար են</strong>: Եթե երբևէ հայտնվի նոր հիմնական տարբերակ, մենք նախապես կտեղեկացնենք ձեզ էլ. փոստով:</div></details></div>
+
+        <p class="web-faq-footer">Ձեր հարցը նշված չէ:
+            <a href="/hy/contact/">Կապի ձևաթուղթ</a>
+            - մենք սովորաբար պատասխանում ենք 1-2 աշխատանքային օրվա ընթացքում:</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Մեկանգամյա 39 եվրո: Առանց բաժանորդագրության:</h2>
+                <p>Փորձեք LetterLoom-ը այնքան ժամանակ, որքան ցանկանում եք, և բացեք լիարժեք ուղեկցող նամակները ցանկացած ժամանակ մեկանգամյա վճարով - ներառյալ բոլոր թարմացումները հիմնական տարբերակի շրջանակներում: Ամսական վճարներ չկան, պայմանագրային պարտավորություն չկա:</p></div>
+            <div class="web-pricing-teaser-right"><a href="/hy/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Գնի մանրամասներ</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Պատրաստ եք փորձել:</h2>
+            <p>Ներբեռնեք LetterLoom-ը և փորձեք անվճար - գրանցում չկա, ժամանակի սահմանափակում չկա:</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Ներբեռնել անվճար</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Կամ ներբեռնեք պորտատիվ տարբերակը (տեղադրում չի պահանջվում)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hy/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Գործնական AI գործիքներ Windows-ի և .NET-ի համար: Արդար մեկանգամյա գներ և բաց կոդ MIT լիցենզիայով:</p></div>
+
+            <div class="web-footer-col"><h4>Հավելվածներ</h4>
+                <ul><li><a href="/hy/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/hy/letterloom/">LetterLoom</a></li><li><a href="/hy/pricing/">Գնագոյացում</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/hy/smartmediaorganizer/activate/">Ակտիվացնել լիցենզիա (SmartMediaOrganizer)</a></li><li><a href="/hy/letterloom/activate/">Ակտիվացնել լիցենզիա (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Բաց կոդ</h4>
+                <ul><li><a href="/hy/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/hy/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Իրավական</h4>
+                <ul><li><a href="/hy/legal/imprint/">Տպագրություն</a></li>
+                    <li><a href="/hy/legal/privacy/">Գաղտնիություն</a></li>
+                    <li><a href="/hy/legal/terms/">Պայմաններ և կանոններ</a></li>
+                    <li><a href="/hy/legal/withdrawal/">Հետկանգման իրավունք</a></li>
+                    <li><a href="/hy/contact/">Կապի ձևաթուղթ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Պատրաստված է .NET 11 և Blazor WASM-ով</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

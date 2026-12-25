@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ur/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ur/" class="web-nav-link">ہوم</a><a href="/ur/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ur/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ur/opensource/" class="web-nav-link">اوپن سورس</a>
+            <a href="/ur/pricing/" class="web-nav-link">قیمتیں</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="زبان"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="زبان"><optgroup label="تجویز کردہ"><option value="ur" lang="ur" selected="">اردو</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="تمام زبانیں"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ہلکی / گہری تھیم بدلیں" aria-label="رنگوں کی تھیم بدلیں"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ur/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom آزمائیں</span>
+                <span class="d-inline d-sm-none">ڈاؤن لوڈ</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI کی مدد سے ملازمت کی درخواستیں</span>
+                <h1 class="web-hero-title" tabindex="-1">ایسے کور لیٹر جو <span class="text-accent">واقعی موزوں ہوں</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom ملازمت کے اشتہار کا تجزیہ کرتا ہے، اس کا آپ کے CV سے موازنہ کرتا ہے اور ایک منفرد، پیشہ ورانہ کور لیٹر بناتا ہے - مقامی طور پر آپ کے PC پر یا آپ کی اپنی API کے ذریعے۔</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>مفت ڈاؤن لوڈ کریں</span></a>
+
+                    <a href="/ur/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>قیمت دیکھیں - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            یا پورٹیبل ورژن ڈاؤن لوڈ کریں (انسٹالیشن ضروری نہیں)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - مفت آزمائیں - رجسٹریشن ضروری نہیں</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ur/letterloom/#how-it-works" class="web-hero-shot" aria-label="ڈیمو ویڈیو دیکھیں"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>کور لیٹر کا نمونہ<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="کور لیٹر کا نمونہ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ڈیمو دیکھیں</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom ایک نظر میں"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>مفت آزمائیں</strong>
+                    <span>روزانہ 2 کلاؤڈ کور لیٹر شامل</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>ایک بار EUR 39</strong>
+                    <span>کوئی سبسکرپشن نہیں، کوئی پوشیدہ اخراجات نہیں</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM کافی ہے</strong>
+                    <span>یا GPU کے بغیر بھی</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>تقریباً 80 زبانیں</strong>
+                    <span>انٹرفیس کے لیے – خطوط اشتہار کی زبان میں</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="صفحے کی نیویگیشن"><div class="web-container web-section-nav-inner"><a href="/ur/letterloom/#features">خصوصیات</a>
+        <a href="/ur/letterloom/#example">مثال</a>
+        <a href="/ur/letterloom/#trial">مفت آزمائیں</a>
+        <a href="/ur/letterloom/#how-it-works">یہ کیسے کام کرتا ہے</a>
+        <a href="/ur/letterloom/#screenshots">جھلکیاں</a>
+        <a href="/ur/letterloom/#compare">مقامی بمقابلہ API</a>
+        <a href="/ur/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ur/letterloom/#setup">سیٹ اپ</a>
+        <a href="/ur/letterloom/#faq">عمومی سوالات</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>قائل کرنے والی درخواست کے لیے ہر ضروری چیز</h2>
+            <p>اب کاپی پیسٹ کی ضرورت نہیں۔ LetterLoom موازنہ کرتا ہے اور کور لیٹر لکھتا ہے۔</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>ملازمت کا اشتہار داخل کریں</h3>
+                <p>URL یا اشتہار کا متن پیسٹ کریں - LetterLoom خودکار طور پر تقاضے نکال لیتا ہے۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV کا موازنہ کریں</h3>
+                <p>CV کو ملازمت کے مقابل جانچا جاتا ہے۔ غائب مہارتوں کی نشاندہی ہوتی ہے اور انہیں شامل کیا جا سکتا ہے۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>آپ کے CV کی کمیاں پوری کرتی ہے</h3>
+                <p>غائب مہارتوں کے بارے میں مختصر سوالات آپ کے CV کو بڑھاتے ہیں۔ آپ کسی بھی زبان میں جواب دے سکتے ہیں۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>ملازمتیں ایک جگہ جمع کرتی ہے</h3>
+                <p>ایک ساتھ کئی ملازمت لنکس شامل کریں۔ ہر ملازمت کے لیے ایک خط لکھیں یا قطار کے تمام خطوط ایک ہی بار میں۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>آپ کا CV درآمد کرتی ہے</h3>
+                <p>اپنا CV PDF، DOCX یا TXT سے لوڈ کریں۔ AI اسے صاف ستھری ساخت دیتا ہے۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>کور لیٹر تیار کریں</h3>
+                <p>ملازمت کے اشتہار کی زبان میں، گھسے پٹے جملوں کے بغیر، سب سے متعلقہ پروجیکٹس کے ساتھ۔</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>مقامی یا API</h3>
+                <p>مکمل اختیار: آپ کے PC پر مقامی ماڈلز یا آپ کا اپنا OpenAI سے ہم آہنگ اینڈ پوائنٹ۔</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>مثال</h2>
+        <p>آپ بیک اینڈ ڈویلپر کے لیے ایک جرمن ملازمت کا اشتہار پیسٹ کرتے ہیں۔ LetterLoom جواب دیتا ہے:</p>
+        <pre class="web-code"><code>جزوی مطابقت۔ غائب مہارتیں: Kubernetes۔</code></pre>
+        <p>CV صفحے پر آپ ایک مختصر سوال کا جواب دیتے ہیں ("میرے پچھلے آجر کے ہاں دو سال Kubernetes") اور اسے اپنے CV میں شامل کرتے ہیں۔ آسامیاں پر واپس جا کر آپ کور لیٹر بنائیں پر کلک کرتے ہیں اور ایک جرمن خط ملتا ہے جو عہدے کا نام لیتا ہے، اشتہار کی ضروریات کا احاطہ کرتا ہے اور آپ کے نام، ای میل اور شہر سے دستخط شدہ ہوتا ہے۔</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>پہلے آزمائیں، پھر فیصلہ کریں</h2>
+                <p>LetterLoom ڈاؤن لوڈ کریں اور لائسنس کے بغیر جب تک چاہیں استعمال کریں۔ لائسنس کے بغیر ہر کور لیٹر اس صورت میں دکھایا جاتا ہے:
+                    <strong>واٹر مارک کے ساتھ جزوی طور پر چھپائی گئی پیش نظارہ تصویر</strong>.
+                    اس کے علاوہ آپ بنا سکتے ہیں
+                    <strong>مفت کلاؤڈ کے ذریعے روزانہ 2 کور لیٹر</strong>
+                    - نہ API کلید، نہ مقامی ماڈل کی ضرورت۔ اس طرح آپ دیکھ سکتے ہیں کہ LetterLoom کیا کر سکتا ہے اور پھر فیصلہ کر سکتے ہیں کہ آیا ایک بار EUR 39 دے کر مکمل متن کھولنا ہے۔</p>
+                <p>ایپ میں، کلاؤڈ کے ذریعے خط بنانے کے لیے ملازمت کے اشتہار کے ساتھ مفت آزمائش پر کلک کریں۔</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>ابھی ڈاؤن لوڈ کریں</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            پورٹیبل ورژن</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>یہ کیسے کام کرتا ہے</h2>
+            <p>ملازمت کے اشتہار سے تیار کور لیٹر تک - ایک منٹ سے بھی کم میں۔</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="ڈیمو ویڈیو دیکھیں" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        آپ کا براؤزر یہ ویڈیو نہیں چلا سکتا۔
+        <a href="video/letterloom-en.mp4">ویڈیو ڈاؤن لوڈ کریں</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    آواز کے بغیر مختصر ویڈیو۔ نام اور نمونے کا ڈیٹا فرضی ہیں، انتظار کا وقت کم کر دیا گیا ہے۔</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>ملازمت کا اشتہار داخل کریں</h3>
+                <p>URL یا اشتہار کا متن پیسٹ کریں۔ LetterLoom متعلقہ مواد نکال لیتا ہے۔</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV کا موازنہ کریں</h3>
+                <p>LetterLoom جانچتا ہے کہ آپ کا CV کون سے تقاضے پورے کرتا ہے - اور کیا کمی ہے۔</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>کور لیٹر حاصل کریں</h3>
+                <p>ملازمت کی زبان میں، آپ کے بہترین پروجیکٹس کے ساتھ - براہ راست درخواست کے فارم میں کاپی کرنے کے قابل۔</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ایپ کی ایک جھلک</h2>
+            <p>LetterLoom میں کام کا طریقہ یوں ہے - ملازمت کے اشتہار سے تیار کور لیٹر تک۔</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="آسامی کا منظر، جس میں ملازمت کا اشتہار، مرحلہ 1 اور 2 اور تیار کردہ کور لیٹر ہیں" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بڑا کر کے دیکھیں</span></button>
+            <figcaption><strong>ملازمت کا اشتہار اور کور لیٹر</strong>
+                <span>URL یا اشتہار کا متن پیسٹ کریں - LetterLoom مراحل پہچانتا ہے اور کور لیٹر تیار کرتا ہے۔</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV کی کمیوں کا تجزیہ، غائب مہارتوں اور کھلے سوالات کے ساتھ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بڑا کر کے دیکھیں</span></button>
+            <figcaption><strong>کھلے سوالات کے ساتھ CV کا موازنہ</strong>
+                <span>غائب مہارتوں کی نشاندہی ہوتی ہے اور انہیں ایک ہی قدم میں شامل کیا جا سکتا ہے۔</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="ہارڈویئر کی جانچ اور پری سیٹ کے انتخاب کے ساتھ سیٹ اپ وزرڈ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بڑا کر کے دیکھیں</span></button>
+            <figcaption><strong>سیٹ اپ وزرڈ</strong>
+                <span>ہارڈویئر کی جانچ، پری سیٹ کا انتخاب اور ماڈل کا ڈاؤن لوڈ - قدم بہ قدم رہنمائی کے ساتھ۔</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="ملازمت کا اشتہار اور کور لیٹر" _bl_2=""><div class="web-lightbox-bar"><strong>ملازمت کا اشتہار اور کور لیٹر</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>بند کریں</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="آسامی کا منظر، جس میں ملازمت کا اشتہار، مرحلہ 1 اور 2 اور تیار کردہ کور لیٹر ہیں" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="پچھلا" title="پچھلا"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL یا اشتہار کا متن پیسٹ کریں - LetterLoom مراحل پہچانتا ہے اور کور لیٹر تیار کرتا ہے۔</span>
+        <button type="button" class="btn btn-light" aria-label="آگے" title="آگے"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            اسکرین شاٹس ورژن 1.0 کے ہیں اور ان میں نمونے کا فرضی ڈیٹا ہے۔</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>مقامی AI یا اپنی API - فیصلہ آپ کا</h2>
+            <p>LetterLoom دونوں طریقوں کو سپورٹ کرتا ہے۔ دونوں کی اپنی خوبیاں اور خامیاں ہیں - سیٹ اپ وزرڈ صحیح انتخاب میں آپ کی مدد کرتا ہے۔</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>مقامی AI</h3>
+                    <p>ماڈلز براہ راست آپ کے PC پر چلتے ہیں۔ مکمل رازداری۔</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>زیادہ سے زیادہ رازداری</strong>
+                            <span>آپ کا CV اور ملازمت کا اشتہار کبھی آپ کے کمپیوٹر سے باہر نہیں جاتے۔ فریقِ ثالث کو ڈیٹا کی کوئی منتقلی نہیں۔</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>کوئی جاری اخراجات نہیں</strong>
+                            <span>ٹوکن کی کوئی فیس نہیں۔ خریداری کے بعد لامحدود استعمال۔</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>آف لائن کام کرتا ہے</strong>
+                            <span>نہ انٹرنیٹ، نہ API کلید، نہ سائن اپ کی ضرورت۔</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>کچھ ہارڈویئر درکار</strong>
+                            <span>مقامی ماڈلز صرف 8 GB VRAM اور 16 GB RAM کے ساتھ روانی سے چلتے ہیں - GPU کے بغیر بھی چلتے ہیں، بس رفتار کم ہوتی ہے۔</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>سست تر</strong>
+                            <span>ہارڈویئر کے لحاظ سے ایک کور لیٹر میں 1-5 منٹ لگتے ہیں۔</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>آپ کی اپنی API</h3>
+                    <p>OpenAI سے ہم آہنگ اینڈ پوائنٹ۔ اپنا استعمال کریں۔</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>بہت تیز</strong>
+                            <span>منٹوں کے بجائے سیکنڈوں میں کور لیٹر۔</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>کوئی خاص ہارڈویئر درکار نہیں</strong>
+                            <span>انٹرنیٹ کنکشن والے ہر PC پر چلتا ہے۔</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>اعلیٰ ترین معیار ممکن</strong>
+                            <span>GPT-4، Claude یا دیگر طاقتور ماڈلز۔</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ٹوکن کے اخراجات</strong>
+                            <span>فراہم کنندہ کے لحاظ سے فی کور لیٹر چند سینٹ سے چند یورو تک۔</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ڈیٹا فراہم کنندہ کو جاتا ہے</strong>
+                            <span>CV اور اشتہار API اینڈ پوائنٹ کو بھیجے جاتے ہیں۔</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>انٹرنیٹ + API کلید درکار</strong>
+                            <span>کنکشن نہیں تو کور لیٹر بھی نہیں۔</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>ہماری تجویز:</strong>
+                مقامی AI کے لیے صرف اتنا کافی ہے:
+                <strong>8 GB VRAM</strong>
+                (یا GPU کے بغیر بھی، بس رفتار کم ہوگی) اور
+                <strong>16 GB RAM</strong>.
+                جن کے پاس 32 GB RAM اور 20 GB خالی اسٹوریج ہے، وہ بڑا Qwen3 30B استعمال کر کے اور بھی بہتر کور لیٹر حاصل کر سکتے ہیں۔ اپنے ہارڈویئر کے بغیر زیادہ سے زیادہ رفتار کے لیے API اینڈ پوائنٹ موزوں ہے (مثلاً OpenAI، OpenRouter، Azure OpenAI یا مقامی Ollama)۔ سیٹ اپ وزرڈ خودکار طور پر آپ کا ہارڈویئر پہچان کر مناسب پری سیٹ تجویز کرتا ہے۔</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>صرف ChatGPT کیوں نہیں؟</h2>
+            <p>خود لکھنا، ChatGPT استعمال کرنا یا LetterLoom - ایک ایماندارانہ موازنہ۔</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>خود لکھنا</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>فی کور لیٹر وقت</td>
+                    <td>30-60 منٹ</td>
+                    <td>5-15 منٹ</td>
+                    <td class="web-vs-highlight">1–5 منٹ</td></tr>
+                <tr><td>CV کا خودکار موازنہ</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>غائب مہارتوں کی نشاندہی</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>گھسے پٹے جملوں کے بغیر کور لیٹر</td>
+                    <td class="web-vs-mid">مشکل</td>
+                    <td class="web-vs-mid">مختلف</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ڈیٹا مقامی رہتا ہے</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">نہیں (سرور)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> اختیاری</td></tr>
+                <tr><td>اخراجات</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/ماہ</td>
+                    <td class="web-vs-highlight">ایک بار EUR 39</td></tr>
+                <tr><td>پہلے آزمائیں</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">پرامپٹ خود بنائیں</td>
+                    <td class="web-vs-highlight">مفت پیش نظارہ، وقت کی کوئی حد نہیں</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT اچھے کور لیٹر دے سکتا ہے - اگر آپ درست پرامپٹ لکھیں۔ LetterLoom پورا کام سنبھالتا ہے: اشتہار داخل کریں، CV کا موازنہ کریں، کور لیٹر لکھیں۔ چاہیں تو مکمل طور پر مقامی، آپ کا ڈیٹا کبھی کسی سرور تک نہیں پہنچتا۔</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>انسٹالیشن اور سیٹ اپ</h2>
+            <p>چند منٹ میں استعمال کے لیے تیار۔ صرف 8 GB VRAM کے ساتھ (یا GPU کے بغیر) چلتا ہے۔ سیٹ اپ وزرڈ کنفیگریشن میں قدم بہ قدم آپ کی رہنمائی کرتا ہے - ہارڈویئر کی جانچ اور ماڈل کے ڈاؤن لوڈ سمیت۔</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>ڈاؤن لوڈ کریں اور شروع کریں</h3>
+                <p>انسٹالر چلائیں یا پورٹیبل ورژن شروع کریں۔ ایپ کو جو کچھ چاہیے وہ شامل ہے۔</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>سیٹ اپ وزرڈ چلائیں</h3>
+                <p>وزرڈ آپ کا ہارڈویئر (CPU، RAM، VRAM، اسٹوریج) پہچان کر مناسب پری سیٹ تجویز کرتا ہے۔</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>ماڈلز کنفیگر کریں</h3>
+                <p>مقامی ماڈلز خود بخود ڈاؤن لوڈ ہوتے ہیں (10–20 GB)؛ پھر آپ سائیڈ بار میں انجن شروع کرتے ہیں۔ یا اپنا API اینڈ پوائنٹ درج کرتے ہیں۔</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>آغاز کریں</h3>
+                <p>دستخط کے لیے اپنا نام، ای میل اور شہر ترتیبات → ذاتی ڈیٹا میں درج کریں۔ پھر اپنا CV اور ملازمت کا اشتہار شامل کریں اور کور لیٹر بنائیں۔</p></div></div>
+
+        <h3 class="web-setup-subhead">سیٹ اپ کے چار انتخاب</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">طاقتور PC کے لیے تجویز کردہ</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>مقامی - Qwen3 30B</h4>
+                <p>بہترین مقامی معیار۔ 8 GB VRAM کے ساتھ بھی چلتا ہے - رفتار کم، لیکن پوری طرح کارآمد۔</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختیاری)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB خالی</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">درمیانے درجے کے ہارڈویئر کے لیے</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>مقامی - Qwen2.5 14B</h4>
+                <p>تیز تر اور کم وسائل کا متقاضی۔ زیادہ تر درخواستوں کے لیے اچھا معیار۔</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختیاری)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB خالی</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX اور حالیہ AMD کارڈز کے لیے</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>مقامی - Inkling 2 Mini (Strata)</h4>
+                <p>الگ Strata ایپ کے ساتھ چلتا ہے۔ گرافکس کارڈ استعمال کرتا ہے، باقی حصہ RAM سے چلتا ہے۔</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX یا حالیہ AMD کارڈ، 4+ GB VRAM (12 GB تجویز کردہ)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB خالی</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">کمزور PC کے لیے</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>آپ کی اپنی API</h4>
+                <p>اپنا استعمال کریں: OpenAI سے ہم آہنگ اینڈ پوائنٹ۔ مقامی ہارڈویئر درکار نہیں۔</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> انٹرنیٹ کنکشن</li>
+                    <li><i class="bi bi-key"></i> API کلید</li>
+                    <li><i class="bi bi-speedometer2"></i> زیادہ سے زیادہ رفتار</li></ul>
+                <p class="web-setup-models">مثلاً GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>سسٹم کے تقاضے</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>کم از کم</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) یا اس سے نیا</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU کورز</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB خالی ڈسک اسپیس</li>
+                        <li><i class="bi bi-cloud"></i> انٹرنیٹ (ڈاؤن لوڈ اور API موڈ کے لیے)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>تجویز کردہ</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU کورز</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB خالی ڈسک اسپیس (Qwen3 30B کے لیے)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                الگ گرافکس کارڈ کے بغیر بھی مقامی ماڈلز چلتے ہیں – بس آہستہ۔ زیادہ سے زیادہ رفتار کے لیے API اینڈ پوائنٹ کمزور ہارڈ ویئر پر بھی کام کرتا ہے۔</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>تقریباً 80 زبانیں</strong>
+                    <span>تیار کردہ کور لیٹر خودکار طور پر ملازمت کے اشتہار کی زبان میں ہوتا ہے - چاہے انٹرفیس کی زبان کوئی بھی ہو۔</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>مقامی اسٹوریج</strong>
+                    <span>تمام ڈیٹا (CV، کور لیٹرز، ترتیبات) آپ کے PC پر ایک مقامی SQLite ڈیٹا بیس میں محفوظ ہوتا ہے۔ پورٹیبل ورژن سب کچھ پروگرام فائل کے ساتھ رکھتا ہے۔</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>کسی بھی وقت تبدیل کریں</strong>
+                    <span>آپ ایپ دوبارہ انسٹال کیے بغیر مقامی اور API کے درمیان بدل سکتے ہیں۔</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>اکثر پوچھے جانے والے سوالات</h2>
+            <p>خریدنے سے پہلے جاننے کی ہر بات۔</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>کیا LetterLoom کو آزمانا واقعی مفت ہے؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">جی ہاں۔ آپ LetterLoom ڈاؤن لوڈ کر کے وقت کی حد کے بغیر استعمال کر سکتے ہیں۔ لائسنس کے بغیر کور لیٹر اس صورت میں دکھائے جاتے ہیں:
+                    <strong>واٹر مارک کے ساتھ جزوی طور پر چھپایا گیا پیش نظارہ</strong>، اور مکمل متن کاپی کرنا مقفل ہے۔ مفت کلاؤڈ سے آپ اپنے ماڈل کے بغیر روزانہ 2 کور لیٹر بنا سکتے ہیں۔ یہ مفت ہوسٹ کردہ ماڈلز استعمال کرتا ہے، اس لیے رفتار اور معیار مختلف ہو سکتے ہیں۔ EUR 39 کے لائسنس کے ساتھ آپ کو مکمل متن ملتا ہے۔</div></details>
+
+            <details class="web-faq-item"><summary><span>کیا مجھے طاقتور گرافکس کارڈ کی ضرورت ہے؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">نہیں۔ مقامی ماڈلز کے روانی سے چلنے کے لیے اتنا کافی ہے:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>۔ یہ الگ GPU کے بغیر بھی کام کرتا ہے - تب ایک کور لیٹر میں کچھ زیادہ وقت لگتا ہے۔ اگر آپ زیادہ سے زیادہ رفتار چاہتے ہیں تو اپنی API (OpenAI، OpenRouter، Ollama ...) جوڑ سکتے ہیں، پھر مقامی کمپیوٹنگ طاقت کی بالکل ضرورت نہیں رہتی۔</div></details>
+
+            <details class="web-faq-item"><summary><span>میرا ڈیٹا کہاں جاتا ہے (CV، ملازمت کا اشتہار، کور لیٹر)؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">مقامی استعمال میں آپ کا ڈیٹا
+                    <strong>کبھی آپ کے PC سے باہر نہیں جاتا</strong>۔ CV، ملازمت کے اشتہارات اور کور لیٹرز آپ کی ہارڈ ڈسک پر ایک مقامی SQLite ڈیٹا بیس میں محفوظ ہوتے ہیں۔ رجسٹریشن کی ضرورت نہیں۔ دن میں ایک بار LetterLoom پروڈکٹ ویب سائٹ سے نئے ورژن کا پوچھتا ہے؛ آپ کے بارے میں کوئی ڈیٹا نہیں بھیجا جاتا اور آپ اسے ترتیبات میں بند کر سکتے ہیں۔ اگر آپ مفت کلاؤڈ استعمال کریں یا اپنا API جوڑیں تو CV اور اشتہار اس AI فراہم کنندہ کو بھیجے جاتے ہیں۔</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT سے کیا فرق ہے؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom کو
+                    <strong>خاص طور پر ملازمت کی درخواستوں کے لیے بنایا گیا ہے</strong>: یہ خودکار طور پر آپ کے CV کا ملازمت کے اشتہار سے موازنہ کرتا ہے، غائب قابلیتوں کی نشاندہی کرتا ہے، غیر ضروری مہارتیں ہٹاتا ہے اور گھسے پٹے جملوں سے بچنے کے مقررہ اصولوں کے مطابق کور لیٹر تحریر کرتا ہے۔ ChatGPT میں آپ کو ہر بار یہ مراحل خود ترتیب دینے اور پرامپٹ خود لکھنا پڑتا ہے۔ LetterLoom یہ سب ایک ہی عمل میں کرتا ہے - اور چاہیں تو مقامی طور پر، ڈیٹا کی منتقلی کے بغیر۔ براہ راست موازنہ اوپر والے حصے میں موجود ہے۔</div></details>
+
+            <details class="web-faq-item"><summary><span>اگر کوئی جاب سائٹ پڑھی نہ جا سکے تو؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">کچھ جاب سائٹس، مثلاً LinkedIn، خودکار پڑھائی روکتی ہیں۔ ایسا ہونے پر LetterLoom آپ کو بتاتا ہے۔ اشتہار اپنے براؤزر میں کھولیں، متن کاپی کریں اور ملازمت کا اشتہار پیسٹ کریں استعمال کریں۔</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom کن زبانوں میں کام کرتا ہے؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">یوزر انٹرفیس ان زبانوں میں دستیاب ہے:
+                    <strong>تقریباً 80 زبانیں</strong>۔ تیار کردہ کور لیٹر خودکار طور پر ملازمت کے اشتہار کی زبان میں ہوتا ہے - چاہے انٹرفیس کی زبان کوئی بھی ہو۔</div></details>
+
+            <details class="web-faq-item"><summary><span>کیا میں لائسنس ایک سے زیادہ PC پر استعمال کر سکتا/سکتی ہوں؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">جی ہاں۔ ایک لائسنس ایک صارف کے لیے ہے، اور آپ LetterLoom کو اپنے زیرِ اختیار تمام آلات پر انسٹال کر سکتے ہیں۔ آپ لائسنس کی کلید دوسروں کو نہیں دے سکتے۔</div></details>
+
+            <details class="web-faq-item"><summary><span>کیا رقم واپس ہو سکتی ہے؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">خریداری Paddle (Merchant of Record) کے ذریعے انجام پاتی ہے۔ دستبرداری کے قانونی ضوابط لاگو ہوتے ہیں - تفصیلات یہاں دیکھیں:
+                    <a href="/ur/legal/withdrawal/">دستبرداری کی پالیسی</a>۔ صارفین کے لیے 14 دن کا حقِ دستبرداری لاگو ہے۔ چونکہ آپ پہلے ہی LetterLoom مفت آزما سکتے ہیں، ہم خریدنے سے پہلے آزمائش کا مشورہ دیتے ہیں۔</div></details>
+
+            <details class="web-faq-item"><summary><span>کیا مجھے اپ ڈیٹس مفت ملتی ہیں؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">جی ہاں۔ موجودہ بڑے ورژن (1.x) کے اندر تمام اپ ڈیٹس:
+                    <strong>مفت</strong>۔ اگر کبھی نیا بڑا ورژن آیا تو ہم آپ کو پہلے سے ای میل کے ذریعے مطلع کریں گے۔</div></details></div>
+
+        <p class="web-faq-footer">آپ کا سوال فہرست میں نہیں؟
+            <a href="/ur/contact/">رابطہ فارم</a>
+            - ہم عموماً 1-2 کاروباری دنوں میں جواب دیتے ہیں۔</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>ایک بار EUR 39۔ کوئی سبسکرپشن نہیں۔</h2>
+                <p>LetterLoom کو جب تک چاہیں آزمائیں اور کسی بھی وقت ایک بار ادائیگی کر کے مکمل کور لیٹر کھولیں - بڑے ورژن کے اندر تمام اپ ڈیٹس سمیت۔ کوئی ماہانہ اخراجات نہیں، کوئی معاہدے کی پابندی نہیں۔</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ur/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>قیمت کی تفصیلات</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>آزمانے کے لیے تیار ہیں؟</h2>
+            <p>LetterLoom ڈاؤن لوڈ کریں اور مفت آزمائیں - نہ رجسٹریشن، نہ وقت کی حد۔</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>مفت ڈاؤن لوڈ کریں</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        یا پورٹیبل ورژن ڈاؤن لوڈ کریں (انسٹالیشن ضروری نہیں)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ur/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows اور .NET کے لیے کارآمد AI ٹولز۔ مناسب یک وقتی قیمتیں اور MIT کے تحت اوپن سورس۔</p></div>
+
+            <div class="web-footer-col"><h4>ایپس</h4>
+                <ul><li><a href="/ur/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ur/letterloom/">LetterLoom</a></li><li><a href="/ur/pricing/">قیمتیں</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ur/smartmediaorganizer/activate/">لائسنس فعال کریں (SmartMediaOrganizer)</a></li><li><a href="/ur/letterloom/activate/">لائسنس فعال کریں (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>اوپن سورس</h4>
+                <ul><li><a href="/ur/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ur/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>قانونی معلومات</h4>
+                <ul><li><a href="/ur/legal/imprint/">ادارتی معلومات</a></li>
+                    <li><a href="/ur/legal/privacy/">رازداری</a></li>
+                    <li><a href="/ur/legal/terms/">شرائط و ضوابط</a></li>
+                    <li><a href="/ur/legal/withdrawal/">حقِ دستبرداری</a></li>
+                    <li><a href="/ur/contact/">رابطہ فارم</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 اور Blazor WASM سے بنایا گیا</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

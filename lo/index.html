@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,123 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lo/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/lo/" class="web-nav-link active" aria-current="page">ໜ້າຫຼັກ</a><a href="/lo/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/lo/letterloom/" class="web-nav-link">LetterLoom</a><a href="/lo/opensource/" class="web-nav-link">ໂອເພນຊອດ</a>
+            <a href="/lo/pricing/" class="web-nav-link">ລາຄາ</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ພາສາ"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ພາສາ"><optgroup label="ແນະນຳ"><option value="lo" lang="lo" selected="">ລາວ</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ທຸກພາສາ"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ສະຫຼັບ ສະຫວ່າງ / ມືດ" aria-label="ສະຫຼັບໂທນສີ"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lo/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">ທົດລອງ SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">ດາວໂຫຼດ</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">ຊອກຫາຮູບ ແລະ ວິດີໂອຂອງທ່ານ <span class="text-accent">ຕາມແບບທີ່ທ່ານຈື່ໄດ້</span>.
+                </h1>
+                <p class="web-hero-subtitle">ຄົ້ນຫາຮູບ ແລະ ວິດີໂອຂອງທ່ານແບບທີ່ທ່ານຈະບັນຍາຍມັນ. ໃບໜ້າ, ເນື້ອຫາ ແລະ ສະຖານທີ່ຖືກວິເຄາະໃນ PC ຂອງທ່ານ; ໂມເດລ AI ເປັນທາງເລືອກ.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
+                        <span>ດາວໂຫຼດຟຣີ</span></a>
+                    <a href="/lo/smartmediaorganizer/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
+                        <span>ຮຽນຮູ້ເພີ່ມເຕີມ</span></a></div>
+                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>ວິເຄາະໃນ PC ຂອງທ່ານ - ບໍ່ຕ້ອງມີບັນຊີຄລາວ, ບໍ່ມີການສະໝັກສະມາຊິກ</span></div></div>
+
+            <div class="web-hero-visual"><a href="/lo/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ເບິ່ງວິດີໂອສາທິດ"><img src="img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ເບິ່ງການສາທິດ</span></span></a></div></div></div></section>
+
+
+
+
+<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ແອັບ</h2>
+            <p>ແອັບພລິເຄຊັນ Windows ທີ່ທ່ານສາມາດທົດລອງໃຊ້ຟຣີ ແລະ ປົດລັອກດ້ວຍການຈ່າຍຄັ້ງດຽວ.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>ຄັ້ງດຽວ</small></span></div>
+
+        <h3>SmartMediaOrganizer</h3>
+        <p class="web-product-tagline">ຊອກຫາຮູບ ຫຼື ວິດີໂອໃດກໍໄດ້ ຕາມວ່າມີໃຜຢູ່ໃນນັ້ນ, ຖ່າຍເມື່ອໃດ ແລະ ຢູ່ໃສ, ແລະ ສະແດງຫຍັງ.</p><p class="web-product-summary">ຄົ້ນຫາຮູບ ແລະ ວິດີໂອຂອງທ່ານແບບທີ່ທ່ານຈະບັນຍາຍມັນ. ໃບໜ້າ, ເນື້ອຫາ ແລະ ສະຖານທີ່ຖືກວິເຄາະໃນ PC ຂອງທ່ານ; ໂມເດລ AI ເປັນທາງເລືອກ.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ຄົ້ນຫາຕາມບຸກຄົນ, ສະຖານທີ່, ວັນທີ ແລະ ເນື້ອຫາ</li><li><i class="bi bi-check2"></i> ການຈົດຈຳໃບໜ້າເຮັດວຽກໃນ PC ຂອງທ່ານ</li><li><i class="bi bi-check2"></i> ຈັດລຽງວິດີໂອ, ຈົດຈຳຊີຣີ ແລະ ຮູບເງົາ</li><li><i class="bi bi-check2"></i> ຟຣີສຳລັບສູງສຸດ 500 ໄຟລ໌, ບໍ່ຈຳກັດດ້ວຍການຈ່າຍຄັ້ງດຽວ EUR 39</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/lo/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>ຮຽນຮູ້ເພີ່ມເຕີມ</span></a>
+                    <a href="/lo/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ລາຄາ</span></a></div></div><a href="/lo/smartmediaorganizer/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>ຄັ້ງດຽວ</small></span></div>
+
+        <h3>LetterLoom</h3>
+        <p class="web-product-tagline">ຈົດໝາຍສະໝັກງານທີ່ປັບແຕ່ງຈາກປະກາດຮັບສະໝັກງານ ແລະ CV ຂອງທ່ານ.</p><p class="web-product-summary">LetterLoom ທຽບປະກາດຮັບສະໝັກງານກັບ CV ຂອງທ່ານ, ສະແດງທັກສະທີ່ຂາດ ແລະ ຂຽນຈົດໝາຍສະໝັກງານສຳລັບຕຳແໜ່ງນັ້ນໂດຍສະເພາະ - ດ້ວຍ AI ໃນ PC ຂອງທ່ານ ຫຼື API ຂອງທ່ານເອງ.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ກວດຄວາມເໝາະສົມ ແລະ ທັກສະທີ່ຂາດກ່ອນຂຽນ</li><li><i class="bi bi-check2"></i> ຄຳຖາມກ່ຽວກັບຊ່ອງວ່າງຊ່ວຍຂະຫຍາຍ CV ຂອງທ່ານ</li><li><i class="bi bi-check2"></i> AI ໃນເຄື່ອງ, ທົດລອງຄລາວຟຣີ ຫຼື API ຂອງທ່ານເອງ</li><li><i class="bi bi-check2"></i> ທົດລອງໄດ້ຟຣີ, ຂໍ້ຄວາມເຕັມ EUR 39 ຈ່າຍຄັ້ງດຽວ</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/lo/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>ຮຽນຮູ້ເພີ່ມເຕີມ</span></a>
+                    <a href="/lo/letterloom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ລາຄາ</span></a></div></div></article></div></div></section>
+
+
+
+
+<section id="opensource" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ໂອເພນຊອດສຳລັບນັກພັດທະນາ .NET</h2>
+            <p>ເຄື່ອງມື build ພາຍໃຕ້ໃບອະນຸຍາດ MIT. ໃຊ້ຟຣີ, ດັດແປງໄດ້ຟຣີ, ມີໃຫ້ໃນ NuGet ແລະ GitHub.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-translate"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.ResxTranslator</h3>
+        <p class="web-product-tagline">ຕື່ມຄຳແປທີ່ຂາດໃນໄຟລ໌ .resx ຂອງທ່ານທຸກຄັ້ງທີ່ build.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ສ້າງໄຟລ໌ .resx satellite ທີ່ຂາດ</li><li><i class="bi bi-check2"></i> ແປສະເພາະລາຍການທີ່ຫວ່າງ ຫຼື ຂາດຫາຍ</li><li><i class="bi bi-check2"></i> ຖິ້ມຄຳແປທີ່ placeholder ເສຍຫາຍ</li><li><i class="bi bi-check2"></i> ເຊີບເວີໃນເຄື່ອງ ຫຼື API ຜ່ານຄລາວ</li></ul><div class="web-product-tags"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div><div class="web-product-actions"><a href="/lo/opensource/resx-translator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>ຮຽນຮູ້ເພີ່ມເຕີມ</span></a><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-check2-square"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.TestGenerator</h3>
+        <p class="web-product-tagline">Unit test ສຳລັບໂຄດ C# ຂອງທ່ານທີ່ compile ໄດ້ແລ້ວ, ຂຽນໂດຍ LLM.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> xUnit, NUnit ຫຼື MSTest ພ້ອມ Moq, NSubstitute ຫຼື FakeItEasy</li><li><i class="bi bi-check2"></i> ຂໍ້ຜິດພາດຂອງ build ຖືກສົ່ງກັບໃຫ້ໂມເດລແກ້ໄຂ</li><li><i class="bi bi-check2"></i> ຂ້າມ method ທີ່ມີການທົດສອບແລ້ວ</li><li><i class="bi bi-check2"></i> ເຮັດວຽກໃນທຸກ build ຫຼື ຕາມຄວາມຕ້ອງການ</li></ul><div class="web-product-tags"><span>NuGet</span><span>CLI</span><span>MIT</span></div><div class="web-product-actions"><a href="/lo/opensource/test-generator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>ຮຽນຮູ້ເພີ່ມເຕີມ</span></a><a href="https://github.com/emineo-net/NetAI.TestGenerator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.TestGenerator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>NetAi ສ້າງຊອບແວແນວໃດ</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>ໃນເຄື່ອງເປັນອັນດັບທຳອິດ</h3>
+                <p>ເຄື່ອງມື AI ທຸກອັນສາມາດເຮັດວຽກກັບໂມເດລໃນເຄື່ອງໄດ້, ດັ່ງນັ້ນຂໍ້ມູນຂອງທ່ານຈຶ່ງຢູ່ໃນເຄື່ອງຂອງທ່ານໄດ້.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-plug"></i></div>
+                <h3>endpoint ໃດກໍໄດ້ທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI</h3>
+                <p>Ollama, LM Studio, llama.cpp ຫຼື API ຜ່ານຄລາວ - ທ່ານເລືອກໂມເດລເອງ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
+                <h3>ບໍ່ມີການສະໝັກສະມາຊິກ</h3>
+                <p>ແອັບແບບເສຍເງິນແມ່ນຊື້ຄັ້ງດຽວ. ທົດລອງກ່ອນ, ຈ່າຍກໍຕໍ່ເມື່ອມັນຊ່ວຍທ່ານໄດ້.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
+                <h3>ສ້າງດ້ວຍ .NET</h3>
+                <p>ແອັບເດັສທັອບ ແລະ ໄລບຣາຣີທີ່ຂຽນດ້ວຍ C#, ດ້ວຍ WPF ແລະ Blazor.</p></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>ມີຄຳຖາມ ຫຼື ແນວຄວາມຄິດບໍ?</h2>
+            <p>ຍິນດີຮັບຄຳຕິຊົມ, ລາຍງານບັກ ແລະ ຄຳຂໍຄຸນສົມບັດ.</p>
+            <a href="/lo/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
+                <span>ແບບຟອມຕິດຕໍ່</span></a></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lo/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>ເຄື່ອງມື AI ທີ່ໃຊ້ໄດ້ຈິງສຳລັບ Windows ແລະ .NET. ລາຄາຈ່າຍຄັ້ງດຽວທີ່ເປັນທຳ ແລະ ໂອເພນຊອດພາຍໃຕ້ MIT.</p></div>
+
+            <div class="web-footer-col"><h4>ແອັບ</h4>
+                <ul><li><a href="/lo/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/lo/letterloom/">LetterLoom</a></li><li><a href="/lo/pricing/">ລາຄາ</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lo/smartmediaorganizer/activate/">ເປີດໃຊ້ໃບອະນຸຍາດ (SmartMediaOrganizer)</a></li><li><a href="/lo/letterloom/activate/">ເປີດໃຊ້ໃບອະນຸຍາດ (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ໂອເພນຊອດ</h4>
+                <ul><li><a href="/lo/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lo/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ຂໍ້ມູນທາງກົດໝາຍ</h4>
+                <ul><li><a href="/lo/legal/imprint/">ຂໍ້ມູນຜູ້ເຜີຍແຜ່</a></li>
+                    <li><a href="/lo/legal/privacy/">ຄວາມເປັນສ່ວນຕົວ</a></li>
+                    <li><a href="/lo/legal/terms/">ຂໍ້ກຳນົດ ແລະ ເງື່ອນໄຂ</a></li>
+                    <li><a href="/lo/legal/withdrawal/">ສິດຖອນຕົວ</a></li>
+                    <li><a href="/lo/contact/">ແບບຟອມຕິດຕໍ່</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>ສ້າງດ້ວຍ .NET 11 ແລະ Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

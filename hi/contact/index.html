@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>संपर्क</title>
+    <meta name="description" content="कोई प्रश्न, सुझाव या समस्या? हमें लिखें - हम आमतौर पर 1-2 कार्य दिवसों में उत्तर देते हैं।"/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/hi/contact/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/contact/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/contact/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/contact/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/contact/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/contact/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/contact/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/contact/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/contact/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/contact/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/contact/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/contact/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/contact/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/contact/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/contact/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/contact/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/contact/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/contact/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/contact/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/contact/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/contact/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/contact/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/contact/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/contact/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/contact/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/contact/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/contact/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/contact/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/contact/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/contact/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/contact/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/contact/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/contact/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/contact/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/contact/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/contact/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/contact/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/contact/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/contact/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/contact/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/contact/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/contact/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/contact/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/contact/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/contact/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/contact/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/contact/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/contact/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/contact/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/contact/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/contact/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/contact/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/contact/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/contact/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/contact/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/contact/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/contact/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/contact/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/contact/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/contact/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/contact/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/contact/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/contact/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/contact/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/contact/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/contact/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/contact/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/contact/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/contact/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/contact/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/contact/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/contact/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/contact/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/contact/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/contact/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/contact/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/contact/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:url" content="https://emineo-net.com/hi/contact/"/>
+    <meta property="og:title" content="संपर्क"/>
+    <meta property="og:description" content="कोई प्रश्न, सुझाव या समस्या? हमें लिखें - हम आमतौर पर 1-2 कार्य दिवसों में उत्तर देते हैं।"/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="hi"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="संपर्क"/>
+    <meta name="twitter:description" content="कोई प्रश्न, सुझाव या समस्या? हमें लिखें - हम आमतौर पर 1-2 कार्य दिवसों में उत्तर देते हैं।"/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hi/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/hi/" class="web-nav-link">होम</a><a href="/hi/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/hi/letterloom/" class="web-nav-link">LetterLoom</a><a href="/hi/opensource/" class="web-nav-link">ओपन सोर्स</a>
+            <a href="/hi/pricing/" class="web-nav-link">कीमत</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="भाषा"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="भाषा"><optgroup label="सुझाई गई"><option value="hi" lang="hi" selected="">हिन्दी</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="सभी भाषाएँ"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="लाइट / डार्क बदलें" aria-label="रंग योजना बदलें"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/hi/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer आज़माएँ</span>
+                <span class="d-inline d-sm-none">डाउनलोड करें</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-section"><div class="web-container web-narrow"><h1 class="web-page-title" tabindex="-1">संपर्क</h1>
+        <p class="web-lead">कोई प्रश्न, सुझाव या समस्या? हमें लिखें - हम आमतौर पर 1-2 कार्य दिवसों में उत्तर देते हैं।</p><form>
+                
+
+                <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label for="website">वेबसाइट (कृपया खाली छोड़ें)</label>
+                    <input tabindex="-1" autocomplete="off" id="website" class="valid" _bl_2=""></div>
+
+                <div class="mb-3"><label class="form-label" for="name">नाम</label>
+                    <input autocomplete="name" id="name" class="form-control valid" _bl_3="">
+                    </div>
+
+                <div class="mb-3"><label class="form-label" for="email">ईमेल</label>
+                    <input type="email" autocomplete="email" id="email" class="form-control valid" _bl_4="">
+                    </div>
+
+                <div class="mb-3"><label class="form-label" for="subject">विषय</label>
+                    <input id="subject" class="form-control valid" _bl_5="">
+                    </div>
+
+                <div class="mb-3"><label class="form-label" for="message">संदेश</label>
+                    <textarea rows="6" id="message" class="form-control valid" _bl_6=""></textarea>
+                    </div><button type="submit" class="btn btn-primary btn-icon"><i class="bi bi-envelope-paper"></i>
+                    <span>संदेश भेजें</span></button></form></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hi/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows और .NET के लिए उपयोगी AI टूल। उचित एकमुश्त कीमतें और MIT के तहत ओपन सोर्स।</p></div>
+
+            <div class="web-footer-col"><h4>ऐप</h4>
+                <ul><li><a href="/hi/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/hi/letterloom/">LetterLoom</a></li><li><a href="/hi/pricing/">कीमत</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/hi/smartmediaorganizer/activate/">लाइसेंस सक्रिय करें (SmartMediaOrganizer)</a></li><li><a href="/hi/letterloom/activate/">लाइसेंस सक्रिय करें (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ओपन सोर्स</h4>
+                <ul><li><a href="/hi/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/hi/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>कानूनी</h4>
+                <ul><li><a href="/hi/legal/imprint/">प्रकाशक विवरण</a></li>
+                    <li><a href="/hi/legal/privacy/">गोपनीयता</a></li>
+                    <li><a href="/hi/legal/terms/">नियम और शर्तें</a></li>
+                    <li><a href="/hi/legal/withdrawal/">अनुबंध से हटने का अधिकार</a></li>
+                    <li><a href="/hi/contact/">संपर्क फ़ॉर्म</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 और Blazor WASM से निर्मित</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

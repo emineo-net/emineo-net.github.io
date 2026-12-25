@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,123 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ka/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ka/" class="web-nav-link active" aria-current="page">მთავარი</a><a href="/ka/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ka/letterloom/" class="web-nav-link">LetterLoom</a><a href="/ka/opensource/" class="web-nav-link">ღია კოდი</a>
+            <a href="/ka/pricing/" class="web-nav-link">ფასები</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ენა"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ენა"><optgroup label="შემოთავაზებული"><option value="ka" lang="ka" selected="">ქართული</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ყველა ენა"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ღია / მუქი თემის გადართვა" aria-label="ფერთა სქემის გადართვა"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ka/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">სცადეთ SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">ჩამოტვირთვა</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">იპოვეთ თქვენი ფოტოები და ვიდეოები <span class="text-accent">ისე, როგორც გახსოვთ</span>.
+                </h1>
+                <p class="web-hero-subtitle">ეძებეთ თქვენი ფოტოები და ვიდეოები ისე, როგორც მათ აღწერდით. სახეები, შიგთავსი და ადგილები თქვენს კომპიუტერზე ანალიზდება; AI მოდელი არასავალდებულოა.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
+                        <span>უფასოდ ჩამოტვირთვა</span></a>
+                    <a href="/ka/smartmediaorganizer/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
+                        <span>დამატებითი ინფორმაცია</span></a></div>
+                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>ანალიზი თქვენს კომპიუტერზე - ღრუბლოვანი ანგარიშისა და გამოწერის გარეშე</span></div></div>
+
+            <div class="web-hero-visual"><a href="/ka/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="დემო ვიდეოს ნახვა"><img src="img/screenshots/smo-search-content.webp" alt="ძებნის გვერდი სანაპიროს ივლისის ფოტოებით" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>დემოს ნახვა</span></span></a></div></div></div></section>
+
+
+
+
+<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>აპები</h2>
+            <p>Windows-ის აპლიკაციები, რომელთა უფასოდ ცდა და ერთჯერადი გადახდით განბლოკვა შეგიძლიათ.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>ერთჯერადად</small></span></div>
+
+        <h3>SmartMediaOrganizer</h3>
+        <p class="web-product-tagline">იპოვეთ ნებისმიერი ფოტო ან ვიდეო იმის მიხედვით, ვინ არის მასზე, როდის და სად არის გადაღებული და რას ასახავს.</p><p class="web-product-summary">ეძებეთ თქვენი ფოტოები და ვიდეოები ისე, როგორც მათ აღწერდით. სახეები, შიგთავსი და ადგილები თქვენს კომპიუტერზე ანალიზდება; AI მოდელი არასავალდებულოა.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ძებნა პიროვნების, ადგილის, თარიღისა და შიგთავსის მიხედვით</li><li><i class="bi bi-check2"></i> სახეების ამოცნობა თქვენს კომპიუტერზე მუშაობს</li><li><i class="bi bi-check2"></i> ახარისხებს ვიდეოებს, ამოიცნობს სერიალებსა და ფილმებს</li><li><i class="bi bi-check2"></i> უფასოა 500 ფაილამდე, შეუზღუდავი - ერთჯერადად 39 ევრო</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/ka/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>დამატებითი ინფორმაცია</span></a>
+                    <a href="/ka/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ფასები</span></a></div></div><a href="/ka/smartmediaorganizer/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="ძებნის გვერდი სანაპიროს ივლისის ფოტოებით" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>ერთჯერადად</small></span></div>
+
+        <h3>LetterLoom</h3>
+        <p class="web-product-tagline">მორგებული სამოტივაციო წერილები განცხადებისა და თქვენი CV-ის მიხედვით.</p><p class="web-product-summary">LetterLoom ადარებს განცხადებას თქვენს CV-ს, აჩვენებს ნაკლულ უნარებს და წერს სამოტივაციო წერილს ზუსტად ამ პოზიციისთვის - ლოკალური AI-ით თქვენს კომპიუტერზე ან თქვენი საკუთარი API-ით.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> შესაბამისობის შემოწმება და ნაკლული უნარები წერის დაწყებამდე</li><li><i class="bi bi-check2"></i> კითხვები ხარვეზებზე ავსებს თქვენს CV-ს</li><li><i class="bi bi-check2"></i> ლოკალური AI, უფასო ღრუბლოვანი ცდა ან თქვენი საკუთარი API</li><li><i class="bi bi-check2"></i> ცდა უფასოა, სრული ტექსტი - ერთჯერადად 39 ევრო</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/ka/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>დამატებითი ინფორმაცია</span></a>
+                    <a href="/ka/letterloom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ფასები</span></a></div></div></article></div></div></section>
+
+
+
+
+<section id="opensource" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ღია კოდი .NET დეველოპერებისთვის</h2>
+            <p>აგების ინსტრუმენტები MIT ლიცენზიით. თავისუფლად გამოსაყენებელი და შესაცვლელი, ხელმისაწვდომია NuGet-სა და GitHub-ზე.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-translate"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.ResxTranslator</h3>
+        <p class="web-product-tagline">ყოველი აგებისას ავსებს თქვენი .resx ფაილების ნაკლულ თარგმანებს.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> ქმნის ნაკლულ სატელიტურ .resx ფაილებს</li><li><i class="bi bi-check2"></i> თარგმნის მხოლოდ ცარიელ ან ნაკლულ ჩანაწერებს</li><li><i class="bi bi-check2"></i> უარყოფს თარგმანებს დაზიანებული ჩანაცვლების ველებით</li><li><i class="bi bi-check2"></i> ლოკალური სერვერი ან ღრუბლოვანი API</li></ul><div class="web-product-tags"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div><div class="web-product-actions"><a href="/ka/opensource/resx-translator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>დამატებითი ინფორმაცია</span></a><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-check2-square"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.TestGenerator</h3>
+        <p class="web-product-tagline">LLM-ის მიერ დაწერილი მოდულური ტესტები თქვენი C# კოდისთვის, რომლებიც უკვე კომპილირდება.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> xUnit, NUnit ან MSTest Moq-ით, NSubstitute-ით ან FakeItEasy-ით</li><li><i class="bi bi-check2"></i> აგების შეცდომები მოდელს უბრუნდება გამოსასწორებლად</li><li><i class="bi bi-check2"></i> გამოტოვებს მეთოდებს, რომლებსაც ტესტები უკვე აქვს</li><li><i class="bi bi-check2"></i> მუშაობს ყოველი აგებისას ან მოთხოვნისამებრ</li></ul><div class="web-product-tags"><span>NuGet</span><span>CLI</span><span>MIT</span></div><div class="web-product-actions"><a href="/ka/opensource/test-generator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>დამატებითი ინფორმაცია</span></a><a href="https://github.com/emineo-net/NetAI.TestGenerator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.TestGenerator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>როგორ ქმნის NetAi პროგრამებს</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>პირველ რიგში ლოკალურად</h3>
+                <p>ყველა AI ინსტრუმენტს შეუძლია ლოკალურ მოდელთან მუშაობა, ამიტომ მონაცემები შეიძლება თქვენს კომპიუტერზე დარჩეს.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-plug"></i></div>
+                <h3>OpenAI-თან თავსებადი ნებისმიერი ბოლო წერტილი</h3>
+                <p>Ollama, LM Studio, llama.cpp ან ღრუბლოვანი API - მოდელს თქვენ ირჩევთ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
+                <h3>გამოწერის გარეშე</h3>
+                <p>ფასიანი აპები ერთჯერადი შესყიდვით იყიდება. ჯერ სცადეთ და გადაიხადეთ მხოლოდ მაშინ, თუ გამოგადგებათ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
+                <h3>შექმნილია .NET-ით</h3>
+                <p>C#-ზე დაწერილი დესკტოპის აპები და ბიბლიოთეკები, WPF-ით და Blazor-ით.</p></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>კითხვები ან იდეები?</h2>
+            <p>მოხარული ვიქნებით გამოხმაურებით, შეცდომების შეტყობინებებითა და ახალი ფუნქციების მოთხოვნებით.</p>
+            <a href="/ka/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
+                <span>საკონტაქტო ფორმა</span></a></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ka/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>პრაქტიკული AI ინსტრუმენტები Windows-ისა და .NET-ისთვის. სამართლიანი ერთჯერადი ფასები და ღია კოდი MIT ლიცენზიით.</p></div>
+
+            <div class="web-footer-col"><h4>აპები</h4>
+                <ul><li><a href="/ka/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ka/letterloom/">LetterLoom</a></li><li><a href="/ka/pricing/">ფასები</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ka/smartmediaorganizer/activate/">ლიცენზიის გააქტიურება (SmartMediaOrganizer)</a></li><li><a href="/ka/letterloom/activate/">ლიცენზიის გააქტიურება (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ღია კოდი</h4>
+                <ul><li><a href="/ka/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ka/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>იურიდიული ინფორმაცია</h4>
+                <ul><li><a href="/ka/legal/imprint/">გამომცემლის მონაცემები</a></li>
+                    <li><a href="/ka/legal/privacy/">კონფიდენციალურობა</a></li>
+                    <li><a href="/ka/legal/terms/">წესები და პირობები</a></li>
+                    <li><a href="/ka/legal/withdrawal/">ხელშეკრულებაზე უარის თქმის უფლება</a></li>
+                    <li><a href="/ka/contact/">საკონტაქტო ფორმა</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>შექმნილია .NET 11-ით და Blazor WASM-ით</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/te/" class="web-nav-link">హోమ్</a><a href="/te/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/te/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/te/opensource/" class="web-nav-link">ఓపెన్ సోర్స్</a>
+            <a href="/te/pricing/" class="web-nav-link">ధరలు</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="భాష"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="భాష"><optgroup label="సూచించినవి"><option value="te" lang="te" selected="">తెలుగు</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="అన్ని భాషలు"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="లైట్ / డార్క్ మార్చండి" aria-label="రంగుల థీమ్‌ను మార్చండి"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/te/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoomను ప్రయత్నించండి</span>
+                <span class="d-inline d-sm-none">డౌన్‌లోడ్ చేయండి</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI ఆధారిత ఉద్యోగ దరఖాస్తులు</span>
+                <h1 class="web-hero-title" tabindex="-1">నిజంగా సరిపోయే <span class="text-accent">కవర్ లెటర్‌లు</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom ఉద్యోగ ప్రకటనను విశ్లేషించి, మీ CVతో పోల్చి, ప్రత్యేకమైన, వృత్తిపరమైన కవర్ లెటర్‌ను సృష్టిస్తుంది - మీ PCలో స్థానికంగా లేదా మీ సొంత API ద్వారా.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>ఉచితంగా డౌన్‌లోడ్ చేయండి</span></a>
+
+                    <a href="/te/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>ధరను చూడండి - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            లేదా పోర్టబుల్ వెర్షన్‌ను డౌన్‌లోడ్ చేయండి (ఇన్‌స్టాలేషన్ అవసరం లేదు)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - ఉచితంగా ప్రయత్నించండి - రిజిస్ట్రేషన్ అవసరం లేదు</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/te/letterloom/#how-it-works" class="web-hero-shot" aria-label="డెమో వీడియోను చూడండి"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>నమూనా కవర్ లెటర్<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="నమూనా కవర్ లెటర్" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>డెమో చూడండి</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="ఒక్క చూపులో LetterLoom"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>ఉచితంగా ప్రయత్నించండి</strong>
+                    <span>రోజుకు 2 క్లౌడ్ కవర్ లెటర్‌లు చేర్చబడ్డాయి</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>ఒక్కసారి EUR 39</strong>
+                    <span>సబ్‌స్క్రిప్షన్ లేదు, దాచిన ఖర్చులు లేవు</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM సరిపోతుంది</strong>
+                    <span>లేదా GPU లేకుండా కూడా</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>సుమారు 80 భాషలు</strong>
+                    <span>ఇంటర్‌ఫేస్ కోసం – లేఖలు ప్రకటన భాషలో</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="పేజీ నావిగేషన్"><div class="web-container web-section-nav-inner"><a href="/te/letterloom/#features">ఫీచర్‌లు</a>
+        <a href="/te/letterloom/#example">ఉదాహరణ</a>
+        <a href="/te/letterloom/#trial">ఉచితంగా ప్రయత్నించండి</a>
+        <a href="/te/letterloom/#how-it-works">ఇది ఎలా పనిచేస్తుంది</a>
+        <a href="/te/letterloom/#screenshots">యాప్ లోపల</a>
+        <a href="/te/letterloom/#compare">స్థానికం vs. API</a>
+        <a href="/te/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/te/letterloom/#setup">సెటప్</a>
+        <a href="/te/letterloom/#faq">తరచుగా అడిగే ప్రశ్నలు</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>మెప్పించే దరఖాస్తుకు కావలసినవన్నీ</h2>
+            <p>ఇక కాపీ-పేస్ట్ అవసరం లేదు. సరిపోల్చడం, కవర్ లెటర్ రాయడం LetterLoom చేస్తుంది.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>ఉద్యోగ ప్రకటనను చొప్పించండి</h3>
+                <p>URL లేదా ప్రకటన టెక్స్ట్‌ను పేస్ట్ చేయండి - LetterLoom అవసరాలను ఆటోమేటిక్‌గా సంగ్రహిస్తుంది.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CVని సరిపోల్చండి</h3>
+                <p>CVని ఉద్యోగంతో పోల్చి చూస్తుంది. లేని నైపుణ్యాలు గుర్తించబడతాయి, వాటిని జోడించవచ్చు.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>మీ CV లోని లోటులను పూరిస్తుంది</h3>
+                <p>లేని నైపుణ్యాల గురించి చిన్న ప్రశ్నలు మీ CV ని విస్తరిస్తాయి. మీరు ఏ భాషలోనైనా సమాధానం ఇవ్వవచ్చు.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>ఉద్యోగాలను ఒకే చోట సేకరిస్తుంది</h3>
+                <p>ఒకేసారి అనేక ఉద్యోగ లింక్‌లను జోడించండి. ప్రతి ఉద్యోగానికి ఒక లేఖ రాయండి, లేదా క్యూలోని అన్ని లేఖలను ఒకేసారి.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>మీ CV ని దిగుమతి చేస్తుంది</h3>
+                <p>మీ CV ని PDF, DOCX లేదా TXT నుండి లోడ్ చేయండి. AI దానికి చక్కని నిర్మాణం ఇస్తుంది.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>కవర్ లెటర్‌ను రూపొందించండి</h3>
+                <p>ఉద్యోగ ప్రకటన భాషలో, అరిగిపోయిన వాక్యాలు లేకుండా, అత్యంత సంబంధిత ప్రాజెక్ట్‌లతో.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>స్థానికం లేదా API</h3>
+                <p>పూర్తి నియంత్రణ: మీ PCలో స్థానిక మోడల్‌లు లేదా మీ సొంత OpenAI-అనుకూల ఎండ్‌పాయింట్.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ఉదాహరణ</h2>
+        <p>మీరు బ్యాకెండ్ డెవలపర్ కోసం జర్మన్ ఉద్యోగ ప్రకటనను పేస్ట్ చేస్తారు. LetterLoom ఇలా సమాధానం ఇస్తుంది:</p>
+        <pre class="web-code"><code>పాక్షికంగా సరిపోలింది. లేని నైపుణ్యాలు: Kubernetes.</code></pre>
+        <p>CV పేజీలో మీరు ఒక చిన్న ప్రశ్నకు సమాధానం ఇచ్చి ("నా చివరి యజమాని వద్ద రెండేళ్లు Kubernetes") దాన్ని మీ CV కి జోడిస్తారు. ఉద్యోగ ఖాళీలు కు తిరిగి వెళ్లి కవర్ లెటర్‌ను సృష్టించండి క్లిక్ చేస్తే, పదవి పేరు చెప్పే, ప్రకటనలోని అవసరాలను ప్రస్తావించే, మీ పేరు, ఇమెయిల్, నగరంతో సంతకం చేసిన జర్మన్ లేఖ వస్తుంది.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>ముందు ప్రయత్నించండి, తర్వాత నిర్ణయించండి</h2>
+                <p>LetterLoomను డౌన్‌లోడ్ చేసి, లైసెన్స్ లేకుండా మీకు నచ్చినంత కాలం ఉపయోగించండి. లైసెన్స్ లేకపోతే ప్రతి కవర్ లెటర్ ఇలా చూపబడుతుంది:
+                    <strong>వాటర్‌మార్క్‌తో పాక్షికంగా దాచిన ప్రివ్యూ చిత్రం</strong>.
+                    అదనంగా మీరు సృష్టించగలిగేవి:
+                    <strong>ఉచిత క్లౌడ్ ద్వారా రోజుకు 2 కవర్ లెటర్‌లు</strong>
+                    - API కీ అవసరం లేదు, స్థానిక మోడల్ అవసరం లేదు. ఈ విధంగా LetterLoom ఏమి చేయగలదో చూసి, ఒక్కసారి EUR 39 చెల్లించి పూర్తి టెక్స్ట్‌ను అన్‌లాక్ చేయాలా వద్దా అని నిర్ణయించుకోవచ్చు.</p>
+                <p>యాప్‌లో, క్లౌడ్ ద్వారా లేఖను సృష్టించడానికి ఉద్యోగ ప్రకటన పక్కన ఉన్న ఉచిత ట్రయల్ క్లిక్ చేయండి.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>ఇప్పుడే డౌన్‌లోడ్ చేయండి</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            పోర్టబుల్ వెర్షన్</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ఇది ఎలా పనిచేస్తుంది</h2>
+            <p>ఉద్యోగ ప్రకటన నుండి పూర్తయిన కవర్ లెటర్ వరకు - ఒక నిమిషం లోపే.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="డెమో వీడియోను చూడండి" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        మీ బ్రౌజర్ ఈ వీడియోను ప్లే చేయలేదు.
+        <a href="video/letterloom-en.mp4">వీడియోను డౌన్‌లోడ్ చేయండి</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    శబ్దం లేని చిన్న వీడియో. పేర్లు, నమూనా డేటా కల్పితం; వేచి ఉండే సమయాలు కుదించబడ్డాయి.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>ఉద్యోగ ప్రకటనను చొప్పించండి</h3>
+                <p>URL లేదా ప్రకటన టెక్స్ట్‌ను పేస్ట్ చేయండి. LetterLoom సంబంధిత కంటెంట్‌ను సంగ్రహిస్తుంది.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CVని సరిపోల్చండి</h3>
+                <p>మీ CV ఏ అవసరాలను తీరుస్తుందో, ఏవి లేవో LetterLoom తనిఖీ చేస్తుంది.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>కవర్ లెటర్‌ను పొందండి</h3>
+                <p>ఉద్యోగ ప్రకటన భాషలో, మీ బలమైన ప్రాజెక్ట్‌లతో - దరఖాస్తు ఫారమ్‌లోకి నేరుగా కాపీ చేయవచ్చు.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>యాప్ లోపలికి ఒక చూపు</h2>
+            <p>LetterLoomలో పని విధానం ఇలా ఉంటుంది - ఉద్యోగ ప్రకటన నుండి పూర్తయిన కవర్ లెటర్ వరకు.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="ఉద్యోగ ప్రకటన, దశలు 1 మరియు 2, సృష్టించిన కవర్ లెటర్‌తో ఉద్యోగ ఖాళీల వీక్షణ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> పెద్దదిగా చేయండి</span></button>
+            <figcaption><strong>ఉద్యోగ ప్రకటన మరియు కవర్ లెటర్</strong>
+                <span>URL లేదా ప్రకటన టెక్స్ట్‌ను పేస్ట్ చేయండి - LetterLoom దశలను గుర్తించి కవర్ లెటర్‌ను సృష్టిస్తుంది.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="లేని నైపుణ్యాలు, పెండింగ్ ప్రశ్నలతో CV గ్యాప్ విశ్లేషణ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> పెద్దదిగా చేయండి</span></button>
+            <figcaption><strong>పెండింగ్ ప్రశ్నలతో CV సరిపోలిక</strong>
+                <span>లేని నైపుణ్యాలు గుర్తించబడతాయి, వాటిని ఒకే దశలో జోడించవచ్చు.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="హార్డ్‌వేర్ తనిఖీ, ప్రీసెట్ ఎంపికతో సెటప్ విజార్డ్" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> పెద్దదిగా చేయండి</span></button>
+            <figcaption><strong>సెటప్ విజార్డ్</strong>
+                <span>హార్డ్‌వేర్ తనిఖీ, ప్రీసెట్ ఎంపిక, మోడల్ డౌన్‌లోడ్ - మార్గదర్శక ప్రక్రియలో.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="ఉద్యోగ ప్రకటన మరియు కవర్ లెటర్" _bl_2=""><div class="web-lightbox-bar"><strong>ఉద్యోగ ప్రకటన మరియు కవర్ లెటర్</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>మూసివేయండి</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="ఉద్యోగ ప్రకటన, దశలు 1 మరియు 2, సృష్టించిన కవర్ లెటర్‌తో ఉద్యోగ ఖాళీల వీక్షణ" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="మునుపటి" title="మునుపటి"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL లేదా ప్రకటన టెక్స్ట్‌ను పేస్ట్ చేయండి - LetterLoom దశలను గుర్తించి కవర్ లెటర్‌ను సృష్టిస్తుంది.</span>
+        <button type="button" class="btn btn-light" aria-label="తర్వాత" title="తర్వాత"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            స్క్రీన్‌షాట్‌లు వెర్షన్ 1.0 నుండి తీసుకున్నవి, అందులో ఉన్నది కల్పిత నమూనా డేటా.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>స్థానిక AI లేదా మీ సొంత API - మీరే నిర్ణయించండి</h2>
+            <p>LetterLoom రెండు మార్గాలకూ మద్దతు ఇస్తుంది. రెండింటికీ బలాలు, బలహీనతలు ఉన్నాయి - సరైన ఎంపిక చేసుకోవడానికి సెటప్ విజార్డ్ సహాయపడుతుంది.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>స్థానిక AI</h3>
+                    <p>మోడల్‌లు నేరుగా మీ PCలో రన్ అవుతాయి. పూర్తి గోప్యత.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>గరిష్ఠ గోప్యత</strong>
+                            <span>మీ CV, ఉద్యోగ ప్రకటన మీ కంప్యూటర్‌ను ఎప్పుడూ దాటి వెళ్లవు. మూడవ పక్షాలకు డేటా బదిలీ ఉండదు.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>కొనసాగే ఖర్చులు లేవు</strong>
+                            <span>టోకెన్ రుసుములు లేవు. కొనుగోలు తర్వాత అపరిమిత వినియోగం.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ఆఫ్‌లైన్‌లో పనిచేస్తుంది</strong>
+                            <span>ఇంటర్నెట్, API కీ, సైన్ అప్ ఏవీ అవసరం లేదు.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>కొంత హార్డ్‌వేర్ అవసరం</strong>
+                            <span>కేవలం 8 GB VRAM, 16 GB RAMతో స్థానిక మోడల్‌లు సాఫీగా రన్ అవుతాయి - GPU లేకుండా కూడా పనిచేస్తాయి, కాస్త నెమ్మదిగా.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>నెమ్మది</strong>
+                            <span>హార్డ్‌వేర్‌ను బట్టి ఒక కవర్ లెటర్‌కు 1-5 నిమిషాలు పడుతుంది.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>మీ సొంత API</h3>
+                    <p>OpenAI-అనుకూల ఎండ్‌పాయింట్. మీ సొంతది ఉపయోగించండి.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>చాలా వేగవంతం</strong>
+                            <span>నిమిషాలకు బదులు సెకన్లలో కవర్ లెటర్.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>హార్డ్‌వేర్ అవసరం లేదు</strong>
+                            <span>ఇంటర్నెట్ కనెక్షన్ ఉన్న ఏ PCలోనైనా రన్ అవుతుంది.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>సాధ్యమైనంత అత్యుత్తమ నాణ్యత</strong>
+                            <span>GPT-4, Claude లేదా ఇతర శక్తివంతమైన మోడల్‌లు.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>టోకెన్ ఖర్చులు</strong>
+                            <span>ప్రొవైడర్‌ను బట్టి ఒక్కో కవర్ లెటర్‌కు కొన్ని సెంట్ల నుండి కొన్ని యూరోల వరకు.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>డేటా ప్రొవైడర్‌కు వెళుతుంది</strong>
+                            <span>CV, ప్రకటన API ఎండ్‌పాయింట్‌కు పంపబడతాయి.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ఇంటర్నెట్ + API కీ అవసరం</strong>
+                            <span>కనెక్షన్ లేకపోతే సృష్టించడం సాధ్యం కాదు.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>మా సిఫార్సు:</strong>
+                స్థానిక AIకి కావలసింది కేవలం
+                <strong>8 GB VRAM</strong>
+                (GPU లేకుండా కూడా పనిచేస్తుంది, కాస్త నెమ్మదిగా) మరియు
+                <strong>16 GB RAM</strong>.
+                32 GB RAM, 20 GB ఖాళీ స్టోరేజ్ ఉన్నవారు పెద్దదైన Qwen3 30Bని ఉపయోగించి ఇంకా మెరుగైన కవర్ లెటర్‌లను పొందవచ్చు. సొంత హార్డ్‌వేర్ లేకుండా గరిష్ఠ వేగం కావాలంటే API ఎండ్‌పాయింట్ అనుకూలం (ఉదా. OpenAI, OpenRouter, Azure OpenAI లేదా స్థానిక Ollama). సెటప్ విజార్డ్ మీ హార్డ్‌వేర్‌ను ఆటోమేటిక్‌గా గుర్తించి సరైన ప్రీసెట్‌ను సూచిస్తుంది.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>నేరుగా ChatGPTనే ఎందుకు వాడకూడదు?</h2>
+            <p>స్వయంగా రాయడం, ChatGPT వాడడం లేదా LetterLoom - ఒక నిజాయితీ గల పోలిక.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>స్వయంగా</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>ఒక్కో కవర్ లెటర్‌కు పట్టే సమయం</td>
+                    <td>30-60 నిమి</td>
+                    <td>5-15 నిమి</td>
+                    <td class="web-vs-highlight">1–5 నిమి</td></tr>
+                <tr><td>ఆటోమేటిక్ CV సరిపోలిక</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>లేని నైపుణ్యాల గుర్తింపు</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>అరిగిపోయిన వాక్యాలు లేని కవర్ లెటర్‌లు</td>
+                    <td class="web-vs-mid">కష్టం</td>
+                    <td class="web-vs-mid">మారుతూ ఉంటుంది</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>డేటా మీ PCలోనే ఉంటుంది</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">లేదు (సర్వర్)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> ఐచ్ఛికం</td></tr>
+                <tr><td>ఖర్చులు</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/నెల</td>
+                    <td class="web-vs-highlight">ఒక్కసారి EUR 39</td></tr>
+                <tr><td>ముందుగా ప్రయత్నించే అవకాశం</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">ప్రాంప్ట్‌ను మీరే తయారు చేసుకోవాలి</td>
+                    <td class="web-vs-highlight">ఉచిత ప్రివ్యూ, కాలపరిమితి లేదు</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            మీరు సరైన ప్రాంప్ట్‌లు రాస్తే ChatGPT మంచి కవర్ లెటర్‌లు ఇవ్వగలదు. LetterLoom మొత్తం పనిని చూసుకుంటుంది: ప్రకటనను చొప్పించడం, CVని సరిపోల్చడం, కవర్ లెటర్ రాయడం. కావాలంటే పూర్తిగా స్థానికంగా, మీ డేటా ఏ సర్వర్‌కూ చేరకుండా.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ఇన్‌స్టాలేషన్ మరియు సెటప్</h2>
+            <p>కొన్ని నిమిషాల్లో ఉపయోగించడానికి సిద్ధం. కేవలం 8 GB VRAMతో (లేదా GPU లేకుండా) రన్ అవుతుంది. హార్డ్‌వేర్ తనిఖీ, మోడల్ డౌన్‌లోడ్‌తో సహా కాన్ఫిగరేషన్‌లో సెటప్ విజార్డ్ మీకు దశలవారీగా దారి చూపుతుంది.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>డౌన్‌లోడ్ చేసి ప్రారంభించండి</h3>
+                <p>ఇన్‌స్టాలర్‌ను నడపండి లేదా పోర్టబుల్ వెర్షన్‌ను ప్రారంభించండి. యాప్‌కు కావలసినవన్నీ అందులో ఉన్నాయి.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>సెటప్ విజార్డ్‌ను రన్ చేయండి</h3>
+                <p>విజార్డ్ మీ హార్డ్‌వేర్‌ను (CPU, RAM, VRAM, స్టోరేజ్) గుర్తించి సరైన ప్రీసెట్‌ను సూచిస్తుంది.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>మోడల్‌లను కాన్ఫిగర్ చేయండి</h3>
+                <p>స్థానిక మోడల్‌లు స్వయంచాలకంగా డౌన్‌లోడ్ అవుతాయి (10–20 GB); తర్వాత సైడ్‌బార్‌లో ఇంజిన్‌ను ప్రారంభిస్తారు. లేదా మీ స్వంత API ఎండ్‌పాయింట్‌ను నమోదు చేస్తారు.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>మొదలుపెట్టండి</h3>
+                <p>సంతకం కోసం మీ పేరు, ఇమెయిల్, నగరాన్ని సెట్టింగ్‌లు → వ్యక్తిగత డేటా లో నమోదు చేయండి. తర్వాత మీ CV, ఒక ఉద్యోగ ప్రకటనను జోడించి కవర్ లెటర్‌ను సృష్టించండి.</p></div></div>
+
+        <h3 class="web-setup-subhead">నాలుగు సెటప్ ఎంపికలు</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">శక్తివంతమైన PCలకు సిఫార్సు చేయబడింది</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>స్థానికం - Qwen3 30B</h4>
+                <p>ఉత్తమ స్థానిక నాణ్యత. 8 GB VRAMతో కూడా రన్ అవుతుంది - నెమ్మదిగా, కానీ పూర్తి స్థాయిలో.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ఐచ్ఛికం)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ఖాళీ</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">మధ్యశ్రేణి హార్డ్‌వేర్ కోసం</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>స్థానికం - Qwen2.5 14B</h4>
+                <p>వేగవంతం, తక్కువ వనరులు చాలు. చాలా దరఖాస్తులకు మంచి నాణ్యత.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ఐచ్ఛికం)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ఖాళీ</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX మరియు ఇటీవలి AMD కార్డ్‌ల కోసం</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>స్థానికం - Inkling 2 Mini (Strata)</h4>
+                <p>ప్రత్యేక Strata యాప్‌తో రన్ అవుతుంది. గ్రాఫిక్స్ కార్డ్‌ను ఉపయోగిస్తుంది, మిగిలినది RAM నుండి రన్ అవుతుంది.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX లేదా ఇటీవలి AMD కార్డ్, 4+ GB VRAM (12 GB సిఫార్సు చేయబడింది)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ఖాళీ</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">తక్కువ సామర్థ్యం గల PCల కోసం</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>మీ సొంత API</h4>
+                <p>మీ సొంతది ఉపయోగించండి: OpenAI-అనుకూల ఎండ్‌పాయింట్. స్థానిక హార్డ్‌వేర్ అవసరం లేదు.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> ఇంటర్నెట్ కనెక్షన్</li>
+                    <li><i class="bi bi-key"></i> API కీ</li>
+                    <li><i class="bi bi-speedometer2"></i> గరిష్ఠ వేగం</li></ul>
+                <p class="web-setup-models">ఉదా. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>సిస్టమ్ అవసరాలు</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>కనిష్ఠం</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-బిట్) లేదా కొత్తది</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU కోర్‌లు</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB ఖాళీ డిస్క్ స్థలం</li>
+                        <li><i class="bi bi-cloud"></i> ఇంటర్నెట్ (డౌన్‌లోడ్ మరియు API మోడ్ కోసం)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>సిఫార్సు చేయబడింది</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-బిట్)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU కోర్‌లు</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB ఖాళీ డిస్క్ స్థలం (Qwen3 30B కోసం)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                ప్రత్యేక గ్రాఫిక్స్ కార్డ్ లేకపోయినా స్థానిక మోడల్‌లు పనిచేస్తాయి – కాస్త నెమ్మదిగా. గరిష్ట వేగం కోసం API ఎండ్‌పాయింట్ బలహీనమైన హార్డ్‌వేర్‌పై కూడా పనిచేస్తుంది.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>సుమారు 80 భాషలు</strong>
+                    <span>సృష్టించిన కవర్ లెటర్ ఆటోమేటిక్‌గా ఉద్యోగ ప్రకటన భాషనే ఉపయోగిస్తుంది - UI ఏ భాషలో ఉన్నా సరే.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>స్థానిక నిల్వ</strong>
+                    <span>అన్ని డేటా (CV, కవర్ లెటర్‌లు, సెట్టింగ్‌లు) మీ PC లోని స్థానిక SQLite డేటాబేస్‌లో సేవ్ అవుతుంది. పోర్టబుల్ వెర్షన్ అన్నింటినీ ప్రోగ్రామ్ ఫైల్ పక్కనే ఉంచుతుంది.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>ఎప్పుడైనా మారండి</strong>
+                    <span>యాప్‌ను మళ్లీ ఇన్‌స్టాల్ చేయకుండానే స్థానికం, API మధ్య మారవచ్చు.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>తరచుగా అడిగే ప్రశ్నలు</h2>
+            <p>కొనుగోలు చేసే ముందు మీరు తెలుసుకోవాలనుకునేవన్నీ.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoomను నిజంగా ఉచితంగా ప్రయత్నించవచ్చా?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">అవును. మీరు LetterLoomను డౌన్‌లోడ్ చేసి, కాలపరిమితి లేకుండా ఉపయోగించవచ్చు. లైసెన్స్ లేకపోతే కవర్ లెటర్‌లు ఇలా చూపబడతాయి:
+                    <strong>వాటర్‌మార్క్‌తో పాక్షికంగా దాచిన ప్రివ్యూ</strong>, పూర్తి టెక్స్ట్‌ను కాపీ చేయడం లాక్ చేయబడి ఉంటుంది. ఉచిత క్లౌడ్‌తో మీ సొంత మోడల్ లేకుండానే రోజుకు 2 కవర్ లెటర్‌లను సృష్టించవచ్చు. ఇది హోస్ట్ చేసిన ఉచిత మోడల్‌లను ఉపయోగిస్తుంది, కాబట్టి వేగం, నాణ్యత మారవచ్చు. EUR 39 లైసెన్స్‌తో మీకు పూర్తి టెక్స్ట్ లభిస్తుంది.</div></details>
+
+            <details class="web-faq-item"><summary><span>నాకు శక్తివంతమైన గ్రాఫిక్స్ కార్డ్ అవసరమా?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">లేదు. స్థానిక మోడల్‌లు సాఫీగా రన్ కావడానికి ఇది సరిపోతుంది:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. ప్రత్యేక GPU అసలు లేకుండా కూడా పనిచేస్తుంది - అప్పుడు కవర్ లెటర్‌కు కాస్త ఎక్కువ సమయం పడుతుంది. గరిష్ఠ వేగం కావాలంటే, బదులుగా మీ సొంత APIని (OpenAI, OpenRouter, Ollama ...) కనెక్ట్ చేయవచ్చు, అప్పుడు స్థానిక కంప్యూటింగ్ సామర్థ్యం అసలు అవసరం లేదు.</div></details>
+
+            <details class="web-faq-item"><summary><span>నా డేటా (CV, ఉద్యోగ ప్రకటన, కవర్ లెటర్) ఎక్కడికి వెళుతుంది?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">స్థానిక వినియోగంలో మీ డేటా
+                    <strong>మీ PCని ఎప్పుడూ దాటి వెళ్లదు</strong>. CV, ఉద్యోగ ప్రకటనలు, కవర్ లెటర్‌లు మీ హార్డ్ డిస్క్‌లోని స్థానిక SQLite డేటాబేస్‌లో సేవ్ అవుతాయి. నమోదు అవసరం లేదు. రోజుకు ఒకసారి LetterLoom కొత్త వెర్షన్ గురించి ఉత్పత్తి వెబ్‌సైట్‌ను అడుగుతుంది; మీ గురించి ఏ డేటా పంపబడదు, దీన్ని సెట్టింగ్‌లలో ఆఫ్ చేయవచ్చు. మీరు ఉచిత క్లౌడ్ ఉపయోగిస్తే లేదా మీ స్వంత API ని కనెక్ట్ చేస్తే, CV మరియు ఉద్యోగ ప్రకటన ఆ AI ప్రొవైడర్‌కు పంపబడతాయి.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPTకి దీనికి తేడా ఏమిటి?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom అనేది
+                    <strong>ఉద్యోగ దరఖాస్తుల కోసమే ప్రత్యేకంగా రూపొందించిన సాధనం</strong>: ఇది మీ CVని ఉద్యోగ ప్రకటనతో ఆటోమేటిక్‌గా పోల్చి, లేని అర్హతలను గుర్తించి, అనవసరమైన నైపుణ్యాలను ఫిల్టర్ చేసి, అరిగిపోయిన వాక్యాలను నివారించే స్థిరమైన నియమాల ప్రకారం కవర్ లెటర్‌ను రూపొందిస్తుంది. ChatGPTతో ప్రతిసారీ ఈ దశలను మీరే నిర్వహించుకోవాలి, ప్రాంప్ట్‌ను మీరే రాయాలి. LetterLoom ఇదంతా ఒకే ప్రక్రియలో చేస్తుంది - కావాలంటే స్థానికంగా, డేటా బదిలీ లేకుండా. నేరుగా పోలికను పై విభాగంలో చూడవచ్చు.</div></details>
+
+            <details class="web-faq-item"><summary><span>ఏదైనా ఉద్యోగ సైట్‌ను చదవలేకపోతే?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LinkedIn వంటి కొన్ని ఉద్యోగ సైట్‌లు స్వయంచాలక చదవడాన్ని అడ్డుకుంటాయి. అలా జరిగినప్పుడు LetterLoom మీకు తెలియజేస్తుంది. ప్రకటనను మీ బ్రౌజర్‌లో తెరిచి, వచనాన్ని కాపీ చేసి, ఉద్యోగ ప్రకటనను పేస్ట్ చేయండి ఉపయోగించండి.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom ఏ భాషలలో పనిచేస్తుంది?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">యూజర్ ఇంటర్‌ఫేస్ ఈ భాషలలో అందుబాటులో ఉంది:
+                    <strong>సుమారు 80 భాషలు</strong>. సృష్టించిన కవర్ లెటర్ ఆటోమేటిక్‌గా ఉద్యోగ ప్రకటన భాషనే ఉపయోగిస్తుంది - UI ఏ భాషలో ఉన్నా సరే.</div></details>
+
+            <details class="web-faq-item"><summary><span>లైసెన్స్‌ను అనేక PCలలో ఉపయోగించవచ్చా?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">అవును. ఒక లైసెన్స్ ఒక వినియోగదారు కోసం, మీ నియంత్రణలో ఉన్న అన్ని పరికరాల్లో LetterLoom ను ఇన్‌స్టాల్ చేయవచ్చు. లైసెన్స్ కీని ఇతరులకు ఇవ్వకూడదు.</div></details>
+
+            <details class="web-faq-item"><summary><span>డబ్బు వాపసు ఉంటుందా?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">కొనుగోలు Paddle (Merchant of Record) ద్వారా ప్రాసెస్ చేయబడుతుంది. చట్టబద్ధమైన ఉపసంహరణ నియమాలు వర్తిస్తాయి - వివరాలు ఇక్కడ ఉన్నాయి:
+                    <a href="/te/legal/withdrawal/">ఉపసంహరణ విధానం</a>. వినియోగదారులకు 14 రోజుల ఉపసంహరణ హక్కు వర్తిస్తుంది. మీరు ముందుగానే LetterLoomను ఉచితంగా పరీక్షించవచ్చు కాబట్టి, కొనుగోలుకు ముందు ట్రయల్‌ను ఉపయోగించమని సిఫార్సు చేస్తున్నాము.</div></details>
+
+            <details class="web-faq-item"><summary><span>అప్‌డేట్‌లు ఉచితంగా లభిస్తాయా?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">అవును. ప్రస్తుత ప్రధాన వెర్షన్ (1.x) లోని అప్‌డేట్‌లు
+                    <strong>ఉచితం</strong>. ఎప్పుడైనా కొత్త ప్రధాన వెర్షన్ వస్తే, మీకు ముందుగానే ఇమెయిల్ ద్వారా తెలియజేస్తాము.</div></details></div>
+
+        <p class="web-faq-footer">మీ ప్రశ్న ఇక్కడ లేదా?
+            <a href="/te/contact/">సంప్రదింపు ఫారమ్</a>
+            - మేము సాధారణంగా 1-2 పనిదినాలలో సమాధానం ఇస్తాము.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>ఒక్కసారి EUR 39. సబ్‌స్క్రిప్షన్ లేదు.</h2>
+                <p>LetterLoomను మీకు నచ్చినంత కాలం పరీక్షించండి, ఎప్పుడైనా ఒక్కసారి చెల్లింపుతో పూర్తి కవర్ లెటర్‌లను అన్‌లాక్ చేయండి - ప్రధాన వెర్షన్‌లోని అన్ని అప్‌డేట్‌లతో సహా. నెలవారీ ఖర్చులు లేవు, ఒప్పంద బాధ్యత లేదు.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/te/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>ధర వివరాలు</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>ప్రయత్నించడానికి సిద్ధంగా ఉన్నారా?</h2>
+            <p>LetterLoomను డౌన్‌లోడ్ చేసి ఉచితంగా ప్రయత్నించండి - రిజిస్ట్రేషన్ లేదు, కాలపరిమితి లేదు.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>ఉచితంగా డౌన్‌లోడ్ చేయండి</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        లేదా పోర్టబుల్ వెర్షన్‌ను డౌన్‌లోడ్ చేయండి (ఇన్‌స్టాలేషన్ అవసరం లేదు)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు. న్యాయమైన ఒక్కసారి ధరలు, MIT కింద ఓపెన్ సోర్స్.</p></div>
+
+            <div class="web-footer-col"><h4>యాప్‌లు</h4>
+                <ul><li><a href="/te/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/te/letterloom/">LetterLoom</a></li><li><a href="/te/pricing/">ధరలు</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/te/smartmediaorganizer/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (SmartMediaOrganizer)</a></li><li><a href="/te/letterloom/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ఓపెన్ సోర్స్</h4>
+                <ul><li><a href="/te/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/te/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>చట్టపరమైన సమాచారం</h4>
+                <ul><li><a href="/te/legal/imprint/">ప్రచురణకర్త వివరాలు</a></li>
+                    <li><a href="/te/legal/privacy/">గోప్యత</a></li>
+                    <li><a href="/te/legal/terms/">నిబంధనలు మరియు షరతులు</a></li>
+                    <li><a href="/te/legal/withdrawal/">ఉపసంహరణ హక్కు</a></li>
+                    <li><a href="/te/contact/">సంప్రదింపు ఫారమ్</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 మరియు Blazor WASMతో రూపొందించబడింది</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

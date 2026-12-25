@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/gl/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/gl/" class="web-nav-link">Inicio</a><a href="/gl/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/gl/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/gl/opensource/" class="web-nav-link">Código aberto</a>
+            <a href="/gl/pricing/" class="web-nav-link">Prezos</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Lingua"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Lingua"><optgroup label="Suxeridas"><option value="gl" lang="gl" selected="">Galego</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Todas as linguas"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Alternar claro / escuro" aria-label="Cambiar o esquema de cores"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/gl/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Probar LetterLoom</span>
+                <span class="d-inline d-sm-none">Descargar</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Candidaturas con axuda da IA</span>
+                <h1 class="web-hero-title" tabindex="-1">Cartas de presentación que <span class="text-accent">encaixan de verdade</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analiza a oferta de emprego, compáraa co seu CV e crea unha carta de presentación individual e profesional - en local no seu PC ou mediante a súa propia API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Descargar gratis</span></a>
+
+                    <a href="/gl/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ver prezo - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Ou descargue a versión portátil (sen instalación)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - próbeo gratis - sen rexistro</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/gl/letterloom/#how-it-works" class="web-hero-shot" aria-label="Ver vídeo de demostración"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Exemplo de carta de presentación<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Exemplo de carta de presentación" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Ver demostración</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom dunha ollada"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Probar gratis</strong>
+                    <span>2 cartas de presentación na nube ao día incluídas</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR, pago único</strong>
+                    <span>sen subscrición, sen custos ocultos</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Abondan 8 GB de VRAM</strong>
+                    <span>ou mesmo sen GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Uns 80 idiomas</strong>
+                    <span>para a interface – cartas no idioma da oferta</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navegación da páxina"><div class="web-container web-section-nav-inner"><a href="/gl/letterloom/#features">Funcións</a>
+        <a href="/gl/letterloom/#example">Exemplo</a>
+        <a href="/gl/letterloom/#trial">Probar gratis</a>
+        <a href="/gl/letterloom/#how-it-works">Como funciona</a>
+        <a href="/gl/letterloom/#screenshots">Capturas</a>
+        <a href="/gl/letterloom/#compare">Local ou API</a>
+        <a href="/gl/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/gl/letterloom/#setup">Configuración</a>
+        <a href="/gl/letterloom/#faq">Preguntas frecuentes</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Todo o que precisa para unha candidatura convincente</h2>
+            <p>Acabouse o copiar e pegar. LetterLoom fai a comparación e escribe a carta de presentación.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Inserir a oferta de emprego</h3>
+                <p>Pegue un URL ou o texto da oferta - LetterLoom extrae automaticamente os requisitos.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Comparar o CV</h3>
+                <p>O CV compárase coa oferta. As competencias que faltan detéctanse e pódense engadir.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Enche os ocos do seu CV</h3>
+                <p>Preguntas breves sobre as competencias que faltan amplían o seu CV. Pode responder en calquera idioma.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Reúne as ofertas nun só lugar</h3>
+                <p>Engada varias ligazóns de ofertas á vez. Escriba unha carta por oferta ou todas as cartas da cola dunha vez.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importa o seu CV</h3>
+                <p>Cargue o seu CV desde PDF, DOCX ou TXT. A IA dálle unha estrutura clara.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Xerar a carta de presentación</h3>
+                <p>Na lingua da oferta de emprego, sen tópicos e cos proxectos máis relevantes.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Local ou API</h3>
+                <p>Control total: modelos locais no seu PC ou o seu propio endpoint compatible con OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exemplo</h2>
+        <p>Vostede pega unha oferta de emprego alemá para un desenvolvedor backend. LetterLoom responde:</p>
+        <pre class="web-code"><code>Coincidencia parcial. Competencias que faltan: Kubernetes.</code></pre>
+        <p>Na páxina CV responde a unha pregunta breve («Dous anos de Kubernetes no meu último emprego») e engádea ao seu CV. De volta en Vacantes, preme en Crear carta de presentación e obtén unha carta en alemán que nomea o posto, recolle os requisitos da oferta e vai asinada co seu nome, o seu correo electrónico e a súa cidade.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Primeiro probe, despois decida</h2>
+                <p>Descargue LetterLoom e úseo sen licenza todo o tempo que queira. Sen licenza, cada carta de presentación amósase como
+                    <strong>imaxe de vista previa parcialmente oculta con marca de auga</strong>.
+                    Ademais, pode crear
+                    <strong>2 cartas de presentación ao día na nube gratuíta</strong>
+                    - sen clave de API nin modelo local. Así pode ver o que ofrece LetterLoom e decidir despois se quere desbloquear o texto completo cun pago único de 39 EUR.</p>
+                <p>Na aplicación, prema en Proba gratuíta xunto a unha oferta para crear unha carta a través da nube.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Descargar agora</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Versión portátil</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Como funciona</h2>
+            <p>Da oferta de emprego á carta de presentación rematada - en menos dun minuto.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Ver vídeo de demostración" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        O seu navegador non pode reproducir este vídeo.
+        <a href="video/letterloom-en.mp4">Descargar vídeo</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Vídeo curto sen son. Os nomes e os datos de exemplo son ficticios e os tempos de espera están acurtados.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Inserir a oferta de emprego</h3>
+                <p>Pegue un URL ou o texto da oferta. LetterLoom extrae o contido relevante.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Comparar o CV</h3>
+                <p>LetterLoom comproba que requisitos cumpre o seu CV - e cales faltan.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Obter a carta de presentación</h3>
+                <p>Na lingua da oferta e cos seus mellores proxectos - lista para copiar directamente no formulario de candidatura.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Unha ollada á aplicación</h2>
+            <p>Así é o fluxo de traballo en LetterLoom - da oferta de emprego á carta de presentación rematada.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Vista de vacantes coa oferta de emprego, as fases 1 e 2 e a carta de presentación xerada" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Oferta de emprego e carta de presentación</strong>
+                <span>Pegue un URL ou o texto da oferta - LetterLoom recoñece as fases e xera a carta de presentación.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Análise de carencias do CV con competencias que faltan e preguntas abertas" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Comparación do CV con preguntas abertas</strong>
+                <span>As competencias que faltan detéctanse e pódense engadir nun só paso.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Asistente de configuración con comprobación do hardware e selección de preconfiguración" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Asistente de configuración</strong>
+                <span>Comprobación do hardware, selección de preconfiguración e descarga do modelo - nun proceso guiado.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Oferta de emprego e carta de presentación" _bl_2=""><div class="web-lightbox-bar"><strong>Oferta de emprego e carta de presentación</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Pechar</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Vista de vacantes coa oferta de emprego, as fases 1 e 2 e a carta de presentación xerada" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Anterior" title="Anterior"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Pegue un URL ou o texto da oferta - LetterLoom recoñece as fases e xera a carta de presentación.</span>
+        <button type="button" class="btn btn-light" aria-label="Seguinte" title="Seguinte"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            As capturas de pantalla son da versión 1.0 e amosan datos de exemplo ficticios.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>IA local ou a súa propia API - vostede decide</h2>
+            <p>LetterLoom admite as dúas opcións. Ambas teñen puntos fortes e débiles - o asistente de configuración axúdao a elixir ben.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>IA local</h3>
+                    <p>Os modelos execútanse directamente no seu PC. Privacidade total.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Máxima privacidade</strong>
+                            <span>O seu CV e a oferta de emprego nunca saen do seu ordenador. Non se transfiren datos a terceiros.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Sen custos recorrentes</strong>
+                            <span>Sen taxas por tokens. Uso ilimitado despois da compra.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Funciona sen conexión</strong>
+                            <span>Non precisa internet, clave de API nin rexistro.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Precisa certo hardware</strong>
+                            <span>Os modelos locais funcionan con fluidez con só 8 GB de VRAM e 16 GB de RAM - tamén funcionan sen GPU, só que máis lentos.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Máis lento</strong>
+                            <span>Unha carta de presentación tarda 1-5 minutos segundo o hardware.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>A súa propia API</h3>
+                    <p>Endpoint compatible con OpenAI. Use o seu.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Moi rápido</strong>
+                            <span>Carta de presentación en segundos en vez de minutos.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Non precisa hardware especial</strong>
+                            <span>Funciona en calquera PC con conexión a internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>A maior calidade posible</strong>
+                            <span>GPT-4, Claude ou outros modelos potentes.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Custos de tokens</strong>
+                            <span>Segundo o provedor, desde céntimos ata euros por carta de presentación.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Os datos van ao provedor</strong>
+                            <span>O CV e a oferta envíanse ao endpoint da API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Precisa internet + clave de API</strong>
+                            <span>Sen conexión non hai xeración.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>A nosa recomendación:</strong>
+                A IA local funciona con só
+                <strong>8 GB VRAM</strong>
+                (ou mesmo sen GPU, só que máis lenta) e
+                <strong>16 GB RAM</strong>.
+                Quen teña 32 GB de RAM e 20 GB de espazo libre pode usar o modelo máis grande Qwen3 30B e obter cartas de presentación aínda mellores. Para a máxima velocidade sen hardware propio, é axeitado un endpoint de API (p. ex. OpenAI, OpenRouter, Azure OpenAI ou un Ollama local). O asistente de configuración detecta automaticamente o seu hardware e suxire a preconfiguración axeitada.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Por que non usar simplemente ChatGPT?</h2>
+            <p>Escribir a man, usar ChatGPT ou LetterLoom - unha comparación honesta.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>A man</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Tempo por carta de presentación</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Comparación automática co CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Detección de competencias que faltan</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Cartas de presentación sen tópicos</td>
+                    <td class="web-vs-mid">difícil</td>
+                    <td class="web-vs-mid">variable</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Os datos quedan en local</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">non (servidor)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> opcional</td></tr>
+                <tr><td>Custos</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/mes</td>
+                    <td class="web-vs-highlight">39 EUR, pago único</td></tr>
+                <tr><td>Probar antes</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Escribir vostede o prompt</td>
+                    <td class="web-vs-highlight">Vista previa gratuíta, sen límite de tempo</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT pode dar boas cartas de presentación - se escribe os prompts axeitados. LetterLoom encárgase de todo o proceso: inserir a oferta, comparar o CV e escribir a carta de presentación. Se quere, totalmente en local, sen que os seus datos cheguen nunca a un servidor.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalación e configuración</h2>
+            <p>Listo para usar en poucos minutos. Funciona con só 8 GB de VRAM (ou sen GPU). O asistente guíao paso a paso pola configuración - incluídas a comprobación do hardware e a descarga do modelo.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Descargar e iniciar</h3>
+                <p>Execute o instalador ou inicie a versión portátil. Todo o que precisa a aplicación está incluído.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Executar o asistente de configuración</h3>
+                <p>O asistente detecta o seu hardware (CPU, RAM, VRAM, almacenamento) e suxire a preconfiguración axeitada.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Configurar os modelos</h3>
+                <p>Os modelos locais descárganse automaticamente (10–20 GB); despois inicia o motor na barra lateral. Ou introduce o seu propio endpoint de API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Comezar</h3>
+                <p>Introduza o seu nome, correo electrónico e cidade en Axustes → Datos persoais para a sinatura. Despois engada o seu CV e unha oferta e cree a carta de presentación.</p></div></div>
+
+        <h3 class="web-setup-subhead">As catro variantes de configuración</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Recomendado para PC potentes</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Local - Qwen3 30B</h4>
+                <p>A mellor calidade en local. Tamén funciona con 8 GB de VRAM - máis lento, pero plenamente funcional.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opcional)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB libre</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para hardware de gama media</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Local - Qwen2.5 14B</h4>
+                <p>Máis rápido e menos esixente. Boa calidade para a maioría das candidaturas.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opcional)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB libre</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para tarxetas RTX e AMD recentes</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Local - Inkling 2 Mini (Strata)</h4>
+                <p>Funciona coa aplicación independente Strata. Usa a tarxeta gráfica; o resto execútase desde a RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX ou tarxeta AMD recente, 4+ GB de VRAM (12 GB recomendados)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB libre</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para PC menos potentes</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>A súa propia API</h4>
+                <p>Use o seu: endpoint compatible con OpenAI. Non precisa hardware local.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Conexión a internet</li>
+                    <li><i class="bi bi-key"></i> Clave de API</li>
+                    <li><i class="bi bi-speedometer2"></i> Máxima velocidade</li></ul>
+                <p class="web-setup-models">p. ex. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Requisitos do sistema</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Mínimo</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bits) ou posterior</li>
+                        <li><i class="bi bi-cpu"></i> 4 núcleos de CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB de espazo libre en disco</li>
+                        <li><i class="bi bi-cloud"></i> Internet (para a descarga e o modo API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Recomendado</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bits)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ núcleos de CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB de espazo libre en disco (para Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Sen GPU dedicada, os modelos locais tamén funcionan – só que máis amodo. Para a máxima velocidade, un endpoint de API tamén funciona en hardware menos potente.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Uns 80 idiomas</strong>
+                    <span>A carta de presentación xerada usa automaticamente a lingua da oferta de emprego - sexa cal sexa a lingua da interface.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Almacenamento local</strong>
+                    <span>Todos os datos (CV, cartas de presentación, axustes) gárdanse nunha base de datos SQLite local no seu PC. A versión portátil gárdao todo xunto ao ficheiro do programa.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Cambie cando queira</strong>
+                    <span>Pode cambiar entre local e API sen reinstalar a aplicación.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Preguntas frecuentes</h2>
+            <p>Todo o que quere saber antes de comprar.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>É realmente gratis probar LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Si. Pode descargar LetterLoom e usalo sen límite de tempo. Sen licenza, as cartas de presentación amósanse como
+                    <strong>vista previa parcialmente oculta con marca de auga</strong>, e a copia do texto completo está bloqueada. A nube gratuíta permítelle crear 2 cartas de presentación ao día sen un modelo propio. Usa modelos aloxados gratuítos, polo que a velocidade e a calidade poden variar. Cunha licenza por 39 EUR obtén o texto completo.</div></details>
+
+            <details class="web-faq-item"><summary><span>Preciso unha tarxeta gráfica potente?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Non. Os modelos locais funcionan con fluidez con
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Tamén funciona sen ningunha GPU dedicada - nese caso unha carta de presentación tarda un pouco máis. Se quere a máxima velocidade, pode conectar a súa propia API (OpenAI, OpenRouter, Ollama ...) e non precisará ningunha potencia de cálculo local.</div></details>
+
+            <details class="web-faq-item"><summary><span>Onde van os meus datos (CV, oferta de emprego, carta de presentación)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Co uso local, os seus datos
+                    <strong>nunca saen do seu PC</strong>. O CV, as ofertas e as cartas de presentación gárdanse nunha base de datos SQLite local no seu disco duro. Non fai falta rexistrarse. Unha vez ao día, LetterLoom consulta no sitio web do produto se hai unha versión nova; non se envía ningún dato sobre vostede e pode desactivalo en Axustes. Se usa a nube gratuíta ou conecta a súa propia API, o CV e a oferta envíanse a ese provedor de IA.</div></details>
+
+            <details class="web-faq-item"><summary><span>En que se diferencia de ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom está
+                    <strong>creado especificamente para candidaturas</strong>: compara automaticamente o seu CV coa oferta de emprego, detecta as cualificacións que faltan, filtra as competencias redundantes e redacta a carta de presentación segundo regras fixas contra os tópicos. Con ChatGPT ten que organizar vostede estes pasos cada vez e escribir o prompt. LetterLoom faino nun só proceso - e, se quere, en local, sen transferencia de datos. Na sección anterior atopará unha comparación directa.</div></details>
+
+            <details class="web-faq-item"><summary><span>E se non se pode ler un portal de emprego?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Algúns portais de emprego, por exemplo LinkedIn, bloquean a lectura automática. LetterLoom avísao cando ocorre. Abra a oferta no seu navegador, copie o texto e use Pegar oferta.</div></details>
+
+            <details class="web-faq-item"><summary><span>En que linguas funciona LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">A interface de usuario está dispoñible en
+                    <strong>uns 80 idiomas</strong>. A carta de presentación xerada usa automaticamente a lingua da oferta de emprego - sexa cal sexa a lingua da interface.</div></details>
+
+            <details class="web-faq-item"><summary><span>Podo usar a licenza en varios PC?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Si. Unha licenza é para un usuario, e pode instalar LetterLoom en todos os dispositivos que controle. Non pode ceder a chave de licenza a outras persoas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hai reembolso?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">A compra tramítase a través de Paddle (Merchant of Record). Aplícanse as normas legais de desistencia - atopará os detalles na nosa
+                    <a href="/gl/legal/withdrawal/">política de desistencia</a>. Os consumidores teñen un dereito de desistencia de 14 días. Como pode probar antes LetterLoom gratis, recomendamos usar a proba antes de comprar.</div></details>
+
+            <details class="web-faq-item"><summary><span>As actualizacións son gratis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Si. As actualizacións dentro da versión principal actual (1.x) son
+                    <strong>gratis</strong>. Se algún día aparece unha nova versión principal, informarémolo con antelación por correo electrónico.</div></details></div>
+
+        <p class="web-faq-footer">Non atopa a súa pregunta?
+            <a href="/gl/contact/">Formulario de contacto</a>
+            - normalmente respondemos en 1-2 días laborables.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Pago único de 39 EUR. Sen subscrición.</h2>
+                <p>Probe LetterLoom todo o tempo que queira e desbloquee as cartas de presentación completas en calquera momento cun pago único - incluídas todas as actualizacións dentro da versión principal. Sen custos mensuais, sen permanencia.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/gl/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Detalles do prezo</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Preparado para probalo?</h2>
+            <p>Descargue LetterLoom e próbeo gratis - sen rexistro, sen límite de tempo.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Descargar gratis</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Ou descargue a versión portátil (sen instalación)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/gl/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Ferramentas prácticas de IA para Windows e .NET. Prezos xustos de pago único e código aberto baixo MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplicacións</h4>
+                <ul><li><a href="/gl/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/gl/letterloom/">LetterLoom</a></li><li><a href="/gl/pricing/">Prezos</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/gl/smartmediaorganizer/activate/">Activar licenza (SmartMediaOrganizer)</a></li><li><a href="/gl/letterloom/activate/">Activar licenza (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Código aberto</h4>
+                <ul><li><a href="/gl/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/gl/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legal</h4>
+                <ul><li><a href="/gl/legal/imprint/">Aviso legal</a></li>
+                    <li><a href="/gl/legal/privacy/">Privacidade</a></li>
+                    <li><a href="/gl/legal/terms/">Termos e condicións</a></li>
+                    <li><a href="/gl/legal/withdrawal/">Dereito de desistencia</a></li>
+                    <li><a href="/gl/contact/">Formulario de contacto</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Feito con .NET 11 e Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ga/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ga/" class="web-nav-link">Baile</a><a href="/ga/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ga/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ga/opensource/" class="web-nav-link">Foinse oscailte</a>
+            <a href="/ga/pricing/" class="web-nav-link">Praghsanna</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Teanga"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Teanga"><optgroup label="Molta"><option value="ga" lang="ga" selected="">Gaeilge</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Gach teanga"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Scoránaigh geal / dorcha" aria-label="Athraigh an scéim dathanna"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ga/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Bain triail as LetterLoom</span>
+                <span class="d-inline d-sm-none">Íoslódáil</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Iarratais faoi thiomáint AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Litreacha cumhdaigh a <span class="text-accent">oireann i ndáiríre</span>.
+                </h1>
+                <p class="web-hero-subtitle">Déanann LetterLoom anailís ar an bhfógra poist, cuireann sé i gcomparáid le do CV é agus cruthaíonn sé litir chumhdaigh phearsanta, ghairmiúil - go háitiúil ar do ríomhaire nó trí do API féin.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Íoslódáil saor in aisce</span></a>
+
+                    <a href="/ga/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Féach an praghas - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Nó íoslódáil an leagan iniompartha (ní gá é a shuiteáil)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - bain triail as saor in aisce - gan chlárú</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ga/letterloom/#how-it-works" class="web-hero-shot" aria-label="Féach ar an bhfíseán taispeántais"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Litir chumhdaigh shamplach<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Litir chumhdaigh shamplach" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Féach ar an taispeántas</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom go hachomair"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Bain triail as saor in aisce</strong>
+                    <span>2 litir chumhdaigh néil sa lá san áireamh</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 aon uaire</strong>
+                    <span>gan síntiús, gan chostais fholaithe</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Is leor 8 GB VRAM</strong>
+                    <span>nó gan GPU fiú</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Thart ar 80 teanga</strong>
+                    <span>don chomhéadan – litreacha i dteanga an fhógra poist</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Nascleanúint leathanaigh"><div class="web-container web-section-nav-inner"><a href="/ga/letterloom/#features">Gnéithe</a>
+        <a href="/ga/letterloom/#example">Sampla</a>
+        <a href="/ga/letterloom/#trial">Bain triail as saor in aisce</a>
+        <a href="/ga/letterloom/#how-it-works">Conas a oibríonn sé</a>
+        <a href="/ga/letterloom/#screenshots">Léargais</a>
+        <a href="/ga/letterloom/#compare">Áitiúil vs. API</a>
+        <a href="/ga/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ga/letterloom/#setup">Cumraíocht</a>
+        <a href="/ga/letterloom/#faq">Ceisteanna coitianta</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Gach a theastaíonn uait d'iarratas a chuireann ina luí</h2>
+            <p>Gan chóipeáil is ghreamú a thuilleadh. Déanann LetterLoom an mheaitseáil agus scríobhann sé an litir chumhdaigh.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Ionsáigh an fógra poist</h3>
+                <p>Greamaigh URL nó téacs an fhógra - baineann LetterLoom na riachtanais amach go huathoibríoch.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Meaitseáil an CV</h3>
+                <p>Seiceáiltear an CV i gcomparáid leis an bpost. Aithnítear scileanna atá ar iarraidh agus is féidir iad a chur leis.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Líonann sé bearnaí i do CV</h3>
+                <p>Leathnaíonn ceisteanna gearra faoi scileanna atá ar iarraidh do CV. Is féidir leat freagairt in aon teanga.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Bailíonn sé poist in aon áit amháin</h3>
+                <p>Cuir naisc chuig roinnt post leis in éineacht. Scríobh litir amháin in aghaidh an phoist nó na litreacha go léir sa scuaine d'aon iarraidh.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Iompórtálann sé do CV</h3>
+                <p>Lódáil do CV ó PDF, DOCX nó TXT. Tugann an AI struchtúr néata dó.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Gin an litir chumhdaigh</h3>
+                <p>I dteanga an fhógra poist, gan nathanna caite, leis na tionscadail is ábhartha.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Áitiúil nó API</h3>
+                <p>Smacht iomlán: samhlacha áitiúla ar do ríomhaire nó do chríochphointe féin atá comhoiriúnach le OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Sampla</h2>
+        <p>Greamaíonn tú fógra poist Gearmáinise d'fhorbróir backend. Freagraíonn LetterLoom:</p>
+        <pre class="web-code"><code>Meaitseáil pháirteach. Scileanna ar iarraidh: Kubernetes.</code></pre>
+        <p>Ar an leathanach CV freagraíonn tú ceist ghearr amháin ('Dhá bhliain de Kubernetes le m'fhostóir deireanach') agus cuireann tú le do CV é. Ar ais ar Folúntais, cliceálann tú Cruthaigh litir chumhdaigh agus faigheann tú litir Ghearmáinise a luann an post, a phiocann suas na riachtanais ón bhfógra agus atá sínithe le d'ainm, do ríomhphost agus do bhaile.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Bain triail as ar dtús, ansin déan do chinneadh</h2>
+                <p>Íoslódáil LetterLoom agus úsáid é gan cheadúnas chomh fada agus is mian leat. Gan cheadúnas, taispeántar gach litir chumhdaigh mar
+                    <strong>íomhá réamhamhairc pháirt-cheilte le comhartha uisce</strong>.
+                    Ina theannta sin, is féidir leat
+                    <strong>2 litir chumhdaigh sa lá a chruthú tríd an néal saor in aisce</strong>
+                    - gan eochair API, gan samhail áitiúil. Ar an mbealach seo is féidir leat a fheiceáil cad is féidir le LetterLoom a dhéanamh agus ansin cinneadh an mian leat an téacs iomlán a dhíghlasáil ar EUR 39 aon uaire.</p>
+                <p>San aip, cliceáil Triail saor in aisce in aice le fógra poist chun litir a chruthú tríd an néal.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Íoslódáil anois</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Leagan iniompartha</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Conas a oibríonn sé</h2>
+            <p>Ó fhógra poist go litir chumhdaigh chríochnaithe - faoi bhun nóiméid.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Féach ar an bhfíseán taispeántais" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Ní féidir le do bhrabhsálaí an físeán seo a sheinm.
+        <a href="video/letterloom-en.mp4">Íoslódáil an físeán</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Físeán gearr gan fhuaim. Is ficseanúil iad na hainmneacha agus na sonraí samplacha, agus giorraíodh na hamanna feithimh.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Ionsáigh an fógra poist</h3>
+                <p>Greamaigh URL nó téacs fógra. Baineann LetterLoom an t-ábhar ábhartha amach.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Meaitseáil an CV</h3>
+                <p>Seiceálann LetterLoom cé na riachtanais a chomhlíonann do CV - agus cé na cinn atá ar iarraidh.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Faigh an litir chumhdaigh</h3>
+                <p>I dteanga an phoist, leis na tionscadail is láidre agat - is féidir í a chóipeáil díreach isteach san fhoirm iarratais.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Spléachadh ar an aip</h2>
+            <p>Seo an chuma atá ar an sreabhadh oibre in LetterLoom - ó fhógra poist go litir chumhdaigh chríochnaithe.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Amharc folúntais le fógra poist, céimeanna 1 agus 2, agus litir chumhdaigh ghinte" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Méadaigh</span></button>
+            <figcaption><strong>Fógra poist agus litir chumhdaigh</strong>
+                <span>Greamaigh URL nó téacs fógra - braitheann LetterLoom na céimeanna agus gineann sé an litir chumhdaigh.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Anailís bearnaí an CV le scileanna ar iarraidh agus ceisteanna oscailte" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Méadaigh</span></button>
+            <figcaption><strong>Meaitseáil CV le ceisteanna oscailte</strong>
+                <span>Aithnítear scileanna atá ar iarraidh agus is féidir iad a chur leis in aon chéim amháin.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Treoraí cumraíochta le seiceáil crua-earraí agus rogha réamhshocraithe" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Méadaigh</span></button>
+            <figcaption><strong>Treoraí cumraíochta</strong>
+                <span>Seiceáil crua-earraí, rogha réamhshocraithe agus íoslódáil samhla - i bpróiseas treoraithe.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Fógra poist agus litir chumhdaigh" _bl_2=""><div class="web-lightbox-bar"><strong>Fógra poist agus litir chumhdaigh</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Dún</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Amharc folúntais le fógra poist, céimeanna 1 agus 2, agus litir chumhdaigh ghinte" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Roimhe seo" title="Roimhe seo"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Greamaigh URL nó téacs fógra - braitheann LetterLoom na céimeanna agus gineann sé an litir chumhdaigh.</span>
+        <button type="button" class="btn btn-light" aria-label="Ar aghaidh" title="Ar aghaidh"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Is ó leagan 1.0 na gabhálacha scáileáin agus léiríonn siad sonraí samplacha ficseanúla.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI áitiúil nó do API féin - fútsa atá sé</h2>
+            <p>Tacaíonn LetterLoom leis an dá bhealach. Tá buanna agus laigí ag an dá cheann - cabhraíonn an treoraí cumraíochta leat an rogha cheart a dhéanamh.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI áitiúil</h3>
+                    <p>Ritheann na samhlacha díreach ar do ríomhaire. Príobháideachas iomlán.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Uasphríobháideachas</strong>
+                            <span>Ní fhágann do CV ná an fógra poist do ríomhaire riamh. Ní aistrítear sonraí chuig tríú páirtithe.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Gan chostais leanúnacha</strong>
+                            <span>Gan táillí ceadchomharthaí. Úsáid gan teorainn tar éis an cheannaigh.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Oibríonn sé as líne</strong>
+                            <span>Ní theastaíonn idirlíon, eochair API ná clárú.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Teastaíonn roinnt crua-earraí</strong>
+                            <span>Ritheann na samhlacha áitiúla go réidh le 8 GB VRAM agus 16 GB RAM amháin - oibríonn sé gan GPU freisin, ach níos moille.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Níos moille</strong>
+                            <span>Tógann litir chumhdaigh 1-5 nóiméad ag brath ar na crua-earraí.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Do API féin</h3>
+                    <p>Críochphointe atá comhoiriúnach le OpenAI. Tabhair leat do cheann féin.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>An-tapa</strong>
+                            <span>Litir chumhdaigh i gceann soicindí in ionad nóiméad.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Gan chrua-earraí ag teastáil</strong>
+                            <span>Ritheann sé ar aon ríomhaire a bhfuil nasc idirlín aige.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>An cháilíocht is airde is féidir</strong>
+                            <span>GPT-4, Claude nó samhlacha láidre eile.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Costais cheadchomharthaí</strong>
+                            <span>Ag brath ar an soláthraí, ó chúpla cent go cúpla euro in aghaidh na litreach.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Téann sonraí chuig an soláthraí</strong>
+                            <span>Seoltar an CV agus an fógra chuig críochphointe an API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Idirlíon + eochair API ag teastáil</strong>
+                            <span>Gan nasc, gan ghiniúint.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Ár moladh:</strong>
+                Ní theastaíonn ón AI áitiúil ach
+                <strong>8 GB VRAM</strong>
+                (nó gan GPU fiú, ach níos moille) agus
+                <strong>16 GB RAM</strong>.
+                Iad siúd a bhfuil 32 GB RAM agus 20 GB stórais shaoir acu, is féidir leo an Qwen3 30B níos mó a úsáid agus litreacha cumhdaigh níos fearr fós a fháil. Le haghaidh uasluais gan do chrua-earraí féin, tá críochphointe API oiriúnach (m.sh. OpenAI, OpenRouter, Azure OpenAI nó Ollama áitiúil). Braitheann an treoraí cumraíochta do chrua-earraí go huathoibríoch agus molann sé an réamhshocrú ceart.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Cén fáth nach ChatGPT amháin?</h2>
+            <p>Scríobh de láimh, úsáid ChatGPT nó LetterLoom - comparáid mhacánta.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>De láimh</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Am in aghaidh na litreach</td>
+                    <td>30-60 nóim.</td>
+                    <td>5-15 nóim.</td>
+                    <td class="web-vs-highlight">1–5 nóim.</td></tr>
+                <tr><td>Meaitseáil uathoibríoch CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Braite scileanna atá ar iarraidh</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Litreacha cumhdaigh gan nathanna caite</td>
+                    <td class="web-vs-mid">deacair</td>
+                    <td class="web-vs-mid">athraíonn sé</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Fanann na sonraí go háitiúil</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ní fhanann (freastalaí)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> roghnach</td></tr>
+                <tr><td>Costais</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20 sa mhí</td>
+                    <td class="web-vs-highlight">EUR 39 aon uaire</td></tr>
+                <tr><td>Triail roimh cheannach</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Cum an leid tú féin</td>
+                    <td class="web-vs-highlight">Réamhamharc saor in aisce, gan teorainn ama</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            Is féidir le ChatGPT litreacha cumhdaigh maithe a sholáthar - má scríobhann tú na leideanna cearta. Láimhseálann LetterLoom an sreabhadh oibre ar fad: ionsáigh an fógra, meaitseáil an CV, scríobh an litir chumhdaigh. Go hiomlán áitiúil más mian leat, gan do shonraí ag dul chuig freastalaí riamh.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Suiteáil agus cumraíocht</h2>
+            <p>Réidh le húsáid i gceann cúpla nóiméad. Ritheann sé le 8 GB VRAM amháin (nó gan GPU). Treoraíonn an treoraí cumraíochta céim ar chéim tríd an gcumraíocht thú - lena n-áirítear seiceáil crua-earraí agus íoslódáil samhla.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Íoslódáil agus tosaigh</h3>
+                <p>Rith an suiteálaí nó tosaigh an leagan iniompartha. Tá gach rud a theastaíonn ón aip san áireamh.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Rith an treoraí cumraíochta</h3>
+                <p>Braitheann an treoraí do chrua-earraí (LAP, RAM, VRAM, stóras) agus molann sé an réamhshocrú ceart.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Cumraigh na samhlacha</h3>
+                <p>Íoslódáiltear samhlacha áitiúla go huathoibríoch (10–20 GB); ansin tosaíonn tú an t-inneall sa bharra taoibh. Nó cuireann tú isteach do chríochphointe API féin.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Tosaigh ag obair</h3>
+                <p>Cuir isteach d'ainm, do ríomhphost agus do bhaile faoi Socruithe → Sonraí pearsanta don síniú. Ansin cuir do CV agus fógra poist leis agus cruthaigh an litir chumhdaigh.</p></div></div>
+
+        <h3 class="web-setup-subhead">Na ceithre leagan cumraíochta</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Molta do ríomhairí cumhachtacha</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Áitiúil - Qwen3 30B</h4>
+                <p>An cháilíocht áitiúil is fearr. Ritheann sé le 8 GB VRAM freisin - níos moille, ach ag feidhmiú go hiomlán.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (roghnach)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB saor</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Do chrua-earraí meánraoin</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Áitiúil - Qwen2.5 14B</h4>
+                <p>Níos tapúla agus níos éadroime. Cáilíocht mhaith d'fhormhór na n-iarratas.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (roghnach)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB saor</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Do chártaí RTX agus cártaí AMD le déanaí</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Áitiúil - Inkling 2 Mini (Strata)</h4>
+                <p>Ritheann sé leis an aip Strata ar leith. Úsáideann sé an cárta grafaice, agus ritheann an chuid eile ón RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX nó cárta AMD le déanaí, 4+ GB VRAM (12 GB molta)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB saor</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Do ríomhairí níos laige</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Do API féin</h4>
+                <p>Tabhair leat do cheann féin: críochphointe atá comhoiriúnach le OpenAI. Ní theastaíonn crua-earraí áitiúla.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Nasc idirlín</li>
+                    <li><i class="bi bi-key"></i> Eochair API</li>
+                    <li><i class="bi bi-speedometer2"></i> Uasluas</li></ul>
+                <p class="web-setup-models">m.sh. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Riachtanais chórais</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Íosriachtanais</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-giotán) nó níos nuaí</li>
+                        <li><i class="bi bi-cpu"></i> 4 chroí LAP</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB spáis shaoir ar an diosca</li>
+                        <li><i class="bi bi-cloud"></i> Idirlíon (don íoslódáil agus do mhód API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Molta</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-giotán)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ croí LAP</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB spáis shaoir ar an diosca (do Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Gan GPU tiomnaithe, ritheann na samhlacha áitiúla freisin – níos moille, sin an méid. Le haghaidh an luais is mó, oibríonn críochphointe API ar chrua-earraí níos laige freisin.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Thart ar 80 teanga</strong>
+                    <span>Úsáideann an litir chumhdaigh ghinte teanga an fhógra poist go huathoibríoch - is cuma cén teanga atá socraithe don chomhéadan.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Stóras áitiúil</strong>
+                    <span>Stóráiltear na sonraí go léir (CV, litreacha cumhdaigh, socruithe) i mbunachar sonraí SQLite áitiúil ar do ríomhaire. Coinníonn an leagan iniompartha gach rud in aice le comhad an chláir.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Athraigh am ar bith</strong>
+                    <span>Is féidir leat aistriú idir áitiúil agus API gan an aip a athshuiteáil.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Ceisteanna coitianta</h2>
+            <p>Gach a theastaíonn uait a fháil amach roimh cheannach.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>An féidir triail a bhaint as LetterLoom saor in aisce i ndáiríre?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Is féidir. Is féidir leat LetterLoom a íoslódáil agus a úsáid gan teorainn ama. Gan cheadúnas, taispeántar litreacha cumhdaigh mar
+                    <strong>réamhamharc páirt-cheilte le comhartha uisce</strong>, agus tá cóipeáil an téacs iomláin faoi ghlas. Ligeann an néal saor in aisce duit 2 litir chumhdaigh sa lá a chruthú gan do shamhail féin. Úsáideann sé samhlacha óstáilte saor in aisce, mar sin d'fhéadfadh luas agus cáilíocht athrú. Le ceadúnas ar EUR 39, faigheann tú an téacs iomlán.</div></details>
+
+            <details class="web-faq-item"><summary><span>An dteastaíonn cárta grafaice cumhachtach uaim?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ní theastaíonn. Ritheann na samhlacha áitiúla go réidh le
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Oibríonn sé freisin gan GPU tiomnaithe ar bith - ansin tógann litir chumhdaigh beagán níos faide. Más uasluas atá uait, is féidir leat do API féin (OpenAI, OpenRouter, Ollama ...) a cheangal ina ionad agus ní bheidh aon chumhacht ríomhaireachta áitiúil ag teastáil uait.</div></details>
+
+            <details class="web-faq-item"><summary><span>Cá dtéann mo shonraí (CV, fógra poist, litir chumhdaigh)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Le húsáid áitiúil, maidir le do shonraí,
+                    <strong>ní fhágann siad do ríomhaire riamh</strong>. Stóráiltear an CV, fógraí poist agus litreacha cumhdaigh i mbunachar sonraí SQLite áitiúil ar do dhiosca crua. Níl gá le clárú. Uair sa lá, fiafraíonn LetterLoom de shuíomh gréasáin an táirge an bhfuil leagan nua ann; ní sheoltar aon sonraí fút, agus is féidir leat é seo a mhúchadh i Socruithe. Má úsáideann tú an néal saor in aisce nó má nascann tú do API féin, seoltar an CV agus an fógra poist chuig an soláthraí AI sin.</div></details>
+
+            <details class="web-faq-item"><summary><span>Cad é an difríocht idir é agus ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Tá LetterLoom
+                    <strong>tógtha go sonrach d'iarratais ar phoist</strong>: cuireann sé do CV i gcomparáid leis an bhfógra poist go huathoibríoch, aithníonn sé cáilíochtaí atá ar iarraidh, scagann sé amach scileanna iomarcacha agus cumann sé an litir chumhdaigh de réir rialacha daingne in aghaidh nathanna caite. Le ChatGPT, ní mór duit na céimeanna seo a eagrú tú féin gach uair agus an leid a scríobh tú féin. Déanann LetterLoom é sin in aon sreabhadh oibre amháin - agus go háitiúil más mian leat, gan sonraí a aistriú. Tá comparáid dhíreach le fáil sa rannán thuas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Cad a tharlaíonn mura féidir suíomh post a léamh?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Cuireann roinnt suíomhanna post, mar shampla LinkedIn, bac ar léamh uathoibríoch. Insíonn LetterLoom duit nuair a tharlaíonn sé sin. Oscail an fógra i do bhrabhsálaí, cóipeáil an téacs agus úsáid Greamaigh fógra poist.</div></details>
+
+            <details class="web-faq-item"><summary><span>Cé na teangacha ina n-oibríonn LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Tá an comhéadan úsáideora ar fáil sna teangacha seo:
+                    <strong>thart ar 80 teanga</strong>. Úsáideann an litir chumhdaigh ghinte teanga an fhógra poist go huathoibríoch - is cuma cén teanga atá socraithe don chomhéadan.</div></details>
+
+            <details class="web-faq-item"><summary><span>An féidir liom an ceadúnas a úsáid ar roinnt ríomhairí?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Is féidir. Is do úsáideoir amháin ceadúnas, agus is féidir leat LetterLoom a shuiteáil ar gach gléas atá faoi do smacht. Ní féidir leat an eochair cheadúnais a thabhairt do dhaoine eile.</div></details>
+
+            <details class="web-faq-item"><summary><span>An bhfuil aisíocaíocht ann?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Próiseáiltear an ceannach trí Paddle (Merchant of Record). Tá feidhm ag rialacha reachtúla tarraingthe siar - tá na sonraí anseo:
+                    <a href="/ga/legal/withdrawal/">beartas tarraingthe siar</a>. Do thomhaltóirí, tá feidhm ag an gceart tarraingthe siar 14 lá. Ós rud é gur féidir leat triail a bhaint as LetterLoom saor in aisce roimh ré, molaimid an triail a úsáid sula gceannaíonn tú.</div></details>
+
+            <details class="web-faq-item"><summary><span>An bhfaighidh mé nuashonruithe saor in aisce?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Gheobhaidh. Tá nuashonruithe laistigh den mhórleagan reatha (1.x)
+                    <strong>saor in aisce</strong>. Má thagann mórleagan nua amach riamh, cuirfimid ar an eolas thú roimh ré trí ríomhphost.</div></details></div>
+
+        <p class="web-faq-footer">Nach bhfuil do cheist ar an liosta?
+            <a href="/ga/contact/">Foirm teagmhála</a>
+            - freagraímid de ghnáth laistigh de 1-2 lá gnó.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>EUR 39 aon uaire. Gan síntiús.</h2>
+                <p>Bain triail as LetterLoom chomh fada agus is mian leat agus díghlasáil na litreacha cumhdaigh iomlána am ar bith le híocaíocht aon uaire - lena n-áirítear gach nuashonrú laistigh den mhórleagan. Gan chostais mhíosúla, gan cheangal conartha.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ga/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Sonraí praghais</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Réidh chun triail a bhaint as?</h2>
+            <p>Íoslódáil LetterLoom agus bain triail as saor in aisce - gan chlárú, gan teorainn ama.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Íoslódáil saor in aisce</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Nó íoslódáil an leagan iniompartha (ní gá é a shuiteáil)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ga/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Uirlisí praiticiúla AI do Windows agus .NET. Praghsanna cothroma aon uaire agus foinse oscailte faoi MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aipeanna</h4>
+                <ul><li><a href="/ga/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ga/letterloom/">LetterLoom</a></li><li><a href="/ga/pricing/">Praghsanna</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ga/smartmediaorganizer/activate/">Gníomhachtaigh an ceadúnas (SmartMediaOrganizer)</a></li><li><a href="/ga/letterloom/activate/">Gníomhachtaigh an ceadúnas (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Foinse oscailte</h4>
+                <ul><li><a href="/ga/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ga/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Dlíthiúil</h4>
+                <ul><li><a href="/ga/legal/imprint/">Eolas an fhoilsitheora</a></li>
+                    <li><a href="/ga/legal/privacy/">Príobháideachas</a></li>
+                    <li><a href="/ga/legal/terms/">Téarmaí agus Coinníollacha</a></li>
+                    <li><a href="/ga/legal/withdrawal/">Ceart tarraingthe siar</a></li>
+                    <li><a href="/ga/contact/">Foirm teagmhála</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Déanta le .NET 11 agus Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

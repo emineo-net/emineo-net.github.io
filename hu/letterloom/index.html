@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/hu/" class="web-nav-link">Kezdőlap</a><a href="/hu/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/hu/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/hu/opensource/" class="web-nav-link">Nyílt forráskód</a>
+            <a href="/hu/pricing/" class="web-nav-link">Árak</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Nyelv"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Nyelv"><optgroup label="Javasolt"><option value="hu" lang="hu" selected="">Magyar</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Minden nyelv"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Váltás világos és sötét között" aria-label="Színséma váltása"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/hu/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom kipróbálása</span>
+                <span class="d-inline d-sm-none">Letöltés</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI-alapú álláspályázatok</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivációs levelek, amelyek <span class="text-accent">valóban illenek</span>.
+                </h1>
+                <p class="web-hero-subtitle">A LetterLoom elemzi az álláshirdetést, összeveti az önéletrajzával, és egyéni, professzionális motivációs levelet készít - helyben a számítógépén vagy a saját API-ján keresztül.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ingyenes letöltés</span></a>
+
+                    <a href="/hu/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ár megtekintése - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Vagy töltse le a hordozható verziót (telepítés nélkül)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - próbálja ki ingyen - regisztráció nélkül</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/hu/letterloom/#how-it-works" class="web-hero-shot" aria-label="Bemutató videó megtekintése"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Minta motivációs levél<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Minta motivációs levél" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Bemutató megtekintése</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="A LetterLoom egy pillantásra"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Ingyenes kipróbálás</strong>
+                    <span>Napi 2 felhőalapú motivációs levéllel</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>Egyszeri 39 EUR</strong>
+                    <span>nincs előfizetés, nincsenek rejtett költségek</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM elegendő</strong>
+                    <span>vagy akár GPU nélkül is</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Mintegy 80 nyelv</strong>
+                    <span>a felülethez – levelek a hirdetés nyelvén</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Oldalnavigáció"><div class="web-container web-section-nav-inner"><a href="/hu/letterloom/#features">Funkciók</a>
+        <a href="/hu/letterloom/#example">Példa</a>
+        <a href="/hu/letterloom/#trial">Ingyenes kipróbálás</a>
+        <a href="/hu/letterloom/#how-it-works">Így működik</a>
+        <a href="/hu/letterloom/#screenshots">Betekintés</a>
+        <a href="/hu/letterloom/#compare">Helyi vagy API</a>
+        <a href="/hu/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/hu/letterloom/#setup">Konfiguráció</a>
+        <a href="/hu/letterloom/#faq">GYIK</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Minden, ami egy meggyőző pályázathoz kell</h2>
+            <p>Nincs több másolgatás. A LetterLoom elvégzi az összevetést, és megírja a motivációs levelet.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Álláshirdetés beszúrása</h3>
+                <p>Illesszen be egy URL-t vagy a hirdetés szövegét - a LetterLoom automatikusan kinyeri a követelményeket.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Önéletrajz összevetése</h3>
+                <p>Az alkalmazás összeveti az önéletrajzot az állással. A hiányzó készségeket felismeri, és ezek kiegészíthetők.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Kitölti az önéletrajz hiányait</h3>
+                <p>Rövid kérdések a hiányzó készségekről kiegészítik az önéletrajzát. Bármilyen nyelven válaszolhat.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Egy helyre gyűjti az állásokat</h3>
+                <p>Adjon hozzá egyszerre több álláslinket. Írjon állásonként egy levelet, vagy a sorban álló összes levelet egy menetben.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importálja az önéletrajzát</h3>
+                <p>Töltse be az önéletrajzát PDF-, DOCX- vagy TXT-fájlból. Az AI átlátható szerkezetbe rendezi.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Motivációs levél generálása</h3>
+                <p>Az álláshirdetés nyelvén, közhelyek nélkül, a legrelevánsabb projektekkel.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Helyi vagy API</h3>
+                <p>Teljes ellenőrzés: helyi modellek a számítógépén vagy saját OpenAI-kompatibilis végpont.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Példa</h2>
+        <p>Beilleszt egy német nyelvű álláshirdetést backend-fejlesztői pozícióra. A LetterLoom ezt válaszolja:</p>
+        <pre class="web-code"><code>Részleges egyezés. Hiányzó készségek: Kubernetes.</code></pre>
+        <p>Az Önéletrajz oldalon válaszol egy rövid kérdésre („Két év Kubernetes az utolsó munkahelyemen”), és hozzáadja a választ az önéletrajzához. Az Állások oldalra visszatérve a Motivációs levél létrehozása gombra kattint, és egy német nyelvű levelet kap, amely megnevezi a pozíciót, átveszi a hirdetés követelményeit, és az Ön nevével, e-mail-címével és városával van aláírva.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Előbb próbálja ki, aztán döntsön</h2>
+                <p>Töltse le a LetterLoomot, és használja licenc nélkül, ameddig csak szeretné. Licenc nélkül minden motivációs levél így jelenik meg:
+                    <strong>részben kitakart előnézeti kép vízjellel</strong>.
+                    Emellett a következőt is használhatja:
+                    <strong>napi 2 motivációs levél az ingyenes felhőben</strong>
+                    - nem kell hozzá API-kulcs vagy helyi modell. Így megnézheti, mit tud a LetterLoom, majd eldöntheti, hogy egyszeri 39 EUR áron feloldja-e a teljes szöveget.</p>
+                <p>Az alkalmazásban kattintson az álláshirdetés melletti Ingyenes próba gombra, hogy a felhőn keresztül hozzon létre levelet.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Letöltés most</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Hordozható verzió</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Így működik</h2>
+            <p>Az álláshirdetéstől a kész motivációs levélig - egy percen belül.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Bemutató videó megtekintése" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        A böngészője nem tudja lejátszani ezt a videót.
+        <a href="video/letterloom-en.mp4">Videó letöltése</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Rövid videó hang nélkül. A nevek és mintaadatok kitaláltak, a várakozási idők rövidítettek.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Álláshirdetés beszúrása</h3>
+                <p>Illesszen be egy URL-t vagy hirdetésszöveget. A LetterLoom kinyeri a lényeges tartalmat.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Önéletrajz összevetése</h3>
+                <p>A LetterLoom ellenőrzi, hogy önéletrajza mely követelményeknek felel meg - és melyek hiányoznak.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Motivációs levél kész</h3>
+                <p>Az állás nyelvén, a legerősebb projektjeivel - közvetlenül bemásolható a jelentkezési űrlapra.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pillantás az alkalmazásba</h2>
+            <p>Így néz ki a munkafolyamat a LetterLoomban - az álláshirdetéstől a kész motivációs levélig.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Állások nézet álláshirdetéssel, 1. és 2. fázissal, valamint a generált motivációs levéllel" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Álláshirdetés és motivációs levél</strong>
+                <span>Illesszen be egy URL-t vagy hirdetésszöveget - a LetterLoom felismeri a fázisokat, és elkészíti a motivációs levelet.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Önéletrajz hiányelemzése hiányzó készségekkel és nyitott kérdésekkel" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Önéletrajz összevetése nyitott kérdésekkel</strong>
+                <span>A hiányzó készségeket az alkalmazás felismeri, és ezek egy lépésben kiegészíthetők.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Beállítási varázsló hardverellenőrzéssel és változatválasztással" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Beállítási varázsló</strong>
+                <span>Hardverellenőrzés, változatválasztás és modell-letöltés - egyetlen vezetett folyamatban.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Álláshirdetés és motivációs levél" _bl_2=""><div class="web-lightbox-bar"><strong>Álláshirdetés és motivációs levél</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Bezárás</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Állások nézet álláshirdetéssel, 1. és 2. fázissal, valamint a generált motivációs levéllel" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Előző" title="Előző"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Illesszen be egy URL-t vagy hirdetésszöveget - a LetterLoom felismeri a fázisokat, és elkészíti a motivációs levelet.</span>
+        <button type="button" class="btn btn-light" aria-label="Tovább" title="Tovább"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            A képernyőképek az 1.0-s verzióból származnak, és kitalált mintaadatokat mutatnak.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Helyi AI vagy saját API - Ön dönt</h2>
+            <p>A LetterLoom mindkét utat támogatja. Mindkettőnek vannak erősségei és gyengeségei - a beállítási varázsló segít a megfelelő választásban.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Helyi AI</h3>
+                    <p>A modellek közvetlenül az Ön számítógépén futnak. Teljes adatvédelem.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maximális adatvédelem</strong>
+                            <span>Önéletrajza és az álláshirdetés soha nem hagyja el a számítógépét. Nincs adattovábbítás harmadik fél részére.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nincsenek folyamatos költségek</strong>
+                            <span>Nincs tokendíj. A vásárlás után korlátlanul használható.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Offline is működik</strong>
+                            <span>Nem kell internet, API-kulcs vagy regisztráció.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Némi hardver szükséges</strong>
+                            <span>A helyi modellek már 8 GB VRAM és 16 GB RAM mellett is gördülékenyen futnak - GPU nélkül is működik, csak lassabban.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Lassabb</strong>
+                            <span>Egy motivációs levél elkészítése hardvertől függően 1-5 percet vesz igénybe.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Saját API</h3>
+                    <p>OpenAI-kompatibilis végpont. Hozza a sajátját.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nagyon gyors</strong>
+                            <span>Motivációs levél percek helyett másodpercek alatt.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nem kell külön hardver</strong>
+                            <span>Bármely internetkapcsolattal rendelkező számítógépen fut.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>A lehető legjobb minőség</strong>
+                            <span>GPT-4, Claude vagy más erős modellek.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenköltségek</strong>
+                            <span>Szolgáltatótól függően néhány centtől néhány euróig motivációs levelenként.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Az adatok a szolgáltatóhoz kerülnek</strong>
+                            <span>Az önéletrajzot és a hirdetést az alkalmazás elküldi az API-végpontnak.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet + API-kulcs szükséges</strong>
+                            <span>Kapcsolat nélkül nincs generálás.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Javaslatunk:</strong>
+                A helyi AI futtatásához ennyi is elég:
+                <strong>8 GB VRAM</strong>
+                (vagy akár GPU nélkül is, csak lassabban) és
+                <strong>16 GB RAM</strong>.
+                Akinek 32 GB RAM és 20 GB szabad tárhely áll rendelkezésére, a nagyobb Qwen3 30B modellt is használhatja, és még jobb motivációs leveleket kap. Ha saját hardver nélkül szeretne maximális sebességet, egy API-végpont a megfelelő választás (pl. OpenAI, OpenRouter, Azure OpenAI vagy helyi Ollama). A beállítási varázsló automatikusan felismeri a hardvert, és javasolja a megfelelő változatot.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Miért nem elég a ChatGPT?</h2>
+            <p>Kézi írás, ChatGPT vagy LetterLoom - őszinte összehasonlítás.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Kézi</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Idő motivációs levelenként</td>
+                    <td>30-60 perc</td>
+                    <td>5-15 perc</td>
+                    <td class="web-vs-highlight">1–5 perc</td></tr>
+                <tr><td>Automatikus önéletrajz-összevetés</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Hiányzó készségek felismerése</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Motivációs levelek közhelyek nélkül</td>
+                    <td class="web-vs-mid">nehéz</td>
+                    <td class="web-vs-mid">változó</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Az adatok helyben maradnak</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nem (kiszolgáló)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> választható</td></tr>
+                <tr><td>Költségek</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/hó</td>
+                    <td class="web-vs-highlight">Egyszeri 39 EUR</td></tr>
+                <tr><td>Előzetes kipróbálás</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">A promptot Ön írja</td>
+                    <td class="web-vs-highlight">Ingyenes előnézet, időkorlát nélkül</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            A ChatGPT is adhat jó motivációs leveleket - ha megfelelő promptokat ír. A LetterLoom a teljes munkafolyamatot elvégzi: hirdetés beszúrása, önéletrajz összevetése, motivációs levél megírása. Kívánságra teljesen helyben, anélkül hogy adatai valaha is kiszolgálóra kerülnének.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Telepítés és beállítás</h2>
+            <p>Néhány perc alatt használatra kész. Már 8 GB VRAM mellett (vagy GPU nélkül) is fut. A beállítási varázsló lépésről lépésre végigvezeti a konfiguráción - a hardverellenőrzést és a modell letöltését is beleértve.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Letöltés és indítás</h3>
+                <p>Futtassa a telepítőt, vagy indítsa el a hordozható verziót. Minden benne van, amire az alkalmazásnak szüksége van.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>A beállítási varázsló futtatása</h3>
+                <p>A varázsló felismeri a hardvert (CPU, RAM, VRAM, tárhely), és javasolja a megfelelő változatot.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Modellek beállítása</h3>
+                <p>A helyi modellek automatikusan letöltődnek (10–20 GB); ezután az oldalsávon elindítja a motort. Vagy megadja a saját API-végpontját.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Kezdés</h3>
+                <p>Az aláíráshoz adja meg nevét, e-mail-címét és városát a Beállítások → Személyes adatok helyen. Ezután adja hozzá az önéletrajzát és egy álláshirdetést, és hozza létre a motivációs levelet.</p></div></div>
+
+        <h3 class="web-setup-subhead">A négy beállítási változat</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Erős számítógépekhez ajánlott</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Helyi - Qwen3 30B</h4>
+                <p>A legjobb helyi minőség. 8 GB VRAM mellett is fut - lassabban, de teljes értékűen.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (választható)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB szabad</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Középkategóriás hardverhez</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Helyi - Qwen2.5 14B</h4>
+                <p>Gyorsabb és kisebb igényű. A legtöbb pályázathoz jó minőség.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (választható)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB szabad</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX- és újabb AMD-kártyákhoz</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Helyi - Inkling 2 Mini (Strata)</h4>
+                <p>A különálló Strata alkalmazással fut. A videokártyát használja, a többi a RAM-ból fut.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX vagy újabb AMD-kártya, 4+ GB VRAM (12 GB ajánlott)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB szabad</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Gyengébb számítógépekhez</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Saját API</h4>
+                <p>Hozza a sajátját: OpenAI-kompatibilis végpont. Nem kell helyi hardver.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetkapcsolat</li>
+                    <li><i class="bi bi-key"></i> API-kulcs</li>
+                    <li><i class="bi bi-speedometer2"></i> Maximális sebesség</li></ul>
+                <p class="web-setup-models">pl. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Rendszerkövetelmények</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bites) vagy újabb</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU-mag</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB szabad lemezterület</li>
+                        <li><i class="bi bi-cloud"></i> Internet (a letöltéshez és az API-módhoz)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Ajánlott</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bites)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU-mag</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB szabad lemezterület (a Qwen3 30B modellhez)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Külön GPU nélkül is futnak a helyi modellek – csak lassabban. A legnagyobb sebességhez egy API-végpont gyengébb hardveren is működik.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Mintegy 80 nyelv</strong>
+                    <span>A generált motivációs levél automatikusan az álláshirdetés nyelvén készül - függetlenül a felület beállított nyelvétől.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Helyi tárolás</strong>
+                    <span>Minden adat (önéletrajz, motivációs levelek, beállítások) egy helyi SQLite-adatbázisban tárolódik a számítógépén. A hordozható verzió mindent a programfájl mellett tárol.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Bármikor válthat</strong>
+                    <span>Az alkalmazás újratelepítése nélkül válthat a helyi mód és az API között.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Gyakori kérdések</h2>
+            <p>Minden, amit vásárlás előtt tudni szeretne.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Valóban ingyen kipróbálható a LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Igen. Letöltheti a LetterLoomot, és időkorlát nélkül használhatja. Licenc nélkül a motivációs levelek így jelennek meg:
+                    <strong>részben kitakart előnézet vízjellel</strong>, és a teljes szöveg másolása zárolva van. Az ingyenes felhővel saját modell nélkül napi 2 motivációs levelet készíthet. Ez ingyenes, felhőben futó modelleket használ, ezért a sebesség és a minőség változó lehet. A 39 EUR árú licenccel a teljes szöveget megkapja.</div></details>
+
+            <details class="web-faq-item"><summary><span>Szükségem van erős videokártyára?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nem. A helyi modellek gördülékeny futásához ennyi elég:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Dedikált GPU nélkül is működik - ilyenkor egy motivációs levél kicsit tovább tart. Ha maximális sebességet szeretne, helyette csatlakoztathatja saját API-ját (OpenAI, OpenRouter, Ollama ...), és egyáltalán nincs szüksége helyi számítási teljesítményre.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hová kerülnek az adataim (önéletrajz, álláshirdetés, motivációs levél)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Helyi használat esetén az adatai
+                    <strong>soha nem hagyják el a számítógépét</strong>. Az önéletrajz, az álláshirdetések és a motivációs levelek egy helyi SQLite-adatbázisban tárolódnak a merevlemezén. Regisztrációra nincs szükség. Naponta egyszer a LetterLoom megkérdezi a termék weboldalát, van-e új verzió; Önről nem küld adatot, és ezt a Beállításokban kikapcsolhatja. Ha az ingyenes felhőt használja, vagy saját API-t csatlakoztat, az önéletrajz és az álláshirdetés ehhez az AI-szolgáltatóhoz kerül.</div></details>
+
+            <details class="web-faq-item"><summary><span>Miben különbözik a ChatGPT-től?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">A LetterLoom
+                    <strong>kifejezetten álláspályázatokhoz készült</strong>: Automatikusan összeveti önéletrajzát az álláshirdetéssel, felismeri a hiányzó képesítéseket, kiszűri a felesleges készségeket, és rögzített, közhelyellenes szabályok szerint fogalmazza meg a motivációs levelet. A ChatGPT használatakor ezeket a lépéseket minden alkalommal Önnek kell összehangolnia, és a promptot is Önnek kell megírnia. A LetterLoom mindezt egyetlen munkafolyamatban végzi el - kívánságra helyben, adattovábbítás nélkül. Közvetlen összehasonlítást a fenti szakaszban talál.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mi a teendő, ha egy állásportál nem olvasható be?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Egyes állásportálok, például a LinkedIn, letiltják az automatikus beolvasást. A LetterLoom jelzi, ha ez történik. Nyissa meg a hirdetést a böngészőben, másolja ki a szöveget, és használja az Álláshirdetés beillesztése funkciót.</div></details>
+
+            <details class="web-faq-item"><summary><span>Milyen nyelveken működik a LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">A felhasználói felület a következő nyelveken érhető el:
+                    <strong>mintegy 80 nyelv</strong>. A generált motivációs levél automatikusan az álláshirdetés nyelvén készül - függetlenül a felület beállított nyelvétől.</div></details>
+
+            <details class="web-faq-item"><summary><span>Használhatom a licencet több számítógépen is?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Igen. Egy licenc egy felhasználóra szól, és a LetterLoomot minden olyan eszközre telepítheti, amely az Ön rendelkezése alatt áll. A licenckulcsot nem adhatja tovább másoknak.</div></details>
+
+            <details class="web-faq-item"><summary><span>Van pénzvisszatérítés?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">A vásárlást a Paddle (Merchant of Record) bonyolítja le. Az elállásra vonatkozó jogszabályi rendelkezések érvényesek - a részleteket itt találja:
+                    <a href="/hu/legal/withdrawal/">elállási szabályzat</a>. Fogyasztókat 14 napos elállási jog illet meg. Mivel a LetterLoomot előzetesen ingyen kipróbálhatja, javasoljuk, hogy vásárlás előtt használja a próbalehetőséget.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ingyen kapom a frissítéseket?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Igen. Az aktuális főverzión (1.x) belüli frissítések:
+                    <strong>ingyenes</strong>. Ha egyszer új főverzió jelenne meg, erről előzetesen e-mailben tájékoztatjuk.</div></details></div>
+
+        <p class="web-faq-footer">Nem találja a kérdését?
+            <a href="/hu/contact/">Kapcsolatfelvételi űrlap</a>
+            - általában 1-2 munkanapon belül válaszolunk.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Egyszeri 39 EUR. Nincs előfizetés.</h2>
+                <p>Tesztelje a LetterLoomot, ameddig csak szeretné, és bármikor oldja fel a teljes motivációs leveleket egyszeri fizetéssel - a főverzión belüli összes frissítéssel együtt. Nincsenek havi költségek, nincs szerződéses kötöttség.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/hu/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Az ár részletei</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Készen áll a kipróbálásra?</h2>
+            <p>Töltse le a LetterLoomot, és próbálja ki ingyen - regisztráció és időkorlát nélkül.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Ingyenes letöltés</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Vagy töltse le a hordozható verziót (telepítés nélkül)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktikus AI-eszközök Windowshoz és .NET-hez. Tisztességes egyszeri árak és nyílt forráskód MIT-licenccel.</p></div>
+
+            <div class="web-footer-col"><h4>Alkalmazások</h4>
+                <ul><li><a href="/hu/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/hu/letterloom/">LetterLoom</a></li><li><a href="/hu/pricing/">Árak</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/hu/smartmediaorganizer/activate/">Licenc aktiválása (SmartMediaOrganizer)</a></li><li><a href="/hu/letterloom/activate/">Licenc aktiválása (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Nyílt forráskód</h4>
+                <ul><li><a href="/hu/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/hu/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Jogi információk</h4>
+                <ul><li><a href="/hu/legal/imprint/">Impresszum</a></li>
+                    <li><a href="/hu/legal/privacy/">Adatvédelem</a></li>
+                    <li><a href="/hu/legal/terms/">Általános Szerződési Feltételek</a></li>
+                    <li><a href="/hu/legal/withdrawal/">Elállási jog</a></li>
+                    <li><a href="/hu/contact/">Kapcsolatfelvételi űrlap</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 és Blazor WASM használatával készült</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

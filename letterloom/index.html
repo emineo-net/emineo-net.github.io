@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/" class="web-nav-link">Home</a><a href="/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/opensource/" class="web-nav-link">Open source</a>
+            <a href="/pricing/" class="web-nav-link">Pricing</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Language"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Language"><optgroup label="Suggested"><option value="en" lang="en" selected="">English</option></optgroup>
+                <optgroup label="All languages"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Toggle light / dark" aria-label="Switch color scheme"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Try LetterLoom</span>
+                <span class="d-inline d-sm-none">Download</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI-powered applications</span>
+                <h1 class="web-hero-title" tabindex="-1">Cover letters that <span class="text-accent">really fit</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional cover letter - locally on your PC or via your own API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Download for free</span></a>
+
+                    <a href="/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>View price - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Or download the portable version (no installation required)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - try it for free - no registration required</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/letterloom/#how-it-works" class="web-hero-shot" aria-label="Watch demo video"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Sample cover letter<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Sample cover letter" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Watch demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom at a glance"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Try for free</strong>
+                    <span>2 cloud cover letters per day included</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 one-time</strong>
+                    <span>no subscription, no hidden costs</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM is enough</strong>
+                    <span>or even without a GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>About 80 languages</strong>
+                    <span>for the interface - letters in the language of the job ad</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Page navigation"><div class="web-container web-section-nav-inner"><a href="/letterloom/#features">Features</a>
+        <a href="/letterloom/#example">Example</a>
+        <a href="/letterloom/#trial">Try for free</a>
+        <a href="/letterloom/#how-it-works">How it works</a>
+        <a href="/letterloom/#screenshots">Insights</a>
+        <a href="/letterloom/#compare">Local vs. API</a>
+        <a href="/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/letterloom/#setup">Setup</a>
+        <a href="/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Everything you need for a convincing application</h2>
+            <p>No more copy-paste. LetterLoom does the matching and writes the cover letter.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Insert job ad</h3>
+                <p>Paste a URL or the ad text - LetterLoom automatically extracts the requirements.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Match CV</h3>
+                <p>The CV is checked against the job. Missing skills are identified and can be added.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Closes gaps in your CV</h3>
+                <p>Short questions about missing skills extend your CV. You can answer in any language.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Collects jobs in one place</h3>
+                <p>Add several job links at once. Write one letter per job or all letters in the queue in one go.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Imports your CV</h3>
+                <p>Load your CV from PDF, DOCX or TXT. The AI brings it into a clean structure.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Generate cover letter</h3>
+                <p>In the language of the job ad, without cliches, with the most relevant projects.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Local or API</h3>
+                <p>Full control: local models on your PC or your own OpenAI-compatible endpoint.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Example</h2>
+        <p>You paste a German job ad for a backend developer. LetterLoom answers:</p>
+        <pre class="web-code"><code>Partial match. Missing skills: Kubernetes.</code></pre>
+        <p>On the CV page you answer one short question ('Two years of Kubernetes at my last employer') and add it to your CV. Back on Vacancies you click Create cover letter and get a German letter that names the role, picks up the requirements from the ad and is signed with your name, email and city.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Try first, then decide</h2>
+                <p>Download LetterLoom and use it without a license for as long as you like. Without a license, every cover letter is shown as a
+                    <strong>partially redacted preview image with watermark</strong>.
+                    In addition, you can create
+                    <strong>2 cover letters per day via the free cloud</strong>
+                    - no API key, no local model needed. This way you can see what LetterLoom can do and then decide whether you want to unlock the full text for a one-time EUR 39.</p>
+                <p>In the app, click Free trial next to a job ad to create a letter through the cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Download now</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portable version</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>How it works</h2>
+            <p>From job ad to finished cover letter - in under a minute.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Watch demo video" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Your browser cannot play this video.
+        <a href="video/letterloom-en.mp4">Download video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Short video without sound. Names and sample data are fictional, waiting times are shortened.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Insert job ad</h3>
+                <p>Paste a URL or ad text. LetterLoom extracts the relevant content.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Match CV</h3>
+                <p>LetterLoom checks which requirements your CV meets - and which are missing.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Get cover letter</h3>
+                <p>In the language of the job, with your strongest projects - copyable directly into the application form.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>A look into the app</h2>
+            <p>This is what the workflow in LetterLoom looks like - from job ad to finished cover letter.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Vacancy view with job ad, phases 1 and 2, and generated cover letter" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Job ad and cover letter</strong>
+                <span>Paste a URL or ad text - LetterLoom detects phases and generates the cover letter.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV gap analysis with missing skills and open questions" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>CV matching with open questions</strong>
+                <span>Missing skills are identified and can be added in one step.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Setup wizard with hardware check and preset selection" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Setup Wizard</strong>
+                <span>Hardware check, preset selection, and model download - in a guided process.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Job ad and cover letter" _bl_2=""><div class="web-lightbox-bar"><strong>Job ad and cover letter</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Close</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Vacancy view with job ad, phases 1 and 2, and generated cover letter" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Previous" title="Previous"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Paste a URL or ad text - LetterLoom detects phases and generates the cover letter.</span>
+        <button type="button" class="btn btn-light" aria-label="Next" title="Next"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            The screenshots are from version 1.0 and show fictional sample data.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Local AI or your own API - you decide</h2>
+            <p>LetterLoom supports both paths. Both have strengths and weaknesses - the setup wizard helps you make the right choice.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Local AI</h3>
+                    <p>Models run directly on your PC. Full privacy.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maximum privacy</strong>
+                            <span>Your CV and job ad never leave your computer. No data transfer to third parties.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>No ongoing costs</strong>
+                            <span>No token fees. Unlimited use after purchase.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Works offline</strong>
+                            <span>No internet, no API key, no sign-up required.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Some hardware required</strong>
+                            <span>The local models run smoothly with just 8 GB VRAM and 16 GB RAM - it also works without a GPU, just slower.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Slower</strong>
+                            <span>A cover letter takes 1-5 minutes depending on hardware.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Your own API</h3>
+                    <p>OpenAI-compatible endpoint. Bring your own.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Very fast</strong>
+                            <span>Cover letter in seconds instead of minutes.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>No hardware required</strong>
+                            <span>Runs on any PC with an internet connection.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Highest quality possible</strong>
+                            <span>GPT-4, Claude, or other strong models.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token costs</strong>
+                            <span>Depending on the provider, cents to euros per cover letter.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Data goes to provider</strong>
+                            <span>CV and ad are sent to the API endpoint.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet + API key required</strong>
+                            <span>No connection, no generation.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Our recommendation:</strong>
+                Local AI runs with just
+                <strong>8 GB VRAM</strong>
+                (or even without a GPU, just slower) and
+                <strong>16 GB RAM</strong>.
+                Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Why not just ChatGPT?</h2>
+            <p>Writing manually, using ChatGPT, or LetterLoom - an honest comparison.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Manual</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Time per cover letter</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1-5 min</td></tr>
+                <tr><td>Automatic CV matching</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Detection of missing skills</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Cover letters without cliches</td>
+                    <td class="web-vs-mid">hard</td>
+                    <td class="web-vs-mid">varies</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Data stays local</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">no (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> optional</td></tr>
+                <tr><td>Costs</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/month</td>
+                    <td class="web-vs-highlight">EUR 39 one-time</td></tr>
+                <tr><td>Try before</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Build the prompt yourself</td>
+                    <td class="web-vs-highlight">Free preview, no time limit</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT can deliver good cover letters - if you write the right prompts. LetterLoom handles the entire workflow: insert ad, match CV, write cover letter. Fully local if desired, without your data ever hitting a server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installation and setup</h2>
+            <p>Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Download and start</h3>
+                <p>Run the installer or start the portable version. Everything the app needs is included.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Run setup wizard</h3>
+                <p>The wizard detects your hardware (CPU, RAM, VRAM, storage) and suggests the right preset.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Configure models</h3>
+                <p>Local models are downloaded automatically (10-20 GB); then you start the engine in the sidebar. Or you enter your own API endpoint.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Get started</h3>
+                <p>Enter your name, email and city under Settings → Personal data for the signature. Then add your CV and a job ad and create the cover letter.</p></div></div>
+
+        <h3 class="web-setup-subhead">The four setup variants</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Recommended for strong PCs</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Local - Qwen3 30B</h4>
+                <p>Best local quality. Also runs with 8 GB VRAM - slower, but fully functional.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB free</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">For mid-range hardware</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Local - Qwen2.5 14B</h4>
+                <p>Faster and less demanding. Good quality for most applications.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB free</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">For RTX and recent AMD cards</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Local - Inkling 2 Mini (Strata)</h4>
+                <p>Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB free</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">For weaker PCs</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Your own API</h4>
+                <p>Bring your own: OpenAI-compatible endpoint. No local hardware required.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internet connection</li>
+                    <li><i class="bi bi-key"></i> API key</li>
+                    <li><i class="bi bi-speedometer2"></i> Maximum speed</li></ul>
+                <p class="web-setup-models">e.g. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>System requirements</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) or newer</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU cores</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB free disk space</li>
+                        <li><i class="bi bi-cloud"></i> Internet (for download and API mode)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Recommended</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU cores</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB free disk space (for Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>About 80 languages</strong>
+                    <span>The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Local storage</strong>
+                    <span>All data (CV, cover letters, settings) is stored in a local SQLite database on your PC. The portable version keeps everything next to the program file.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Switch anytime</strong>
+                    <span>You can switch between local and API without reinstalling the app.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Frequently asked questions</h2>
+            <p>Everything you want to know before buying.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Is LetterLoom really free to try?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yes. You can download LetterLoom and use it without a time limit. Without a license, cover letters are shown as a
+                    <strong>partially redacted preview with watermark</strong>, and copying the full text is locked. The free cloud lets you create 2 cover letters per day without your own model. It uses free hosted models, so speed and quality may vary. With a license for EUR 39, you get the full text.</div></details>
+
+            <details class="web-faq-item"><summary><span>Do I need a strong graphics card?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">No. The local models run smoothly with
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. It also works entirely without a dedicated GPU - then a cover letter takes a bit longer. If you want maximum speed, you can connect your own API (OpenAI, OpenRouter, Ollama ...) instead and don't need any local computing power at all.</div></details>
+
+            <details class="web-faq-item"><summary><span>Where does my data go (CV, job ad, cover letter)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">With local use, your data
+                    <strong>never leaves your PC</strong>. CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration. Once a day LetterLoom asks the product website for a new version; no data about you is sent, and you can turn this off in Settings. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider.</div></details>
+
+            <details class="web-faq-item"><summary><span>What is the difference from ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom is
+                    <strong>built specifically for applications</strong>: It automatically compares your CV with the job ad, identifies missing qualifications, filters out redundant skills, and formulates the cover letter according to fixed anti-cliche rules. With ChatGPT, you have to orchestrate these steps yourself each time and write the prompt yourself. LetterLoom does this in one workflow - and optionally locally, without data transfer. A direct comparison can be found in the section above.</div></details>
+
+            <details class="web-faq-item"><summary><span>What if a job site cannot be read?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Some job sites, for example LinkedIn, block automatic reading. LetterLoom tells you when that happens. Open the ad in your browser, copy the text and use Paste job ad.</div></details>
+
+            <details class="web-faq-item"><summary><span>In which languages does LetterLoom work?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">The user interface is available in
+                    <strong>around 80 languages</strong>. The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set.</div></details>
+
+            <details class="web-faq-item"><summary><span>Can I use the license on multiple PCs?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yes. A license is for one user, and you may install LetterLoom on all devices under your control. You may not pass the license key on to others.</div></details>
+
+            <details class="web-faq-item"><summary><span>Is there a refund?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">The purchase is processed via Paddle (Merchant of Record). Statutory withdrawal rules apply - details can be found in our
+                    <a href="/legal/withdrawal/">withdrawal policy</a>. For consumers, the 14-day right of withdrawal applies. Since you can test LetterLoom for free beforehand, we recommend using the trial before purchasing.</div></details>
+
+            <details class="web-faq-item"><summary><span>Do I get updates for free?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yes. Updates within the current major version (1.x) are
+                    <strong>free of charge</strong>. Should a new major version ever appear, we will inform you in advance by email.</div></details></div>
+
+        <p class="web-faq-footer">Your question isn't listed?
+            <a href="/contact/">Contact form</a>
+            - we usually respond within 1-2 business days.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>One-time EUR 39. No subscription.</h2>
+                <p>Test LetterLoom for as long as you like and unlock the full cover letters at any time with a one-time payment - including all updates within the major version. No monthly costs, no contract commitment.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Price details</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Ready to try it out?</h2>
+            <p>Download LetterLoom and try it for free - no registration, no time limit.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Download for free</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Or download the portable version (no installation required)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Practical AI tools for Windows and .NET. Fair one-time prices and open source under MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Apps</h4>
+                <ul><li><a href="/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/letterloom/">LetterLoom</a></li><li><a href="/pricing/">Pricing</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/smartmediaorganizer/activate/">Activate license (SmartMediaOrganizer)</a></li><li><a href="/letterloom/activate/">Activate license (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legal</h4>
+                <ul><li><a href="/legal/imprint/">Imprint</a></li>
+                    <li><a href="/legal/privacy/">Privacy</a></li>
+                    <li><a href="/legal/terms/">Terms and Conditions</a></li>
+                    <li><a href="/legal/withdrawal/">Right of withdrawal</a></li>
+                    <li><a href="/contact/">Contact form</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Made with .NET 11 and Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/sv/" class="web-nav-link">Start</a><a href="/sv/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sv/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/sv/opensource/" class="web-nav-link">Öppen källkod</a>
+            <a href="/sv/pricing/" class="web-nav-link">Priser</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Språk"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Språk"><optgroup label="Föreslagna"><option value="sv" lang="sv" selected="">Svenska</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Alla språk"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Växla mellan ljust och mörkt" aria-label="Byt färgschema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/sv/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Prova LetterLoom</span>
+                <span class="d-inline d-sm-none">Ladda ner</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI-stödda jobbansökningar</span>
+                <h1 class="web-hero-title" tabindex="-1">Personliga brev som <span class="text-accent">verkligen passar</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analyserar jobbannonsen, jämför den med ditt CV och skapar ett individuellt, professionellt personligt brev - lokalt på din dator eller via ditt eget API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ladda ner gratis</span></a>
+
+                    <a href="/sv/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Se priset - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Eller ladda ner den portabla versionen (ingen installation krävs)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - prova gratis - ingen registrering krävs</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/sv/letterloom/#how-it-works" class="web-hero-shot" aria-label="Se demovideon"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Exempel på personligt brev<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Exempel på personligt brev" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Se demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom i korthet"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Prova gratis</strong>
+                    <span>2 personliga brev via molnet per dag ingår</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 engångsköp</strong>
+                    <span>ingen prenumeration, inga dolda kostnader</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM räcker</strong>
+                    <span>eller till och med utan grafikkort</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Cirka 80 språk</strong>
+                    <span>för gränssnittet – brev på jobbannonsens språk</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Sidnavigering"><div class="web-container web-section-nav-inner"><a href="/sv/letterloom/#features">Funktioner</a>
+        <a href="/sv/letterloom/#example">Exempel</a>
+        <a href="/sv/letterloom/#trial">Prova gratis</a>
+        <a href="/sv/letterloom/#how-it-works">Så fungerar det</a>
+        <a href="/sv/letterloom/#screenshots">Inblickar</a>
+        <a href="/sv/letterloom/#compare">Lokalt eller API</a>
+        <a href="/sv/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/sv/letterloom/#setup">Konfiguration</a>
+        <a href="/sv/letterloom/#faq">Vanliga frågor</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Allt du behöver för en övertygande ansökan</h2>
+            <p>Slut på klipp och klistra. LetterLoom sköter matchningen och skriver det personliga brevet.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Infoga jobbannonsen</h3>
+                <p>Klistra in en URL eller annonstexten - LetterLoom extraherar kraven automatiskt.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Matcha CV:t</h3>
+                <p>CV:t kontrolleras mot jobbet. Saknade kompetenser identifieras och kan läggas till.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Fyller luckor i ditt CV</h3>
+                <p>Korta frågor om saknade kompetenser kompletterar ditt CV. Du kan svara på vilket språk som helst.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Samlar jobb på ett ställe</h3>
+                <p>Lägg till flera jobblänkar på en gång. Skriv ett brev per jobb eller alla breven i kön i ett svep.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importerar ditt CV</h3>
+                <p>Läs in ditt CV från PDF, DOCX eller TXT. AI:n ger det en tydlig struktur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Generera personligt brev</h3>
+                <p>På jobbannonsens språk, utan klyschor och med de mest relevanta projekten.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokalt eller API</h3>
+                <p>Full kontroll: lokala modeller på din dator eller din egen OpenAI-kompatibla slutpunkt.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exempel</h2>
+        <p>Du klistrar in en tysk jobbannons för en backendutvecklare. LetterLoom svarar:</p>
+        <pre class="web-code"><code>Matchar delvis. Saknade kompetenser: Kubernetes.</code></pre>
+        <p>På sidan CV svarar du på en kort fråga ('Två års Kubernetes hos min förra arbetsgivare') och lägger till svaret i ditt CV. Tillbaka på Tjänster klickar du på Skapa personligt brev och får ett tyskt brev som nämner tjänsten, tar upp kraven i annonsen och är undertecknat med ditt namn, din e-post och din ort.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Prova först, bestäm sedan</h2>
+                <p>Ladda ner LetterLoom och använd det utan licens så länge du vill. Utan licens visas varje personligt brev som en
+                    <strong>delvis maskerad förhandsbild med vattenstämpel</strong>.
+                    Dessutom kan du skapa
+                    <strong>2 personliga brev per dag via gratismolnet</strong>
+                    - ingen API-nyckel och ingen lokal modell behövs. På så sätt kan du se vad LetterLoom klarar och sedan bestämma om du vill låsa upp hela texten för ett engångsbelopp på EUR 39.</p>
+                <p>Klicka på Prova gratis bredvid en jobbannons i appen för att skapa ett brev via molnet.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Ladda ner nu</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portabel version</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Så fungerar det</h2>
+            <p>Från jobbannons till färdigt personligt brev - på under en minut.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Se demovideon" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Din webbläsare kan inte spela upp den här videon.
+        <a href="video/letterloom-en.mp4">Ladda ner videon</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Kort video utan ljud. Namn och exempeldata är påhittade och väntetiderna är förkortade.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Infoga jobbannonsen</h3>
+                <p>Klistra in en URL eller annonstext. LetterLoom extraherar det relevanta innehållet.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Matcha CV:t</h3>
+                <p>LetterLoom kontrollerar vilka krav ditt CV uppfyller - och vilka som saknas.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Få ditt personliga brev</h3>
+                <p>På annonsens språk, med dina starkaste projekt - kan kopieras direkt till ansökningsformuläret.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>En titt i appen</h2>
+            <p>Så här ser arbetsflödet ut i LetterLoom - från jobbannons till färdigt personligt brev.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Tjänstevy med jobbannons, fas 1 och 2 och genererat personligt brev" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Jobbannons och personligt brev</strong>
+                <span>Klistra in en URL eller annonstext - LetterLoom identifierar faserna och genererar det personliga brevet.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Gapanalys av CV:t med saknade kompetenser och öppna frågor" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Matchning av CV med öppna frågor</strong>
+                <span>Saknade kompetenser identifieras och kan läggas till i ett enda steg.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Konfigurationsguide med maskinvarukontroll och val av förinställning" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Konfigurationsguide</strong>
+                <span>Maskinvarukontroll, val av förinställning och nedladdning av modell - steg för steg.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Jobbannons och personligt brev" _bl_2=""><div class="web-lightbox-bar"><strong>Jobbannons och personligt brev</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Stäng</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Tjänstevy med jobbannons, fas 1 och 2 och genererat personligt brev" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Föregående" title="Föregående"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Klistra in en URL eller annonstext - LetterLoom identifierar faserna och genererar det personliga brevet.</span>
+        <button type="button" class="btn btn-light" aria-label="Nästa" title="Nästa"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Skärmbilderna är från version 1.0 och visar påhittade exempeldata.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Lokal AI eller eget API - du bestämmer</h2>
+            <p>LetterLoom har stöd för båda vägarna. Båda har styrkor och svagheter - konfigurationsguiden hjälper dig att välja rätt.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Lokal AI</h3>
+                    <p>Modellerna körs direkt på din dator. Full integritet.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maximal integritet</strong>
+                            <span>Ditt CV och jobbannonsen lämnar aldrig din dator. Inga data överförs till tredje part.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Inga löpande kostnader</strong>
+                            <span>Inga tokenavgifter. Obegränsad användning efter köpet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Fungerar offline</strong>
+                            <span>Inget internet, ingen API-nyckel och ingen registrering krävs.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kräver viss maskinvara</strong>
+                            <span>De lokala modellerna körs smidigt med bara 8 GB VRAM och 16 GB RAM - det fungerar även utan grafikkort, bara långsammare.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Långsammare</strong>
+                            <span>Ett personligt brev tar 1-5 minuter beroende på maskinvaran.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Eget API</h3>
+                    <p>OpenAI-kompatibel slutpunkt. Ta med din egen.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mycket snabbt</strong>
+                            <span>Personligt brev på sekunder i stället för minuter.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ingen maskinvara krävs</strong>
+                            <span>Fungerar på vilken dator som helst med internetanslutning.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Högsta möjliga kvalitet</strong>
+                            <span>GPT-4, Claude eller andra starka modeller.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenkostnader</strong>
+                            <span>Beroende på leverantören några cent till några euro per personligt brev.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Data skickas till leverantören</strong>
+                            <span>CV och annons skickas till API-slutpunkten.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet och API-nyckel krävs</strong>
+                            <span>Ingen anslutning, ingen generering.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Vår rekommendation:</strong>
+                Lokal AI klarar sig med bara
+                <strong>8 GB VRAM</strong>
+                (eller till och med utan grafikkort, bara långsammare) och
+                <strong>16 GB RAM</strong>.
+                Har du 32 GB RAM och 20 GB ledigt lagringsutrymme kan du använda den större Qwen3 30B och få ännu bättre personliga brev. För maximal hastighet utan egen maskinvara passar en API-slutpunkt (t.ex. OpenAI, OpenRouter, Azure OpenAI eller en lokal Ollama). Konfigurationsguiden identifierar din maskinvara automatiskt och föreslår rätt förinställning.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Varför inte bara ChatGPT?</h2>
+            <p>Skriva för hand, använda ChatGPT eller LetterLoom - en ärlig jämförelse.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Manuellt</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Tid per personligt brev</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Automatisk CV-matchning</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Identifierar saknade kompetenser</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Personliga brev utan klyschor</td>
+                    <td class="web-vs-mid">svårt</td>
+                    <td class="web-vs-mid">varierar</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Data stannar lokalt</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nej (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> valfritt</td></tr>
+                <tr><td>Kostnader</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/månad</td>
+                    <td class="web-vs-highlight">EUR 39 engångsköp</td></tr>
+                <tr><td>Prova före köp</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Bygg prompten själv</td>
+                    <td class="web-vs-highlight">Kostnadsfri förhandsgranskning utan tidsgräns</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT kan ge bra personliga brev - om du skriver rätt prompter. LetterLoom sköter hela arbetsflödet: infoga annonsen, matcha CV:t, skriv det personliga brevet. Helt lokalt om du vill, utan att dina data någonsin hamnar på en server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installation och konfiguration</h2>
+            <p>Klart att använda på några minuter. Körs med bara 8 GB VRAM (eller utan grafikkort). Konfigurationsguiden leder dig steg för steg - inklusive maskinvarukontroll och nedladdning av modell.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Ladda ner och starta</h3>
+                <p>Kör installationsprogrammet eller starta den portabla versionen. Allt appen behöver ingår.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Kör konfigurationsguiden</h3>
+                <p>Guiden identifierar din maskinvara (CPU, RAM, VRAM, lagring) och föreslår rätt förinställning.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfigurera modellerna</h3>
+                <p>Lokala modeller laddas ned automatiskt (10–20 GB); sedan startar du motorn i sidofältet. Eller så anger du din egen API-slutpunkt.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Kom igång</h3>
+                <p>Ange ditt namn, din e-post och din ort under Inställningar → Personuppgifter för underskriften. Lägg sedan till ditt CV och en jobbannons och skapa det personliga brevet.</p></div></div>
+
+        <h3 class="web-setup-subhead">De fyra konfigurationsvarianterna</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Rekommenderas för kraftfulla datorer</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokal - Qwen3 30B</h4>
+                <p>Bästa lokala kvaliteten. Körs även med 8 GB VRAM - långsammare, men fullt funktionsduglig.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfritt)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ledigt</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">För maskinvara i mellanklassen</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokal - Qwen2.5 14B</h4>
+                <p>Snabbare och mindre krävande. Bra kvalitet för de flesta ansökningar.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfritt)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ledigt</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">För RTX-kort och nyare AMD-kort</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokal - Inkling 2 Mini (Strata)</h4>
+                <p>Körs med den separata appen Strata. Använder grafikkortet, resten körs från RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX eller nyare AMD-kort, 4+ GB VRAM (12 GB rekommenderas)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ledigt</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">För svagare datorer</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Eget API</h4>
+                <p>Ta med din egen: OpenAI-kompatibel slutpunkt. Ingen lokal maskinvara krävs.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetanslutning</li>
+                    <li><i class="bi bi-key"></i> API-nyckel</li>
+                    <li><i class="bi bi-speedometer2"></i> Maximal hastighet</li></ul>
+                <p class="web-setup-models">t.ex. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Systemkrav</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimikrav</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bitars) eller senare</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU-kärnor</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB ledigt diskutrymme</li>
+                        <li><i class="bi bi-cloud"></i> Internet (för nedladdning och API-läge)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Rekommenderas</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bitars)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU-kärnor</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB ledigt diskutrymme (för Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Utan ett separat grafikkort fungerar de lokala modellerna också – bara långsammare. För maximal hastighet fungerar en API-slutpunkt även på svagare hårdvara.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Cirka 80 språk</strong>
+                    <span>Det genererade personliga brevet använder automatiskt jobbannonsens språk - oavsett vilket språk gränssnittet är inställt på.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lokal lagring</strong>
+                    <span>Alla data (CV, personliga brev, inställningar) sparas i en lokal SQLite-databas på din dator. Den portabla versionen sparar allt bredvid programfilen.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Byt när som helst</strong>
+                    <span>Du kan växla mellan lokalt och API utan att installera om appen.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Vanliga frågor</h2>
+            <p>Allt du vill veta före köpet.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Är LetterLoom verkligen gratis att prova?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. Du kan ladda ner LetterLoom och använda det utan tidsgräns. Utan licens visas personliga brev som en
+                    <strong>delvis maskerad förhandsgranskning med vattenstämpel</strong>, och det går inte att kopiera hela texten. Gratismolnet låter dig skapa 2 personliga brev per dag utan egen modell. Det använder kostnadsfria modeller i molnet, så hastighet och kvalitet kan variera. Med en licens för EUR 39 får du hela texten.</div></details>
+
+            <details class="web-faq-item"><summary><span>Behöver jag ett kraftfullt grafikkort?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nej. De lokala modellerna körs smidigt med
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Det fungerar också helt utan separat grafikkort - då tar ett personligt brev lite längre tid. Vill du ha maximal hastighet kan du i stället ansluta ett eget API (OpenAI, OpenRouter, Ollama ...) och behöver då ingen lokal beräkningskraft alls.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vart tar mina data vägen (CV, jobbannons, personligt brev)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Vid lokal användning gäller att dina data
+                    <strong>aldrig lämnar din dator</strong>. CV, jobbannonser och personliga brev sparas i en lokal SQLite-databas på din hårddisk. Ingen registrering krävs. En gång om dagen frågar LetterLoom produktwebbplatsen efter en ny version; inga uppgifter om dig skickas, och du kan stänga av det i Inställningar. Om du använder det kostnadsfria molnet eller ansluter ditt eget API skickas CV:t och jobbannonsen till den AI-leverantören.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vad är skillnaden jämfört med ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom är
+                    <strong>byggt specifikt för jobbansökningar</strong>: Det jämför automatiskt ditt CV med jobbannonsen, identifierar kvalifikationer som saknas, filtrerar bort överflödiga kompetenser och formulerar det personliga brevet enligt fasta regler mot klyschor. Med ChatGPT måste du själv styra de stegen varje gång och skriva prompten själv. LetterLoom gör detta i ett enda arbetsflöde - och vid behov lokalt, utan dataöverföring. En direkt jämförelse finns i avsnittet ovan.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vad gör jag om en jobbsajt inte kan läsas?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Vissa jobbsajter, till exempel LinkedIn, blockerar automatisk läsning. LetterLoom säger till när det händer. Öppna annonsen i webbläsaren, kopiera texten och använd Klistra in jobbannons.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vilka språk fungerar LetterLoom på?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Användargränssnittet finns på
+                    <strong>cirka 80 språk</strong>. Det genererade personliga brevet använder automatiskt jobbannonsens språk - oavsett vilket språk gränssnittet är inställt på.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kan jag använda licensen på flera datorer?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. En licens gäller för en användare, och du får installera LetterLoom på alla enheter som du själv förfogar över. Du får inte lämna licensnyckeln vidare till andra.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kan jag få pengarna tillbaka?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Köpet hanteras av Paddle (Merchant of Record). Lagstadgade ångerregler gäller - mer information finns i vår
+                    <a href="/sv/legal/withdrawal/">information om ångerrätt</a>. För konsumenter gäller 14 dagars ångerrätt. Eftersom du kan testa LetterLoom gratis i förväg rekommenderar vi att du använder provversionen före köpet.</div></details>
+
+            <details class="web-faq-item"><summary><span>Får jag uppdateringar gratis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. Uppdateringar inom den aktuella huvudversionen (1.x) är
+                    <strong>gratis</strong>. Om det någon gång kommer en ny huvudversion informerar vi dig i förväg via e-post.</div></details></div>
+
+        <p class="web-faq-footer">Finns inte din fråga med?
+            <a href="/sv/contact/">Kontaktformulär</a>
+            - vi svarar vanligtvis inom 1-2 arbetsdagar.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Engångsköp för EUR 39. Ingen prenumeration.</h2>
+                <p>Testa LetterLoom så länge du vill och lås upp de fullständiga personliga breven när som helst med en engångsbetalning - inklusive alla uppdateringar inom huvudversionen. Inga månadskostnader, ingen bindningstid.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/sv/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Prisuppgifter</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Redo att prova?</h2>
+            <p>Ladda ner LetterLoom och prova gratis - ingen registrering, ingen tidsgräns.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Ladda ner gratis</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Eller ladda ner den portabla versionen (ingen installation krävs)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktiska AI-verktyg för Windows och .NET. Schysta engångspriser och öppen källkod under MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Appar</h4>
+                <ul><li><a href="/sv/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/sv/letterloom/">LetterLoom</a></li><li><a href="/sv/pricing/">Priser</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/sv/smartmediaorganizer/activate/">Aktivera licens (SmartMediaOrganizer)</a></li><li><a href="/sv/letterloom/activate/">Aktivera licens (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Öppen källkod</h4>
+                <ul><li><a href="/sv/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/sv/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Juridik</h4>
+                <ul><li><a href="/sv/legal/imprint/">Utgivarinformation</a></li>
+                    <li><a href="/sv/legal/privacy/">Integritet</a></li>
+                    <li><a href="/sv/legal/terms/">Allmänna villkor</a></li>
+                    <li><a href="/sv/legal/withdrawal/">Ångerrätt</a></li>
+                    <li><a href="/sv/contact/">Kontaktformulär</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Gjort med .NET 11 och Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/" class="web-nav-link">Home</a><a href="/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/letterloom/" class="web-nav-link">LetterLoom</a><a href="/opensource/" class="web-nav-link">Open source</a>
+            <a href="/pricing/" class="web-nav-link">Pricing</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Language"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Language"><optgroup label="Suggested"><option value="en" lang="en" selected="">English</option></optgroup>
+                <optgroup label="All languages"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Toggle light / dark" aria-label="Switch color scheme"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Try SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Download</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">Find your photos and videos <span class="text-accent">the way you remember them</span>.
+                </h1>
+                <p class="web-hero-subtitle">Find any photo or video by who is in it, when and where it was taken, and what it shows.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Download for free</span></a>
+                    <a href="/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>View price - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Or download the portable version (no installation required)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analyzed on your PC - no cloud account, no subscription</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (version 1809) or later - nothing is deleted without your confirmation</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Watch demo video"><img src="video/smartmediaorganizer-en.webp" alt="Watch demo video" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Watch demo</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Page navigation"><div class="web-container web-section-nav-inner"><a href="/smartmediaorganizer/#video">Video</a>
+        <a href="/smartmediaorganizer/#example">Example</a>
+        <a href="/smartmediaorganizer/#screenshots">Insights</a>
+        <a href="/smartmediaorganizer/#features">Features</a>
+        <a href="/smartmediaorganizer/#organize">Clean up</a>
+        <a href="/smartmediaorganizer/#setup">Quick start</a>
+        <a href="/smartmediaorganizer/#versions">Try for free</a>
+        <a href="/smartmediaorganizer/#privacy">Privacy</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer in 20 seconds</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Watch demo video" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        Your browser cannot play this video.
+        <a href="video/smartmediaorganizer-en.mp4">Download video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Short video without sound. Names and sample data are fictional, waiting times are shortened.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Example</h2>
+        <p>Press Ctrl+K and type:</p>
+        <pre class="web-code"><code>Sabine on summer vacation</code></pre>
+        <p>Once you have named Sabine's face, the app shows what it understood: the person, the summer months and the content. Below that, it lists the matching photos and videos. If nothing fits well, it tells you and offers the closest items.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>A look into the app</h2>
+            <p>Real search results from the free version, without an AI model set up.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Search page with beach photos from July" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Search for what is in the picture</strong>
+                <span>The app recognizes the beach in the photo and reads the date. Nobody had to add tags.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="People tab with groups of similar faces" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Name a face once</strong>
+                <span>The app groups similar faces. Give a group a name and see all its photos.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Search page with photos of Mia and Ben in December" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Search for people and time</strong>
+                <span>Two names and a month are enough. The app finds the photos that show both people.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Videos page with eight episodes of a series" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>All episodes at a glance</strong>
+                <span>The app tells from the file name that these are episodes. Filter by type to see only your series.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Table with file name, title, duration and type of each episode" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>File name and title side by side</strong>
+                <span>The titles were entered by hand here. With an AI model, the app can suggest them.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Search page with winter photos and a video" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Enlarge</span></button>
+            <figcaption><strong>Photos and videos in one search</strong>
+                <span>'Snow and trees' finds the winter photos and the matching episode of a series.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Search for what is in the picture" _bl_2=""><div class="web-lightbox-bar"><strong>Search for what is in the picture</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Close</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Search page with beach photos from July" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Previous" title="Previous"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">The app recognizes the beach in the photo and reads the date. Nobody had to add tags.</span>
+        <button type="button" class="btn btn-light" aria-label="Next" title="Next"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            The screenshots are from version 1.0. Names, dates and the series are made up. Photos: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>What it does</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Finds content</h3>
+                <p>Type what you want to see, such as 'snow 2021', in your own language.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Finds people</h3>
+                <p>Similar faces are grouped. You name a group and confirm further suggestions.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Finds places</h3>
+                <p>The GPS position stored in a file becomes a place name, so 'Rome' finds your Rome photos.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Sorts your videos</h3>
+                <p>Episodes, movies, short videos, documentaries, VR 180/360 and your own recordings are kept apart.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Recognizes series and movies</h3>
+                <p>Adds the title, season and episode. This works best with an AI model.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Reads text in photos</h3>
+                <p>Search receipts, signs, tickets and screenshots by the text on them. The app also suggests albums for loyalty cards, tickets and receipts. This needs an optional download of about 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Shows your photos on a world map</h3>
+                <p>Download the map once (about 190 MB) and use it without internet. Set the place of photos without GPS by hand and see what was taken nearby.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Clean up and show your best shots</h2>
+            <p>Ratings, tags and albums are kept in the app's own library. Your files stay as they are.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Finds duplicates</h3>
+                <p>The app finds duplicates and suggests which file to keep. It deletes nothing without your confirmation.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Stars, hearts and tags</h3>
+                <p>Rate your photos and videos and build albums by hand or by rules.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Slideshow and playlists</h3>
+                <p>Play a full-screen slideshow with music, or create playlists for your video player.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Copy a selection</h3>
+                <p>Copy selected photos to a folder, for example for a digital picture frame.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Quick start</h2>
+        <ol class="web-numbered"><li>Download and run the installer or the portable version.</li>
+            <li>On the Images page, click 'Download AI components'. This is a one-time download of roughly half a gigabyte.</li>
+            <li>Drag a folder onto the window or add it under Collections. Subfolders are included.</li>
+            <li>When the analysis is done, open the People tab and name a few faces.</li>
+            <li>Press Ctrl+K and search.</li></ol>
+        <p>Optional: open AI and models and choose an AI model. The app then understands longer searches and recognizes more videos. Search works without it.</p>
+        <p>If you close the window during an analysis, the app keeps working in the notification area next to the Windows clock.</p><p>No internet on that PC? Unpack the offline package and put its offline folder next to the setup file before you run it. The setup then offers to copy the AI components.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Download offline package</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Try first, then decide</h2>
+            <p>When you reach the free limit, everything already in your library stays available.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Free version</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Up to 2 collections (folders you add)</li>
+                    <li><i class="bi bi-images"></i> 500 photos and videos in total</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Full version - EUR 39 one-time</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Unlimited collections, photos and videos</li>
+                    <li><i class="bi bi-person-check"></i> Lifetime license for one user</li>
+                    <li><i class="bi bi-arrow-repeat"></i> All updates within the same major version</li></ul>
+                <a href="/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Pricing</span></a>
+                <p class="small mt-3 mb-0"><a href="/smartmediaorganizer/activate/">Activate license</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Privacy and limitations</h2>
+        <ul><li><strong>Your files are never changed.</strong> Names, stars and tags are kept in the app's own library. The app deletes only files that you marked and confirmed, and moves them to the recycle bin. If a drive has none, it asks again first.</li>
+            <li><strong>Local by default.</strong> Face recognition, content search, place names and text in photos run on your PC. The text of recognized IDs and bank cards is not stored, and account and card numbers are blacked out. You can switch text reading off in the settings.</li>
+            <li><strong>Online AI model, only if you set one up:</strong> The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on.</li>
+            <li><strong>Web search, only with your own Brave Search or Tavily key:</strong> The service receives search terms built from titles, names of performers, captions and keywords.</li>
+            <li><strong>Names of people:</strong> Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata.</li>
+            <li><strong>Updates:</strong> Once a day, the app asks the product website for the latest version. It sends no data about you or your library and installs nothing without your consent. You can turn this off in Settings.</li>
+            <li><strong>Backups:</strong> The app copies its library once a day and keeps the last 3 copies. To go back, choose a copy under Settings → Library backups and restart the app.</li>
+            <li><strong>Hardware:</strong> A local AI model needs at least 16 GB of memory and 10 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. The page AI and models checks your PC and shows what fits.</li>
+            <li><strong>Recognition makes mistakes.</strong> You can correct names, titles and video types by hand.</li>
+            <li><strong>Interface languages:</strong> around 80 languages</li></ul>
+        <p><a href="/legal/privacy/">Privacy</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Practical AI tools for Windows and .NET. Fair one-time prices and open source under MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Apps</h4>
+                <ul><li><a href="/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/letterloom/">LetterLoom</a></li><li><a href="/pricing/">Pricing</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/smartmediaorganizer/activate/">Activate license (SmartMediaOrganizer)</a></li><li><a href="/letterloom/activate/">Activate license (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legal</h4>
+                <ul><li><a href="/legal/imprint/">Imprint</a></li>
+                    <li><a href="/legal/privacy/">Privacy</a></li>
+                    <li><a href="/legal/terms/">Terms and Conditions</a></li>
+                    <li><a href="/legal/withdrawal/">Right of withdrawal</a></li>
+                    <li><a href="/contact/">Contact form</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Made with .NET 11 and Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

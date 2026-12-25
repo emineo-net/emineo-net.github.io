@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET</title>
-    <meta name="description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
+    <title>Privacy Policy - NetAi</title>
+    <meta name="description" content="How NetAi handles personal data on this website and in LetterLoom and SmartMediaOrganizer."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -25,88 +25,12 @@
 
     <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
          see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
-    <link rel="canonical" href="https://emineo-net.com/th/legal/privacy/"/>
-    <link rel="alternate" hreflang="en" href="https://emineo-net.com/legal/privacy/"/>
-    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/legal/privacy/"/>
-    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/legal/privacy/"/>
-    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/legal/privacy/"/>
-    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/legal/privacy/"/>
-    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/legal/privacy/"/>
-    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/legal/privacy/"/>
-    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/legal/privacy/"/>
-    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/legal/privacy/"/>
-    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/legal/privacy/"/>
-    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/legal/privacy/"/>
-    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/legal/privacy/"/>
-    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/legal/privacy/"/>
-    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/legal/privacy/"/>
-    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/legal/privacy/"/>
-    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/legal/privacy/"/>
-    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/legal/privacy/"/>
-    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/legal/privacy/"/>
-    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/legal/privacy/"/>
-    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/legal/privacy/"/>
-    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/legal/privacy/"/>
-    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/legal/privacy/"/>
-    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/legal/privacy/"/>
-    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/legal/privacy/"/>
-    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/legal/privacy/"/>
-    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/legal/privacy/"/>
-    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/legal/privacy/"/>
-    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/legal/privacy/"/>
-    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/legal/privacy/"/>
-    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/legal/privacy/"/>
-    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/legal/privacy/"/>
-    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/legal/privacy/"/>
-    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/legal/privacy/"/>
-    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/legal/privacy/"/>
-    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/legal/privacy/"/>
-    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/legal/privacy/"/>
-    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/legal/privacy/"/>
-    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/legal/privacy/"/>
-    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/legal/privacy/"/>
-    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/legal/privacy/"/>
-    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/legal/privacy/"/>
-    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/legal/privacy/"/>
-    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/legal/privacy/"/>
-    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/legal/privacy/"/>
-    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/legal/privacy/"/>
-    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/legal/privacy/"/>
-    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/legal/privacy/"/>
-    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/legal/privacy/"/>
-    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/legal/privacy/"/>
-    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/legal/privacy/"/>
-    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/legal/privacy/"/>
-    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/legal/privacy/"/>
-    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/legal/privacy/"/>
-    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/legal/privacy/"/>
-    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/legal/privacy/"/>
-    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/legal/privacy/"/>
-    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/legal/privacy/"/>
-    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/legal/privacy/"/>
-    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/legal/privacy/"/>
-    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/legal/privacy/"/>
-    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/legal/privacy/"/>
-    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/legal/privacy/"/>
-    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/legal/privacy/"/>
-    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/legal/privacy/"/>
-    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/legal/privacy/"/>
-    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/legal/privacy/"/>
-    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/legal/privacy/"/>
-    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/legal/privacy/"/>
-    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/legal/privacy/"/>
-    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/legal/privacy/"/>
-    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/legal/privacy/"/>
-    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/legal/privacy/"/>
-    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/legal/privacy/"/>
-    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/legal/privacy/"/>
-    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/legal/privacy/"/>
-    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/legal/privacy/"/>
+    <link rel="canonical" href="https://emineo-net.com/legal/privacy/"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
-    <meta property="og:url" content="https://emineo-net.com/th/legal/privacy/"/>
-    <meta property="og:title" content="NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET"/>
-    <meta property="og:description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
+    <meta property="og:url" content="https://emineo-net.com/legal/privacy/"/>
+    <meta property="og:title" content="Privacy Policy - NetAi"/>
+    <meta property="og:description" content="How NetAi handles personal data on this website and in LetterLoom and SmartMediaOrganizer."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +38,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="th"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET"/>
-    <meta name="twitter:description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
+    <meta name="twitter:title" content="Privacy Policy - NetAi"/>
+    <meta name="twitter:description" content="How NetAi handles personal data on this website and in LetterLoom and SmartMediaOrganizer."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +104,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +124,330 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/th/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/th/" class="web-nav-link">หน้าแรก</a><a href="/th/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/th/letterloom/" class="web-nav-link">LetterLoom</a><a href="/th/opensource/" class="web-nav-link">โอเพนซอร์ส</a>
+            <a href="/th/pricing/" class="web-nav-link">ราคา</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ภาษา"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ภาษา"><optgroup label="แนะนำ"><option value="th" lang="th" selected="">ไทย</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ทุกภาษา"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="สลับสว่าง / มืด" aria-label="สลับชุดสี"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/th/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">ลองใช้ SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">ดาวน์โหลด</span></a></div></div></header>
+    <main class="web-main">
+
+
+<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Privacy Policy</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 25, 2026</p><section><h2 class="h4 mb-3">1. Controller</h2>
+            <p>The controller within the meaning of the GDPR is:</p>
+            <div class="card mb-3"><div class="card-body"><address class="mb-0">
+                        Stephan Emmermann<br>
+                        Trading as NetAi<br>
+                        Sandfurttrift 59<br>
+                        19322 Wittenberge<br>
+                        Germany<br>
+                        Email: <span>stephan.emmermann[at]gmail.com</span></address></div></div></section>
+
+        <section><h2 class="h4 mb-3">2. Core Principle: Local-First</h2>
+            <p>
+                LetterLoom and SmartMediaOrganizer are desktop applications.
+            </p>
+            <p><strong>LetterLoom:</strong>
+                <strong>
+                    Your CV, job ads, cover letters, settings and local
+                    database are stored exclusively on your own device
+                </strong> (under
+                <code>%LocalAppData%\NetAi.LetterLoom</code>, or next to the program file in the portable version).
+                Content leaves your device only if you use the free cloud or an external API (see section 4).
+            </p>
+            <p><strong>SmartMediaOrganizer:</strong> Your photos and videos stay where they are and are not changed.
+                The library (including file details, names of people, face data, places and preview images) is stored
+                on your own device (under <code>%LocalAppData%\SmartMediaOrganizer</code>, or next to the program
+                file in the portable version). Content leaves your device only through the optional online functions
+                described in section 4.
+            </p>
+            <p class="mb-0">
+                There is no telemetry, no analytics, and no usage tracking built into the applications.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">3. Data Processed on Your Device</h2>
+            <p>
+                The following data is stored on your device. Parts of it are transmitted only if you use the online
+                functions described in section 4.
+            </p>
+            <h3 class="h6">LetterLoom</h3>
+            <ul><li>CV content (Markdown text)</li>
+                <li>Job advertisements (URLs and pasted text)</li>
+                <li>Generated prompts, phase outputs, and cover letters</li>
+                <li>Skills table and application settings</li>
+                <li>API keys for third-party LLM endpoints (currently stored in <code>settings.json</code> on your device)</li></ul>
+            <h3 class="h6">SmartMediaOrganizer</h3>
+            <ul><li>File and folder names, metadata, captions, preview images and search index of your photos and videos</li>
+                <li>
+                    Face data: the app calculates numerical features of faces to group similar faces. This can be
+                    biometric data. It is calculated and stored only on your device and is not sent to online services.
+                </li>
+                <li>Names you assign to people</li>
+                <li>GPS positions stored in your files, which are turned into place names on your device</li>
+                <li>Application settings and API keys for optional services</li></ul>
+            <p>
+                If you process photos of other people for other than purely personal or household purposes, you are
+                responsible for having a legal basis, in particular for face recognition.
+            </p>
+            <p class="mb-0">
+                You are responsible for the security of your device and for the confidentiality of any API keys you enter.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">4. AI Processing and Online Services</h2>
+            <p>
+                Both applications can use either a <strong>local LLM</strong> (running on your machine via
+                <code>llama-server</code> or the separate Strata app) or an <strong>OpenAI-compatible API endpoint that you configure yourself</strong>.
+            </p>
+            <ul><li><strong>Local mode:</strong> All prompt processing happens on your device. No prompt data leaves your machine.
+                </li>
+                <li><strong>API mode:</strong> When you configure an external API endpoint, the content you submit
+                    (LetterLoom: CV excerpts, job ad text, prompts; SmartMediaOrganizer: see below) is transmitted to that endpoint. You choose the provider;
+                    their privacy policy and data processing terms apply.
+                    <strong>
+                        We do not control and are not
+                        responsible for the data processing practices of the API provider you select.
+                    </strong></li>
+                <li><strong>Free cloud (LetterLoom only):</strong> If you create a cover letter via the free cloud,
+                    your CV and the job ad are sent through a proxy operated by us on Cloudflare to the AI service
+                    OpenRouter, which passes them on to the provider of a free hosted model. Do not use the free cloud
+                    if you do not want this; use a local model instead.
+                </li></ul>
+            <h3 class="h6">Optional online functions of SmartMediaOrganizer</h3>
+            <ul><li><strong>Online AI model (only if you set one up):</strong> The provider receives your search text
+                    as you typed it. To recognize files, it also receives details such as file and folder names,
+                    captions and the beginning of subtitles. With a model set up, new videos are sent for recognition
+                    automatically after each scan; you can turn this off in the settings. Still frames from videos
+                    are sent only if you turn that on.
+                </li>
+                <li><strong>Web search (only with your own Brave Search or Tavily key):</strong> The service receives
+                    search terms built from titles, names of performers, captions and keywords.
+                </li>
+                <li><strong>TMDb (only with your own key):</strong> The service receives titles of series and movies
+                    to check the recognition.
+                </li>
+                <li><strong>Wikidata:</strong> For people you mark as public, the app may look up the birth date by name.
+                </li>
+                <li><strong>Names of private people:</strong> The app does not send your list of private people to
+                    online services. A name can still be sent if you type it in a search with an online model, or if
+                    it appears in a file name, folder name or caption.
+                </li></ul>
+            <p>
+                When an application downloads AI components or models, the download host (e.g. GitHub, Hugging Face
+                or GeoNames) receives your IP address.
+            </p>
+            <p class="mb-0">
+                Please review the privacy policy of your chosen LLM provider before submitting personal data.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">5. Purchase and License Delivery</h2>
+            <h3 class="h6">Payment processing via Paddle</h3>
+            <p>
+                Purchases of LetterLoom and SmartMediaOrganizer are processed by <strong>Paddle.com Market Ltd</strong> (“Paddle”) as
+                Merchant of Record. Paddle is the legal seller of the product for consumer-law purposes.
+            </p>
+            <p>
+                The checkout is provided by Paddle’s script (Paddle.js). This website loads it from Paddle’s servers only
+                when you click a “Buy” button; before that, no data is sent to Paddle. From that moment on, Paddle receives
+                your IP address and browser details, and the checkout window is provided by Paddle.
+            </p>
+            <p>
+                When you make a purchase, Paddle collects and processes payment data (name, email, billing address,
+                payment method, tax information) as an independent controller. We do not receive your full payment
+                details. We may receive limited transaction metadata (e.g. license status, country, order reference)
+                to provide support and manage licenses.
+            </p>
+            <p>
+                Paddle’s privacy practices are governed by Paddle’s own policies:
+                <a href="https://www.paddle.com/legal/privacy" class="link-primary" target="_blank" rel="noopener noreferrer">paddle.com/legal/privacy</a>.
+            </p>
+            <h3 class="h6">License key by email</h3>
+            <p>
+                After a purchase, Paddle notifies our server function of the order. The function runs on
+                <strong>Supabase</strong> (Supabase, Inc., USA; servers in the EU, Ireland). It creates your license key and
+                stores it together with Paddle’s order number and customer number, so that we can send the key again if
+                you need it.
+            </p>
+            <p>
+                To send the key, the function retrieves the email address you entered at checkout from Paddle and passes
+                it, together with the license key, the product name and the order number, to
+                <strong>Scaleway</strong> (Scaleway SAS, France), which delivers the email from licenses@emineo-net.com.
+                Your email address is not stored in our database. Scaleway processes the data only in France. It deletes
+                the content of the email once it has been delivered and keeps sending records (sender and recipient
+                address, subject, time and delivery status) for as long as our sending domain is active. Details:
+                <a href="https://www.scaleway.com/en/privacy-policy/" class="link-primary" target="_blank" rel="noopener noreferrer">scaleway.com/en/privacy-policy</a>.
+            </p>
+            <p class="mb-0">
+                Supabase and Scaleway process this data on our behalf under data processing agreements. For transfers
+                to Supabase, Inc. in the USA, the EU standard contractual clauses apply. The legal basis is
+                Art. 6(1)(b) GDPR: we need the data to deliver the license you bought.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">6. Update Check</h2>
+            <p>
+                LetterLoom and SmartMediaOrganizer each ask our website at most once a day whether a new version is available.
+                The website is hosted on GitHub Pages (GitHub, Inc., USA). As with any web request, GitHub receives your IP
+                address and the time of the request. The request contains no information about you, your license or your
+                content, such as your letters, documents or media library.
+                The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to provide security and bug fixes.
+            </p>
+            <p class="mb-0">
+                An update is downloaded from GitHub and installed only after you agree. You can turn off the automatic check
+                at any time: in LetterLoom under <em>Help and Info → Updates</em>, in SmartMediaOrganizer under
+                <em>Settings → Updates</em>. LetterLoom contains the update check from version 1.0.3 onwards.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">7. Website Statistics</h2>
+            <p>
+                On this website we count page views with <strong>GoatCounter</strong> (goatcounter.com, operated from Ireland)
+                to see which pages and links are used. No cookies are set and nothing is stored on your device for this.
+                The applications themselves are not affected.
+            </p>
+            <p>
+                When you open a page, your browser sends GoatCounter the page address, the page you came from and, if you
+                followed one of our own links, the name of that campaign. As with any web request, GoatCounter also receives
+                your IP address and browser details. According to GoatCounter, the IP address is kept only in memory for up to
+                8 hours to recognize repeated visits and is never stored. What is stored are totals per page, for example the
+                number of visits, countries, languages, browsers and operating systems. We cannot identify you from them.
+            </p>
+            <p>
+                The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to learn which pages are useful. You can
+                object at any time: if your browser sends “Do Not Track” or “Global Privacy Control”, your visits are not counted.
+            </p>
+            <p class="mb-0">
+                Details:
+                <a href="https://www.goatcounter.com/help/privacy" class="link-primary" target="_blank" rel="noopener noreferrer">goatcounter.com/help/privacy</a>.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">8. Hosting and Contact Form</h2>
+            <h3 class="h6">Hosting</h3>
+            <p>
+                This website is hosted on GitHub Pages (GitHub, Inc., USA). As with any web request, GitHub receives your IP
+                address, the page address, the time of the request and your browser details, and uses them to deliver the
+                website and protect it from abuse. The installers are also downloaded from GitHub. The legal basis is
+                Art. 6(1)(f) GDPR; our legitimate interest is to provide the website. Details:
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="link-primary" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.
+            </p>
+            <h3 class="h6">Contact form</h3>
+            <p class="mb-0">
+                If you send a message with the contact form, your name, email address, subject and message are transmitted
+                to <strong>Formspree</strong> (Formspree, Inc., USA), which forwards them to us by email. Formspree also
+                receives your IP address and browser details. The data is processed in the USA. We use it only to answer
+                your request and delete the message once your request is settled, unless statutory retention obligations
+                apply. The legal basis is Art. 6(1)(b) GDPR if your message concerns a purchase or a license, otherwise
+                Art. 6(1)(f) GDPR; our legitimate interest is to answer your request. You can also write to the email
+                address in section 1 instead. Details:
+                <a href="https://formspree.io/legal/privacy-policy" class="link-primary" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a>.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">9. Legal Bases</h2>
+            <dl class="row"><dt class="col-sm-4">Provision of the software</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) GDPR (contract performance)</dd>
+
+                <dt class="col-sm-4">Payment and tax compliance (via Paddle)</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) and (c) GDPR</dd>
+
+                <dt class="col-sm-4">License issuance and delivery by email</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) GDPR (contract performance, see section 5)</dd>
+
+                <dt class="col-sm-4">Website statistics</dt>
+                <dd class="col-sm-8">Art. 6(1)(f) GDPR (legitimate interest, see section 7)</dd>
+
+                <dt class="col-sm-4">Website hosting</dt>
+                <dd class="col-sm-8">Art. 6(1)(f) GDPR (legitimate interest, see section 8)</dd>
+
+                <dt class="col-sm-4">Support communication and contact form</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) or (f) GDPR (legitimate interest, see section 8)</dd></dl></section>
+
+        <section><h2 class="h4 mb-3">10. Recipients</h2>
+            <p class="mb-0">
+                In a purchase, data is processed by <strong>Paddle</strong> (payment processing), <strong>Supabase</strong>
+                (license issuance) and <strong>Scaleway</strong> (sending the license key by email), see section 5.
+                If you use the free cloud, an external LLM API or another online function, data is transmitted to the
+                recipients named in section 4 at your direction. Website statistics are processed by GoatCounter (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">11. Retention</h2>
+            <p class="mb-0">
+                Application data on your device remains until you delete it or uninstall the application.
+                Payment-related records held by Paddle are retained by Paddle in accordance with statutory
+                retention obligations. We keep license records (license key, Paddle order and customer number) for as long
+                as you may need the key again; you can ask us to delete them at any time. Scaleway’s retention is
+                described in section 5.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">12. Your Rights</h2>
+            <p>You have the rights under the GDPR, including:</p>
+            <ul><li>Access (Art. 15 GDPR)</li>
+                <li>Rectification (Art. 16 GDPR)</li>
+                <li>Erasure (Art. 17 GDPR)</li>
+                <li>Restriction of processing (Art. 18 GDPR)</li>
+                <li>Data portability (Art. 20 GDPR)</li>
+                <li>Objection (Art. 21 GDPR)</li>
+                <li>Withdrawal of consent (Art. 7(3) GDPR)</li></ul>
+            <p>
+                To exercise these rights, contact
+                <span>stephan.emmermann[at]gmail.com</span>.
+                For payment-data requests, please contact Paddle directly.
+            </p>
+            <p class="mb-0">
+                You also have the right to lodge a complaint with a supervisory authority.
+                The competent authority for the provider is:
+            </p>
+            <address class="mt-2 mb-0">
+                Die Landesbeauftragte für den Datenschutz und für das Recht auf Akteneinsicht Brandenburg<br>
+                Stahnsdorfer Damm 77<br>
+                14532 Kleinmachnow<br>
+                Germany<br>
+                <a href="mailto:Poststelle@LDA.Brandenburg.de" class="link-primary">Poststelle@LDA.Brandenburg.de</a></address></section>
+
+        <section><h2 class="h4 mb-3">13. Accessibility (BFSG)</h2>
+            <p class="mb-0">
+                The German Accessibility Strengthening Act (BFSG) applies to consumer-facing software.
+                We are working to align the application with the applicable accessibility requirements.
+                If you encounter an accessibility barrier, please contact us at the email address above.
+            </p></section>
+
+        <section><h2 class="h4 mb-3">14. Changes</h2>
+            <p class="mb-0">
+                We may update this Privacy Policy to reflect changes in the application or legal requirements.
+                The current version is always available at this page.
+            </p></section></div></div></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/th/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET ราคาเป็นธรรมแบบจ่ายครั้งเดียว และโอเพนซอร์สภายใต้สัญญาอนุญาต MIT</p></div>
+
+            <div class="web-footer-col"><h4>แอป</h4>
+                <ul><li><a href="/th/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/th/letterloom/">LetterLoom</a></li><li><a href="/th/pricing/">ราคา</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/th/smartmediaorganizer/activate/">เปิดใช้งานไลเซนส์ (SmartMediaOrganizer)</a></li><li><a href="/th/letterloom/activate/">เปิดใช้งานไลเซนส์ (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>โอเพนซอร์ส</h4>
+                <ul><li><a href="/th/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/th/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ข้อมูลทางกฎหมาย</h4>
+                <ul><li><a href="/th/legal/imprint/">ข้อมูลผู้ให้บริการ</a></li>
+                    <li><a href="/th/legal/privacy/">ความเป็นส่วนตัว</a></li>
+                    <li><a href="/th/legal/terms/">ข้อกำหนดและเงื่อนไข</a></li>
+                    <li><a href="/th/legal/withdrawal/">สิทธิ์ในการยกเลิกสัญญา</a></li>
+                    <li><a href="/th/contact/">แบบฟอร์มติดต่อ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>สร้างด้วย .NET 11 และ Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

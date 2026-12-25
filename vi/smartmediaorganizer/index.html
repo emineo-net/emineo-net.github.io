@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/vi/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/vi/" class="web-nav-link">Trang chủ</a><a href="/vi/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/vi/letterloom/" class="web-nav-link">LetterLoom</a><a href="/vi/opensource/" class="web-nav-link">Mã nguồn mở</a>
+            <a href="/vi/pricing/" class="web-nav-link">Bảng giá</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Ngôn ngữ"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Ngôn ngữ"><optgroup label="Gợi ý"><option value="vi" lang="vi" selected="">Tiếng Việt</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Tất cả ngôn ngữ"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Chuyển sáng / tối" aria-label="Đổi bảng màu"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/vi/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Dùng thử SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Tải xuống</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">Tìm ảnh và video của bạn <span class="text-accent">theo cách bạn nhớ về chúng</span>.
+                </h1>
+                <p class="web-hero-subtitle">Tìm bất kỳ ảnh hay video nào theo người xuất hiện, thời gian, địa điểm và nội dung.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Tải xuống miễn phí</span></a>
+                    <a href="/vi/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Xem giá - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Hoặc tải phiên bản portable (không cần cài đặt)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Phân tích trên PC của bạn - không tài khoản đám mây, không thuê bao</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (phiên bản 1809) trở lên - không có gì bị xóa nếu bạn không xác nhận</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/vi/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Xem video demo"><img src="video/smartmediaorganizer-en.webp" alt="Xem video demo" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Xem demo</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Điều hướng trang"><div class="web-container web-section-nav-inner"><a href="/vi/smartmediaorganizer/#video">Video</a>
+        <a href="/vi/smartmediaorganizer/#example">Ví dụ</a>
+        <a href="/vi/smartmediaorganizer/#screenshots">Hình ảnh</a>
+        <a href="/vi/smartmediaorganizer/#features">Tính năng</a>
+        <a href="/vi/smartmediaorganizer/#organize">Dọn dẹp</a>
+        <a href="/vi/smartmediaorganizer/#setup">Bắt đầu nhanh</a>
+        <a href="/vi/smartmediaorganizer/#versions">Dùng thử miễn phí</a>
+        <a href="/vi/smartmediaorganizer/#privacy">Quyền riêng tư</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer trong 20 giây</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Xem video demo" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        Trình duyệt của bạn không phát được video này.
+        <a href="video/smartmediaorganizer-en.mp4">Tải video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Video ngắn không có âm thanh. Tên và dữ liệu mẫu là hư cấu, thời gian chờ đã được rút ngắn.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Ví dụ</h2>
+        <p>Nhấn Ctrl+K và nhập:</p>
+        <pre class="web-code"><code>Sabine trong kỳ nghỉ hè</code></pre>
+        <p>Khi bạn đã đặt tên cho khuôn mặt của Sabine, ứng dụng hiển thị những gì nó hiểu được: người, các tháng mùa hè và nội dung. Bên dưới là danh sách ảnh và video phù hợp. Nếu không có gì khớp, ứng dụng sẽ báo cho bạn và đưa ra các mục gần nhất.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Khám phá ứng dụng</h2>
+            <p>Kết quả tìm kiếm thực từ bản miễn phí, không thiết lập mô hình AI.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Trang tìm kiếm với ảnh bãi biển vào tháng bảy" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Tìm theo nội dung trong ảnh</strong>
+                <span>Ứng dụng nhận ra bãi biển trong ảnh và đọc ngày chụp. Không ai phải gắn thẻ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Thẻ Người với các nhóm khuôn mặt giống nhau" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Chỉ cần đặt tên khuôn mặt một lần</strong>
+                <span>Ứng dụng gom các khuôn mặt giống nhau thành nhóm. Đặt tên cho một nhóm và xem tất cả ảnh của nhóm đó.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Trang tìm kiếm với ảnh của Mia và Ben vào tháng mười hai" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Tìm theo người và thời gian</strong>
+                <span>Chỉ cần hai cái tên và một tháng là đủ. Ứng dụng tìm các ảnh có cả hai người.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Trang Video với tám tập của một phim bộ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Xem nhanh tất cả các tập</strong>
+                <span>Ứng dụng nhận biết từ tên tệp rằng đây là các tập phim. Lọc theo loại để chỉ xem phim bộ của bạn.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Bảng với tên tệp, tiêu đề, thời lượng và loại của từng tập" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Tên tệp và tiêu đề cạnh nhau</strong>
+                <span>Ở đây các tiêu đề được nhập thủ công. Với mô hình AI, ứng dụng có thể gợi ý chúng.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Trang tìm kiếm với ảnh mùa đông và một video" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Phóng to</span></button>
+            <figcaption><strong>Ảnh và video trong một lần tìm kiếm</strong>
+                <span>'Tuyết và cây' tìm ra các ảnh mùa đông và tập phim phù hợp của một phim bộ.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Tìm theo nội dung trong ảnh" _bl_2=""><div class="web-lightbox-bar"><strong>Tìm theo nội dung trong ảnh</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Đóng</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Trang tìm kiếm với ảnh bãi biển vào tháng bảy" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Trước" title="Trước"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Ứng dụng nhận ra bãi biển trong ảnh và đọc ngày chụp. Không ai phải gắn thẻ.</span>
+        <button type="button" class="btn btn-light" aria-label="Tiếp" title="Tiếp"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ảnh chụp màn hình từ phiên bản 1.0. Tên, ngày tháng và phim bộ là hư cấu. Ảnh: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Công cụ làm gì</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Tìm nội dung</h3>
+                <p>Nhập điều bạn muốn xem, chẳng hạn 'tuyết 2021', bằng ngôn ngữ của bạn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Tìm người</h3>
+                <p>Các khuôn mặt giống nhau được gom thành nhóm. Bạn đặt tên cho nhóm và xác nhận các gợi ý tiếp theo.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Tìm địa điểm</h3>
+                <p>Vị trí GPS lưu trong tệp được chuyển thành tên địa điểm, vì vậy 'Rome' sẽ tìm ra ảnh chụp ở Rome của bạn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Sắp xếp video của bạn</h3>
+                <p>Tập phim, phim lẻ, video ngắn, phim tài liệu, VR 180/360 và các bản ghi của riêng bạn được tách riêng.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Nhận dạng phim bộ và phim lẻ</h3>
+                <p>Bổ sung tên phim, mùa và tập. Hoạt động tốt nhất khi có mô hình AI.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Đọc chữ trong ảnh</h3>
+                <p>Tìm hóa đơn, biển hiệu, vé và ảnh chụp màn hình theo chữ trên đó. Ứng dụng cũng đề xuất album cho thẻ thành viên, vé và hóa đơn. Cần tải thêm tùy chọn khoảng 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Hiển thị ảnh của bạn trên bản đồ thế giới</h3>
+                <p>Tải bản đồ một lần (khoảng 190 MB) và dùng không cần Internet. Tự đặt vị trí cho ảnh không có GPS và xem những gì được chụp gần đó.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Dọn dẹp và khoe những bức ảnh đẹp nhất</h2>
+            <p>Đánh giá, thẻ và album được lưu trong thư viện riêng của ứng dụng. Tệp của bạn giữ nguyên.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Tìm bản trùng lặp</h3>
+                <p>Ứng dụng tìm bản trùng lặp và gợi ý nên giữ tệp nào. Ứng dụng không xóa gì khi chưa có xác nhận của bạn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Sao, tim và thẻ</h3>
+                <p>Đánh giá ảnh và video, rồi tạo album thủ công hoặc theo quy tắc.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Trình chiếu và danh sách phát</h3>
+                <p>Phát trình chiếu toàn màn hình kèm nhạc, hoặc tạo danh sách phát cho trình phát video của bạn.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Sao chép mục đã chọn</h3>
+                <p>Sao chép ảnh đã chọn vào một thư mục, ví dụ cho khung ảnh kỹ thuật số.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Bắt đầu nhanh</h2>
+        <ol class="web-numbered"><li>Tải xuống và chạy trình cài đặt hoặc phiên bản portable.</li>
+            <li>Trên trang Ảnh, nhấp 'Tải thành phần AI'. Chỉ cần tải một lần, khoảng nửa gigabyte.</li>
+            <li>Kéo một thư mục vào cửa sổ hoặc thêm thư mục trong Bộ sưu tập. Bao gồm cả thư mục con.</li>
+            <li>Khi phân tích xong, mở thẻ Người và đặt tên cho vài khuôn mặt.</li>
+            <li>Nhấn Ctrl+K và tìm kiếm.</li></ol>
+        <p>Tùy chọn: mở AI và mô hình rồi chọn một mô hình AI. Khi đó ứng dụng hiểu được các tìm kiếm dài hơn và nhận ra nhiều video hơn. Tìm kiếm vẫn hoạt động khi không có mô hình.</p>
+        <p>Nếu bạn đóng cửa sổ trong khi phân tích, ứng dụng vẫn tiếp tục chạy trong vùng thông báo cạnh đồng hồ Windows.</p><p>Máy tính đó không có Internet? Giải nén gói ngoại tuyến và đặt thư mục offline của gói cạnh tệp cài đặt trước khi chạy. Trình cài đặt sẽ đề nghị sao chép các thành phần AI.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Tải gói ngoại tuyến</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Thử trước, quyết định sau</h2>
+            <p>Khi bạn đạt giới hạn miễn phí, mọi thứ đã có trong thư viện vẫn khả dụng.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Bản miễn phí</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Tối đa 2 bộ sưu tập (thư mục bạn thêm)</li>
+                    <li><i class="bi bi-images"></i> Tổng cộng 500 ảnh và video</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Bản đầy đủ - EUR 39 một lần</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Không giới hạn bộ sưu tập, ảnh và video</li>
+                    <li><i class="bi bi-person-check"></i> Giấy phép trọn đời cho một người dùng</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Mọi bản cập nhật trong cùng phiên bản chính</li></ul>
+                <a href="/vi/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Bảng giá</span></a>
+                <p class="small mt-3 mb-0"><a href="/vi/smartmediaorganizer/activate/">Kích hoạt giấy phép</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Quyền riêng tư và giới hạn</h2>
+        <ul><li><strong>Tệp của bạn không bao giờ bị thay đổi.</strong> Tên, sao và thẻ được lưu trong thư viện riêng của ứng dụng. Ứng dụng chỉ xóa các tệp bạn đã đánh dấu và xác nhận, và chuyển chúng vào Thùng rác. Nếu ổ đĩa không có Thùng rác, ứng dụng sẽ hỏi lại trước.</li>
+            <li><strong>Mặc định là cục bộ.</strong> Nhận dạng khuôn mặt, tìm kiếm theo nội dung, tên địa điểm và chữ trong ảnh đều chạy trên máy tính của bạn. Chữ của giấy tờ tùy thân và thẻ ngân hàng được nhận dạng không được lưu, số tài khoản và số thẻ được bôi đen. Bạn có thể tắt đọc chữ trong cài đặt.</li>
+            <li><strong>Mô hình AI trực tuyến, chỉ khi bạn thiết lập:</strong> Nhà cung cấp nhận văn bản tìm kiếm của bạn và, để nhận dạng tệp, các chi tiết như tên tệp và thư mục, chú thích và phần đầu của phụ đề. Video mới được gửi tự động sau mỗi lần quét; bạn có thể tắt điều này trong Cài đặt. Ảnh tĩnh từ video chỉ được gửi nếu bạn bật tùy chọn đó.</li>
+            <li><strong>Tìm kiếm web, chỉ với khóa Brave Search hoặc Tavily của riêng bạn:</strong> Dịch vụ nhận các từ khóa tìm kiếm được tạo từ tên phim, tên diễn viên, chú thích và từ khóa.</li>
+            <li><strong>Tên người:</strong> Danh sách những người riêng tư của bạn không được gửi đến các dịch vụ trực tuyến. Một cái tên vẫn có thể được gửi nếu bạn nhập nó khi tìm kiếm bằng mô hình trực tuyến, hoặc nếu nó xuất hiện trong tên tệp, tên thư mục hay chú thích. Với những người được đánh dấu là công khai, ứng dụng có thể tra cứu ngày sinh trên Wikidata.</li>
+            <li><strong>Cập nhật:</strong> Mỗi ngày một lần, ứng dụng hỏi trang web sản phẩm về phiên bản mới nhất. Ứng dụng không gửi dữ liệu nào về bạn hay thư viện của bạn và không cài đặt gì khi chưa có sự đồng ý của bạn. Bạn có thể tắt tính năng này trong Cài đặt.</li>
+            <li><strong>Sao lưu:</strong> Ứng dụng sao chép thư viện mỗi ngày một lần và giữ 3 bản gần nhất. Để quay lại, chọn một bản trong Cài đặt → Bản sao lưu thư viện rồi khởi động lại ứng dụng.</li>
+            <li><strong>Phần cứng:</strong> Mô hình AI cục bộ cần ít nhất 16 GB bộ nhớ và 10 GB dung lượng đĩa trống. Một số mô hình còn cần card đồ họa phù hợp và ứng dụng Strata riêng. Trang AI và mô hình kiểm tra máy tính của bạn và cho biết lựa chọn phù hợp.</li>
+            <li><strong>Nhận dạng có thể sai.</strong> Bạn có thể tự sửa tên, tiêu đề và loại video.</li>
+            <li><strong>Ngôn ngữ giao diện:</strong> khoảng 80 ngôn ngữ</li></ul>
+        <p><a href="/vi/legal/privacy/">Quyền riêng tư</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/vi/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Công cụ AI thiết thực cho Windows và .NET. Giá hợp lý trả một lần và mã nguồn mở theo giấy phép MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Ứng dụng</h4>
+                <ul><li><a href="/vi/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/vi/letterloom/">LetterLoom</a></li><li><a href="/vi/pricing/">Bảng giá</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/vi/smartmediaorganizer/activate/">Kích hoạt giấy phép (SmartMediaOrganizer)</a></li><li><a href="/vi/letterloom/activate/">Kích hoạt giấy phép (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Mã nguồn mở</h4>
+                <ul><li><a href="/vi/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/vi/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Pháp lý</h4>
+                <ul><li><a href="/vi/legal/imprint/">Thông tin nhà cung cấp</a></li>
+                    <li><a href="/vi/legal/privacy/">Quyền riêng tư</a></li>
+                    <li><a href="/vi/legal/terms/">Điều khoản và điều kiện</a></li>
+                    <li><a href="/vi/legal/withdrawal/">Quyền rút khỏi hợp đồng</a></li>
+                    <li><a href="/vi/contact/">Biểu mẫu liên hệ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Tạo bằng .NET 11 và Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

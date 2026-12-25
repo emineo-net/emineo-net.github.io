@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/si/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/si/" class="web-nav-link">මුල් පිටුව</a><a href="/si/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/si/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/si/opensource/" class="web-nav-link">විවෘත මූලාශ්‍ර</a>
+            <a href="/si/pricing/" class="web-nav-link">මිල ගණන්</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="භාෂාව"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="භාෂාව"><optgroup label="යෝජිත"><option value="si" lang="si" selected="">සිංහල</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="සියලු භාෂා"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ආලෝක / අඳුරු අතර මාරු කරන්න" aria-label="වර්ණ පටිපාටිය මාරු කරන්න"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/si/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom අත්හදා බලන්න</span>
+                <span class="d-inline d-sm-none">බාගන්න</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI බලයෙන් ක්‍රියාත්මක අයදුම්පත්</span>
+                <h1 class="web-hero-title" tabindex="-1">ආවරණ ලිපි, ඒවා <span class="text-accent">සැබවින්ම ගැළපේ</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom රැකියා දැන්වීම විශ්ලේෂණය කර, ඔබේ CV එක සමඟ සසඳා, පෞද්ගලික හා වෘත්තීය ආවරණ ලිපියක් සාදයි - ඔබේ PC එකේ දේශීයව හෝ ඔබේම API හරහා.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>නොමිලේ බාගන්න</span></a>
+
+                    <a href="/si/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>මිල බලන්න - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            නැතහොත් අතේ ගෙන යා හැකි අනුවාදය බාගන්න (ස්ථාපනය අවශ්‍ය නැත)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - නොමිලේ අත්හදා බලන්න - ලියාපදිංචිය අවශ්‍ය නැත</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/si/letterloom/#how-it-works" class="web-hero-shot" aria-label="ආදර්ශන වීඩියෝව නරඹන්න"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>ආදර්ශ ආවරණ ලිපිය<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="ආදර්ශ ආවරණ ලිපිය" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ආදර්ශනය නරඹන්න</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom එක බැල්මකින්"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>නොමිලේ අත්හදා බලන්න</strong>
+                    <span>දිනකට cloud ආවරණ ලිපි 2ක් ඇතුළත්</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>එක් වරක් EUR 39</strong>
+                    <span>දායකත්වයක් නැත, සැඟවුණු වියදම් නැත</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>VRAM 8 GB ප්‍රමාණවත්</strong>
+                    <span>නැතහොත් GPU නොමැතිව පවා</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>භාෂා 80ක් පමණ</strong>
+                    <span>අතුරු මුහුණත සඳහා – ලිපි දැන්වීමේ භාෂාවෙන්</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="පිටු සංචලනය"><div class="web-container web-section-nav-inner"><a href="/si/letterloom/#features">විශේෂාංග</a>
+        <a href="/si/letterloom/#example">උදාහරණය</a>
+        <a href="/si/letterloom/#trial">නොමිලේ අත්හදා බලන්න</a>
+        <a href="/si/letterloom/#how-it-works">ක්‍රියා කරන ආකාරය</a>
+        <a href="/si/letterloom/#screenshots">තීක්ෂණ අවබෝධ</a>
+        <a href="/si/letterloom/#compare">දේශීය එදිරිව API</a>
+        <a href="/si/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/si/letterloom/#setup">පිහිටුවීම</a>
+        <a href="/si/letterloom/#faq">නිතර අසන ප්‍රශ්න</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ඒත්තු ගැන්වෙන අයදුම්පතකට අවශ්‍ය සියල්ල</h2>
+            <p>තවත් පිටපත් කර ඇලවීම් නැත. LetterLoom ගැළපීම සිදු කර ආවරණ ලිපිය ලියයි.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>රැකියා දැන්වීම ඇතුළු කරන්න</h3>
+                <p>URL එකක් හෝ දැන්වීමේ පෙළ අලවන්න - LetterLoom ස්වයංක්‍රීයව අවශ්‍යතා උපුටා ගනී.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV ගළපන්න</h3>
+                <p>CV එක රැකියාවට එරෙහිව පරීක්ෂා කෙරේ. අඩු කුසලතා හඳුනාගෙන එක් කළ හැක.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>ඔබේ CV හි හිඩැස් පුරවයි</h3>
+                <p>නොමැති කුසලතා ගැන කෙටි ප්‍රශ්න ඔබේ CV දිගු කරයි. ඔබට ඕනෑම භාෂාවකින් පිළිතුරු දිය හැක.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>රැකියා එක තැනකට එකතු කරයි</h3>
+                <p>රැකියා සබැඳි කිහිපයක් එකවර එක් කරන්න. එක් එක් රැකියාවට ලිපියක් ලියන්න, නැතහොත් පෝලිමේ ඇති සියලු ලිපි එකවර.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>ඔබේ CV ආයාත කරයි</h3>
+                <p>ඔබේ CV PDF, DOCX හෝ TXT වෙතින් පූරණය කරන්න. AI එයට පිළිවෙළ ව්‍යුහයක් දෙයි.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>ආවරණ ලිපිය ජනනය කරන්න</h3>
+                <p>රැකියා දැන්වීමේ භාෂාවෙන්, ගෙවී ගිය වාක්‍ය නොමැතිව, වඩාත්ම අදාළ ව්‍යාපෘති සමඟ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>දේශීය හෝ API</h3>
+                <p>සම්පූර්ණ පාලනය: ඔබේ PC එකේ දේශීය ආකෘති හෝ ඔබේම OpenAI-අනුකූල අන්ත ලක්ෂ්‍යය.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>උදාහරණය</h2>
+        <p>ඔබ පසුපෙළ (backend) සංවර්ධකයෙකු සඳහා ජර්මානු රැකියා දැන්වීමක් අලවයි. LetterLoom පිළිතුරු දෙයි:</p>
+        <pre class="web-code"><code>අර්ධ ගැළපීමක්. නොමැති කුසලතා: Kubernetes.</code></pre>
+        <p>CV පිටුවේ ඔබ කෙටි ප්‍රශ්නයකට පිළිතුරු දී („මගේ අවසන් සේවා යෝජකයා යටතේ වසර දෙකක් Kubernetes“) එය ඔබේ CV වෙත එක් කරයි. පුරප්පාඩු වෙත ආපසු ගොස් ආවරණ ලිපිය සාදන්න ක්ලික් කළ විට, තනතුර සඳහන් කරන, දැන්වීමේ අවශ්‍යතා ආවරණය කරන සහ ඔබේ නම, ඊමේල් සහ නගරයෙන් අත්සන් කළ ජර්මානු ලිපියක් ලැබේ.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>පළමුව අත්හදා බලා, පසුව තීරණය කරන්න</h2>
+                <p>LetterLoom බාගෙන බලපත්‍රයක් නොමැතිව ඔබ කැමති තාක් කල් භාවිත කරන්න. බලපත්‍රයක් නොමැතිව සෑම ආවරණ ලිපියක්ම දිස්වන්නේ මෙලෙසය:
+                    <strong>ජල සලකුණක් සහිත, අර්ධව සඟවන ලද පෙරදසුන් රූපයක්</strong>.
+                    ඊට අමතරව, ඔබට සෑදිය හැක්කේ:
+                    <strong>නොමිලේ cloud හරහා දිනකට ආවරණ ලිපි 2ක්</strong>
+                    - API යතුරක් හෝ දේශීය ආකෘතියක් අවශ්‍ය නැත. මේ අනුව LetterLoom හට කළ හැකි දේ බලා, එක් වරක් EUR 39 ගෙවා සම්පූර්ණ පෙළ අගුළු හරිනවාදැයි තීරණය කළ හැක.</p>
+                <p>යෙදුමේ, වලාකුළ හරහා ලිපියක් සෑදීමට රැකියා දැන්වීමක් අසල ඇති නොමිලේ අත්හදා බැලීම ක්ලික් කරන්න.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>දැන් බාගන්න</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            අතේ ගෙන යා හැකි අනුවාදය</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ක්‍රියා කරන ආකාරය</h2>
+            <p>රැකියා දැන්වීමේ සිට නිමි ආවරණ ලිපිය දක්වා - මිනිත්තුවකටත් අඩු කාලයකින්.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="ආදර්ශන වීඩියෝව නරඹන්න" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        ඔබේ බ්‍රවුසරයට මෙම වීඩියෝව ධාවනය කළ නොහැක.
+        <a href="video/letterloom-en.mp4">වීඩියෝව බාගන්න</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    ශබ්දය නොමැති කෙටි වීඩියෝවක්. නම් සහ ආදර්ශ දත්ත මනඃකල්පිතයි, පොරොත්තු කාල කෙටි කර ඇත.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>රැකියා දැන්වීම ඇතුළු කරන්න</h3>
+                <p>URL එකක් හෝ දැන්වීම් පෙළ අලවන්න. LetterLoom අදාළ අන්තර්ගතය උපුටා ගනී.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV ගළපන්න</h3>
+                <p>ඔබේ CV එක සපුරාලන අවශ්‍යතා මොනවාද - සහ අඩු මොනවාද යන්න LetterLoom පරීක්ෂා කරයි.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>ආවරණ ලිපිය ලබා ගන්න</h3>
+                <p>රැකියාවේ භාෂාවෙන්, ඔබේ ප්‍රබලතම ව්‍යාපෘති සමඟ - අයදුම් පත්‍රයට සෘජුවම පිටපත් කළ හැක.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>යෙදුම තුළ දසුනක්</h2>
+            <p>LetterLoom හි කාර්ය ප්‍රවාහය පෙනෙන්නේ මෙසේය - රැකියා දැන්වීමේ සිට නිමි ආවරණ ලිපිය දක්වා.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="රැකියා දැන්වීම, 1 සහ 2 අදියර සහ ජනනය කළ ආවරණ ලිපිය සහිත පුරප්පාඩු දසුන" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>රැකියා දැන්වීම සහ ආවරණ ලිපිය</strong>
+                <span>URL එකක් හෝ දැන්වීම් පෙළ අලවන්න - LetterLoom අදියර හඳුනාගෙන ආවරණ ලිපිය ජනනය කරයි.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="අඩු කුසලතා සහ විවෘත ප්‍රශ්න සහිත CV හිඩැස් විශ්ලේෂණය" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>විවෘත ප්‍රශ්න සමඟ CV ගැළපීම</strong>
+                <span>අඩු කුසලතා හඳුනාගෙන එක් පියවරකින් එක් කළ හැක.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="දෘඩාංග පරීක්ෂාව සහ පෙරසැකසුම් තේරීම සහිත පිහිටුවීම් සහායක" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>පිහිටුවීම් සහායක</strong>
+                <span>දෘඩාංග පරීක්ෂාව, පෙරසැකසුම් තේරීම සහ ආකෘති බාගැනීම - මඟ පෙන්වන ක්‍රියාවලියක.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="රැකියා දැන්වීම සහ ආවරණ ලිපිය" _bl_2=""><div class="web-lightbox-bar"><strong>රැකියා දැන්වීම සහ ආවරණ ලිපිය</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>වසන්න</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="රැකියා දැන්වීම, 1 සහ 2 අදියර සහ ජනනය කළ ආවරණ ලිපිය සහිත පුරප්පාඩු දසුන" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="පෙර" title="පෙර"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL එකක් හෝ දැන්වීම් පෙළ අලවන්න - LetterLoom අදියර හඳුනාගෙන ආවරණ ලිපිය ජනනය කරයි.</span>
+        <button type="button" class="btn btn-light" aria-label="ඊළඟ" title="ඊළඟ"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            තිර රූප 1.0 අනුවාදයෙන් වන අතර මනඃකල්පිත ආදර්ශ දත්ත පෙන්වයි.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>දේශීය AI හෝ ඔබේම API - තීරණය ඔබේ</h2>
+            <p>LetterLoom මාර්ග දෙකටම සහාය දක්වයි. දෙකටම ශක්තීන් හා දුර්වලතා ඇත - නිවැරදි තේරීමට පිහිටුවීම් සහායක ඔබට උදව් කරයි.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>දේශීය AI</h3>
+                    <p>ආකෘති ඔබේ PC එකේ සෘජුවම ධාවනය වේ. සම්පූර්ණ පෞද්ගලිකත්වය.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>උපරිම පෞද්ගලිකත්වය</strong>
+                            <span>ඔබේ CV එක සහ රැකියා දැන්වීම කිසිවිටෙක ඔබේ පරිගණකයෙන් පිට නොවේ. තෙවන පාර්ශ්වයන්ට දත්ත යැවීමක් නැත.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>නිරන්තර වියදම් නැත</strong>
+                            <span>ටෝකන ගාස්තු නැත. මිලදී ගැනීමෙන් පසු අසීමිත භාවිතය.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>නොබැඳිව ක්‍රියා කරයි</strong>
+                            <span>අන්තර්ජාලය, API යතුරක් හෝ ලියාපදිංචියක් අවශ්‍ය නැත.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>යම් දෘඩාංග අවශ්‍යයි</strong>
+                            <span>දේශීය ආකෘති VRAM 8 GB සහ RAM 16 GB පමණක් තිබියදී සුමටව ධාවනය වේ - GPU නොමැතිවද ක්‍රියා කරයි, ටිකක් සෙමින් පමණි.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>සෙමින්</strong>
+                            <span>දෘඩාංග අනුව ආවරණ ලිපියකට මිනිත්තු 1-5ක් ගත වේ.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>ඔබේම API</h3>
+                    <p>OpenAI-අනුකූල අන්ත ලක්ෂ්‍යය. තමන්ගේම එකක් ගෙන එන්න.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ඉතා වේගවත්</strong>
+                            <span>මිනිත්තු වෙනුවට තත්පර කිහිපයකින් ආවරණ ලිපිය.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>දෘඩාංග අවශ්‍ය නැත</strong>
+                            <span>අන්තර්ජාල සම්බන්ධතාවක් ඇති ඕනෑම PC එකක ධාවනය වේ.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>හැකි ඉහළම ගුණාත්මකභාවය</strong>
+                            <span>GPT-4, Claude හෝ වෙනත් ප්‍රබල ආකෘති.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ටෝකන වියදම්</strong>
+                            <span>සැපයුම්කරු අනුව ආවරණ ලිපියකට සත කිහිපයක සිට යුරෝ කිහිපයක් දක්වා.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>දත්ත සැපයුම්කරු වෙත යයි</strong>
+                            <span>CV එක සහ දැන්වීම API අන්ත ලක්ෂ්‍යයට යවනු ලැබේ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>අන්තර්ජාලය + API යතුර අවශ්‍යයි</strong>
+                            <span>සම්බන්ධතාවක් නැතිනම් ජනනයක් නැත.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>අපගේ නිර්දේශය:</strong>
+                දේශීය AI ධාවනයට ප්‍රමාණවත් වන්නේ:
+                <strong>8 GB VRAM</strong>
+                (GPU නොමැතිව පවා, ටිකක් සෙමින් පමණි) සහ
+                <strong>16 GB RAM</strong>.
+                RAM 32 GB සහ නිදහස් ගබඩා ඉඩ 20 GB ඇති අයට විශාල Qwen3 30B භාවිත කර ඊටත් හොඳ ආවරණ ලිපි ලබා ගත හැක. තමන්ගේම දෘඩාංග නොමැතිව උපරිම වේගයක් සඳහා API අන්ත ලක්ෂ්‍යයක් සුදුසුයි (උදා. OpenAI, OpenRouter, Azure OpenAI හෝ දේශීය Ollama). පිහිටුවීම් සහායක ස්වයංක්‍රීයව ඔබේ දෘඩාංග හඳුනාගෙන නිවැරදි පෙරසැකසුම යෝජනා කරයි.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ChatGPT පමණක් නොවන්නේ ඇයි?</h2>
+            <p>අතින් ලිවීම, ChatGPT භාවිතය හෝ LetterLoom - අවංක සංසන්දනයක්.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>අතින්</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>ආවරණ ලිපියකට කාලය</td>
+                    <td>මිනිත්තු 30-60</td>
+                    <td>මිනිත්තු 5-15</td>
+                    <td class="web-vs-highlight">මිනි. 1–5</td></tr>
+                <tr><td>ස්වයංක්‍රීය CV ගැළපීම</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>අඩු කුසලතා හඳුනාගැනීම</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ගෙවී ගිය වාක්‍ය නොමැති ආවරණ ලිපි</td>
+                    <td class="web-vs-mid">අපහසුයි</td>
+                    <td class="web-vs-mid">වෙනස් වේ</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>දත්ත දේශීයව පවතී</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">නැත (සේවාදායකය)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> විකල්ප</td></tr>
+                <tr><td>වියදම්</td>
+                    <td>EUR0</td>
+                    <td>මසකට EUR0-20</td>
+                    <td class="web-vs-highlight">එක් වරක් EUR 39</td></tr>
+                <tr><td>මිලදී ගැනීමට පෙර අත්හදා බැලීම</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">prompt එක තමන්ම සකසන්න</td>
+                    <td class="web-vs-highlight">නොමිලේ පෙරදසුන, කාල සීමාවක් නැත</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ඔබ නිවැරදි prompt ලිව්වොත් ChatGPT හට හොඳ ආවරණ ලිපි දිය හැක. LetterLoom සම්පූර්ණ කාර්ය ප්‍රවාහයම හසුරුවයි: දැන්වීම ඇතුළු කරන්න, CV ගළපන්න, ආවරණ ලිපිය ලියන්න. කැමති නම් සම්පූර්ණයෙන්ම දේශීයව, ඔබේ දත්ත කිසිවිටෙක සේවාදායකයකට නොයා.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ස්ථාපනය සහ පිහිටුවීම</h2>
+            <p>මිනිත්තු කිහිපයකින් භාවිතයට සූදානම්. VRAM 8 GB පමණක් තිබියදී (හෝ GPU නොමැතිව) ධාවනය වේ. පිහිටුවීම් සහායක ඔබට වින්‍යාසය පියවරෙන් පියවර මඟ පෙන්වයි - දෘඩාංග පරීක්ෂාව සහ ආකෘති බාගැනීමද ඇතුළුව.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>බාගෙන අරඹන්න</h3>
+                <p>ස්ථාපකය ධාවනය කරන්න හෝ අතේ ගෙන යා හැකි අනුවාදය ආරම්භ කරන්න. යෙදුමට අවශ්‍ය සියල්ල ඇතුළත් ය.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>පිහිටුවීම් සහායක ධාවනය කරන්න</h3>
+                <p>සහායක ඔබේ දෘඩාංග (CPU, RAM, VRAM, ගබඩා) හඳුනාගෙන නිවැරදි පෙරසැකසුම යෝජනා කරයි.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>ආකෘති වින්‍යාස කරන්න</h3>
+                <p>දේශීය ආකෘති ස්වයංක්‍රීයව බාගැනේ (10–20 GB); ඉන්පසු ඔබ පැති තීරුවේ එන්ජිම ආරම්භ කරයි. නැතහොත් ඔබේම API අන්ත ලක්ෂ්‍යයක් ඇතුළත් කරයි.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>ආරම්භ කරන්න</h3>
+                <p>අත්සන සඳහා ඔබේ නම, ඊමේල් සහ නගරය සැකසීම් → පුද්ගලික දත්ත තුළ ඇතුළත් කරන්න. ඉන්පසු ඔබේ CV සහ රැකියා දැන්වීමක් එක් කර ආවරණ ලිපිය සාදන්න.</p></div></div>
+
+        <h3 class="web-setup-subhead">පිහිටුවීම් ප්‍රභේද හතර</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">ප්‍රබල PC සඳහා නිර්දේශිතයි</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>දේශීය - Qwen3 30B</h4>
+                <p>හොඳම දේශීය ගුණාත්මකභාවය. VRAM 8 GB සමඟද ධාවනය වේ - සෙමින්, නමුත් සම්පූර්ණයෙන් ක්‍රියාත්මකයි.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (විකල්ප)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB නිදහස්</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">මධ්‍යම මට්ටමේ දෘඩාංග සඳහා</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>දේශීය - Qwen2.5 14B</h4>
+                <p>වේගවත් හා අඩු සම්පත් අවශ්‍යතා. බොහෝ අයදුම්පත් සඳහා හොඳ ගුණාත්මකභාවයක්.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (විකල්ප)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB නිදහස්</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX සහ මෑත AMD කාඩ්පත් සඳහා</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>දේශීය - Inkling 2 Mini (Strata)</h4>
+                <p>වෙනම Strata යෙදුම සමඟ ධාවනය වේ. ග්‍රැෆික් කාඩ්පත භාවිත කරයි, ඉතිරිය RAM වලින් ධාවනය වේ.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX හෝ මෑත AMD කාඩ්පත, VRAM 4+ GB (12 GB නිර්දේශිතයි)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB නිදහස්</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">දුර්වල PC සඳහා</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>ඔබේම API</h4>
+                <p>තමන්ගේම එකක් ගෙන එන්න: OpenAI-අනුකූල අන්ත ලක්ෂ්‍යයක්. දේශීය දෘඩාංග අවශ්‍ය නැත.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> අන්තර්ජාල සම්බන්ධතාව</li>
+                    <li><i class="bi bi-key"></i> API යතුර</li>
+                    <li><i class="bi bi-speedometer2"></i> උපරිම වේගය</li></ul>
+                <p class="web-setup-models">උදා. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>පද්ධති අවශ්‍යතා</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>අවම</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) හෝ නවතර</li>
+                        <li><i class="bi bi-cpu"></i> CPU core 4ක්</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> නිදහස් තැටි ඉඩ 10 GB</li>
+                        <li><i class="bi bi-cloud"></i> අන්තර්ජාලය (බාගැනීම සහ API ප්‍රකාරය සඳහා)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>නිර්දේශිතයි</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> CPU core 8+</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> නිදහස් තැටි ඉඩ 20 GB (Qwen3 30B සඳහා)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                වෙනම ග්‍රැෆික්ස් කාඩ්පතක් නොමැතිවද දේශීය ආකෘති ක්‍රියා කරයි – සෙමින් පමණි. උපරිම වේගය සඳහා API අන්ත ලක්ෂ්‍යයක් දුර්වල දෘඩාංගවලද ක්‍රියා කරයි.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>භාෂා 80ක් පමණ</strong>
+                    <span>ජනනය කළ ආවරණ ලිපිය, තෝරා ඇති අතුරුමුහුණත් භාෂාව කුමක් වුවත්, ස්වයංක්‍රීයව රැකියා දැන්වීමේ භාෂාව භාවිත කරයි.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>දේශීය ගබඩාව</strong>
+                    <span>සියලු දත්ත (CV, ආවරණ ලිපි, සැකසීම්) ඔබේ PC එකේ දේශීය SQLite දත්ත සමුදායක සුරැකේ. අතේ ගෙන යා හැකි අනුවාදය සියල්ල වැඩසටහන් ගොනුව අසල තබා ගනී.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>ඕනෑම වේලාවක මාරු කරන්න</strong>
+                    <span>යෙදුම නැවත ස්ථාපනය නොකර ඔබට දේශීය සහ API අතර මාරු විය හැක.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>නිතර අසන ප්‍රශ්න</h2>
+            <p>මිලදී ගැනීමට පෙර ඔබ දැන ගැනීමට කැමති සියල්ල.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom සැබවින්ම නොමිලේ අත්හදා බැලිය හැකිද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ඔව්. ඔබට LetterLoom බාගෙන කාල සීමාවකින් තොරව භාවිත කළ හැක. බලපත්‍රයක් නොමැතිව ආවරණ ලිපි දිස්වන්නේ මෙලෙසය:
+                    <strong>ජල සලකුණක් සහිත, අර්ධව සඟවන ලද පෙරදසුනක්</strong>, සහ සම්පූර්ණ පෙළ පිටපත් කිරීම අගුළු දමා ඇත. නොමිලේ cloud මඟින් තමන්ගේම ආකෘතියක් නොමැතිව දිනකට ආවරණ ලිපි 2ක් සෑදිය හැක. එය නොමිලේ සත්කාරක ආකෘති භාවිත කරන බැවින් වේගය සහ ගුණාත්මකභාවය වෙනස් විය හැක. EUR 39 බලපත්‍රයක් සමඟ ඔබට සම්පූර්ණ පෙළ ලැබේ.</div></details>
+
+            <details class="web-faq-item"><summary><span>මට ප්‍රබල ග්‍රැෆික් කාඩ්පතක් අවශ්‍යද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">නැත. දේශීය ආකෘති සුමටව ධාවනය වීමට ප්‍රමාණවත් වන්නේ:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. කැපවූ GPU එකක් කිසිසේත් නොමැතිවද එය ක්‍රියා කරයි - එවිට ආවරණ ලිපියකට ටිකක් වැඩි කාලයක් ගත වේ. ඔබට උපරිම වේගයක් අවශ්‍ය නම්, ඒ වෙනුවට තමන්ගේම API (OpenAI, OpenRouter, Ollama ...) සම්බන්ධ කළ හැකි අතර කිසිදු දේශීය පරිගණන බලයක් අවශ්‍ය නොවේ.</div></details>
+
+            <details class="web-faq-item"><summary><span>මගේ දත්ත (CV, රැකියා දැන්වීම, ආවරණ ලිපිය) යන්නේ කොහාටද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">දේශීය භාවිතයේදී ඔබේ දත්ත
+                    <strong>කිසිවිටෙක ඔබේ PC එකෙන් පිට නොවේ</strong>. CV, රැකියා දැන්වීම් සහ ආවරණ ලිපි ඔබේ දෘඪ තැටියේ ඇති දේශීය SQLite දත්ත සමුදායක සුරැකේ. ලියාපදිංචිය අවශ්‍ය නැත. දිනකට වරක් LetterLoom නව අනුවාදයක් ගැන නිෂ්පාදන වෙබ් අඩවියෙන් අසයි; ඔබ ගැන කිසිදු දත්තයක් නොයවන අතර, ඔබට මෙය සැකසීම් තුළ අක්‍රිය කළ හැක. ඔබ නොමිලේ වලාකුළ භාවිත කරන්නේ නම් හෝ ඔබේම API සම්බන්ධ කරන්නේ නම්, CV සහ දැන්වීම එම AI සපයන්නාට යවනු ලැබේ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT වලින් වෙනස කුමක්ද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>රැකියා අයදුම්පත් සඳහාම තනා ඇත</strong>: එය ස්වයංක්‍රීයව ඔබේ CV එක රැකියා දැන්වීම සමඟ සසඳා, අඩු සුදුසුකම් හඳුනාගෙන, අනවශ්‍ය කුසලතා පෙරා, ස්ථිර නීති අනුව ගෙවී ගිය වාක්‍ය නොමැති ආවරණ ලිපියක් සකසයි. ChatGPT සමඟ ඔබට සෑම වරම මේ පියවර තමන්ම සංවිධානය කර prompt එක ලිවිය යුතුය. LetterLoom මෙය එක් කාර්ය ප්‍රවාහයකින් කරයි - විකල්පයෙන් දේශීයව, දත්ත යැවීමක් නොමැතිව. සෘජු සංසන්දනයක් ඉහත කොටසේ ඇත.</div></details>
+
+            <details class="web-faq-item"><summary><span>රැකියා අඩවියක් කියවිය නොහැකි නම් කුමක් කළ යුතුද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LinkedIn වැනි සමහර රැකියා අඩවි ස්වයංක්‍රීය කියවීම අවහිර කරයි. එසේ වූ විට LetterLoom ඔබට දන්වයි. දැන්වීම ඔබේ බ්‍රවුසරයේ විවෘත කර, පෙළ පිටපත් කර, රැකියා දැන්වීම අලවන්න භාවිත කරන්න.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom ක්‍රියා කරන්නේ කුමන භාෂාවලින්ද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">පරිශීලක අතුරුමුහුණත ලබා ගත හැකි භාෂා:
+                    <strong>භාෂා 80ක් පමණ</strong>. ජනනය කළ ආවරණ ලිපිය, තෝරා ඇති අතුරුමුහුණත් භාෂාව කුමක් වුවත්, ස්වයංක්‍රීයව රැකියා දැන්වීමේ භාෂාව භාවිත කරයි.</div></details>
+
+            <details class="web-faq-item"><summary><span>මට PC කිහිපයක බලපත්‍රය භාවිත කළ හැකිද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ඔව්. බලපත්‍රයක් එක් පරිශීලකයෙකු සඳහා වන අතර, ඔබේ පාලනය යටතේ ඇති සියලු උපාංගවල LetterLoom ස්ථාපනය කළ හැක. බලපත්‍ර යතුර අන් අයට දිය නොහැක.</div></details>
+
+            <details class="web-faq-item"><summary><span>මුදල් ආපසු ගෙවීමක් තිබේද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">මිලදී ගැනීම Paddle (Merchant of Record) හරහා සිදු කෙරේ. ව්‍යවස්ථාපිත ඉවත්වීමේ නීති අදාළ වේ - විස්තර සඳහා අපගේ මෙය බලන්න:
+                    <a href="/si/legal/withdrawal/">ඉවත්වීමේ ප්‍රතිපත්තිය</a>. පාරිභෝගිකයින් සඳහා දින 14ක ඉවත්වීමේ අයිතිය අදාළ වේ. ඔබට කලින් LetterLoom නොමිලේ පරීක්ෂා කළ හැකි බැවින්, මිලදී ගැනීමට පෙර අත්හදා බැලීම භාවිත කිරීම අපි නිර්දේශ කරමු.</div></details>
+
+            <details class="web-faq-item"><summary><span>යාවත්කාලීන නොමිලේ ලැබේද?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ඔව්. වත්මන් ප්‍රධාන අනුවාදය (1.x) තුළ යාවත්කාලීන:
+                    <strong>නොමිලේ</strong>. කවදා හෝ නව ප්‍රධාන අනුවාදයක් එළිදැක්වුවහොත්, අපි ඔබට කලින් විද්‍යුත් තැපෑලෙන් දන්වන්නෙමු.</div></details></div>
+
+        <p class="web-faq-footer">ඔබේ ප්‍රශ්නය මෙහි නැද්ද?
+            <a href="/si/contact/">සම්බන්ධතා පෝරමය</a>
+            - අපි සාමාන්‍යයෙන් ව්‍යාපාරික දින 1-2ක් ඇතුළත පිළිතුරු දෙමු.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>එක් වරක් EUR 39. දායකත්වයක් නැත.</h2>
+                <p>ඔබ කැමති තාක් කල් LetterLoom පරීක්ෂා කර, ඕනෑම වේලාවක එක් වරක් ගෙවීමකින් සම්පූර්ණ ආවරණ ලිපි අගුළු හරින්න - ප්‍රධාන අනුවාදය තුළ සියලු යාවත්කාලීන ඇතුළුව. මාසික වියදම් නැත, ගිවිසුම් බැඳීමක් නැත.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/si/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>මිල විස්තර</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>අත්හදා බැලීමට සූදානම්ද?</h2>
+            <p>LetterLoom බාගෙන නොමිලේ අත්හදා බලන්න - ලියාපදිංචියක් නැත, කාල සීමාවක් නැත.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>නොමිලේ බාගන්න</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        නැතහොත් අතේ ගෙන යා හැකි අනුවාදය බාගන්න (ස්ථාපනය අවශ්‍ය නැත)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/si/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows සහ .NET සඳහා ප්‍රායෝගික AI මෙවලම්. සාධාරණ එක් වරක් මිල සහ MIT යටතේ විවෘත මූලාශ්‍ර.</p></div>
+
+            <div class="web-footer-col"><h4>යෙදුම්</h4>
+                <ul><li><a href="/si/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/si/letterloom/">LetterLoom</a></li><li><a href="/si/pricing/">මිල ගණන්</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/si/smartmediaorganizer/activate/">බලපත්‍රය සක්‍රිය කරන්න (SmartMediaOrganizer)</a></li><li><a href="/si/letterloom/activate/">බලපත්‍රය සක්‍රිය කරන්න (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>විවෘත මූලාශ්‍ර</h4>
+                <ul><li><a href="/si/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/si/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>නීතිමය</h4>
+                <ul><li><a href="/si/legal/imprint/">ප්‍රකාශන තොරතුරු</a></li>
+                    <li><a href="/si/legal/privacy/">පෞද්ගලිකත්වය</a></li>
+                    <li><a href="/si/legal/terms/">නියම සහ කොන්දේසි</a></li>
+                    <li><a href="/si/legal/withdrawal/">ඉවත්වීමේ අයිතිය</a></li>
+                    <li><a href="/si/contact/">සම්බන්ධතා පෝරමය</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 සහ Blazor WASM සමඟ සාදන ලදී</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sq/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/sq/" class="web-nav-link">Kryefaqja</a><a href="/sq/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sq/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/sq/opensource/" class="web-nav-link">Burim i hapur</a>
+            <a href="/sq/pricing/" class="web-nav-link">Çmimet</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Gjuha"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Gjuha"><optgroup label="Të sugjeruara"><option value="sq" lang="sq" selected="">Shqip</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Të gjitha gjuhët"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Ndrysho dritë / errët" aria-label="Ndërro skemën e ngjyrave"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/sq/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Provo LetterLoom</span>
+                <span class="d-inline d-sm-none">Shkarko</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Aplikacione të fuqizuara nga AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Letra motivimi që <span class="text-accent">përshtaten vërtet</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analizon shpalljen e punës, e krahason me CV-në tuaj dhe krijon një letër motivimi individuale dhe profesionale - lokalisht në PC-në tuaj ose përmes API-së suaj.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Shkarko falas</span></a>
+
+                    <a href="/sq/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Shiko çmimin - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Ose shkarkoni versionin portativ (nuk kërkohet instalim)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - provojeni falas - nuk kërkohet regjistrim</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/sq/letterloom/#how-it-works" class="web-hero-shot" aria-label="Shiko videon demonstruese"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Letër motivimi shembull<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Letër motivimi shembull" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Shiko demonstrimin</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom në një vështrim"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Provo falas</strong>
+                    <span>2 letra motivimi cloud në ditë të përfshira</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR një pagesë</strong>
+                    <span>pa abonim, pa kosto të fshehura</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM mjafton</strong>
+                    <span>ose edhe pa GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Rreth 80 gjuhë</strong>
+                    <span>për ndërfaqen – letra në gjuhën e shpalljes</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigimi i faqes"><div class="web-container web-section-nav-inner"><a href="/sq/letterloom/#features">Veçoritë</a>
+        <a href="/sq/letterloom/#example">Shembull</a>
+        <a href="/sq/letterloom/#trial">Provo falas</a>
+        <a href="/sq/letterloom/#how-it-works">Si funksionon</a>
+        <a href="/sq/letterloom/#screenshots">Pasqyrime</a>
+        <a href="/sq/letterloom/#compare">Lokal kundrejt API-së</a>
+        <a href="/sq/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/sq/letterloom/#setup">Konfigurimi</a>
+        <a href="/sq/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Gjithçka që ju nevojitet për një aplikim bindës</h2>
+            <p>Jo më kopjo-ngjitje. LetterLoom bën përputhjen dhe shkruan letrën e motivimit.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Fut shpalljen e punës</h3>
+                <p>Ngjitni një URL ose tekstin e shpalljes - LetterLoom nxjerr automatikisht kërkesat.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Përputh CV-në</h3>
+                <p>CV-ja kontrollohet kundrejt punës. Aftësitë e munguara identifikohen dhe mund të shtohen.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Mbush boshllëqet në CV-në tuaj</h3>
+                <p>Pyetje të shkurtra për aftësitë që mungojnë plotësojnë CV-në tuaj. Mund të përgjigjeni në çdo gjuhë.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Mbledh punët në një vend</h3>
+                <p>Shtoni disa lidhje pune njëherësh. Shkruani një letër për çdo punë ose të gjitha letrat në radhë me një herë.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importon CV-në tuaj</h3>
+                <p>Ngarkoni CV-në tuaj nga PDF, DOCX ose TXT. AI i jep një strukturë të rregullt.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Gjenero letër motivimi</h3>
+                <p>Në gjuhën e shpalljes së punës, pa klishe, me projektet më relevante.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokal ose API</h3>
+                <p>Kontroll i plotë: modele lokale në PC-në tuaj ose pikën tuaj fundore të pajtueshme me OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Shembull</h2>
+        <p>Ngjitni një shpallje pune në gjermanisht për një zhvillues backend. LetterLoom përgjigjet:</p>
+        <pre class="web-code"><code>Përputhje e pjesshme. Aftësi që mungojnë: Kubernetes.</code></pre>
+        <p>Në faqen CV i përgjigjeni një pyetjeje të shkurtër („Dy vjet Kubernetes te punëdhënësi im i fundit”) dhe e shtoni në CV. Kthehu te Vende pune, klikoni Krijo letër motivimi dhe merrni një letër në gjermanisht që përmend pozicionin, merr kërkesat nga shpallja dhe është nënshkruar me emrin, email-in dhe qytetin tuaj.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Provo së pari, pastaj vendos</h2>
+                <p>Shkarko LetterLoom dhe përdore pa licencë sa të dëshironi. Pa licencë, çdo letër motivimi shfaqet si një
+                    <strong>imazh paraprak pjesërisht i censuruar me vulë uji</strong>.
+                    Përveç kësaj, mund të krijoni
+                    <strong>2 letra motivimi në ditë përmes cloud-it falas</strong>
+                    - pa çelës API, pa model lokal të nevojshëm. Kështu mund të shihni se çfarë mund të bëjë LetterLoom dhe pastaj të vendosni nëse dëshironi të zhbllokoni tekstin e plotë për një pagesë të vetme 39 EUR.</p>
+                <p>Në aplikacion, klikoni Provë falas pranë një shpalljeje pune për të krijuar një letër përmes cloud-it.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Shkarko tani</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Version portativ</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Si funksionon</h2>
+            <p>Nga shpallja e punës te letra e motivimit e përfunduar - në më pak se një minutë.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Shiko videon demonstruese" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Shfletuesi juaj nuk mund ta luajë këtë video.
+        <a href="video/letterloom-en.mp4">Shkarko videon</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Video e shkurtër pa zë. Emrat dhe të dhënat shembull janë fiktive, kohët e pritjes janë të shkurtuara.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Fut shpalljen e punës</h3>
+                <p>Ngjitni një URL ose tekst shpalljeje. LetterLoom nxjerr përmbajtjen relevante.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Përputh CV-në</h3>
+                <p>LetterLoom kontrollon cilat kërkesa plotëson CV-ja juaj - dhe cilat mungojnë.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Merr letrën e motivimit</h3>
+                <p>Në gjuhën e punës, me projektet tuaja më të forta - e kopjueshme drejtpërdrejt në formularin e aplikimit.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Një vështrim brenda aplikacionit</h2>
+            <p>Kështu duket rrjedha e punës në LetterLoom - nga shpallja e punës te letra e motivimit e përfunduar.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Pamja e vakancës me shpalljen e punës, fazat 1 dhe 2, dhe letrën e motivimit të gjeneruar" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zmadho</span></button>
+            <figcaption><strong>Shpallja e punës dhe letra e motivimit</strong>
+                <span>Ngjitni një URL ose tekst shpalljeje - LetterLoom zbulon fazat dhe gjeneron letrën e motivimit.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Analiza e boshllëqeve të CV-së me aftësi të munguara dhe pyetje të hapura" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zmadho</span></button>
+            <figcaption><strong>Përputhja e CV-së me pyetje të hapura</strong>
+                <span>Aftësitë e munguara identifikohen dhe mund të shtohen në një hap.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Asistent konfigurimi me kontroll hardueri dhe zgjedhje paracaktimi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zmadho</span></button>
+            <figcaption><strong>Asistenti i Konfigurimit</strong>
+                <span>Kontroll hardueri, zgjedhje paracaktimi dhe shkarkim modeli - në një proces të guiduar.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Shpallja e punës dhe letra e motivimit" _bl_2=""><div class="web-lightbox-bar"><strong>Shpallja e punës dhe letra e motivimit</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Mbyll</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Pamja e vakancës me shpalljen e punës, fazat 1 dhe 2, dhe letrën e motivimit të gjeneruar" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="E mëparshmja" title="E mëparshmja"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Ngjitni një URL ose tekst shpalljeje - LetterLoom zbulon fazat dhe gjeneron letrën e motivimit.</span>
+        <button type="button" class="btn btn-light" aria-label="Tjetra" title="Tjetra"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Imazhet ekranike janë nga versioni 1.0 dhe tregojnë të dhëna shembull fiktive.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI Lokal ose API-ja juaj - ju vendosni</h2>
+            <p>LetterLoom mbështet të dyja rrugët. Të dyja kanë forcë dhe dobësi - asistenti i konfigurimit ju ndihmon të bëni zgjedhjen e duhur.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI Lokal</h3>
+                    <p>Modelet ekzekutohen drejtpërdrejt në PC-në tuaj. Privatësi e plotë.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Privatësi maksimale</strong>
+                            <span>CV-ja dhe shpallja e punës nuk largohen kurrë nga kompjuteri juaj. Pa transferim të dhënash te palët e treta.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Pa kosto të vazhdueshme</strong>
+                            <span>Pa tarifa tokenesh. Përdorim i pakufizuar pas blerjes.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Funksionon offline</strong>
+                            <span>Pa internet, pa çelës API, pa regjistrim të nevojshëm.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kërkohet pak harduer</strong>
+                            <span>Modelet lokale funksionojnë rrjedhshëm me vetëm 8 GB VRAM dhe 16 GB RAM - funksionon edhe pa GPU, thjesht më ngadalë.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Më i ngadalshëm</strong>
+                            <span>Një letër motivimi merr 1-5 minuta në varësi të harduerit.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API-ja juaj</h3>
+                    <p>Pikë fundore e pajtueshme me OpenAI. Sillni të tuajat.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Shumë i shpejtë</strong>
+                            <span>Letër motivimi në sekonda në vend të minutave.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nuk kërkohet harduer</strong>
+                            <span>Funksionon në çdo PC me lidhje interneti.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Cilësia më e lartë e mundshme</strong>
+                            <span>GPT-4, Claude, ose modele të tjera të fuqishme.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kostot e tokenëve</strong>
+                            <span>Në varësi të ofruesit, centime deri në euro për letër motivimi.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Të dhënat shkojnë te ofruesi</strong>
+                            <span>CV-ja dhe shpallja dërgohen te pika fundore e API-së.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kërkohet Internet + çelës API</strong>
+                            <span>Pa lidhje, pa gjenerim.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Rekomandimi ynë:</strong>
+                AI Lokal funksionon me vetëm
+                <strong>8 GB VRAM</strong>
+                (ose edhe pa GPU, thjesht më ngadalë) dhe
+                <strong>16 GB RAM</strong>.
+                Ata me 32 GB RAM dhe 20 GB hapësirë të lirë mund të përdorin Qwen3 30B më të madhin dhe të marrin letra motivimi edhe më të mira. Për shpejtësi maksimale pa harduerin tuaj, një pikë fundore API është e përshtatshme (p.sh. OpenAI, OpenRouter, Azure OpenAI, ose Ollama lokal). Asistenti i konfigurimit zbulon automatikisht harduerin tuaj dhe sugjeron paracaktimin e duhur.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pse jo thjesht ChatGPT?</h2>
+            <p>Shkrim manual, përdorimi i ChatGPT, ose LetterLoom - një krahasim i ndershëm.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Manual</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Koha për letër motivimi</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Përputhje automatike e CV-së</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Zbulimi i aftësive të munguara</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Letra motivimi pa klishe</td>
+                    <td class="web-vs-mid">e vështirë</td>
+                    <td class="web-vs-mid">ndryshon</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Të dhënat mbeten lokale</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">jo (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> opsionale</td></tr>
+                <tr><td>Kostot</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/muaj</td>
+                    <td class="web-vs-highlight">39 EUR një pagesë</td></tr>
+                <tr><td>Provo para</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Ndërto kërkesën vetë</td>
+                    <td class="web-vs-highlight">Paraprak falas, pa limit kohor</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT mund të japë letra motivimi të mira - nëse shkruani kërkesat e duhura. LetterLoom menaxhon të gjithë rrjedhën e punës: fut shpalljen, përputh CV-në, shkruaj letrën e motivimit. Tërësisht lokal nëse dëshirohet, pa iu prekur të dhënat tuaja kurrë nga një server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalimi dhe konfigurimi</h2>
+            <p>Gati për përdorim në pak minuta. Funksionon me vetëm 8 GB VRAM (ose pa GPU). Asistenti i konfigurimit ju udhëzon hap pas hapi nëpër konfigurim - duke përfshirë kontrollin e harduerit dhe shkarkimin e modelit.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Shkarko dhe nise</h3>
+                <p>Ekzekutoni instaluesin ose nisni versionin portativ. Gjithçka që i nevojitet aplikacionit është e përfshirë.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Ekzekuto asistentin e konfigurimit</h3>
+                <p>Asistenti zbulon harduerin tuaj (CPU, RAM, VRAM, ruajtje) dhe sugjeron paracaktimin e duhur.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfiguro modelet</h3>
+                <p>Modelet lokale shkarkohen automatikisht (10–20 GB); pastaj nisni motorin në shiritin anësor. Ose futni endpoint-in tuaj API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Fillo</h3>
+                <p>Futni emrin, email-in dhe qytetin tuaj te Cilësimet → Të dhënat personale për nënshkrimin. Pastaj shtoni CV-në tuaj dhe një shpallje pune dhe krijoni letrën e motivimit.</p></div></div>
+
+        <h3 class="web-setup-subhead">Katër variantet e konfigurimit</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">E rekomanduar për PC të fuqishëm</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokal - Qwen3 30B</h4>
+                <p>Cilësia më e mirë lokale. Funksionon edhe me 8 GB VRAM - më ngadalë, por plotësisht funksional.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsionale)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB e lirë</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Për harduer të mesëm</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokal - Qwen2.5 14B</h4>
+                <p>Më i shpejtë dhe më pak kërkues. Cilësi e mirë për shumicën e aplikimeve.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsionale)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB e lirë</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Për kartat RTX dhe AMD të fundit</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokal - Inkling 2 Mini (Strata)</h4>
+                <p>Funksionon me aplikacionin e veçantë Strata. Përdor kartën grafike, pjesa tjetër funksionon nga RAM-i.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> Kartë NVIDIA RTX ose AMD e fundit, 4+ GB VRAM (12 GB të rekomanduara)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB e lirë</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Për PC më të dobët</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API-ja juaj</h4>
+                <p>Sillni të tuajat: Pikë fundore e pajtueshme me OpenAI. Nuk kërkohet harduer lokal.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Lidhje interneti</li>
+                    <li><i class="bi bi-key"></i> Çelës API</li>
+                    <li><i class="bi bi-speedometer2"></i> Shpejtësi maksimale</li></ul>
+                <p class="web-setup-models">p.sh. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Kërkesat e sistemit</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimale</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) ose më i ri</li>
+                        <li><i class="bi bi-cpu"></i> 4 bërthama CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB hapësirë e lirë në disk</li>
+                        <li><i class="bi bi-cloud"></i> Internet (për shkarkim dhe modalitetin API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>E rekomanduar</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ bërthama CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB hapësirë e lirë në disk (për Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Pa GPU të dedikuar, modelet lokale funksionojnë gjithashtu – thjesht më ngadalë. Për shpejtësi maksimale, një endpoint API funksionon edhe në harduer më të dobët.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Rreth 80 gjuhë</strong>
+                    <span>Letra e motivimit e gjeneruar përdor automatikisht gjuhën e shpalljes së punës - pavarësisht se cila gjuhë e ndërfaqes është vendosur.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Ruajtje lokale</strong>
+                    <span>Të gjitha të dhënat (CV, letra motivimi, cilësime) ruhen në një bazë të dhënash SQLite lokale në PC-në tuaj. Versioni portativ i mban të gjitha pranë skedarit të programit.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Ndërro në çdo kohë</strong>
+                    <span>Mund të ndërroni midis lokalit dhe API-së pa riinstaluar aplikacionin.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Pyetje të shpeshta</h2>
+            <p>Gjithçka që dëshironi të dini para blerjes.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Është LetterLoom vërtet falas për t'u provuar?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Po. Mund të shkarkoni LetterLoom dhe ta përdorni pa limit kohor. Pa licencë, letrat e motivimit shfaqen si një
+                    <strong>paraprak pjesërisht i censuruar me vulë uji</strong>, dhe kopjimi i tekstit të plotë është i bllokuar. Cloud-i falas ju lejon të krijoni 2 letra motivimi në ditë pa modelin tuaj. Përdor modele të hostuara falas, kështu që shpejtësia dhe cilësia mund të ndryshojnë. Me një licencë për 39 EUR, merrni tekstin e plotë.</div></details>
+
+            <details class="web-faq-item"><summary><span>Më duhet një kartë grafike e fuqishme?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jo. Modelet lokale funksionojnë rrjedhshëm me
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Funksionon gjithashtu tërësisht pa GPU të dedikuar - atëherë një letër motivimi merr pak më shumë kohë. Nëse dëshironi shpejtësi maksimale, mund të lidhni API-në tuaj (OpenAI, OpenRouter, Ollama ...) në vend të kësaj dhe nuk keni nevojë për asnjë fuqi llogaritëse lokale.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ku shkojnë të dhënat e mia (CV, shpallje pune, letër motivimi)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Me përdorim lokal, të dhënat tuaja
+                    <strong>nuk largohen kurrë nga PC-ja juaj</strong>. CV-ja, shpalljet e punës dhe letrat e motivimit ruhen në një bazë të dhënash SQLite lokale në diskun tuaj. Nuk nevojitet regjistrim. Një herë në ditë, LetterLoom pyet faqen e produktit për një version të ri; nuk dërgohen të dhëna për ju, dhe mund ta çaktivizoni këtë te Cilësimet. Nëse përdorni cloud-in falas ose lidhni API-në tuaj, CV-ja dhe shpallja dërgohen te ai ofrues AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Cila është ndryshimi nga ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom është
+                    <strong>ndërtuar specifikisht për aplikime</strong>: Krahason automatikisht CV-në tuaj me shpalljen e punës, identifikon kualifikimet e munguara, filtron aftësitë e tepërta dhe formulon letrën e motivimit sipas rregullave fikse anti-klishe. Me ChatGPT, duhet t'i organizoni këto hapa vetë çdo herë dhe të shkruani kërkesën vetë. LetterLoom e bën këtë në një rrjedhë pune - dhe opsionalisht lokalisht, pa transferim të dhënash. Një krahasim i drejtpërdrejtë mund të gjendet në seksionin më sipër.</div></details>
+
+            <details class="web-faq-item"><summary><span>Po sikur një faqe pune të mos mund të lexohet?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Disa faqe pune, për shembull LinkedIn, bllokojnë leximin automatik. LetterLoom ju njofton kur ndodh kjo. Hapni shpalljen në shfletues, kopjoni tekstin dhe përdorni Ngjit shpalljen e punës.</div></details>
+
+            <details class="web-faq-item"><summary><span>Në cilat gjuhë funksionon LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ndërfaqja e përdoruesit është e disponueshme në
+                    <strong>rreth 80 gjuhë</strong>. Letra e motivimit e gjeneruar përdor automatikisht gjuhën e shpalljes së punës - pavarësisht se cila gjuhë e ndërfaqes është vendosur.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mund ta përdor licencën në disa PC?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Po. Një licencë është për një përdorues, dhe mund ta instaloni LetterLoom në të gjitha pajisjet nën kontrollin tuaj. Nuk mund t'ua jepni çelësin e licencës të tjerëve.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ka rimbursim?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Blerja procesohet përmes Paddle (Tregtar i Regjistruar). Zbatohen rregullat ligjore të tërheqjes - detajet mund të gjenden në tonën
+                    <a href="/sq/legal/withdrawal/">politikë tërheqjeje</a>. Për konsumatorët, zbatohet e drejta 14-ditore e tërheqjes. Meqenëse mund të testoni LetterLoom falas më parë, rekomandojmë përdorimin e provës para blerjes.</div></details>
+
+            <details class="web-faq-item"><summary><span>A i marr përditësimet falas?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Po. Përditësimet brenda versionit kryesor aktual (1.x) janë
+                    <strong>falas</strong>. Nëse shfaqet ndonjëherë një version kryesor i ri, do t'ju informojmë paraprakisht me email.</div></details></div>
+
+        <p class="web-faq-footer">Pyetja juaj nuk është e listuar?
+            <a href="/sq/contact/">Formular kontakti</a>
+            - zakonisht përgjigjemi brenda 1-2 ditëve pune.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39 EUR një pagesë. Pa abonim.</h2>
+                <p>Testoni LetterLoom sa të dëshironi dhe zhbllokoni letrat e plota të motivimit në çdo kohë me një pagesë të vetme - duke përfshirë të gjitha përditësimet brenda versionit kryesor. Pa kosto mujore, pa angazhim kontrate.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/sq/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Detajet e çmimit</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Gati për ta provuar?</h2>
+            <p>Shkarko LetterLoom dhe provojeni falas - pa regjistrim, pa limit kohor.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Shkarko falas</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Ose shkarkoni versionin portativ (nuk kërkohet instalim)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sq/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Vegla praktike AI për Windows dhe .NET. Çmime të drejta një-pagesë dhe burim i hapur nën MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplikacionet</h4>
+                <ul><li><a href="/sq/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/sq/letterloom/">LetterLoom</a></li><li><a href="/sq/pricing/">Çmimet</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/sq/smartmediaorganizer/activate/">Aktivizo licencën (SmartMediaOrganizer)</a></li><li><a href="/sq/letterloom/activate/">Aktivizo licencën (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Burim i hapur</h4>
+                <ul><li><a href="/sq/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/sq/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Ligjore</h4>
+                <ul><li><a href="/sq/legal/imprint/">Shënime ligjore</a></li>
+                    <li><a href="/sq/legal/privacy/">Privatësia</a></li>
+                    <li><a href="/sq/legal/terms/">Kushtet dhe Kushtëzimet</a></li>
+                    <li><a href="/sq/legal/withdrawal/">E drejta e tërheqjes</a></li>
+                    <li><a href="/sq/contact/">Formular kontakti</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Ndërtuar me .NET 11 dhe Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/fi/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/fi/" class="web-nav-link">Etusivu</a><a href="/fi/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/fi/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/fi/opensource/" class="web-nav-link">Avoin lähdekoodi</a>
+            <a href="/fi/pricing/" class="web-nav-link">Hinnat</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Kieli"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Kieli"><optgroup label="Ehdotetut"><option value="fi" lang="fi" selected="">Suomi</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Kaikki kielet"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Vaihda vaalea / tumma" aria-label="Vaihda väriteemaa"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/fi/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Kokeile LetterLoomia</span>
+                <span class="d-inline d-sm-none">Lataa</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Työhakemukset tekoälyn avulla</span>
+                <h1 class="web-hero-title" tabindex="-1">Hakemuskirjeet, jotka <span class="text-accent">todella sopivat</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analysoi työpaikkailmoituksen, vertaa sitä CV:hesi ja luo yksilöllisen, ammattimaisen hakemuskirjeen - paikallisesti tietokoneellasi tai oman API:si kautta.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Lataa maksutta</span></a>
+
+                    <a href="/fi/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Näytä hinta - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Tai lataa kannettava versio (ei vaadi asennusta)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - kokeile maksutta - ei rekisteröitymistä</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/fi/letterloom/#how-it-works" class="web-hero-shot" aria-label="Katso esittelyvideo"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Esimerkki hakemuskirjeestä<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Esimerkki hakemuskirjeestä" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Katso esittely</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom yhdellä silmäyksellä"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Kokeile maksutta</strong>
+                    <span>Sisältää 2 pilvihakemuskirjettä päivässä</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR kertamaksuna</strong>
+                    <span>ei tilausta, ei piilokuluja</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM riittää</strong>
+                    <span>tai jopa ilman näytönohjainta</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Noin 80 kieltä</strong>
+                    <span>käyttöliittymälle – kirjeet ilmoituksen kielellä</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Sivun navigointi"><div class="web-container web-section-nav-inner"><a href="/fi/letterloom/#features">Ominaisuudet</a>
+        <a href="/fi/letterloom/#example">Esimerkki</a>
+        <a href="/fi/letterloom/#trial">Kokeile maksutta</a>
+        <a href="/fi/letterloom/#how-it-works">Näin se toimii</a>
+        <a href="/fi/letterloom/#screenshots">Kuvia sovelluksesta</a>
+        <a href="/fi/letterloom/#compare">Paikallinen vs. API</a>
+        <a href="/fi/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/fi/letterloom/#setup">Käyttöönotto</a>
+        <a href="/fi/letterloom/#faq">UKK</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kaikki, mitä vakuuttavaan hakemukseen tarvitaan</h2>
+            <p>Ei enää kopiointia ja liittämistä. LetterLoom tekee vertailun ja kirjoittaa hakemuskirjeen.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Lisää työpaikkailmoitus</h3>
+                <p>Liitä URL-osoite tai ilmoituksen teksti - LetterLoom poimii vaatimukset automaattisesti.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Vertaa CV:hen</h3>
+                <p>CV:tä verrataan työpaikkaan. Puuttuvat taidot tunnistetaan, ja voit lisätä ne.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Täyttää CV:n aukot</h3>
+                <p>Lyhyet kysymykset puuttuvista taidoista täydentävät CV:täsi. Voit vastata millä kielellä tahansa.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Kokoaa työpaikat yhteen paikkaan</h3>
+                <p>Lisää useita työpaikkalinkkejä kerralla. Kirjoita yksi kirje työpaikkaa kohden tai kaikki jonossa olevat kirjeet kerralla.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Tuo CV:si</h3>
+                <p>Lataa CV:si PDF-, DOCX- tai TXT-tiedostosta. Tekoäly antaa sille selkeän rakenteen.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Luo hakemuskirje</h3>
+                <p>Työpaikkailmoituksen kielellä, ilman kliseitä ja olennaisimmat projektit mukana.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Paikallinen tai API</h3>
+                <p>Täysi hallinta: paikalliset mallit tietokoneellasi tai oma OpenAI-yhteensopiva päätepiste.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Esimerkki</h2>
+        <p>Liität saksankielisen työpaikkailmoituksen backend-kehittäjälle. LetterLoom vastaa:</p>
+        <pre class="web-code"><code>Osittainen vastaavuus. Puuttuvat taidot: Kubernetes.</code></pre>
+        <p>CV-sivulla vastaat yhteen lyhyeen kysymykseen (”Kaksi vuotta Kubernetesia edellisellä työnantajallani”) ja lisäät vastauksen CV:hen. Palattuasi Työpaikat-sivulle napsautat Luo hakemuskirje ja saat saksankielisen kirjeen, joka mainitsee tehtävän, poimii ilmoituksen vaatimukset ja on allekirjoitettu nimelläsi, sähköpostillasi ja kaupungillasi.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Kokeile ensin, päätä sitten</h2>
+                <p>Lataa LetterLoom ja käytä sitä ilman lisenssiä niin kauan kuin haluat. Ilman lisenssiä jokaisesta hakemuskirjeestä näytetään
+                    <strong>osittain peitetty esikatselukuva, jossa on vesileima</strong>.
+                    Lisäksi voit luoda
+                    <strong>2 hakemuskirjettä päivässä maksuttomassa pilvessä</strong>
+                    - ilman API-avainta tai paikallista mallia. Näin näet, mihin LetterLoom pystyy, ja voit sitten päättää, haluatko avata koko tekstin 39 EUR:n kertamaksulla.</p>
+                <p>Napsauta sovelluksessa Ilmainen kokeilu työpaikkailmoituksen vieressä luodaksesi kirjeen pilven kautta.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Lataa nyt</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Kannettava versio</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Näin se toimii</h2>
+            <p>Työpaikkailmoituksesta valmiiksi hakemuskirjeeksi - alle minuutissa.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Katso esittelyvideo" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Selaimesi ei voi toistaa tätä videota.
+        <a href="video/letterloom-en.mp4">Lataa video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Lyhyt video ilman ääntä. Nimet ja esimerkkitiedot ovat kuvitteellisia, odotusaikoja on lyhennetty.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Lisää työpaikkailmoitus</h3>
+                <p>Liitä URL-osoite tai ilmoituksen teksti. LetterLoom poimii olennaisen sisällön.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Vertaa CV:hen</h3>
+                <p>LetterLoom tarkistaa, mitkä vaatimukset CV:si täyttää - ja mitkä puuttuvat.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Saat hakemuskirjeen</h3>
+                <p>Työpaikan kielellä ja vahvimmilla projekteillasi - kopioitavissa suoraan hakulomakkeeseen.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kurkistus sovellukseen</h2>
+            <p>Tältä LetterLoomin työnkulku näyttää - työpaikkailmoituksesta valmiiksi hakemuskirjeeksi.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Työpaikkanäkymä, jossa työpaikkailmoitus, vaiheet 1 ja 2 sekä luotu hakemuskirje" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenna</span></button>
+            <figcaption><strong>Työpaikkailmoitus ja hakemuskirje</strong>
+                <span>Liitä URL-osoite tai ilmoituksen teksti - LetterLoom tunnistaa vaiheet ja luo hakemuskirjeen.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV:n puuteanalyysi, jossa puuttuvat taidot ja avoimet kysymykset" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenna</span></button>
+            <figcaption><strong>CV:n vertailu ja avoimet kysymykset</strong>
+                <span>Puuttuvat taidot tunnistetaan, ja voit lisätä ne yhdessä vaiheessa.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Ohjattu käyttöönotto, jossa laitteiston tarkistus ja esiasetuksen valinta" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenna</span></button>
+            <figcaption><strong>Ohjattu käyttöönotto</strong>
+                <span>Laitteiston tarkistus, esiasetuksen valinta ja mallin lataus - ohjatusti.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Työpaikkailmoitus ja hakemuskirje" _bl_2=""><div class="web-lightbox-bar"><strong>Työpaikkailmoitus ja hakemuskirje</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Sulje</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Työpaikkanäkymä, jossa työpaikkailmoitus, vaiheet 1 ja 2 sekä luotu hakemuskirje" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Edellinen" title="Edellinen"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Liitä URL-osoite tai ilmoituksen teksti - LetterLoom tunnistaa vaiheet ja luo hakemuskirjeen.</span>
+        <button type="button" class="btn btn-light" aria-label="Seuraava" title="Seuraava"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Kuvakaappaukset ovat versiosta 1.0, ja niissä näkyvät esimerkkitiedot ovat kuvitteellisia.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Paikallinen tekoäly vai oma API - sinä päätät</h2>
+            <p>LetterLoom tukee molempia tapoja. Kummallakin on vahvuutensa ja heikkoutensa - ohjattu käyttöönotto auttaa valitsemaan oikein.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Paikallinen tekoäly</h3>
+                    <p>Mallit toimivat suoraan tietokoneellasi. Täysi tietosuoja.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Paras mahdollinen tietosuoja</strong>
+                            <span>CV:si ja työpaikkailmoitus eivät koskaan poistu tietokoneeltasi. Tietoja ei siirretä kolmansille osapuolille.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ei jatkuvia kuluja</strong>
+                            <span>Ei tokenmaksuja. Rajaton käyttö oston jälkeen.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Toimii offline-tilassa</strong>
+                            <span>Ei internetiä, ei API-avainta, ei rekisteröitymistä.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Vaatii jonkin verran laitteistolta</strong>
+                            <span>Paikalliset mallit toimivat sujuvasti jo 8 GB VRAM- ja 16 GB RAM-muistilla - ne toimivat myös ilman näytönohjainta, vain hitaammin.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Hitaampi</strong>
+                            <span>Hakemuskirjeen luominen kestää laitteiston mukaan 1-5 minuuttia.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Oma API</h3>
+                    <p>OpenAI-yhteensopiva päätepiste. Käytä omaasi.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Erittäin nopea</strong>
+                            <span>Hakemuskirje sekunneissa minuuttien sijaan.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ei laitteistovaatimuksia</strong>
+                            <span>Toimii millä tahansa tietokoneella, jossa on internetyhteys.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Paras mahdollinen laatu</strong>
+                            <span>GPT-4, Claude tai muut vahvat mallit.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenkulut</strong>
+                            <span>Palveluntarjoajan mukaan senteistä euroihin hakemuskirjettä kohden.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tiedot siirtyvät palveluntarjoajalle</strong>
+                            <span>CV ja ilmoitus lähetetään API-päätepisteeseen.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet + API-avain vaaditaan</strong>
+                            <span>Ilman yhteyttä kirjettä ei voi luoda.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Suosituksemme:</strong>
+                Paikalliselle tekoälylle riittää
+                <strong>8 GB VRAM</strong>
+                (tai se toimii jopa ilman näytönohjainta, vain hitaammin) ja
+                <strong>16 GB RAM</strong>.
+                Jos koneessasi on 32 GB RAM ja 20 GB vapaata tallennustilaa, voit käyttää suurempaa mallia Qwen3 30B ja saada vielä parempia hakemuskirjeitä. Jos haluat suurimman nopeuden ilman omaa laitteistoa, API-päätepiste on sopiva valinta (esim. OpenAI, OpenRouter, Azure OpenAI tai paikallinen Ollama). Ohjattu käyttöönotto tunnistaa laitteistosi automaattisesti ja ehdottaa sopivaa esiasetusta.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Miksei vain ChatGPT?</h2>
+            <p>Käsin kirjoittaminen, ChatGPT vai LetterLoom - rehellinen vertailu.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Käsin</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Aika hakemuskirjettä kohden</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Automaattinen CV-vertailu</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Puuttuvien taitojen tunnistus</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Hakemuskirjeet ilman kliseitä</td>
+                    <td class="web-vs-mid">vaikeaa</td>
+                    <td class="web-vs-mid">vaihtelee</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Tiedot pysyvät paikallisina</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ei (palvelin)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> valinnainen</td></tr>
+                <tr><td>Kulut</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/kk</td>
+                    <td class="web-vs-highlight">39 EUR kertamaksuna</td></tr>
+                <tr><td>Kokeilu ennen ostoa</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Kehote laadittava itse</td>
+                    <td class="web-vs-highlight">Maksuton esikatselu ilman aikarajaa</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT voi tuottaa hyviä hakemuskirjeitä - jos kirjoitat oikeat kehotteet. LetterLoom hoitaa koko työnkulun: lisää ilmoituksen, vertaa CV:hen ja kirjoittaa hakemuskirjeen. Halutessasi täysin paikallisesti, ilman että tietosi päätyvät palvelimelle.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Asennus ja käyttöönotto</h2>
+            <p>Käyttövalmis muutamassa minuutissa. Toimii jo 8 GB VRAM-muistilla (tai ilman näytönohjainta). Ohjattu käyttöönotto opastaa määrityksen läpi vaihe vaiheelta - mukaan lukien laitteiston tarkistus ja mallin lataus.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Lataa ja käynnistä</h3>
+                <p>Suorita asennusohjelma tai käynnistä kannettava versio. Kaikki, mitä sovellus tarvitsee, on mukana.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Suorita ohjattu käyttöönotto</h3>
+                <p>Ohjattu toiminto tunnistaa laitteistosi (suoritin, RAM, VRAM, tallennustila) ja ehdottaa sopivaa esiasetusta.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Määritä mallit</h3>
+                <p>Paikalliset mallit ladataan automaattisesti (10–20 Gt); sen jälkeen käynnistät moottorin sivupalkista. Tai annat oman API-päätepisteesi.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Aloita käyttö</h3>
+                <p>Anna allekirjoitusta varten nimesi, sähköpostisi ja kaupunkisi kohdassa Asetukset → Henkilötiedot. Lisää sitten CV ja työpaikkailmoitus ja luo hakemuskirje.</p></div></div>
+
+        <h3 class="web-setup-subhead">Neljä käyttöönottovaihtoehtoa</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Suositellaan tehokkaille tietokoneille</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Paikallinen - Qwen3 30B</h4>
+                <p>Paras paikallinen laatu. Toimii myös 8 GB VRAM-muistilla - hitaammin, mutta täysin toimivasti.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valinnainen)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB vapaana</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Keskitason laitteistolle</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Paikallinen - Qwen2.5 14B</h4>
+                <p>Nopeampi ja kevyempi. Hyvä laatu useimpiin hakemuksiin.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valinnainen)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB vapaana</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX- ja uudehkoille AMD-näytönohjaimille</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Paikallinen - Inkling 2 Mini (Strata)</h4>
+                <p>Toimii erillisellä Strata-sovelluksella. Käyttää näytönohjainta, loput toimii RAM-muistissa.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX tai uudehko AMD-näytönohjain, 4+ GB VRAM (suositus 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB vapaana</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Heikompitehoisille tietokoneille</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Oma API</h4>
+                <p>Käytä omaasi: OpenAI-yhteensopiva päätepiste. Ei vaadi paikallista laitteistoa.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetyhteys</li>
+                    <li><i class="bi bi-key"></i> API-avain</li>
+                    <li><i class="bi bi-speedometer2"></i> Suurin nopeus</li></ul>
+                <p class="web-setup-models">esim. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Järjestelmävaatimukset</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Vähintään</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bittinen) tai uudempi</li>
+                        <li><i class="bi bi-cpu"></i> 4 suoritinydintä</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB vapaata levytilaa</li>
+                        <li><i class="bi bi-cloud"></i> Internet (latausta ja API-tilaa varten)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Suositeltu</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bittinen)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ suoritinydintä</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB vapaata levytilaa (mallille Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Ilman erillistä näytönohjainta paikalliset mallit toimivat myös – vain hitaammin. Suurinta nopeutta varten API-päätepiste toimii myös heikommalla laitteistolla.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Noin 80 kieltä</strong>
+                    <span>Luotu hakemuskirje käyttää automaattisesti työpaikkailmoituksen kieltä - riippumatta käyttöliittymän kielestä.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Paikallinen tallennus</strong>
+                    <span>Kaikki tiedot (CV, hakemuskirjeet, asetukset) tallennetaan paikalliseen SQLite-tietokantaan tietokoneellesi. Kannettava versio pitää kaiken ohjelmatiedoston vieressä.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Vaihda milloin tahansa</strong>
+                    <span>Voit vaihtaa paikallisen ja API:n välillä asentamatta sovellusta uudelleen.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Usein kysytyt kysymykset</h2>
+            <p>Kaikki, mitä haluat tietää ennen ostamista.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Voiko LetterLoomia todella kokeilla maksutta?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kyllä. Voit ladata LetterLoomin ja käyttää sitä ilman aikarajaa. Ilman lisenssiä hakemuskirjeistä näytetään
+                    <strong>osittain peitetty esikatselu, jossa on vesileima</strong>, ja koko tekstin kopiointi on lukittu. Maksuttomassa pilvessä voit luoda 2 hakemuskirjettä päivässä ilman omaa mallia. Se käyttää ilmaisia isännöityjä malleja, joten nopeus ja laatu voivat vaihdella. 39 EUR:n lisenssillä saat koko tekstin.</div></details>
+
+            <details class="web-faq-item"><summary><span>Tarvitsenko tehokkaan näytönohjaimen?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ei. Paikallisten mallien sujuvaan käyttöön riittää
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Sovellus toimii myös kokonaan ilman erillistä näytönohjainta - silloin hakemuskirjeen luominen kestää hieman kauemmin. Jos haluat suurimman nopeuden, voit yhdistää oman API:n (OpenAI, OpenRouter, Ollama ...), jolloin et tarvitse lainkaan omaa laskentatehoa.</div></details>
+
+            <details class="web-faq-item"><summary><span>Minne tietoni menevät (CV, työpaikkailmoitus, hakemuskirje)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Paikallisessa käytössä tietosi
+                    <strong>eivät koskaan poistu tietokoneeltasi</strong>. CV, työpaikkailmoitukset ja hakemuskirjeet tallennetaan paikalliseen SQLite-tietokantaan kiintolevyllesi. Rekisteröitymistä ei tarvita. Kerran päivässä LetterLoom kysyy tuotteen verkkosivustolta uutta versiota; sinusta ei lähetetä tietoja, ja voit poistaa tämän käytöstä Asetuksissa. Jos käytät ilmaista pilveä tai yhdistät oman API:n, CV ja työpaikkailmoitus lähetetään kyseiselle tekoälypalvelun tarjoajalle.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mitä eroa on ChatGPT:hen?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom on
+                    <strong>suunniteltu nimenomaan työhakemuksia varten</strong>: Se vertaa CV:täsi automaattisesti työpaikkailmoitukseen, tunnistaa puuttuvat pätevyydet, suodattaa pois päällekkäiset taidot ja muotoilee hakemuskirjeen kiinteiden, kliseet estävien sääntöjen mukaan. ChatGPT:tä käyttäessäsi joudut joka kerta ohjaamaan nämä vaiheet ja kirjoittamaan kehotteen itse. LetterLoom tekee kaiken yhdessä työnkulussa - ja halutessasi paikallisesti, ilman tiedonsiirtoa. Suora vertailu löytyy yllä olevasta osiosta.</div></details>
+
+            <details class="web-faq-item"><summary><span>Entä jos työpaikkasivustoa ei voi lukea?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jotkin työpaikkasivustot, esimerkiksi LinkedIn, estävät automaattisen lukemisen. LetterLoom kertoo, kun niin käy. Avaa ilmoitus selaimessa, kopioi teksti ja käytä Liitä työpaikkailmoitus -toimintoa.</div></details>
+
+            <details class="web-faq-item"><summary><span>Millä kielillä LetterLoom toimii?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Käyttöliittymän kielet ovat
+                    <strong>noin 80 kieltä</strong>. Luotu hakemuskirje käyttää automaattisesti työpaikkailmoituksen kieltä - riippumatta käyttöliittymän kielestä.</div></details>
+
+            <details class="web-faq-item"><summary><span>Voinko käyttää lisenssiä useilla tietokoneilla?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kyllä. Lisenssi on yhdelle käyttäjälle, ja voit asentaa LetterLoomin kaikkiin hallinnassasi oleviin laitteisiin. Lisenssiavainta ei saa antaa muille.</div></details>
+
+            <details class="web-faq-item"><summary><span>Voiko rahat saada takaisin?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Oston käsittelee Paddle (Merchant of Record). Lakisääteiset peruuttamissäännöt ovat voimassa - tarkemmat tiedot:
+                    <a href="/fi/legal/withdrawal/">peruuttamisehdot</a>. Kuluttajilla on 14 päivän peruuttamisoikeus. Koska voit testata LetterLoomia etukäteen maksutta, suosittelemme kokeilua ennen ostamista.</div></details>
+
+            <details class="web-faq-item"><summary><span>Saanko päivitykset maksutta?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kyllä. Saat nykyisen pääversion (1.x) päivitykset
+                    <strong>maksutta</strong>. Jos uusi pääversio joskus julkaistaan, ilmoitamme siitä sinulle etukäteen sähköpostitse.</div></details></div>
+
+        <p class="web-faq-footer">Etkö löytänyt kysymystäsi?
+            <a href="/fi/contact/">Yhteydenottolomake</a>
+            - vastaamme yleensä 1-2 arkipäivän kuluessa.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Kertamaksu 39 EUR. Ei tilausta.</h2>
+                <p>Testaa LetterLoomia niin kauan kuin haluat ja avaa täydelliset hakemuskirjeet milloin tahansa kertamaksulla - mukaan lukien kaikki pääversion päivitykset. Ei kuukausimaksuja, ei sitoutumista.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/fi/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Hintatiedot</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Valmis kokeilemaan?</h2>
+            <p>Lataa LetterLoom ja kokeile sitä maksutta - ei rekisteröitymistä, ei aikarajaa.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Lataa maksutta</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Tai lataa kannettava versio (ei vaadi asennusta)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/fi/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Käytännöllisiä tekoälytyökaluja Windowsille ja .NETille. Reilut kertahinnat ja avoin lähdekoodi MIT-lisenssillä.</p></div>
+
+            <div class="web-footer-col"><h4>Sovellukset</h4>
+                <ul><li><a href="/fi/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/fi/letterloom/">LetterLoom</a></li><li><a href="/fi/pricing/">Hinnat</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/fi/smartmediaorganizer/activate/">Aktivoi lisenssi (SmartMediaOrganizer)</a></li><li><a href="/fi/letterloom/activate/">Aktivoi lisenssi (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Avoin lähdekoodi</h4>
+                <ul><li><a href="/fi/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/fi/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Oikeudelliset tiedot</h4>
+                <ul><li><a href="/fi/legal/imprint/">Julkaisijan tiedot</a></li>
+                    <li><a href="/fi/legal/privacy/">Tietosuoja</a></li>
+                    <li><a href="/fi/legal/terms/">Yleiset ehdot</a></li>
+                    <li><a href="/fi/legal/withdrawal/">Peruuttamisoikeus</a></li>
+                    <li><a href="/fi/contact/">Yhteydenottolomake</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Tehty .NET 11:llä ja Blazor WASM:lla</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

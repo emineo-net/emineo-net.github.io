@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ja/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ja/" class="web-nav-link">ホーム</a><a href="/ja/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/ja/letterloom/" class="web-nav-link">LetterLoom</a><a href="/ja/opensource/" class="web-nav-link">オープンソース</a>
+            <a href="/ja/pricing/" class="web-nav-link">料金</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="言語"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="言語"><optgroup label="候補"><option value="ja" lang="ja" selected="">日本語</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="すべての言語"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ライト/ダークを切り替え" aria-label="配色を切り替え"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ja/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer を試す</span>
+                <span class="d-inline d-sm-none">ダウンロード</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">写真や動画を、 <span class="text-accent">記憶しているとおりに探せます</span>.
+                </h1>
+                <p class="web-hero-subtitle">誰が写っているか、いつどこで撮ったか、何が写っているかで、どんな写真や動画も見つけられます。</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>無料でダウンロード</span></a>
+                    <a href="/ja/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>価格を見る - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            または、ポータブル版をダウンロード (インストール不要)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>PC 上で分析 - クラウドアカウントもサブスクリプションも不要</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (バージョン 1809) 以降 - 確認なしに削除されることはありません</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/ja/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="デモ動画を見る"><img src="video/smartmediaorganizer-en.webp" alt="デモ動画を見る" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>デモを見る</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="ページ内ナビゲーション"><div class="web-container web-section-nav-inner"><a href="/ja/smartmediaorganizer/#video">動画</a>
+        <a href="/ja/smartmediaorganizer/#example">使用例</a>
+        <a href="/ja/smartmediaorganizer/#screenshots">アプリの画面</a>
+        <a href="/ja/smartmediaorganizer/#features">機能</a>
+        <a href="/ja/smartmediaorganizer/#organize">整理</a>
+        <a href="/ja/smartmediaorganizer/#setup">クイックスタート</a>
+        <a href="/ja/smartmediaorganizer/#versions">無料で試す</a>
+        <a href="/ja/smartmediaorganizer/#privacy">プライバシー</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>20 秒でわかる SmartMediaOrganizer</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="デモ動画を見る" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        お使いのブラウザーではこの動画を再生できません。
+        <a href="video/smartmediaorganizer-en.mp4">動画をダウンロード</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    音声のない短い動画です。名前とサンプルデータは架空のもので、待ち時間は短縮しています。</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>使用例</h2>
+        <p>Ctrl+K を押して入力:</p>
+        <pre class="web-code"><code>夏休みの Sabine</code></pre>
+        <p>Sabine の顔に名前を付けると、アプリは理解した内容 (人物、夏の月、内容) を表示します。その下に、一致する写真と動画が一覧表示されます。ぴったりのものがない場合はその旨を伝え、最も近いものを提示します。</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>アプリの画面</h2>
+            <p>AI モデルを設定していない無料版の実際の検索結果です。</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="7 月のビーチの写真を表示した検索ページ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>写っているもので検索</strong>
+                <span>アプリが写真の中のビーチを認識し、日付を読み取ります。タグを付ける必要はありません。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="似た顔のグループを表示した「人物」タブ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>顔に一度名前を付けるだけ</strong>
+                <span>アプリが似た顔をグループ化します。グループに名前を付けると、その人物のすべての写真が表示されます。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="12 月の Mia と Ben の写真を表示した検索ページ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>人物と時期で検索</strong>
+                <span>2 人の名前と月を指定するだけで、2 人が一緒に写っている写真が見つかります。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="あるシリーズの 8 つのエピソードを表示した「動画」ページ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>すべてのエピソードをひと目で</strong>
+                <span>アプリはファイル名からエピソードであることを判別します。種類で絞り込めば、シリーズだけを表示できます。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="各エピソードのファイル名、タイトル、再生時間、種類を示した一覧表" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>ファイル名とタイトルを並べて表示</strong>
+                <span>ここのタイトルは手動で入力しています。AI モデルを使うと、アプリがタイトルを提案できます。</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="冬の写真と動画を表示した検索ページ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 拡大</span></button>
+            <figcaption><strong>写真と動画をまとめて検索</strong>
+                <span>'雪と木' で検索すると、冬の写真と、該当するシリーズのエピソードが見つかります。</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="写っているもので検索" _bl_2=""><div class="web-lightbox-bar"><strong>写っているもので検索</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>閉じる</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="7 月のビーチの写真を表示した検索ページ" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="前へ" title="前へ"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">アプリが写真の中のビーチを認識し、日付を読み取ります。タグを付ける必要はありません。</span>
+        <button type="button" class="btn btn-light" aria-label="次へ" title="次へ"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            スクリーンショットはバージョン 1.0 のものです。名前、日付、シリーズは架空のものです。写真: Pexels。</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>できること</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>内容から見つける</h3>
+                <p>'雪 2021' のように、見たいものを自分の言語で入力します。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>人物から見つける</h3>
+                <p>似た顔はグループにまとめられます。グループに名前を付け、追加の候補を確認します。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>場所から見つける</h3>
+                <p>ファイルに保存された GPS 位置情報が地名に変換されるため、'ローマ' と入力するとローマの写真が見つかります。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>動画を整理</h3>
+                <p>エピソード、映画、短い動画、ドキュメンタリー、VR 180/360、自分で撮った動画は分けて管理されます。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>シリーズや映画を認識</h3>
+                <p>タイトル、シーズン、エピソードを追加します。AI モデルを使うと最も効果的です。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>写真の文字を読み取る</h3>
+                <p>レシート、看板、チケット、スクリーンショットを、写っている文字で検索できます。ポイントカード、チケット、レシート用のアルバムも提案します。約 48 MB の追加ダウンロード（任意）が必要です。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>写真を世界地図に表示</h3>
+                <p>地図を一度ダウンロード（約 190 MB）すれば、インターネットなしで使えます。GPS のない写真の場所を手動で設定し、近くで撮った写真を確認できます。</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>整理して、ベストショットを見せる</h2>
+            <p>評価、タグ、アルバムはアプリ独自のライブラリに保存されます。ファイルはそのままです。</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>重複を検出</h3>
+                <p>アプリは重複を見つけ、どのファイルを残すか提案します。確認なしに削除することはありません。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>星、ハート、タグ</h3>
+                <p>写真や動画を評価し、手動またはルールでアルバムを作成できます。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>スライドショーとプレイリスト</h3>
+                <p>音楽付きの全画面スライドショーを再生したり、動画プレーヤー用のプレイリストを作成したりできます。</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>選択をコピー</h3>
+                <p>選んだ写真をフォルダーにコピーします。デジタルフォトフレーム用などに便利です。</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>クイックスタート</h2>
+        <ol class="web-numbered"><li>インストーラーかポータブル版をダウンロードして実行します。</li>
+            <li>「画像」ページで 'AI コンポーネントをダウンロード' をクリックします。約 0.5 ギガバイトのダウンロードで、一度だけ必要です。</li>
+            <li>フォルダーをウィンドウにドラッグするか、「コレクション」で追加します。サブフォルダーも含まれます。</li>
+            <li>分析が完了したら、「人物」タブを開いていくつかの顔に名前を付けます。</li>
+            <li>Ctrl+K を押して検索します。</li></ol>
+        <p>オプション: AI とモデル を開いて AI モデルを選ぶと、より長い検索を理解し、より多くの動画を認識できるようになります。検索はモデルなしでも使えます。</p>
+        <p>分析中にウィンドウを閉じても、アプリは Windows の時計の横にある通知領域で処理を続けます。</p><p>その PC にインターネットがない場合は、オフラインパッケージを展開し、セットアップファイルを実行する前に、その中の offline フォルダーをセットアップファイルと同じ場所に置いてください。セットアップが AI コンポーネントのコピーを提案します。
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">オフラインパッケージをダウンロード</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>まず試してから判断</h2>
+            <p>無料版の上限に達しても、ライブラリにすでにあるものは引き続き利用できます。</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>無料版</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> コレクション (追加したフォルダー) は 2 個まで</li>
+                    <li><i class="bi bi-images"></i> 写真と動画は合計 500 件まで</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>完全版 - EUR 39 買い切り</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> コレクション、写真、動画が無制限</li>
+                    <li><i class="bi bi-person-check"></i> 1 ユーザー向けの永久ライセンス</li>
+                    <li><i class="bi bi-arrow-repeat"></i> 同じメジャーバージョン内のすべてのアップデート</li></ul>
+                <a href="/ja/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>料金</span></a>
+                <p class="small mt-3 mb-0"><a href="/ja/smartmediaorganizer/activate/">ライセンスを有効化</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>プライバシーと制限事項</h2>
+        <ul><li><strong>ファイルが変更されることはありません。</strong> 名前、星、タグはアプリ独自のライブラリに保存されます。アプリが削除するのは、マークして確認したファイルだけで、ごみ箱に移動します。ごみ箱のないドライブでは、先にもう一度確認します。</li>
+            <li><strong>標準でローカル処理。</strong> 顔認識、内容検索、地名、写真の文字の読み取りは PC 上で行われます。認識した身分証明書や銀行カードの文字は保存されず、口座番号やカード番号は黒く塗りつぶされます。文字の読み取りは設定でオフにできます。</li>
+            <li><strong>オンライン AI モデル (設定した場合のみ):</strong> プロバイダーは検索テキストを受け取り、ファイルを認識する場合は、ファイル名やフォルダー名、キャプション、字幕の冒頭などの情報も受け取ります。新しい動画はスキャンのたびに自動で送信されます。この動作は設定でオフにできます。静止画フレームは、オンにした場合にのみ送信されます。</li>
+            <li><strong>ウェブ検索 (独自の Brave Search または Tavily のキーがある場合のみ):</strong> サービスは、タイトル、出演者名、キャプション、キーワードから作成した検索語を受け取ります。</li>
+            <li><strong>人物の名前:</strong> 非公開の人物の一覧はオンラインサービスに送信されません。ただし、オンラインモデルを使う検索で名前を入力した場合や、名前がファイル名、フォルダー名、キャプションに含まれる場合は、送信されることがあります。公開に設定した人物については、アプリが Wikidata で生年月日を調べる場合があります。</li>
+            <li><strong>アップデート:</strong> アプリは 1 日 1 回、製品ウェブサイトに最新バージョンを問い合わせます。あなたやライブラリに関するデータは送信せず、同意なしに何もインストールしません。設定でオフにできます。</li>
+            <li><strong>バックアップ:</strong> アプリは 1 日 1 回ライブラリをコピーし、最新 3 件を保持します。戻すには、設定 → ライブラリのバックアップ でコピーを選び、アプリを再起動します。</li>
+            <li><strong>ハードウェア:</strong> ローカル AI モデルには、16 GB 以上のメモリと 10 GB の空きディスク容量が必要です。一部のモデルには、適したグラフィックカードと別アプリの Strata も必要です。AI とモデル ページが PC を確認し、合うものを表示します。</li>
+            <li><strong>認識には誤りが生じることがあります。</strong> 名前、タイトル、動画の種類は手動で修正できます。</li>
+            <li><strong>表示言語:</strong> 約 80 言語</li></ul>
+        <p><a href="/ja/legal/privacy/">プライバシー</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ja/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows と .NET 向けの実用的な AI ツール。良心的な買い切り価格と、MIT ライセンスのオープンソース。</p></div>
+
+            <div class="web-footer-col"><h4>アプリ</h4>
+                <ul><li><a href="/ja/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ja/letterloom/">LetterLoom</a></li><li><a href="/ja/pricing/">料金</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ja/smartmediaorganizer/activate/">ライセンスを有効化 (SmartMediaOrganizer)</a></li><li><a href="/ja/letterloom/activate/">ライセンスを有効化 (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>オープンソース</h4>
+                <ul><li><a href="/ja/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ja/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>法的情報</h4>
+                <ul><li><a href="/ja/legal/imprint/">運営者情報</a></li>
+                    <li><a href="/ja/legal/privacy/">プライバシー</a></li>
+                    <li><a href="/ja/legal/terms/">利用規約</a></li>
+                    <li><a href="/ja/legal/withdrawal/">撤回権</a></li>
+                    <li><a href="/ja/contact/">お問い合わせフォーム</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 と Blazor WASM で開発</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

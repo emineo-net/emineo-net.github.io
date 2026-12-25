@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/is/" class="web-nav-link">Forsíða</a><a href="/is/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/is/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/is/opensource/" class="web-nav-link">Opinn hugbúnaður</a>
+            <a href="/is/pricing/" class="web-nav-link">Verð</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Tungumál"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Tungumál"><optgroup label="Tillögur"><option value="is" lang="is" selected="">Íslenska</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Öll tungumál"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Skipta milli ljóss og dökks" aria-label="Skipta um litaþema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/is/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Prófa LetterLoom</span>
+                <span class="d-inline d-sm-none">Sækja</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Umsóknir studdar gervigreind</span>
+                <h1 class="web-hero-title" tabindex="-1">Kynningarbréf sem <span class="text-accent">passa í raun</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom greinir starfsauglýsinguna, ber hana saman við ferilskrána þína og býr til persónulegt og faglegt kynningarbréf - staðbundið á tölvunni þinni eða með þínu eigin API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Sækja ókeypis</span></a>
+
+                    <a href="/is/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Sjá verð - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Eða sæktu ferðaútgáfuna (engin uppsetning nauðsynleg)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - prófaðu ókeypis - engin skráning nauðsynleg</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/is/letterloom/#how-it-works" class="web-hero-shot" aria-label="Horfa á kynningarmyndband"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Sýnishorn af kynningarbréfi<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Sýnishorn af kynningarbréfi" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Horfa á kynningu</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom í hnotskurn"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Prófa ókeypis</strong>
+                    <span>2 skýjakynningarbréf á dag fylgja</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR í eitt skipti</strong>
+                    <span>engin áskrift, enginn falinn kostnaður</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB skjáminni nægir</strong>
+                    <span>eða jafnvel án skjákorts</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Um 80 tungumál</strong>
+                    <span>fyrir viðmótið – bréf á tungumáli starfsauglýsingarinnar</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Leiðarkerfi síðunnar"><div class="web-container web-section-nav-inner"><a href="/is/letterloom/#features">Eiginleikar</a>
+        <a href="/is/letterloom/#example">Dæmi</a>
+        <a href="/is/letterloom/#trial">Prófa ókeypis</a>
+        <a href="/is/letterloom/#how-it-works">Svona virkar það</a>
+        <a href="/is/letterloom/#screenshots">Innsýn</a>
+        <a href="/is/letterloom/#compare">Staðbundið eða API</a>
+        <a href="/is/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/is/letterloom/#setup">Uppsetning</a>
+        <a href="/is/letterloom/#faq">Algengar spurningar</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Allt sem þú þarft fyrir sannfærandi umsókn</h2>
+            <p>Ekki lengur afrita og líma. LetterLoom sér um samanburðinn og skrifar kynningarbréfið.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Settu inn starfsauglýsingu</h3>
+                <p>Límdu slóð eða texta auglýsingarinnar - LetterLoom dregur kröfurnar sjálfkrafa út.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Berðu saman við ferilskrá</h3>
+                <p>Ferilskráin er borin saman við starfið. Færni sem vantar er fundin og hægt er að bæta henni við.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Fyllir í eyður í ferilskránni</h3>
+                <p>Stuttar spurningar um færni sem vantar bæta við ferilskrána þína. Þú getur svarað á hvaða tungumáli sem er.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Safnar störfum á einn stað</h3>
+                <p>Bættu við mörgum starfstenglum í einu. Skrifaðu eitt bréf á hvert starf eða öll bréfin í biðröðinni í einni lotu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Flytur inn ferilskrána þína</h3>
+                <p>Hladdu ferilskránni þinni inn úr PDF, DOCX eða TXT. Gervigreindin setur hana í skýra uppbyggingu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Búðu til kynningarbréf</h3>
+                <p>Á tungumáli starfsauglýsingarinnar, án klisja, með þeim verkefnum sem skipta mestu máli.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Staðbundið eða API</h3>
+                <p>Full stjórn: staðbundin líkön á tölvunni þinni eða þinn eigin endapunktur sem er samhæfður OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Dæmi</h2>
+        <p>Þú límir inn þýska starfsauglýsingu fyrir bakendaforritara. LetterLoom svarar:</p>
+        <pre class="web-code"><code>Passar að hluta. Færni sem vantar: Kubernetes.</code></pre>
+        <p>Á síðunni Ferilskrá svarar þú einni stuttri spurningu ('Tvö ár af Kubernetes hjá síðasta vinnuveitanda mínum') og bætir svarinu við ferilskrána. Aftur á Störf smellirðu á Búa til kynningarbréf og færð þýskt bréf sem nefnir starfið, tekur upp kröfurnar úr auglýsingunni og er undirritað með nafni þínu, netfangi og bæ.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Prófaðu fyrst, ákveddu svo</h2>
+                <p>Sæktu LetterLoom og notaðu það án leyfis eins lengi og þú vilt. Án leyfis birtast öll kynningarbréf sem
+                    <strong>forskoðunarmynd með vatnsmerki þar sem hluti textans er hulinn</strong>.
+                    Auk þess geturðu búið til
+                    <strong>2 kynningarbréf á dag í ókeypis skýinu</strong>
+                    - enginn API-lykill og ekkert staðbundið líkan nauðsynlegt. Þannig geturðu séð hvað LetterLoom getur og ákveðið svo hvort þú vilt opna fyrir allan textann fyrir 39 EUR í eitt skipti.</p>
+                <p>Smelltu í forritinu á Ókeypis prufa við hlið starfsauglýsingar til að búa til bréf í gegnum skýið.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Sækja núna</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Ferðaútgáfa</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Svona virkar það</h2>
+            <p>Frá starfsauglýsingu að fullbúnu kynningarbréfi - á innan við mínútu.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Horfa á kynningarmyndband" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Vafrinn þinn getur ekki spilað þetta myndband.
+        <a href="video/letterloom-en.mp4">Sækja myndband</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Stutt myndband án hljóðs. Nöfn og sýnigögn eru tilbúningur og biðtímar hafa verið styttir.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Settu inn starfsauglýsingu</h3>
+                <p>Límdu slóð eða texta auglýsingar. LetterLoom dregur út efnið sem skiptir máli.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Berðu saman við ferilskrá</h3>
+                <p>LetterLoom athugar hvaða kröfur ferilskráin þín uppfyllir - og hverjar vantar.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Fáðu kynningarbréfið</h3>
+                <p>Á tungumáli starfsins, með sterkustu verkefnunum þínum - hægt að afrita beint inn í umsóknareyðublaðið.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kíktu inn í forritið</h2>
+            <p>Svona lítur vinnuflæðið í LetterLoom út - frá starfsauglýsingu að fullbúnu kynningarbréfi.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Starfasýn með starfsauglýsingu, áföngum 1 og 2 og tilbúnu kynningarbréfi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Starfsauglýsing og kynningarbréf</strong>
+                <span>Límdu slóð eða texta auglýsingar - LetterLoom greinir áfangana og býr til kynningarbréfið.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Gloppugreining ferilskrár með færni sem vantar og opnum spurningum" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Samanburður ferilskrár með opnum spurningum</strong>
+                <span>Færni sem vantar er fundin og hægt er að bæta henni við í einu skrefi.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Uppsetningarhjálp með vélbúnaðarathugun og vali á forstillingu" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Stækka</span></button>
+            <figcaption><strong>Uppsetningarhjálp</strong>
+                <span>Vélbúnaðarathugun, val á forstillingu og niðurhal líkana - í einu leiðsögðu ferli.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Starfsauglýsing og kynningarbréf" _bl_2=""><div class="web-lightbox-bar"><strong>Starfsauglýsing og kynningarbréf</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Loka</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Starfasýn með starfsauglýsingu, áföngum 1 og 2 og tilbúnu kynningarbréfi" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Fyrri" title="Fyrri"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Límdu slóð eða texta auglýsingar - LetterLoom greinir áfangana og býr til kynningarbréfið.</span>
+        <button type="button" class="btn btn-light" aria-label="Áfram" title="Áfram"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Skjámyndirnar eru úr útgáfu 1.0 og sýna tilbúin sýnigögn.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Staðbundin gervigreind eða eigið API - þú ræður</h2>
+            <p>LetterLoom styður báðar leiðir. Báðar hafa kosti og galla - uppsetningarhjálpin hjálpar þér að velja rétt.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Staðbundin gervigreind</h3>
+                    <p>Líkönin keyra beint á tölvunni þinni. Full persónuvernd.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Hámarks persónuvernd</strong>
+                            <span>Ferilskráin og starfsauglýsingin fara aldrei úr tölvunni þinni. Engin gögn eru send til þriðju aðila.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Enginn viðvarandi kostnaður</strong>
+                            <span>Engin tókagjöld. Ótakmörkuð notkun eftir kaup.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Virkar án nettengingar</strong>
+                            <span>Ekkert net, enginn API-lykill, engin skráning.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Nokkur vélbúnaður nauðsynlegur</strong>
+                            <span>Staðbundnu líkönin keyra vel með aðeins 8 GB skjáminni og 16 GB vinnsluminni - þau virka líka án skjákorts, bara hægar.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Hægara</strong>
+                            <span>Eitt kynningarbréf tekur 1-5 mínútur eftir vélbúnaði.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Eigið API</h3>
+                    <p>Endapunktur samhæfður OpenAI. Notaðu þinn eigin.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mjög hratt</strong>
+                            <span>Kynningarbréf á sekúndum í stað mínútna.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Engin krafa um vélbúnað</strong>
+                            <span>Keyrir á hvaða nettengdu tölvu sem er.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mestu mögulegu gæði</strong>
+                            <span>GPT-4, Claude eða önnur öflug líkön.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tókakostnaður</strong>
+                            <span>Allt frá sentum upp í evrur fyrir hvert kynningarbréf, eftir þjónustuveitanda.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Gögnin fara til þjónustuveitandans</strong>
+                            <span>Ferilskráin og auglýsingin eru send til API-endapunktsins.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Net og API-lykill nauðsynleg</strong>
+                            <span>Engin tenging, engin textagerð.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Okkar ráðlegging:</strong>
+                Staðbundin gervigreind keyrir með aðeins
+                <strong>8 GB VRAM</strong>
+                (eða jafnvel án skjákorts, bara hægar) og
+                <strong>16 GB RAM</strong>.
+                Þau sem hafa 32 GB vinnsluminni og 20 GB laust geymslupláss geta notað stærra líkanið Qwen3 30B og fengið enn betri kynningarbréf. Fyrir hámarkshraða án eigin vélbúnaðar hentar API-endapunktur (t.d. OpenAI, OpenRouter, Azure OpenAI eða staðbundið Ollama). Uppsetningarhjálpin greinir vélbúnaðinn sjálfkrafa og stingur upp á réttri forstillingu.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Af hverju ekki bara ChatGPT?</h2>
+            <p>Að skrifa sjálf, nota ChatGPT eða LetterLoom - heiðarlegur samanburður.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Handvirkt</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Tími á hvert kynningarbréf</td>
+                    <td>30-60 mín.</td>
+                    <td>5-15 mín.</td>
+                    <td class="web-vs-highlight">1–5 mín.</td></tr>
+                <tr><td>Sjálfvirkur samanburður við ferilskrá</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Finnur færni sem vantar</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Kynningarbréf án klisja</td>
+                    <td class="web-vs-mid">erfitt</td>
+                    <td class="web-vs-mid">misjafnt</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Gögnin haldast á tölvunni</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nei (netþjónn)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> valfrjálst</td></tr>
+                <tr><td>Kostnaður</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR á mánuði</td>
+                    <td class="web-vs-highlight">39 EUR í eitt skipti</td></tr>
+                <tr><td>Prófa fyrir kaup</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Þú semur kvaðninguna</td>
+                    <td class="web-vs-highlight">Ókeypis forskoðun, engin tímamörk</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT getur skrifað góð kynningarbréf - ef þú skrifar réttu kvaðningarnar. LetterLoom sér um allt vinnuflæðið: setja inn auglýsingu, bera saman við ferilskrá og skrifa kynningarbréf. Alfarið staðbundið ef þú vilt, án þess að gögnin þín lendi nokkurn tímann á netþjóni.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Uppsetning</h2>
+            <p>Tilbúið til notkunar eftir nokkrar mínútur. Keyrir með aðeins 8 GB skjáminni (eða án skjákorts). Uppsetningarhjálpin leiðir þig skref fyrir skref í gegnum stillingarnar - þar á meðal vélbúnaðarathugun og niðurhal líkana.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Sækja og ræsa</h3>
+                <p>Keyrðu uppsetningarforritið eða ræstu ferðaútgáfuna. Allt sem forritið þarf fylgir með.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Keyrðu uppsetningarhjálpina</h3>
+                <p>Hjálpin greinir vélbúnaðinn (örgjörva, vinnsluminni, skjáminni, geymslupláss) og stingur upp á réttri forstillingu.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Stilltu líkönin</h3>
+                <p>Staðbundin líkön eru sótt sjálfkrafa (10–20 GB); síðan ræsirðu vélina í hliðarstikunni. Eða þú slærð inn þinn eigin API-endapunkt.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Byrjaðu</h3>
+                <p>Sláðu inn nafn, netfang og bæ undir Stillingar → Persónuupplýsingar fyrir undirskriftina. Bættu síðan við ferilskránni og starfsauglýsingu og búðu til kynningarbréfið.</p></div></div>
+
+        <h3 class="web-setup-subhead">Uppsetningarútfærslurnar fjórar</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Mælt með fyrir öflugar tölvur</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Staðbundið - Qwen3 30B</h4>
+                <p>Bestu staðbundnu gæðin. Keyrir líka með 8 GB skjáminni - hægar en að fullu virkt.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfrjálst)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB laust</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fyrir miðlungsöflugan vélbúnað</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Staðbundið - Qwen2.5 14B</h4>
+                <p>Hraðara og ekki jafn kröfuhart. Góð gæði fyrir flestar umsóknir.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfrjálst)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB laust</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fyrir RTX og nýleg AMD-kort</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Staðbundið - Inkling 2 Mini (Strata)</h4>
+                <p>Keyrir með sérstaka forritinu Strata. Notar skjákortið og restin keyrir úr vinnsluminni.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX eða nýlegt AMD-kort, 4+ GB skjáminni (12 GB ráðlögð)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB laust</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Fyrir veikari tölvur</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Eigið API</h4>
+                <p>Notaðu þinn eigin: endapunkt sem er samhæfður OpenAI. Engin krafa um vélbúnað.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Nettenging</li>
+                    <li><i class="bi bi-key"></i> API-lykill</li>
+                    <li><i class="bi bi-speedometer2"></i> Hámarkshraði</li></ul>
+                <p class="web-setup-models">t.d. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Kerfiskröfur</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Lágmark</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bita) eða nýrra</li>
+                        <li><i class="bi bi-cpu"></i> 4 örgjörvakjarnar</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB laust diskpláss</li>
+                        <li><i class="bi bi-cloud"></i> Nettenging (fyrir niðurhal og API-ham)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Mælt með</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bita)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ örgjörvakjarnar</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB laust diskpláss (fyrir Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Án sérstaks skjákorts keyra staðbundnu líkönin líka – bara hægar. Fyrir hámarkshraða virkar API-endapunktur líka á veikari vélbúnaði.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Um 80 tungumál</strong>
+                    <span>Kynningarbréfið sem er búið til er sjálfkrafa á tungumáli starfsauglýsingarinnar - óháð því hvaða viðmótstungumál er valið.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Staðbundin geymsla</strong>
+                    <span>Öll gögn (ferilskrá, kynningarbréf, stillingar) eru geymd í staðbundnum SQLite-gagnagrunni á tölvunni þinni. Ferðaútgáfan geymir allt við hlið forritsskrárinnar.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Skiptu hvenær sem er</strong>
+                    <span>Þú getur skipt á milli staðbundins hams og API án þess að setja forritið upp aftur.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Algengar spurningar</h2>
+            <p>Allt sem þú vilt vita áður en þú kaupir.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Er virkilega ókeypis að prófa LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Já. Þú getur sótt LetterLoom og notað það án tímamarka. Án leyfis birtast kynningarbréfin sem
+                    <strong>forskoðun með vatnsmerki þar sem hluti textans er hulinn</strong>og ekki er hægt að afrita allan textann. Í ókeypis skýinu geturðu búið til 2 kynningarbréf á dag án eigin líkans. Það notar ókeypis hýst líkön svo hraði og gæði geta verið misjöfn. Með leyfi fyrir 39 EUR færðu allan textann.</div></details>
+
+            <details class="web-faq-item"><summary><span>Þarf ég öflugt skjákort?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nei. Staðbundnu líkönin keyra vel með
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Þetta virkar líka alveg án sérstaks skjákorts - þá tekur eitt kynningarbréf aðeins lengri tíma. Ef þú vilt hámarkshraða geturðu í staðinn tengt eigið API (OpenAI, OpenRouter, Ollama ...) og þarft þá ekkert staðbundið reikniafl.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hvert fara gögnin mín (ferilskrá, starfsauglýsing, kynningarbréf)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Við staðbundna notkun gildir að gögnin þín
+                    <strong>fara aldrei úr tölvunni þinni</strong>. Ferilskrá, starfsauglýsingar og kynningarbréf eru geymd í staðbundnum SQLite-gagnagrunni á harða disknum þínum. Engin skráning er nauðsynleg. Einu sinni á dag spyr LetterLoom vefsvæði vörunnar um nýja útgáfu; engin gögn um þig eru send og þú getur slökkt á þessu í Stillingum. Ef þú notar ókeypis skýið eða tengir þitt eigið API eru ferilskráin og starfsauglýsingin send til þess gervigreindarþjónustuaðila.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hver er munurinn á þessu og ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom er
+                    <strong>sérsmíðað fyrir umsóknir</strong>: Það ber ferilskrána sjálfkrafa saman við starfsauglýsinguna, finnur hæfni sem vantar, síar út óþarfa færni og semur kynningarbréfið eftir föstum reglum gegn klisjum. Með ChatGPT þarftu sjálf(ur) að stýra þessum skrefum í hvert sinn og skrifa kvaðninguna. LetterLoom gerir þetta allt í einu vinnuflæði - og staðbundið ef þú vilt, án gagnaflutnings. Beinan samanburð finnur þú í kaflanum hér fyrir ofan.</div></details>
+
+            <details class="web-faq-item"><summary><span>Hvað ef ekki er hægt að lesa atvinnuvef?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Sumir atvinnuvefir, til dæmis LinkedIn, loka á sjálfvirkan lestur. LetterLoom lætur þig vita þegar það gerist. Opnaðu auglýsinguna í vafranum, afritaðu textann og notaðu Líma starfsauglýsingu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Á hvaða tungumálum virkar LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Tungumál viðmótsins eru:
+                    <strong>um 80 tungumál</strong>. Kynningarbréfið sem er búið til er sjálfkrafa á tungumáli starfsauglýsingarinnar - óháð því hvaða viðmótstungumál er valið.</div></details>
+
+            <details class="web-faq-item"><summary><span>Get ég notað leyfið á mörgum tölvum?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Já. Leyfi gildir fyrir einn notanda og þú mátt setja LetterLoom upp á öllum tækjum sem þú ræður yfir. Þú mátt ekki láta leyfislykilinn öðrum í té.</div></details>
+
+            <details class="web-faq-item"><summary><span>Er hægt að fá endurgreitt?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kaupin fara fram í gegnum Paddle (Merchant of Record). Lögbundnar reglur um rétt til að falla frá samningi gilda - nánari upplýsingar eru í
+                    <a href="/is/legal/withdrawal/">skilmálum okkar um rétt til að falla frá samningi</a>. Neytendur hafa 14 daga rétt til að falla frá samningi. Þar sem þú getur fyrst prófað LetterLoom ókeypis mælum við með að prófa áður en þú kaupir.</div></details>
+
+            <details class="web-faq-item"><summary><span>Fæ ég uppfærslur ókeypis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Já. Uppfærslur innan núverandi aðalútgáfu (1.x) eru
+                    <strong>ókeypis</strong>. Komi einhvern tímann út ný aðalútgáfa látum við þig vita fyrirfram í tölvupósti.</div></details></div>
+
+        <p class="web-faq-footer">Er spurningin þín ekki á listanum?
+            <a href="/is/contact/">Tengiliðaeyðublað</a>
+            - við svörum yfirleitt innan 1-2 virkra daga.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39 EUR í eitt skipti. Engin áskrift.</h2>
+                <p>Prófaðu LetterLoom eins lengi og þú vilt og opnaðu fyrir kynningarbréfin í heild hvenær sem er með eingreiðslu - allar uppfærslur innan aðalútgáfunnar fylgja. Engin mánaðargjöld, engin binding.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/is/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Nánar um verð</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Tilbúin(n) að prófa?</h2>
+            <p>Sæktu LetterLoom og prófaðu ókeypis - engin skráning, engin tímamörk.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Sækja ókeypis</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Eða sæktu ferðaútgáfuna (engin uppsetning nauðsynleg)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Hagnýt gervigreindarverkfæri fyrir Windows og .NET. Sanngjarnt verð sem er greitt einu sinni og opinn hugbúnaður undir MIT-leyfi.</p></div>
+
+            <div class="web-footer-col"><h4>Forrit</h4>
+                <ul><li><a href="/is/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/is/letterloom/">LetterLoom</a></li><li><a href="/is/pricing/">Verð</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/is/smartmediaorganizer/activate/">Virkja leyfi (SmartMediaOrganizer)</a></li><li><a href="/is/letterloom/activate/">Virkja leyfi (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Opinn hugbúnaður</h4>
+                <ul><li><a href="/is/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/is/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Lagalegt</h4>
+                <ul><li><a href="/is/legal/imprint/">Útgefandaupplýsingar</a></li>
+                    <li><a href="/is/legal/privacy/">Persónuvernd</a></li>
+                    <li><a href="/is/legal/terms/">Skilmálar</a></li>
+                    <li><a href="/is/legal/withdrawal/">Réttur til að falla frá samningi</a></li>
+                    <li><a href="/is/contact/">Tengiliðaeyðublað</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Gert með .NET 11 og Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

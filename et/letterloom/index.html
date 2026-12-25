@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/et/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/et/" class="web-nav-link">Avaleht</a><a href="/et/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/et/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/et/opensource/" class="web-nav-link">Avatud lähtekood</a>
+            <a href="/et/pricing/" class="web-nav-link">Hinnad</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Keel"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Keel"><optgroup label="Soovitatud"><option value="et" lang="et" selected="">Eesti</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Kõik keeled"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Lülita hele / tume" aria-label="Vaheta värviskeemi"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/et/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Proovi LetterLoomi</span>
+                <span class="d-inline d-sm-none">Laadi alla</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI toega kandideerimine</span>
+                <h1 class="web-hero-title" tabindex="-1">Kaaskirjad, mis <span class="text-accent">päriselt sobivad</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analüüsib töökuulutust, võrdleb seda teie CV-ga ja koostab isikupärase professionaalse kaaskirja - kohalikult teie arvutis või teie enda API kaudu.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Laadi tasuta alla</span></a>
+
+                    <a href="/et/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Vaata hinda - 39 €</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Või laadige alla kaasaskantav versioon (paigaldada pole vaja)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - proovige tasuta - registreeruda pole vaja</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/et/letterloom/#how-it-works" class="web-hero-shot" aria-label="Vaata demovideot"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Kaaskirja näidis<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Kaaskirja näidis" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Vaata demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom lühidalt"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Proovi tasuta</strong>
+                    <span>Sisaldab 2 pilve kaudu koostatud kaaskirja päevas</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 € ühekordselt</strong>
+                    <span>tellimuse ja varjatud kuludeta</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Piisab 8 GB VRAM-ist</strong>
+                    <span>või isegi ilma GPU-ta</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Umbes 80 keelt</strong>
+                    <span>liidese jaoks – kirjad kuulutuse keeles</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Lehel navigeerimine"><div class="web-container web-section-nav-inner"><a href="/et/letterloom/#features">Funktsioonid</a>
+        <a href="/et/letterloom/#example">Näide</a>
+        <a href="/et/letterloom/#trial">Proovi tasuta</a>
+        <a href="/et/letterloom/#how-it-works">Kuidas see töötab</a>
+        <a href="/et/letterloom/#screenshots">Pilguheit</a>
+        <a href="/et/letterloom/#compare">Kohalik või API</a>
+        <a href="/et/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/et/letterloom/#setup">Seadistus</a>
+        <a href="/et/letterloom/#faq">KKK</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kõik, mida vajate veenvaks kandideerimiseks</h2>
+            <p>Ei mingit kopeerimist ja kleepimist. LetterLoom teeb võrdluse ja kirjutab kaaskirja.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Töökuulutuse lisamine</h3>
+                <p>Kleepige URL või kuulutuse tekst - LetterLoom eraldab nõuded automaatselt.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV võrdlemine</h3>
+                <p>CV-d võrreldakse töökohaga. Puuduvad oskused tuvastatakse ja neid saab lisada.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Täidab CV lüngad</h3>
+                <p>Lühikesed küsimused puuduvate oskuste kohta täiendavad teie CV-d. Võite vastata mis tahes keeles.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Kogub töökohad ühte kohta</h3>
+                <p>Lisage mitu töökuulutuse linki korraga. Kirjutage üks kiri iga töökoha kohta või kõik järjekorras olevad kirjad korraga.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Impordib teie CV</h3>
+                <p>Laadige CV failist PDF, DOCX või TXT. AI annab sellele korrektse struktuuri.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Kaaskirja koostamine</h3>
+                <p>Töökuulutuse keeles, klišeedeta, kõige asjakohasemate projektidega.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Kohalik või API</h3>
+                <p>Täielik kontroll: kohalikud mudelid teie arvutis või teie enda OpenAI-ga ühilduv lõpp-punkt.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Näide</h2>
+        <p>Kleebite saksakeelse töökuulutuse backend-arendajale. LetterLoom vastab:</p>
+        <pre class="web-code"><code>Osaline vastavus. Puuduvad oskused: Kubernetes.</code></pre>
+        <p>Lehel CV vastate ühele lühikesele küsimusele („Kaks aastat Kubernetest viimase tööandja juures“) ja lisate vastuse CV-sse. Tagasi jaotises Töökohad klõpsate Koosta kaaskiri ja saate saksakeelse kirja, mis nimetab ametikoha, võtab üles kuulutuse nõuded ning on allkirjastatud teie nime, e-posti ja linnaga.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Kõigepealt proovige, siis otsustage</h2>
+                <p>Laadige LetterLoom alla ja kasutage seda ilma litsentsita nii kaua, kui soovite. Ilma litsentsita kuvatakse iga kaaskiri
+                    <strong>osaliselt kaetud vesimärgiga eelvaatepildina</strong>.
+                    Lisaks saate koostada
+                    <strong>2 kaaskirja päevas tasuta pilve kaudu</strong>
+                    - API-võtit ega kohalikku mudelit pole vaja. Nii näete, mida LetterLoom suudab, ja saate seejärel otsustada, kas soovite kogu teksti ühekordse 39 € eest avada.</p>
+                <p>Klõpsake rakenduses töökuulutuse kõrval Tasuta proov, et luua kiri pilve kaudu.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Laadi kohe alla</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Kaasaskantav versioon</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Kuidas see töötab</h2>
+            <p>Töökuulutusest valmis kaaskirjani - vähem kui minutiga.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Vaata demovideot" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Teie brauser ei saa seda videot esitada.
+        <a href="video/letterloom-en.mp4">Laadi video alla</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Lühike helita video. Nimed ja näidisandmed on väljamõeldud, ooteaegu on lühendatud.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Töökuulutuse lisamine</h3>
+                <p>Kleepige URL või kuulutuse tekst. LetterLoom eraldab olulise sisu.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV võrdlemine</h3>
+                <p>LetterLoom kontrollib, millistele nõuetele teie CV vastab - ja millised on puudu.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Kaaskiri valmis</h3>
+                <p>Töökuulutuse keeles, teie tugevaimate projektidega - saate selle otse kandideerimisvormi kopeerida.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pilk rakendusse</h2>
+            <p>Selline näeb LetterLoomi töövoog välja - töökuulutusest valmis kaaskirjani.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Töökohtade vaade töökuulutuse, etappide 1 ja 2 ning koostatud kaaskirjaga" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenda</span></button>
+            <figcaption><strong>Töökuulutus ja kaaskiri</strong>
+                <span>Kleepige URL või kuulutuse tekst - LetterLoom tuvastab etapid ja koostab kaaskirja.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV lüngaanalüüs puuduvate oskuste ja lahtiste küsimustega" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenda</span></button>
+            <figcaption><strong>CV võrdlemine lahtiste küsimustega</strong>
+                <span>Puuduvad oskused tuvastatakse ja neid saab lisada ühe sammuga.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Seadistusviisard riistvara kontrolli ja eelseadistuse valikuga" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Suurenda</span></button>
+            <figcaption><strong>Seadistusviisard</strong>
+                <span>Riistvara kontroll, eelseadistuse valik ja mudeli allalaadimine - samm-sammult juhendatult.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Töökuulutus ja kaaskiri" _bl_2=""><div class="web-lightbox-bar"><strong>Töökuulutus ja kaaskiri</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Sule</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Töökohtade vaade töökuulutuse, etappide 1 ja 2 ning koostatud kaaskirjaga" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Eelmine" title="Eelmine"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Kleepige URL või kuulutuse tekst - LetterLoom tuvastab etapid ja koostab kaaskirja.</span>
+        <button type="button" class="btn btn-light" aria-label="Edasi" title="Edasi"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Kuvatõmmised pärinevad versioonist 1.0 ja neil on väljamõeldud näidisandmed.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Kohalik AI või oma API - teie otsustate</h2>
+            <p>LetterLoom toetab mõlemat võimalust. Mõlemal on tugevad ja nõrgad küljed - seadistusviisard aitab teil õige valiku teha.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Kohalik AI</h3>
+                    <p>Mudelid töötavad otse teie arvutis. Täielik privaatsus.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maksimaalne privaatsus</strong>
+                            <span>Teie CV ja töökuulutus ei lahku kunagi teie arvutist. Andmeid ei edastata kolmandatele isikutele.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Jooksvaid kulusid pole</strong>
+                            <span>Tokenitasusid pole. Pärast ostu piiramatu kasutus.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Töötab võrguühenduseta</strong>
+                            <span>Internetti, API-võtit ega registreerumist pole vaja.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Vajab veidi riistvara</strong>
+                            <span>Kohalikud mudelid töötavad sujuvalt juba 8 GB VRAM-i ja 16 GB RAM-iga - need töötavad ka ilma GPU-ta, lihtsalt aeglasemalt.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Aeglasem</strong>
+                            <span>Ühe kaaskirja koostamine võtab olenevalt riistvarast 1-5 minutit.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Oma API</h3>
+                    <p>OpenAI-ga ühilduv lõpp-punkt. Kasutage enda oma.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Väga kiire</strong>
+                            <span>Kaaskiri sekunditega, mitte minutitega.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Riistvara pole vaja</strong>
+                            <span>Töötab igas internetiühendusega arvutis.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Võimalik parim kvaliteet</strong>
+                            <span>GPT-4, Claude või muud võimsad mudelid.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenikulud</strong>
+                            <span>Olenevalt pakkujast mõnest sendist mõne euroni kaaskirja kohta.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Andmed lähevad teenusepakkujale</strong>
+                            <span>CV ja kuulutus saadetakse API lõpp-punkti.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Vaja on internetti ja API-võtit</strong>
+                            <span>Ühenduseta kaaskirja ei koostata.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Meie soovitus:</strong>
+                Kohaliku AI jaoks on vaja ainult
+                <strong>8 GB VRAM</strong>
+                (või saab ka ilma GPU-ta, lihtsalt aeglasemalt) ja
+                <strong>16 GB RAM</strong>.
+                Kellel on 32 GB RAM-i ja 20 GB vaba salvestusruumi, saab kasutada suuremat mudelit Qwen3 30B ja saada veelgi paremaid kaaskirju. Kui soovite maksimaalset kiirust ilma oma riistvarata, sobib API lõpp-punkt (nt OpenAI, OpenRouter, Azure OpenAI või kohalik Ollama). Seadistusviisard tuvastab teie riistvara automaatselt ja soovitab õiget eelseadistust.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Miks mitte lihtsalt ChatGPT?</h2>
+            <p>Ise kirjutamine, ChatGPT või LetterLoom - aus võrdlus.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Käsitsi</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Aeg kaaskirja kohta</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Automaatne CV võrdlemine</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Puuduvate oskuste tuvastamine</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Klišeedeta kaaskirjad</td>
+                    <td class="web-vs-mid">raske</td>
+                    <td class="web-vs-mid">erinev</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Andmed jäävad arvutisse</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ei (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> valikuline</td></tr>
+                <tr><td>Kulud</td>
+                    <td>0 €</td>
+                    <td>0-20 €/kuus</td>
+                    <td class="web-vs-highlight">39 € ühekordselt</td></tr>
+                <tr><td>Saab enne proovida</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Viiba koostate ise</td>
+                    <td class="web-vs-highlight">Tasuta eelvaade, ajapiiranguta</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT suudab koostada häid kaaskirju - kui kirjutate õiged viibad. LetterLoom teeb ära kogu töövoo: lisab kuulutuse, võrdleb CV-d, kirjutab kaaskirja. Soovi korral täiesti kohalikult, nii et teie andmed ei jõua kunagi ühtegi serverisse.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Paigaldamine ja seadistamine</h2>
+            <p>Mõne minutiga kasutusvalmis. Piisab 8 GB VRAM-ist (või saab ka ilma GPU-ta). Seadistusviisard juhendab teid samm-sammult - sealhulgas riistvara kontrollimisel ja mudeli allalaadimisel.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Allalaadimine ja käivitamine</h3>
+                <p>Käivitage installer või kaasaskantav versioon. Kõik, mida rakendus vajab, on kaasas.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Seadistusviisardi käivitamine</h3>
+                <p>Viisard tuvastab teie riistvara (CPU, RAM, VRAM, salvestusruum) ja soovitab õiget eelseadistust.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Mudelite seadistamine</h3>
+                <p>Kohalikud mudelid laaditakse alla automaatselt (10–20 GB); seejärel käivitate külgribal mootori. Või sisestate oma API lõpp-punkti.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Alustamine</h3>
+                <p>Sisestage allkirja jaoks oma nimi, e-post ja linn jaotises Sätted → Isikuandmed. Seejärel lisage CV ja töökuulutus ning koostage kaaskiri.</p></div></div>
+
+        <h3 class="web-setup-subhead">Neli seadistusvarianti</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Soovitatav võimsatele arvutitele</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Kohalik - Qwen3 30B</h4>
+                <p>Parim kohalik kvaliteet. Töötab ka 8 GB VRAM-iga - aeglasemalt, kuid täisfunktsionaalselt.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valikuline)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB vaba</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Keskklassi riistvarale</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Kohalik - Qwen2.5 14B</h4>
+                <p>Kiirem ja vähem nõudlik. Hea kvaliteet enamikuks kandideerimisteks.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valikuline)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB vaba</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX-i ja uuematele AMD kaartidele</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Kohalik - Inkling 2 Mini (Strata)</h4>
+                <p>Töötab eraldi Strata rakendusega. Kasutab graafikakaarti, ülejäänu töötab RAM-ist.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX või uuem AMD kaart, 4+ GB VRAM-i (soovitatavalt 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB vaba</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Nõrgematele arvutitele</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Oma API</h4>
+                <p>Kasutage enda oma: OpenAI-ga ühilduv lõpp-punkt. Kohalikku riistvara pole vaja.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetiühendus</li>
+                    <li><i class="bi bi-key"></i> API-võti</li>
+                    <li><i class="bi bi-speedometer2"></i> Maksimaalne kiirus</li></ul>
+                <p class="web-setup-models">nt GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Süsteeminõuded</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Miinimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bitine) või uuem</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU tuuma</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB vaba kettaruumi</li>
+                        <li><i class="bi bi-cloud"></i> Internet (allalaadimiseks ja API-režiimi jaoks)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Soovitatav</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bitine)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU tuuma</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB vaba kettaruumi (Qwen3 30B jaoks)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Ilma eraldi graafikakaardita töötavad kohalikud mudelid samuti – lihtsalt aeglasemalt. Suurima kiiruse jaoks töötab API lõpp-punkt ka nõrgemal riistvaral.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Umbes 80 keelt</strong>
+                    <span>Koostatud kaaskiri on automaatselt töökuulutuse keeles - olenemata sellest, milline kasutajaliidese keel on valitud.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Kohalik salvestamine</strong>
+                    <span>Kõik andmed (CV, kaaskirjad, sätted) salvestatakse kohalikku SQLite andmebaasi teie arvutis. Kaasaskantav versioon hoiab kõike programmifaili kõrval.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Saate igal ajal vahetada</strong>
+                    <span>Saate vahetada kohaliku mudeli ja API vahel ilma rakendust uuesti paigaldamata.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Korduma kippuvad küsimused</h2>
+            <p>Kõik, mida soovite enne ostmist teada.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Kas LetterLoomi saab tõesti tasuta proovida?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jah. Saate LetterLoomi alla laadida ja kasutada seda ajapiiranguta. Ilma litsentsita kuvatakse kaaskirjad
+                    <strong>osaliselt kaetud vesimärgiga eelvaatena</strong>, kogu teksti kopeerimine on lukustatud. Tasuta pilve kaudu saate koostada 2 kaaskirja päevas ilma oma mudelita. See kasutab tasuta majutatud mudeleid, seega võivad kiirus ja kvaliteet erineda. 39 € maksva litsentsiga saate kogu teksti.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kas mul on vaja võimsat graafikakaarti?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ei. Kohalike mudelite sujuvaks tööks on vaja ainult
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Need töötavad ka täiesti ilma eraldi GPU-ta - siis võtab kaaskirja koostamine veidi kauem. Kui soovite maksimaalset kiirust, saate selle asemel ühendada oma API (OpenAI, OpenRouter, Ollama ...) ega vaja üldse kohalikku arvutusvõimsust.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kuhu minu andmed lähevad (CV, töökuulutus, kaaskiri)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kui kasutate kohalikku mudelit, siis teie andmed
+                    <strong>ei lahku kunagi teie arvutist</strong>. CV, töökuulutused ja kaaskirjad salvestatakse kohalikku SQLite andmebaasi teie kõvakettal. Registreerumist pole vaja. Kord päevas küsib LetterLoom toote veebisaidilt uue versiooni kohta; teie kohta andmeid ei saadeta ja selle saate välja lülitada jaotises Sätted. Kui kasutate tasuta pilve või ühendate oma API, saadetakse CV ja töökuulutus sellele AI teenusepakkujale.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mille poolest see erineb ChatGPT-st?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom on
+                    <strong>loodud spetsiaalselt kandideerimiseks</strong>: see võrdleb teie CV-d automaatselt töökuulutusega, tuvastab puuduvad kvalifikatsioonid, filtreerib välja liigsed oskused ja sõnastab kaaskirja kindlate klišeevastaste reeglite järgi. ChatGPT puhul peate need sammud iga kord ise läbi tegema ja viiba ise kirjutama. LetterLoom teeb seda ühes töövoos - soovi korral kohalikult, ilma andmeid edastamata. Otsese võrdluse leiate ülalolevast jaotisest.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mis siis, kui tööportaali ei saa lugeda?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Mõned tööportaalid, näiteks LinkedIn, blokeerivad automaatse lugemise. LetterLoom annab teada, kui nii juhtub. Avage kuulutus brauseris, kopeerige tekst ja kasutage Kleebi töökuulutus.</div></details>
+
+            <details class="web-faq-item"><summary><span>Millistes keeltes LetterLoom töötab?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kasutajaliides on saadaval järgmistes keeltes:
+                    <strong>umbes 80 keelt</strong>. Koostatud kaaskiri on automaatselt töökuulutuse keeles - olenemata sellest, milline kasutajaliidese keel on valitud.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kas saan litsentsi kasutada mitmes arvutis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jah. Litsents on ühele kasutajale ja LetterLoomi võite installida kõigisse oma kontrolli all olevatesse seadmetesse. Litsentsivõtit ei tohi teistele edasi anda.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kas raha saab tagasi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ostu töötleb Paddle (Merchant of Record). Kehtivad seadusjärgsed taganemisreeglid - üksikasjad leiate siit:
+                    <a href="/et/legal/withdrawal/">taganemistingimused</a>. Tarbijatel on 14-päevane taganemisõigus. Kuna saate LetterLoomi enne tasuta proovida, soovitame enne ostmist kasutada prooviversiooni.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kas uuendused on tasuta?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jah. Praeguse põhiversiooni (1.x) uuendused on
+                    <strong>tasuta</strong>. Kui kunagi peaks ilmuma uus põhiversioon, teavitame teid sellest aegsasti e-posti teel.</div></details></div>
+
+        <p class="web-faq-footer">Kas te ei leidnud oma küsimust?
+            <a href="/et/contact/">Kontaktivorm</a>
+            - vastame tavaliselt 1-2 tööpäeva jooksul.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Ühekordselt 39 €. Tellimust pole.</h2>
+                <p>Testige LetterLoomi nii kaua, kui soovite, ja avage terviklikud kaaskirjad igal ajal ühekordse maksega - hind sisaldab kõiki põhiversiooni uuendusi. Igakuiseid kulusid ega lepingulist kohustust pole.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/et/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Hinna üksikasjad</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Kas olete valmis proovima?</h2>
+            <p>Laadige LetterLoom alla ja proovige seda tasuta - registreerimiseta, ajapiiranguta.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Laadi tasuta alla</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Või laadige alla kaasaskantav versioon (paigaldada pole vaja)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/et/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktilised AI-tööriistad Windowsile ja .NET-ile. Õiglased ühekordsed hinnad ja avatud lähtekood MIT-litsentsi all.</p></div>
+
+            <div class="web-footer-col"><h4>Rakendused</h4>
+                <ul><li><a href="/et/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/et/letterloom/">LetterLoom</a></li><li><a href="/et/pricing/">Hinnad</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/et/smartmediaorganizer/activate/">Aktiveeri litsents (SmartMediaOrganizer)</a></li><li><a href="/et/letterloom/activate/">Aktiveeri litsents (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Avatud lähtekood</h4>
+                <ul><li><a href="/et/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/et/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Õigusteave</h4>
+                <ul><li><a href="/et/legal/imprint/">Ettevõtte andmed</a></li>
+                    <li><a href="/et/legal/privacy/">Privaatsus</a></li>
+                    <li><a href="/et/legal/terms/">Üldtingimused</a></li>
+                    <li><a href="/et/legal/withdrawal/">Taganemisõigus</a></li>
+                    <li><a href="/et/contact/">Kontaktivorm</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Loodud .NET 11 ja Blazor WASM-iga</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

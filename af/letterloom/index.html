@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/af/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/af/" class="web-nav-link">Tuis</a><a href="/af/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/af/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/af/opensource/" class="web-nav-link">Oopbron</a>
+            <a href="/af/pricing/" class="web-nav-link">Pryse</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Taal"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Taal"><optgroup label="Voorgestel"><option value="af" lang="af" selected="">Afrikaans</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Alle tale"><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Wissel lig / donker" aria-label="Wissel kleurskema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/af/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Probeer LetterLoom</span>
+                <span class="d-inline d-sm-none">Laai af</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> KI-aangedrewe toepassings</span>
+                <h1 class="web-hero-title" tabindex="-1">Dekbriewe wat <span class="text-accent">regtig pas</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analiseer die werkadvertensie, vergelyk dit met jou CV en skep 'n individuele, professionele dekbrief - plaaslik op jou rekenaar of via jou eie API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Laai gratis af</span></a>
+
+                    <a href="/af/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Sien prys - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Of laai die draagbare weergawe af (geen installasie vereis nie)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - probeer dit gratis - geen registrasie vereis nie</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/af/letterloom/#how-it-works" class="web-hero-shot" aria-label="Kyk demonstrasievideo"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Voorbeelddekbrief<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Voorbeelddekbrief" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Kyk demonstrasie</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom in 'n neutedop"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Probeer gratis</strong>
+                    <span>2 wolkdekbriewe per dag ingesluit</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 eenmalig</strong>
+                    <span>geen intekening, geen verborge koste nie</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM is genoeg</strong>
+                    <span>of selfs sonder 'n GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Sowat 80 tale</strong>
+                    <span>vir die koppelvlak – briewe in die taal van die werkadvertensie</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Bladsynavigasie"><div class="web-container web-section-nav-inner"><a href="/af/letterloom/#features">Kenmerke</a>
+        <a href="/af/letterloom/#example">Voorbeeld</a>
+        <a href="/af/letterloom/#trial">Probeer gratis</a>
+        <a href="/af/letterloom/#how-it-works">Hoe dit werk</a>
+        <a href="/af/letterloom/#screenshots">Insigte</a>
+        <a href="/af/letterloom/#compare">Plaaslik vs. API</a>
+        <a href="/af/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/af/letterloom/#setup">Opstelling</a>
+        <a href="/af/letterloom/#faq">Gereelde vrae</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Alles wat jy nodig het vir 'n oortuigende aansoek</h2>
+            <p>Geen kopieer-en-plak meer nie. LetterLoom doen die passing en skryf die dekbrief.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Voeg werkadvertensie in</h3>
+                <p>Plak 'n URL of die advertensiete teks - LetterLoom onttrek outomaties die vereistes.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Pas CV</h3>
+                <p>Die CV word teen die werk gekontroleer. Ontbrekende vaardighede word geïdentifiseer en kan bygevoeg word.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Vul gapings in jou CV</h3>
+                <p>Kort vrae oor ontbrekende vaardighede brei jou CV uit. Jy kan in enige taal antwoord.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Versamel poste op een plek</h3>
+                <p>Voeg verskeie posskakels tegelyk by. Skryf een brief per pos of al die briewe in die tou in een slag.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Voer jou CV in</h3>
+                <p>Laai jou CV uit PDF, DOCX of TXT. Die KI bring dit in 'n netjiese struktuur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Genereer dekbrief</h3>
+                <p>In die taal van die werkadvertensie, sonder clichés, met die mees relevante projekte.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Plaaslik of API</h3>
+                <p>Volle beheer: plaaslike modelle op jou rekenaar of jou eie OpenAI-versoenbare eindpunt.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Voorbeeld</h2>
+        <p>Jy plak 'n Duitse werkadvertensie vir 'n backend-ontwikkelaar. LetterLoom antwoord:</p>
+        <pre class="web-code"><code>Gedeeltelike ooreenkoms. Ontbrekende vaardighede: Kubernetes.</code></pre>
+        <p>Op die CV-bladsy beantwoord jy een kort vraag ('Twee jaar Kubernetes by my vorige werkgewer') en voeg dit by jou CV. Terug by Vakatures klik jy op Skep dekbrief en kry 'n Duitse brief wat die pos noem, die vereistes uit die advertensie opneem en met jou naam, e-pos en dorp onderteken is.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Probeer eers, besluit dan</h2>
+                <p>Laai LetterLoom af en gebruik dit sonder 'n lisensie so lank jy wil. Sonder 'n lisensie word elke dekbrief gewys as 'n
+                    <strong>gedeeltelik geresenseerde voorskoubeeld met watermerk</strong>.
+                    Daarbenewens kan jy skep
+                    <strong>2 dekbriewe per dag via die gratis wolk</strong>
+                    - geen API-sleutel, geen plaaslike model nodig nie. Sodoende kan jy sien wat LetterLoom kan doen en dan besluit of jy die volle teks vir 'n eenmalige EUR 39 wil ontsluit.</p>
+                <p>Klik in die toep op Gratis proef langs 'n werkadvertensie om 'n brief deur die wolk te skep.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Laai nou af</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Draagbare weergawe</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Hoe dit werk</h2>
+            <p>Van werkadvertensie tot voltooide dekbrief - in minder as 'n minuut.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Kyk demonstrasievideo" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Jou blaaier kan nie hierdie video speel nie.
+        <a href="video/letterloom-en.mp4">Laai video af</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Kort video sonder klank. Name en voorbeelddata is fiktief, wagtye is verkort.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Voeg werkadvertensie in</h3>
+                <p>Plak 'n URL of advertensiete teks. LetterLoom onttrek die relevante inhoud.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Pas CV</h3>
+                <p>LetterLoom kontroleer watter vereistes jou CV nakom - en watter ontbreek.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Kry dekbrief</h3>
+                <p>In die taal van die werk, met jou sterkste projekte - direk in die aansoekvorm kopieerbaar.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>'n Kykie in die program</h2>
+            <p>So lyk die werkvloei in LetterLoom - van werkadvertensie tot voltooide dekbrief.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Vakature-aansig met werkadvertensie, fases 1 en 2, en gegenereerde dekbrief" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergroot</span></button>
+            <figcaption><strong>Werkadvertensie en dekbrief</strong>
+                <span>Plak 'n URL of advertensiete teks - LetterLoom bespeur fases en genereer die dekbrief.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV-gapingsanalise met ontbrekende vaardighede en oop vrae" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergroot</span></button>
+            <figcaption><strong>CV-passing met oop vrae</strong>
+                <span>Ontbrekende vaardighede word geïdentifiseer en kan in een stap bygevoeg word.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Opstellingsassistent met hardewarekontrole en voorafinstellingkeuse" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Vergroot</span></button>
+            <figcaption><strong>Opstellingsassistent</strong>
+                <span>Hardewarekontrole, voorafinstellingkeuse en modelaflaai - in 'n begeleide proses.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Werkadvertensie en dekbrief" _bl_2=""><div class="web-lightbox-bar"><strong>Werkadvertensie en dekbrief</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Sluit</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Vakature-aansig met werkadvertensie, fases 1 en 2, en gegenereerde dekbrief" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Vorige" title="Vorige"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Plak 'n URL of advertensiete teks - LetterLoom bespeur fases en genereer die dekbrief.</span>
+        <button type="button" class="btn btn-light" aria-label="Volgende" title="Volgende"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Die skermkiekies is van weergawe 1.0 en wys fiktiewe voorbeelddata.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Plaaslike KI of jou eie API - jy besluit</h2>
+            <p>LetterLoom ondersteun beide paaie. Beide het sterk- en swakpunte - die opstellingsassistent help jou om die regte keuse te maak.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Plaaslike KI</h3>
+                    <p>Modelle loop direk op jou rekenaar. Volle privaatheid.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maksimum privaatheid</strong>
+                            <span>Jou CV en werkadvertensie verlaat nooit jou rekenaar nie. Geen data-oordrag na derde partye nie.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Geen deurlopende koste</strong>
+                            <span>Geen tokenfooie nie. Onbeperkte gebruik na aankoop.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Werk vanlyn</strong>
+                            <span>Geen internet, geen API-sleutel, geen aanmelding vereis nie.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Ietwat hardeware vereis</strong>
+                            <span>Die plaaslike modelle loop vlot met net 8 GB VRAM en 16 GB RAM - dit werk ook sonder 'n GPU, net stadiger.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Stadiger</strong>
+                            <span>'n Dekbrief neem 1-5 minute afhangende van hardeware.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Jou eie API</h3>
+                    <p>OpenAI-versoenbare eindpunt. Bring jou eie.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Baie vinnig</strong>
+                            <span>Dekbrief in sekondes eerder as minute.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Geen hardeware vereis</strong>
+                            <span>Loop op enige rekenaar met 'n internetverbinding.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Hoogste moontlike kwaliteit</strong>
+                            <span>GPT-4, Claude of ander sterk modelle.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenkoste</strong>
+                            <span>Afhangende van die verskaffer, sente tot euros per dekbrief.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Data gaan na verskaffer</strong>
+                            <span>CV en advertensie word na die API-eindpunt gestuur.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet + API-sleutel vereis</strong>
+                            <span>Geen verbinding, geen generering.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Ons aanbeveling:</strong>
+                Plaaslike KI loop met net
+                <strong>8 GB VRAM</strong>
+                (of selfs sonder 'n GPU, net stadiger) en
+                <strong>16 GB RAM</strong>.
+                Diegene met 32 GB RAM en 20 GB vrye berging kan die groter Qwen3 30B gebruik en selfs beter dekbriewe kry. Vir maksimum spoed sonder jou eie hardeware is 'n API-eindpunt geskik (bv. OpenAI, OpenRouter, Azure OpenAI of 'n plaaslike Ollama). Die opstellingsassistent bespeur jou hardeware outomaties en stel die regte voorafinstelling voor.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Hoekom nie net ChatGPT nie?</h2>
+            <p>Handmatig skryf, ChatGPT gebruik of LetterLoom - 'n eerlike vergelyking.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Handmatig</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Tyd per dekbrief</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min.</td></tr>
+                <tr><td>Outomatiese CV-passing</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Bespeuring van ontbrekende vaardighede</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Dekbriewe sonder clichés</td>
+                    <td class="web-vs-mid">moeilik</td>
+                    <td class="web-vs-mid">wissel</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Data bly plaaslik</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nee (bediener)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> opsioneel</td></tr>
+                <tr><td>Koste</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/maand</td>
+                    <td class="web-vs-highlight">EUR 39 eenmalig</td></tr>
+                <tr><td>Probeer vooraf</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Bou die opdrag self</td>
+                    <td class="web-vs-highlight">Gratis voorskou, geen tydlimiet nie</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT kan goeie dekbriewe lewer - as jy die regte opdragte skryf. LetterLoom hanteer die hele werkvloei: voeg advertensie in, pas CV, skryf dekbrief. Heeltemal plaaslik indien verlang, sonder dat jou data ooit 'n bediener tref nie.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installasie en opstelling</h2>
+            <p>Gereed vir gebruik in 'n paar minute. Loop met net 8 GB VRAM (of sonder GPU). Die opstellingsassistent lei jou stap vir stap deur die konfigurasie - insluitend hardewarekontrole en modelaflaai.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Laai af en begin</h3>
+                <p>Laat loop die installeerder of begin die draagbare weergawe. Alles wat die toep nodig het, is ingesluit.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Voer opstellingsassistent uit</h3>
+                <p>Die assistent bespeur jou hardeware (CPU, RAM, VRAM, berging) en stel die regte voorafinstelling voor.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfigureer modelle</h3>
+                <p>Plaaslike modelle word outomaties afgelaai (10–20 GB); dan begin jy die enjin in die kantbalk. Of jy voer jou eie API-eindpunt in.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Begin</h3>
+                <p>Voer jou naam, e-pos en dorp onder Instellings → Persoonlike data in vir die handtekening. Voeg dan jou CV en 'n werkadvertensie by en skep die dekbrief.</p></div></div>
+
+        <h3 class="web-setup-subhead">Die vier opstelvariante</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Aanbeveel vir sterk rekenaars</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Plaaslik - Qwen3 30B</h4>
+                <p>Beste plaaslike kwaliteit. Loop ook met 8 GB VRAM - stadiger, maar volledig funksioneel.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsioneel)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB vry</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vir middelslag-hardeware</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Plaaslik - Qwen2.5 14B</h4>
+                <p>Vinniger en minder veeleisend. Goeie kwaliteit vir meeste aansoeke.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsioneel)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB vry</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vir RTX en onlangse AMD-kaarte</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Plaaslik - Inkling 2 Mini (Strata)</h4>
+                <p>Loop met die aparte Strata-toepassing. Gebruik die grafiese kaart, die res loop vanaf RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX of onlangse AMD-kaart, 4+ GB VRAM (12 GB aanbeveel)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB vry</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vir swakker rekenaars</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Jou eie API</h4>
+                <p>Bring jou eie: OpenAI-versoenbare eindpunt. Geen plaaslike hardeware vereis nie.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetverbinding</li>
+                    <li><i class="bi bi-key"></i> API-sleutel</li>
+                    <li><i class="bi bi-speedometer2"></i> Maksimum spoed</li></ul>
+                <p class="web-setup-models">bv. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Stelselvereistes</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bis) of nuwer</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU-kerne</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB vrye skyfruimte</li>
+                        <li><i class="bi bi-cloud"></i> Internet (vir aflaai en API-modus)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Aanbeveel</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bis)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU-kerne</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB vrye skyfruimte (vir Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Sonder 'n toegewyde GPU loop die plaaslike modelle ook – net stadiger. Vir maksimum spoed werk 'n API-eindpunt ook op swakker hardeware.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Sowat 80 tale</strong>
+                    <span>Die gegenereerde dekbrief gebruik outomaties die taal van die werkadvertensie - ongeag watter koppelvlaktaal ingestel is.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Plaaslike berging</strong>
+                    <span>Alle data (CV, dekbriewe, instellings) word in 'n plaaslike SQLite-databasis op jou rekenaar gestoor. Die draagbare weergawe hou alles langs die programlêer.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Skakel enige tyd oor</strong>
+                    <span>Jy kan tussen plaaslik en API skakel sonder om die program te herinstalleer.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Gereelde vrae</h2>
+            <p>Alles wat jy voor aankoop wil weet.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Is LetterLoom regtig gratis om te probeer?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. Jy kan LetterLoom aflaai en dit sonder 'n tydlimiet gebruik. Sonder 'n lisensie word dekbriewe gewys as 'n
+                    <strong>gedeeltelik geresenseerde voorskou met watermerk</strong>, en die kopiëring van die volle teks is gesluit. Die gratis wolk laat jou 2 dekbriewe per dag skep sonder jou eie model. Dit gebruik gratis gehuisvesde modelle, so spoed en kwaliteit kan wissel. Met 'n lisensie vir EUR 39 kry jy die volle teks.</div></details>
+
+            <details class="web-faq-item"><summary><span>Het ek 'n sterk grafiese kaart nodig?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nee. Die plaaslike modelle loop vlot met
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Dit werk ook heeltemal sonder 'n toegewyde GPU - dan neem 'n dekbrief 'n bietjie langer. As jy maksimum spoed wil hê, kan jy eerder jou eie API koppel (OpenAI, OpenRouter, Ollama ...) en het glad geen plaaslike rekenaarkrag nodig nie.</div></details>
+
+            <details class="web-faq-item"><summary><span>Waarheen gaan my data (CV, werkadvertensie, dekbrief)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Met plaaslike gebruik bly jou data
+                    <strong>nooit op jou rekenaar nie</strong>. CV, werkadvertensies en dekbriewe word in 'n plaaslike SQLite-databasis op jou hardeskyf gestoor. Daar is geen registrasie nie. Een keer per dag vra LetterLoom die produkwebwerf na 'n nuwe weergawe; geen data oor jou word gestuur nie, en jy kan dit in Instellings afskakel. As jy die gratis wolk gebruik of jou eie API koppel, word die CV en die werkadvertensie na daardie KI-verskaffer gestuur.</div></details>
+
+            <details class="web-faq-item"><summary><span>Wat is die verskil van ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom is
+                    <strong>spesifiek vir aansoeke gebou</strong>: Dit vergelyk jou CV outomaties met die werkadvertensie, identifiseer ontbrekende kwalifikasies, filter oortollige vaardighede uit en formuleer die dekbrief volgens vaste anti-cliché-reëls. Met ChatGPT moet jy hierdie stappe elke keer self orkestreer en die opdrag self skryf. LetterLoom doen dit in een werkvloei - en opsioneel plaaslik, sonder data-oordrag. 'n Direkte vergelyking is in die afdeling hierbo te vinde.</div></details>
+
+            <details class="web-faq-item"><summary><span>Wat as 'n werkwebwerf nie gelees kan word nie?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Sommige werkwebwerwe, byvoorbeeld LinkedIn, blokkeer outomatiese lees. LetterLoom sê vir jou wanneer dit gebeur. Maak die advertensie in jou blaaier oop, kopieer die teks en gebruik Plak werkadvertensie.</div></details>
+
+            <details class="web-faq-item"><summary><span>In watter tale werk LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Die gebruikerskoppelvlak is beskikbaar in
+                    <strong>sowat 80 tale</strong>. Die gegenereerde dekbrief gebruik outomaties die taal van die werkadvertensie - ongeag watter koppelvlaktaal ingestel is.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kan ek die lisensie op verskeie rekenaars gebruik?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. 'n Lisensie is vir een gebruiker, en jy mag LetterLoom op alle toestelle onder jou beheer installeer. Jy mag nie die lisensiesleutel aan ander gee nie.</div></details>
+
+            <details class="web-faq-item"><summary><span>Is daar 'n terugbetaling?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Die aankoop word deur Paddle (Merchant of Record) verwerk. Statutêre herroepingsreëls geld - besonderhede is in ons
+                    <a href="/af/legal/withdrawal/">herroepingsbeleid</a>. Vir verbruikers geld die 14-dae-herroepingsreg. Aangesien jy LetterLoom vooraf gratis kan toets, beveel ons aan om die proefperiode voor aankoop te gebruik.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kry ek opdaterings gratis?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ja. Opdaterings binne die huidige hoofweergawe (1.x) is
+                    <strong>gratis</strong>. Sou 'n nuwe hoofweergawe ooit verskyn, sal ons jou vooraf per e-pos inlig.</div></details></div>
+
+        <p class="web-faq-footer">Jou vraag is nie gelys nie?
+            <a href="/af/contact/">Kontakvorm</a>
+            - ons reageer gewoonlik binne 1-2 werksdae.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Eenmalig EUR 39. Geen intekening.</h2>
+                <p>Toets LetterLoom so lank jy wil en ontsluit die volle dekbriewe enige tyd met 'n eenmalige betaling - insluitend alle opdaterings binne die hoofweergawe. Geen maandelikse koste, geen kontrakverbintenis nie.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/af/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Prysbesonderhede</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Gereed om dit te probeer?</h2>
+            <p>Laai LetterLoom af en probeer dit gratis - geen registrasie, geen tydlimiet nie.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Laai gratis af</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Of laai die draagbare weergawe af (geen installasie vereis nie)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/af/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktiese KI-gereedskap vir Windows en .NET. Billike eenmalige pryse en oopbron onder MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Toepassings</h4>
+                <ul><li><a href="/af/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/af/letterloom/">LetterLoom</a></li><li><a href="/af/pricing/">Pryse</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/af/smartmediaorganizer/activate/">Aktiveer lisensie (SmartMediaOrganizer)</a></li><li><a href="/af/letterloom/activate/">Aktiveer lisensie (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Oopbron</h4>
+                <ul><li><a href="/af/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/af/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Regs</h4>
+                <ul><li><a href="/af/legal/imprint/">Voetspoor</a></li>
+                    <li><a href="/af/legal/privacy/">Privaatheid</a></li>
+                    <li><a href="/af/legal/terms/">Bepalings en voorwaardes</a></li>
+                    <li><a href="/af/legal/withdrawal/">Herroepingsreg</a></li>
+                    <li><a href="/af/contact/">Kontakvorm</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Gemaak met .NET 11 en Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

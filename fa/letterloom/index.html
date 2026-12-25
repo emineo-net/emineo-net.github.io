@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/fa/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/fa/" class="web-nav-link">خانه</a><a href="/fa/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/fa/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/fa/opensource/" class="web-nav-link">متن‌باز</a>
+            <a href="/fa/pricing/" class="web-nav-link">قیمت‌ها</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="زبان"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="زبان"><optgroup label="پیشنهادی"><option value="fa" lang="fa" selected="">فارسی</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="همهٔ زبان‌ها"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="تغییر روشن / تیره" aria-label="تغییر طرح رنگ"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/fa/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom را امتحان کنید</span>
+                <span class="d-inline d-sm-none">دانلود</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> درخواست شغلی با کمک هوش مصنوعی</span>
+                <h1 class="web-hero-title" tabindex="-1">نامه‌های پوششی که <span class="text-accent">واقعاً مناسب‌اند</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom آگهی شغلی را تحلیل می‌کند، با رزومهٔ شما مقایسه می‌کند و نامهٔ پوششی اختصاصی و حرفه‌ای می‌سازد - به‌صورت محلی روی رایانهٔ شما یا از طریق API خودتان.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>دانلود رایگان</span></a>
+
+                    <a href="/fa/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>مشاهدهٔ قیمت - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            یا نسخهٔ قابل‌حمل را دانلود کنید (بدون نیاز به نصب)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - رایگان امتحان کنید - بدون نیاز به ثبت‌نام</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/fa/letterloom/#how-it-works" class="web-hero-shot" aria-label="تماشای ویدیوی نمایشی"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>نمونهٔ نامهٔ پوششی<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="نمونهٔ نامهٔ پوششی" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>تماشای نمایش</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom در یک نگاه"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>رایگان امتحان کنید</strong>
+                    <span>شامل روزانه 2 نامهٔ پوششی ابری</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>یک‌بار EUR 39</strong>
+                    <span>بدون اشتراک، بدون هزینهٔ پنهان</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM کافی است</strong>
+                    <span>یا حتی بدون GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>حدود 80 زبان</strong>
+                    <span>برای رابط کاربری – نامه‌ها به زبان آگهی</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="پیمایش صفحه"><div class="web-container web-section-nav-inner"><a href="/fa/letterloom/#features">امکانات</a>
+        <a href="/fa/letterloom/#example">مثال</a>
+        <a href="/fa/letterloom/#trial">رایگان امتحان کنید</a>
+        <a href="/fa/letterloom/#how-it-works">نحوهٔ کار</a>
+        <a href="/fa/letterloom/#screenshots">نماهایی از برنامه</a>
+        <a href="/fa/letterloom/#compare">محلی در برابر API</a>
+        <a href="/fa/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/fa/letterloom/#setup">راه‌اندازی</a>
+        <a href="/fa/letterloom/#faq">پرسش‌های متداول</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>هر آنچه برای یک درخواست قانع‌کننده لازم دارید</h2>
+            <p>دیگر کپی و جای‌گذاری لازم نیست. LetterLoom تطبیق را انجام می‌دهد و نامهٔ پوششی را می‌نویسد.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>درج آگهی شغلی</h3>
+                <p>یک URL یا متن آگهی را جای‌گذاری کنید - LetterLoom الزامات را خودکار استخراج می‌کند.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>تطبیق رزومه</h3>
+                <p>رزومه با شغل سنجیده می‌شود. مهارت‌های ناموجود شناسایی می‌شوند و می‌توانید آن‌ها را اضافه کنید.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>کمبودهای رزومه را پر می‌کند</h3>
+                <p>پرسش‌های کوتاه دربارهٔ مهارت‌های ناموجود رزومهٔ شما را کامل می‌کنند. می‌توانید به هر زبانی پاسخ دهید.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>شغل‌ها را یک‌جا جمع می‌کند</h3>
+                <p>چند پیوند شغلی را یک‌جا اضافه کنید. برای هر شغل یک نامه بنویسید یا همهٔ نامه‌های صف را یک‌باره.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>رزومهٔ شما را وارد می‌کند</h3>
+                <p>رزومهٔ خود را از PDF، DOCX یا TXT بارگذاری کنید. هوش مصنوعی به آن ساختاری مرتب می‌دهد.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>تولید نامهٔ پوششی</h3>
+                <p>به زبان آگهی شغلی، بدون کلیشه و با مرتبط‌ترین پروژه‌ها.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>محلی یا API</h3>
+                <p>کنترل کامل: مدل‌های محلی روی رایانهٔ شما یا نقطهٔ پایانی سازگار با OpenAI خودتان.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>مثال</h2>
+        <p>یک آگهی شغلی آلمانی برای توسعه‌دهندهٔ بک‌اند جای‌گذاری می‌کنید. LetterLoom پاسخ می‌دهد:</p>
+        <pre class="web-code"><code>تطابق نسبی. مهارت‌های ناموجود: Kubernetes.</code></pre>
+        <p>در صفحهٔ رزومه به یک پرسش کوتاه پاسخ می‌دهید («دو سال Kubernetes نزد آخرین کارفرمایم») و آن را به رزومه اضافه می‌کنید. در بازگشت به فرصت‌های شغلی روی ساخت نامهٔ پوششی کلیک می‌کنید و نامه‌ای آلمانی می‌گیرید که عنوان شغل را می‌آورد، الزامات آگهی را پوشش می‌دهد و با نام، ایمیل و شهر شما امضا شده است.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>اول امتحان کنید، بعد تصمیم بگیرید</h2>
+                <p>LetterLoom را دانلود کنید و بدون مجوز تا هر وقت که می‌خواهید استفاده کنید. بدون مجوز، هر نامهٔ پوششی به این صورت نمایش داده می‌شود:
+                    <strong>تصویر پیش‌نمایش با بخش‌های پوشانده‌شده و واترمارک</strong>.
+                    علاوه بر این، می‌توانید بسازید:
+                    <strong>روزانه 2 نامهٔ پوششی از طریق ابر رایگان</strong>
+                    - بدون نیاز به کلید API یا مدل محلی. به این ترتیب می‌توانید ببینید LetterLoom چه توانایی‌هایی دارد و سپس تصمیم بگیرید که آیا می‌خواهید متن کامل را با پرداخت یک‌بارهٔ EUR 39 فعال کنید.</p>
+                <p>در برنامه، کنار یک آگهی شغلی روی آزمایش رایگان کلیک کنید تا نامه از طریق ابر ساخته شود.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>اکنون دانلود کنید</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            نسخهٔ قابل‌حمل</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>نحوهٔ کار</h2>
+            <p>از آگهی شغلی تا نامهٔ پوششی آماده - در کمتر از یک دقیقه.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="تماشای ویدیوی نمایشی" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        مرورگر شما نمی‌تواند این ویدیو را پخش کند.
+        <a href="video/letterloom-en.mp4">دانلود ویدیو</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    ویدیوی کوتاه بدون صدا. نام‌ها و داده‌های نمونه ساختگی‌اند و زمان‌های انتظار کوتاه شده‌اند.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>درج آگهی شغلی</h3>
+                <p>یک URL یا متن آگهی را جای‌گذاری کنید. LetterLoom محتوای مرتبط را استخراج می‌کند.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>تطبیق رزومه</h3>
+                <p>LetterLoom بررسی می‌کند رزومهٔ شما کدام الزامات را دارد - و کدام‌ها را ندارد.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>دریافت نامهٔ پوششی</h3>
+                <p>به زبان آگهی، با قوی‌ترین پروژه‌های شما - قابل کپی مستقیم در فرم درخواست.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>نگاهی به برنامه</h2>
+            <p>روند کار در LetterLoom این‌گونه است - از آگهی شغلی تا نامهٔ پوششی آماده.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="نمای فرصت‌های شغلی با آگهی، مراحل 1 و 2 و نامهٔ پوششی تولیدشده" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
+            <figcaption><strong>آگهی شغلی و نامهٔ پوششی</strong>
+                <span>یک URL یا متن آگهی را جای‌گذاری کنید - LetterLoom مراحل را تشخیص می‌دهد و نامهٔ پوششی را تولید می‌کند.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="تحلیل کمبودهای رزومه با مهارت‌های ناموجود و پرسش‌های باز" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
+            <figcaption><strong>تطبیق رزومه با پرسش‌های باز</strong>
+                <span>مهارت‌های ناموجود شناسایی می‌شوند و می‌توان همه را در یک مرحله اضافه کرد.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="دستیار راه‌اندازی با بررسی سخت‌افزار و انتخاب پیش‌تنظیم" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
+            <figcaption><strong>دستیار راه‌اندازی</strong>
+                <span>بررسی سخت‌افزار، انتخاب پیش‌تنظیم و دانلود مدل - در یک روند گام‌به‌گام.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="آگهی شغلی و نامهٔ پوششی" _bl_2=""><div class="web-lightbox-bar"><strong>آگهی شغلی و نامهٔ پوششی</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>بستن</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="نمای فرصت‌های شغلی با آگهی، مراحل 1 و 2 و نامهٔ پوششی تولیدشده" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="قبلی" title="قبلی"><i class="bi bi-chevron-right"></i></button>
+        <span class="web-lightbox-text">یک URL یا متن آگهی را جای‌گذاری کنید - LetterLoom مراحل را تشخیص می‌دهد و نامهٔ پوششی را تولید می‌کند.</span>
+        <button type="button" class="btn btn-light" aria-label="بعدی" title="بعدی"><i class="bi bi-chevron-left"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            تصاویر صفحه از نسخهٔ 1.0 هستند و داده‌های نمونهٔ ساختگی نشان می‌دهند.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>هوش مصنوعی محلی یا API خودتان - تصمیم با شماست</h2>
+            <p>LetterLoom از هر دو روش پشتیبانی می‌کند. هر دو نقاط قوت و ضعف دارند - دستیار راه‌اندازی به شما در انتخاب درست کمک می‌کند.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>هوش مصنوعی محلی</h3>
+                    <p>مدل‌ها مستقیماً روی رایانهٔ شما اجرا می‌شوند. حریم خصوصی کامل.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>بیشترین حریم خصوصی</strong>
+                            <span>رزومه و آگهی شغلی هرگز از رایانهٔ شما خارج نمی‌شوند. هیچ داده‌ای به اشخاص ثالث منتقل نمی‌شود.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>بدون هزینهٔ جاری</strong>
+                            <span>بدون هزینهٔ توکن. استفادهٔ نامحدود پس از خرید.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>آفلاین کار می‌کند</strong>
+                            <span>بدون نیاز به اینترنت، کلید API یا ثبت‌نام.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>کمی سخت‌افزار لازم است</strong>
+                            <span>مدل‌های محلی تنها با 8 GB VRAM و 16 GB RAM روان اجرا می‌شوند - بدون GPU هم کار می‌کند، فقط کندتر.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>کندتر</strong>
+                            <span>هر نامهٔ پوششی بسته به سخت‌افزار 1-5 دقیقه طول می‌کشد.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API خودتان</h3>
+                    <p>نقطهٔ پایانی سازگار با OpenAI. مدل خودتان را بیاورید.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>بسیار سریع</strong>
+                            <span>نامهٔ پوششی در چند ثانیه به‌جای چند دقیقه.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>بدون نیاز به سخت‌افزار</strong>
+                            <span>روی هر رایانه‌ای با اتصال اینترنت اجرا می‌شود.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>امکان بالاترین کیفیت</strong>
+                            <span>GPT-4، Claude یا مدل‌های قوی دیگر.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>هزینهٔ توکن</strong>
+                            <span>بسته به ارائه‌دهنده، از چند سنت تا چند یورو برای هر نامهٔ پوششی.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>داده‌ها به ارائه‌دهنده می‌روند</strong>
+                            <span>رزومه و آگهی به نقطهٔ پایانی API فرستاده می‌شوند.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>اینترنت و کلید API لازم است</strong>
+                            <span>بدون اتصال، چیزی تولید نمی‌شود.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>پیشنهاد ما:</strong>
+                هوش مصنوعی محلی فقط به این مقدار نیاز دارد:
+                <strong>8 GB VRAM</strong>
+                (یا حتی بدون GPU، فقط کندتر) و
+                <strong>16 GB RAM</strong>.
+                کسانی که 32 GB RAM و 20 GB فضای آزاد دارند می‌توانند از Qwen3 30B بزرگ‌تر استفاده کنند و نامه‌های پوششی باز هم بهتری بگیرند. برای بیشترین سرعت بدون سخت‌افزار شخصی، یک نقطهٔ پایانی API مناسب است (مثلاً OpenAI، OpenRouter، Azure OpenAI یا یک Ollama محلی). دستیار راه‌اندازی سخت‌افزار شما را خودکار تشخیص می‌دهد و پیش‌تنظیم مناسب را پیشنهاد می‌کند.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>چرا فقط ChatGPT نه؟</h2>
+            <p>نوشتن دستی، استفاده از ChatGPT یا LetterLoom - یک مقایسهٔ صادقانه.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>دستی</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>زمان هر نامهٔ پوششی</td>
+                    <td>30-60 دقیقه</td>
+                    <td>5-15 دقیقه</td>
+                    <td class="web-vs-highlight">1 تا 5 دقیقه</td></tr>
+                <tr><td>تطبیق خودکار رزومه</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>تشخیص مهارت‌های ناموجود</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>نامه‌های پوششی بدون کلیشه</td>
+                    <td class="web-vs-mid">دشوار</td>
+                    <td class="web-vs-mid">متغیر</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>داده‌ها محلی می‌مانند</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">خیر (سرور)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> اختیاری</td></tr>
+                <tr><td>هزینه‌ها</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20 در ماه</td>
+                    <td class="web-vs-highlight">یک‌بار EUR 39</td></tr>
+                <tr><td>امتحان پیش از خرید</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">خودتان پرامپت بنویسید</td>
+                    <td class="web-vs-highlight">پیش‌نمایش رایگان، بدون محدودیت زمانی</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT می‌تواند نامه‌های پوششی خوبی بنویسد - اگر پرامپت درستی بنویسید. LetterLoom کل روند کار را انجام می‌دهد: درج آگهی، تطبیق رزومه، نوشتن نامهٔ پوششی. در صورت تمایل کاملاً محلی، بدون اینکه داده‌هایتان هرگز به سروری برسد.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>نصب و راه‌اندازی</h2>
+            <p>در چند دقیقه آمادهٔ استفاده است. فقط با 8 GB VRAM (یا بدون GPU) اجرا می‌شود. دستیار راه‌اندازی گام‌به‌گام شما را در پیکربندی راهنمایی می‌کند - از جمله بررسی سخت‌افزار و دانلود مدل.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>دانلود و اجرا</h3>
+                <p>نصب‌کننده را اجرا کنید یا نسخهٔ قابل‌حمل را باز کنید. هر چه برنامه نیاز دارد همراه آن است.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>دستیار راه‌اندازی را اجرا کنید</h3>
+                <p>دستیار سخت‌افزار شما (CPU، RAM، VRAM و فضای ذخیره‌سازی) را تشخیص می‌دهد و پیش‌تنظیم مناسب را پیشنهاد می‌کند.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>مدل‌ها را پیکربندی کنید</h3>
+                <p>مدل‌های محلی به‌طور خودکار دانلود می‌شوند (10 تا 20 گیگابایت)؛ سپس موتور را از نوار کناری اجرا می‌کنید. یا نقطهٔ پایانی API خودتان را وارد می‌کنید.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>شروع به کار</h3>
+                <p>نام، ایمیل و شهر خود را برای امضا در تنظیمات → اطلاعات شخصی وارد کنید. سپس رزومه و یک آگهی شغلی اضافه کنید و نامهٔ پوششی را بسازید.</p></div></div>
+
+        <h3 class="web-setup-subhead">چهار گزینهٔ راه‌اندازی</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">پیشنهادی برای رایانه‌های قوی</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>محلی - Qwen3 30B</h4>
+                <p>بهترین کیفیت محلی. با 8 GB VRAM هم اجرا می‌شود - کندتر، اما کاملاً کارآمد.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختیاری)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB آزاد</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">برای سخت‌افزار میان‌رده</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>محلی - Qwen2.5 14B</h4>
+                <p>سریع‌تر و کم‌نیازتر. کیفیت خوب برای بیشتر درخواست‌ها.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختیاری)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB آزاد</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">برای کارت‌های RTX و AMD جدید</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>محلی - Inkling 2 Mini (Strata)</h4>
+                <p>با برنامهٔ جداگانهٔ Strata اجرا می‌شود. از کارت گرافیک استفاده می‌کند و بقیه از RAM اجرا می‌شود.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> کارت NVIDIA RTX یا AMD جدید، 4+ GB VRAM (12 GB پیشنهاد می‌شود)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB آزاد</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">برای رایانه‌های ضعیف‌تر</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API خودتان</h4>
+                <p>مدل خودتان را بیاورید: نقطهٔ پایانی سازگار با OpenAI. بدون نیاز به سخت‌افزار محلی.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> اتصال اینترنت</li>
+                    <li><i class="bi bi-key"></i> کلید API</li>
+                    <li><i class="bi bi-speedometer2"></i> بیشترین سرعت</li></ul>
+                <p class="web-setup-models">مثلاً GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>پیش‌نیازهای سیستم</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>حداقل</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 بیتی) یا جدیدتر</li>
+                        <li><i class="bi bi-cpu"></i> 4 هستهٔ CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB فضای خالی دیسک</li>
+                        <li><i class="bi bi-cloud"></i> اینترنت (برای دانلود و حالت API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>پیشنهادی</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 بیتی)</li>
+                        <li><i class="bi bi-cpu"></i> 8 هستهٔ CPU یا بیشتر</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB فضای خالی دیسک (برای Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                مدل‌های محلی بدون کارت گرافیک مجزا هم کار می‌کنند – فقط کندتر. برای بیشترین سرعت، یک نقطهٔ پایانی API روی سخت‌افزار ضعیف‌تر هم کار می‌کند.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>حدود 80 زبان</strong>
+                    <span>نامهٔ پوششی تولیدشده خودکار به زبان آگهی شغلی نوشته می‌شود - فارغ از اینکه زبان رابط کاربری چه باشد.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>ذخیره‌سازی محلی</strong>
+                    <span>همهٔ داده‌ها (رزومه، نامه‌های پوششی، تنظیمات) در یک پایگاه دادهٔ محلی SQLite روی رایانهٔ شما ذخیره می‌شوند. نسخهٔ قابل‌حمل همه چیز را کنار فایل برنامه نگه می‌دارد.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>تعویض در هر زمان</strong>
+                    <span>می‌توانید بدون نصب دوبارهٔ برنامه بین حالت محلی و API جابه‌جا شوید.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>پرسش‌های متداول</h2>
+            <p>همهٔ آنچه پیش از خرید می‌خواهید بدانید.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>آیا واقعاً می‌توان LetterLoom را رایگان امتحان کرد؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">بله. می‌توانید LetterLoom را دانلود کنید و بدون محدودیت زمانی از آن استفاده کنید. بدون مجوز، نامه‌های پوششی به این صورت نمایش داده می‌شوند:
+                    <strong>پیش‌نمایش با بخش‌های پوشانده‌شده و واترمارک</strong>، و کپی متن کامل قفل است. با ابر رایگان می‌توانید بدون مدل خودتان روزانه 2 نامهٔ پوششی بسازید. ابر از مدل‌های رایگان میزبانی‌شده استفاده می‌کند، پس سرعت و کیفیت ممکن است متفاوت باشد. با مجوز EUR 39 متن کامل را دریافت می‌کنید.</div></details>
+
+            <details class="web-faq-item"><summary><span>آیا به کارت گرافیک قوی نیاز دارم؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">خیر. مدل‌های محلی روان اجرا می‌شوند، تنها با این مقدار:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. بدون GPU مجزا هم کاملاً کار می‌کند - فقط نوشتن هر نامهٔ پوششی کمی بیشتر طول می‌کشد. اگر بیشترین سرعت را می‌خواهید، می‌توانید به‌جای آن API خودتان (OpenAI، OpenRouter، Ollama ...) را متصل کنید و به هیچ توان پردازشی محلی نیاز نخواهید داشت.</div></details>
+
+            <details class="web-faq-item"><summary><span>داده‌هایم (رزومه، آگهی شغلی، نامهٔ پوششی) کجا می‌روند؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">در استفادهٔ محلی، داده‌های شما
+                    <strong>هرگز از رایانه‌تان خارج نمی‌شوند</strong>. رزومه، آگهی‌های شغلی و نامه‌های پوششی در یک پایگاه دادهٔ محلی SQLite روی هارد دیسک شما ذخیره می‌شوند. نیازی به ثبت‌نام نیست. LetterLoom روزی یک بار از وب‌سایت محصول دربارهٔ نسخهٔ جدید می‌پرسد؛ هیچ داده‌ای دربارهٔ شما ارسال نمی‌شود و می‌توانید این را در تنظیمات خاموش کنید. اگر از ابر رایگان استفاده کنید یا API خودتان را وصل کنید، رزومه و آگهی شغلی به همان ارائه‌دهندهٔ هوش مصنوعی فرستاده می‌شوند.</div></details>
+
+            <details class="web-faq-item"><summary><span>چه تفاوتی با ChatGPT دارد؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">برنامهٔ LetterLoom
+                    <strong>به‌طور ویژه برای درخواست‌های شغلی ساخته شده است</strong>: رزومهٔ شما را خودکار با آگهی شغلی مقایسه می‌کند، صلاحیت‌های ناموجود را شناسایی می‌کند، مهارت‌های تکراری را کنار می‌گذارد و نامهٔ پوششی را طبق قواعد ثابت ضدکلیشه می‌نویسد. با ChatGPT باید هر بار خودتان این مراحل را هماهنگ کنید و پرامپت بنویسید. LetterLoom این کار را در یک روند واحد انجام می‌دهد - و در صورت تمایل محلی، بدون انتقال داده. مقایسهٔ مستقیم را در بخش بالا ببینید.</div></details>
+
+            <details class="web-faq-item"><summary><span>اگر یک سایت کاریابی خوانده نشود چه؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">برخی سایت‌های کاریابی، مثلاً LinkedIn، خواندن خودکار را مسدود می‌کنند. LetterLoom در این صورت به شما خبر می‌دهد. آگهی را در مرورگر باز کنید، متن را کپی کنید و از جای‌گذاری آگهی شغلی استفاده کنید.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom به چه زبان‌هایی کار می‌کند؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">رابط کاربری به این زبان‌ها در دسترس است:
+                    <strong>حدود 80 زبان</strong>. نامهٔ پوششی تولیدشده خودکار به زبان آگهی شغلی نوشته می‌شود - فارغ از اینکه زبان رابط کاربری چه باشد.</div></details>
+
+            <details class="web-faq-item"><summary><span>آیا می‌توانم مجوز را روی چند رایانه استفاده کنم؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">بله. هر مجوز برای یک کاربر است و می‌توانید LetterLoom را روی همهٔ دستگاه‌هایی که در اختیار شماست نصب کنید. نمی‌توانید کلید مجوز را به دیگران بدهید.</div></details>
+
+            <details class="web-faq-item"><summary><span>آیا بازپرداخت وجود دارد؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">خرید از طریق Paddle (Merchant of Record) انجام می‌شود. مقررات قانونی انصراف اعمال می‌شود - جزئیات در این صفحه آمده است:
+                    <a href="/fa/legal/withdrawal/">سیاست انصراف</a>. برای مصرف‌کنندگان، حق انصراف 14 روزه اعمال می‌شود. از آنجا که می‌توانید پیش از خرید LetterLoom را رایگان آزمایش کنید، پیشنهاد می‌کنیم ابتدا نسخهٔ آزمایشی را امتحان کنید.</div></details>
+
+            <details class="web-faq-item"><summary><span>آیا به‌روزرسانی‌ها رایگان‌اند؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">بله. هزینهٔ به‌روزرسانی‌های نسخهٔ اصلی فعلی (1.x):
+                    <strong>رایگان</strong>. اگر روزی نسخهٔ اصلی جدیدی منتشر شود، از پیش با ایمیل به شما اطلاع می‌دهیم.</div></details></div>
+
+        <p class="web-faq-footer">پرسش شما در فهرست نیست؟
+            <a href="/fa/contact/">فرم تماس</a>
+            - معمولاً ظرف 1-2 روز کاری پاسخ می‌دهیم.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>یک‌بار EUR 39. بدون اشتراک.</h2>
+                <p>LetterLoom را تا هر وقت که می‌خواهید آزمایش کنید و هر زمان نامه‌های پوششی کامل را با پرداختی یک‌باره فعال کنید - شامل همهٔ به‌روزرسانی‌های نسخهٔ اصلی. بدون هزینهٔ ماهانه و بدون تعهد قراردادی.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/fa/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>جزئیات قیمت</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>آمادهٔ امتحان کردن هستید؟</h2>
+            <p>LetterLoom را دانلود کنید و رایگان امتحانش کنید - بدون ثبت‌نام و بدون محدودیت زمانی.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>دانلود رایگان</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        یا نسخهٔ قابل‌حمل را دانلود کنید (بدون نیاز به نصب)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/fa/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>ابزارهای کاربردی هوش مصنوعی برای Windows و .NET. قیمت منصفانهٔ یک‌باره و متن‌باز تحت MIT.</p></div>
+
+            <div class="web-footer-col"><h4>برنامه‌ها</h4>
+                <ul><li><a href="/fa/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/fa/letterloom/">LetterLoom</a></li><li><a href="/fa/pricing/">قیمت‌ها</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/fa/smartmediaorganizer/activate/">فعال‌سازی مجوز (SmartMediaOrganizer)</a></li><li><a href="/fa/letterloom/activate/">فعال‌سازی مجوز (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>متن‌باز</h4>
+                <ul><li><a href="/fa/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/fa/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>اطلاعات حقوقی</h4>
+                <ul><li><a href="/fa/legal/imprint/">شناسنامهٔ ناشر</a></li>
+                    <li><a href="/fa/legal/privacy/">حریم خصوصی</a></li>
+                    <li><a href="/fa/legal/terms/">شرایط و ضوابط</a></li>
+                    <li><a href="/fa/legal/withdrawal/">حق انصراف</a></li>
+                    <li><a href="/fa/contact/">فرم تماس</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>ساخته‌شده با .NET 11 و Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/he/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/he/" class="web-nav-link">דף הבית</a><a href="/he/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/he/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/he/opensource/" class="web-nav-link">קוד פתוח</a>
+            <a href="/he/pricing/" class="web-nav-link">מחירים</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="שפה"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="שפה"><optgroup label="מוצעות"><option value="he" lang="he" selected="">עברית</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="כל השפות"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="מעבר בין מצב בהיר לכהה" aria-label="החלפת ערכת הצבעים"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/he/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">לנסות את LetterLoom</span>
+                <span class="d-inline d-sm-none">הורדה</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> הגשת מועמדות בעזרת AI</span>
+                <h1 class="web-hero-title" tabindex="-1">מכתבים מקדימים <span class="text-accent">שבאמת מתאימים</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom מנתחת את מודעת המשרה, משווה אותה לקורות החיים שלך ויוצרת מכתב מקדים אישי ומקצועי - באופן מקומי במחשב שלך או דרך API משלך.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>הורדה בחינם</span></a>
+
+                    <a href="/he/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>לצפייה במחיר - 39 אירו</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            או להוריד את הגרסה הניידת (ללא צורך בהתקנה)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - ניסיון בחינם - ללא הרשמה</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/he/letterloom/#how-it-works" class="web-hero-shot" aria-label="צפייה בסרטון ההדגמה"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>מכתב מקדים לדוגמה<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="מכתב מקדים לדוגמה" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>צפייה בהדגמה</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom במבט אחד"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>ניסיון בחינם</strong>
+                    <span>כולל 2 מכתבים מקדימים בענן ביום</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 אירו חד-פעמי</strong>
+                    <span>בלי מינוי, בלי עלויות נסתרות</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM מספיקים</strong>
+                    <span>או אפילו ללא GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>כ-80 שפות</strong>
+                    <span>לממשק – מכתבים בשפת המודעה</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="ניווט בדף"><div class="web-container web-section-nav-inner"><a href="/he/letterloom/#features">תכונות</a>
+        <a href="/he/letterloom/#example">דוגמה</a>
+        <a href="/he/letterloom/#trial">ניסיון בחינם</a>
+        <a href="/he/letterloom/#how-it-works">איך זה עובד</a>
+        <a href="/he/letterloom/#screenshots">הצצה לאפליקציה</a>
+        <a href="/he/letterloom/#compare">מקומי מול API</a>
+        <a href="/he/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/he/letterloom/#setup">הגדרה ראשונית</a>
+        <a href="/he/letterloom/#faq">שאלות נפוצות</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>כל מה שצריך כדי להגיש מועמדות משכנעת</h2>
+            <p>די להעתק-הדבק. LetterLoom מבצעת את ההתאמה וכותבת את המכתב המקדים.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>הוספת מודעת משרה</h3>
+                <p>מדביקים כתובת URL או את טקסט המודעה - LetterLoom מחלצת את הדרישות באופן אוטומטי.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>התאמת קורות החיים</h3>
+                <p>קורות החיים נבדקים מול המשרה. כישורים חסרים מזוהים ואפשר להוסיף אותם.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>משלים פערים בקורות החיים</h3>
+                <p>שאלות קצרות על כישורים חסרים מרחיבות את קורות החיים. אפשר לענות בכל שפה.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>אוסף משרות במקום אחד</h3>
+                <p>מוסיפים כמה קישורי משרות בבת אחת. כותבים מכתב אחד לכל משרה, או את כל המכתבים בתור בפעם אחת.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>מייבא את קורות החיים</h3>
+                <p>טוענים קורות חיים מ-PDF,‏ DOCX או TXT. ה-AI מסדר אותם במבנה נקי.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>יצירת מכתב מקדים</h3>
+                <p>בשפת מודעת המשרה, בלי קלישאות, עם הפרויקטים הרלוונטיים ביותר.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>מקומי או API</h3>
+                <p>שליטה מלאה: מודלים מקומיים במחשב שלך או נקודת קצה משלך התואמת ל-OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>דוגמה</h2>
+        <p>מדביקים מודעת משרה בגרמנית למפתח Backend. ‏LetterLoom עונה:</p>
+        <pre class="web-code"><code>התאמה חלקית. כישורים חסרים: Kubernetes.</code></pre>
+        <p>בדף קורות חיים עונים על שאלה קצרה אחת ("שנתיים של Kubernetes אצל המעסיק האחרון") ומוסיפים אותה לקורות החיים. חוזרים אל משרות, לוחצים על יצירת מכתב מקדים ומקבלים מכתב בגרמנית שמזכיר את התפקיד, מתייחס לדרישות המודעה וחתום בשם, בדוא"ל ובעיר שלכם.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>קודם מנסים, אחר כך מחליטים</h2>
+                <p>אפשר להוריד את LetterLoom ולהשתמש בה ללא רישיון ללא הגבלת זמן. ללא רישיון, כל מכתב מקדים מוצג בתור
+                    <strong>תמונת תצוגה מקדימה מושחרת בחלקה עם סימן מים</strong>.
+                    בנוסף, אפשר ליצור
+                    <strong>2 מכתבים מקדימים ביום בענן החינמי</strong>
+                    - בלי מפתח API ובלי מודל מקומי. כך אפשר לראות מה LetterLoom יודעת לעשות, ואז להחליט אם לפתוח את הטקסט המלא בתשלום חד-פעמי של 39 אירו.</p>
+                <p>באפליקציה לוחצים על ניסיון חינם ליד מודעת משרה כדי ליצור מכתב דרך הענן.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>הורדה עכשיו</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            גרסה ניידת</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>איך זה עובד</h2>
+            <p>ממודעת משרה למכתב מקדים מוכן - בפחות מדקה.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="צפייה בסרטון ההדגמה" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        הדפדפן שלך אינו יכול להפעיל את הסרטון הזה.
+        <a href="video/letterloom-en.mp4">הורדת הסרטון</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    סרטון קצר ללא קול. השמות ונתוני הדוגמה בדויים, וזמני ההמתנה קוצרו.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>הוספת מודעת משרה</h3>
+                <p>מדביקים כתובת URL או את טקסט המודעה. LetterLoom מחלצת את התוכן הרלוונטי.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>התאמת קורות החיים</h3>
+                <p>LetterLoom בודקת באילו דרישות קורות החיים שלך עומדים - ואילו חסרות.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>קבלת המכתב המקדים</h3>
+                <p>בשפת המשרה, עם הפרויקטים החזקים ביותר שלך - להעתקה ישירות לטופס הגשת המועמדות.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>מבט אל תוך האפליקציה</h2>
+            <p>כך נראה תהליך העבודה ב-LetterLoom - ממודעת המשרה ועד למכתב המקדים המוכן.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="תצוגת משרות עם מודעת משרה, שלבים 1 ו-2 ומכתב מקדים שנוצר" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> הגדלה</span></button>
+            <figcaption><strong>מודעת משרה ומכתב מקדים</strong>
+                <span>מדביקים כתובת URL או את טקסט המודעה - LetterLoom מזהה את השלבים ויוצרת את המכתב המקדים.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="ניתוח פערים בקורות החיים עם כישורים חסרים ושאלות פתוחות" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> הגדלה</span></button>
+            <figcaption><strong>התאמת קורות החיים עם שאלות פתוחות</strong>
+                <span>כישורים חסרים מזוהים ואפשר להוסיף אותם בצעד אחד.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="אשף ההגדרה עם בדיקת חומרה ובחירת תצורה מוכנה" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> הגדלה</span></button>
+            <figcaption><strong>אשף ההגדרה</strong>
+                <span>בדיקת חומרה, בחירת תצורה מוכנה והורדת מודל - בתהליך מודרך.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="מודעת משרה ומכתב מקדים" _bl_2=""><div class="web-lightbox-bar"><strong>מודעת משרה ומכתב מקדים</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>סגירה</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="תצוגת משרות עם מודעת משרה, שלבים 1 ו-2 ומכתב מקדים שנוצר" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="הקודם" title="הקודם"><i class="bi bi-chevron-right"></i></button>
+        <span class="web-lightbox-text">מדביקים כתובת URL או את טקסט המודעה - LetterLoom מזהה את השלבים ויוצרת את המכתב המקדים.</span>
+        <button type="button" class="btn btn-light" aria-label="הבא" title="הבא"><i class="bi bi-chevron-left"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            צילומי המסך הם מגרסה 1.0 ומציגים נתוני דוגמה בדויים.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI מקומי או API משלך - הבחירה שלך</h2>
+            <p>LetterLoom תומכת בשתי הדרכים. לכל אחת יתרונות וחסרונות - אשף ההגדרה עוזר לך לבחור נכון.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI מקומי</h3>
+                    <p>המודלים פועלים ישירות במחשב שלך. פרטיות מלאה.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>פרטיות מרבית</strong>
+                            <span>קורות החיים ומודעת המשרה לעולם לא עוזבים את המחשב שלך. אין העברת נתונים לצד שלישי.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>אין עלויות שוטפות</strong>
+                            <span>אין תשלום על טוקנים. שימוש ללא הגבלה לאחר הרכישה.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>פועל ללא חיבור לאינטרנט</strong>
+                            <span>בלי אינטרנט, בלי מפתח API, בלי הרשמה.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>נדרשת חומרה מסוימת</strong>
+                            <span>המודלים המקומיים פועלים בצורה חלקה כבר עם 8 GB VRAM ו-16 GB RAM - וגם ללא GPU, רק לאט יותר.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>איטי יותר</strong>
+                            <span>יצירת מכתב מקדים נמשכת 1-5 דקות, בהתאם לחומרה.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API משלך</h3>
+                    <p>נקודת קצה תואמת OpenAI, בחיבור משלך.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>מהיר מאוד</strong>
+                            <span>מכתב מקדים תוך שניות במקום דקות.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>לא נדרשת חומרה מיוחדת</strong>
+                            <span>פועל בכל מחשב עם חיבור לאינטרנט.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>האיכות הגבוהה ביותר האפשרית</strong>
+                            <span>GPT-4, Claude או מודלים חזקים אחרים.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>עלויות טוקנים</strong>
+                            <span>בהתאם לספק, מכמה סנטים ועד כמה אירו לכל מכתב מקדים.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>הנתונים נשלחים לספק</strong>
+                            <span>קורות החיים והמודעה נשלחים לנקודת הקצה של ה-API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>נדרשים אינטרנט ומפתח API</strong>
+                            <span>אין חיבור, אין יצירה.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>ההמלצה שלנו:</strong>
+                AI מקומי פועל כבר עם
+                <strong>8 GB VRAM</strong>
+                (או אפילו ללא GPU, רק לאט יותר) ועם
+                <strong>16 GB RAM</strong>.
+                עם 32 GB RAM ו-20 GB שטח אחסון פנוי אפשר להשתמש במודל הגדול יותר Qwen3 30B ולקבל מכתבים מקדימים טובים עוד יותר. למהירות מרבית ללא חומרה משלך מתאימה נקודת קצה של API (למשל OpenAI, OpenRouter, Azure OpenAI או Ollama מקומי). אשף ההגדרה מזהה את החומרה שלך באופן אוטומטי ומציע את התצורה המתאימה.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>למה לא פשוט ChatGPT?</h2>
+            <p>כתיבה ידנית, ChatGPT או LetterLoom - השוואה כנה.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>ידנית</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>זמן לכל מכתב מקדים</td>
+                    <td>30-60 דק'</td>
+                    <td>5-15 דק'</td>
+                    <td class="web-vs-highlight">1–5 דק'</td></tr>
+                <tr><td>התאמה אוטומטית של קורות החיים</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>זיהוי כישורים חסרים</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>מכתבים מקדימים בלי קלישאות</td>
+                    <td class="web-vs-mid">קשה</td>
+                    <td class="web-vs-mid">משתנה</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>הנתונים נשארים מקומיים</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">לא (שרת)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> אופציונלי</td></tr>
+                <tr><td>עלויות</td>
+                    <td>0 אירו</td>
+                    <td>0-20 אירו לחודש</td>
+                    <td class="web-vs-highlight">39 אירו חד-פעמי</td></tr>
+                <tr><td>ניסיון לפני רכישה</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">כתיבה עצמית של הפרומפט</td>
+                    <td class="web-vs-highlight">תצוגה מקדימה בחינם, ללא הגבלת זמן</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT יכול להפיק מכתבים מקדימים טובים - אם כותבים את הפרומפטים הנכונים. LetterLoom מטפלת בכל התהליך: הוספת מודעה, התאמת קורות החיים, כתיבת המכתב המקדים. אם רוצים, באופן מקומי לחלוטין, בלי שהנתונים שלך יגיעו אי פעם לשרת.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>התקנה והגדרה</h2>
+            <p>מוכנה לשימוש תוך כמה דקות. פועלת כבר עם 8 GB VRAM (או ללא GPU). אשף ההגדרה מדריך אותך צעד אחר צעד בתהליך - כולל בדיקת חומרה והורדת המודל.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>הורדה והפעלה</h3>
+                <p>מריצים את תוכנית ההתקנה או מפעילים את הגרסה הניידת. כל מה שהאפליקציה צריכה כלול.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>הפעלת אשף ההגדרה</h3>
+                <p>האשף מזהה את החומרה שלך (CPU, RAM, VRAM, אחסון) ומציע את התצורה המתאימה.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>הגדרת מודלים</h3>
+                <p>המודלים המקומיים מורדים אוטומטית (10–20 GB); אחר כך מפעילים את המנוע בסרגל הצד. או מזינים נקודת קצה של API משלכם.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>מתחילים</h3>
+                <p>מזינים שם, דוא"ל ועיר בהגדרות → פרטים אישיים עבור החתימה. אחר כך מוסיפים קורות חיים ומודעת משרה ויוצרים את המכתב המקדים.</p></div></div>
+
+        <h3 class="web-setup-subhead">ארבע אפשרויות ההגדרה</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">מומלץ למחשבים חזקים</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>מקומי - Qwen3 30B</h4>
+                <p>האיכות המקומית הטובה ביותר. פועל גם עם 8 GB VRAM - לאט יותר, אבל עם כל התכונות.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (אופציונלי)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB פנוי</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">לחומרה בינונית</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>מקומי - Qwen2.5 14B</h4>
+                <p>מהיר יותר ותובעני פחות. איכות טובה לרוב המועמדויות.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (אופציונלי)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB פנוי</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">לכרטיסי RTX ולכרטיסי AMD עדכניים</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>מקומי - Inkling 2 Mini (Strata)</h4>
+                <p>פועל עם אפליקציית Strata הנפרדת. משתמש בכרטיס המסך, והשאר פועל מה-RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> כרטיס NVIDIA RTX או AMD עדכני, 4+ GB VRAM (מומלץ 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB פנוי</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">למחשבים חלשים יותר</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API משלך</h4>
+                <p>חיבור משלך: נקודת קצה תואמת OpenAI. לא נדרשת חומרה מקומית.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> חיבור לאינטרנט</li>
+                    <li><i class="bi bi-key"></i> מפתח API</li>
+                    <li><i class="bi bi-speedometer2"></i> מהירות מרבית</li></ul>
+                <p class="web-setup-models">למשל GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>דרישות מערכת</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>מינימום</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 סיביות) ואילך</li>
+                        <li><i class="bi bi-cpu"></i> 4 ליבות CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB שטח פנוי בדיסק</li>
+                        <li><i class="bi bi-cloud"></i> אינטרנט (להורדה ולמצב API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>מומלץ</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 סיביות)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ ליבות CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB שטח פנוי בדיסק (עבור Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                גם בלי כרטיס גרפי ייעודי המודלים המקומיים עובדים – רק לאט יותר. למהירות מרבית, נקודת קצה של API עובדת גם על חומרה חלשה יותר.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>כ-80 שפות</strong>
+                    <span>המכתב המקדים נוצר אוטומטית בשפת מודעת המשרה - ללא קשר לשפת הממשק שהוגדרה.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>אחסון מקומי</strong>
+                    <span>כל הנתונים (קורות חיים, מכתבים מקדימים, הגדרות) נשמרים במסד נתונים SQLite מקומי במחשב שלכם. הגרסה הניידת שומרת הכול ליד קובץ התוכנית.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>מעבר בכל עת</strong>
+                    <span>אפשר לעבור בין מקומי ל-API בלי להתקין מחדש את האפליקציה.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>שאלות נפוצות</h2>
+            <p>כל מה שכדאי לדעת לפני הקנייה.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>האם באמת אפשר לנסות את LetterLoom בחינם?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">כן. אפשר להוריד את LetterLoom ולהשתמש בה ללא הגבלת זמן. ללא רישיון, מכתבים מקדימים מוצגים בתור
+                    <strong>תצוגה מקדימה מושחרת בחלקה עם סימן מים</strong>, והעתקת הטקסט המלא נעולה. הענן החינמי מאפשר ליצור 2 מכתבים מקדימים ביום ללא מודל משלך. הוא משתמש במודלים מתארחים חינמיים, ולכן המהירות והאיכות עשויות להשתנות. עם רישיון ב-39 אירו מקבלים את הטקסט המלא.</div></details>
+
+            <details class="web-faq-item"><summary><span>האם צריך כרטיס מסך חזק?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">לא. המודלים המקומיים פועלים בצורה חלקה עם
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. זה עובד גם ללא GPU ייעודי - ואז יצירת מכתב מקדים נמשכת מעט יותר. למהירות מרבית אפשר לחבר במקום זאת API משלך (OpenAI, OpenRouter, Ollama ...) ואז אין צורך כלל בכוח מחשוב מקומי.</div></details>
+
+            <details class="web-faq-item"><summary><span>לאן הולכים הנתונים שלי (קורות חיים, מודעת משרה, מכתב מקדים)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">בשימוש מקומי, הנתונים שלך
+                    <strong>לעולם לא עוזבים את המחשב שלך</strong>. קורות החיים, מודעות המשרות והמכתבים המקדימים נשמרים במסד נתונים SQLite מקומי בכונן הקשיח שלכם. אין צורך בהרשמה. פעם ביום LetterLoom שואל את אתר המוצר אם יש גרסה חדשה; לא נשלחים נתונים עליכם, ואפשר לכבות זאת בהגדרות. אם משתמשים בענן החינמי או מחברים API משלכם, קורות החיים ומודעת המשרה נשלחים לספק ה-AI הזה.</div></details>
+
+            <details class="web-faq-item"><summary><span>מה ההבדל לעומת ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">האפליקציה LetterLoom
+                    <strong>נבנתה במיוחד להגשת מועמדות לעבודה</strong>: היא משווה אוטומטית את קורות החיים שלך למודעת המשרה, מזהה כישורים חסרים, מסננת כישורים מיותרים ומנסחת את המכתב המקדים לפי כללים קבועים נגד קלישאות. ב-ChatGPT צריך לתזמר את הצעדים האלה בעצמך בכל פעם ולכתוב את הפרומפט בעצמך. LetterLoom עושה זאת בתהליך אחד - ואם רוצים, באופן מקומי וללא העברת נתונים. השוואה ישירה מופיעה בחלק שלמעלה.</div></details>
+
+            <details class="web-faq-item"><summary><span>מה אם אי אפשר לקרוא אתר משרות?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">חלק מאתרי המשרות, למשל LinkedIn, חוסמים קריאה אוטומטית. LetterLoom מודיע כשזה קורה. פותחים את המודעה בדפדפן, מעתיקים את הטקסט ומשתמשים בהדבקת מודעת משרה.</div></details>
+
+            <details class="web-faq-item"><summary><span>באילו שפות LetterLoom עובדת?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ממשק המשתמש זמין בשפות הבאות:
+                    <strong>כ-80 שפות</strong>. המכתב המקדים נוצר אוטומטית בשפת מודעת המשרה - ללא קשר לשפת הממשק שהוגדרה.</div></details>
+
+            <details class="web-faq-item"><summary><span>האם אפשר להשתמש ברישיון בכמה מחשבים?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">כן. רישיון מיועד למשתמש אחד, ואפשר להתקין את LetterLoom בכל המכשירים שבשליטתכם. אסור להעביר את מפתח הרישיון לאחרים.</div></details>
+
+            <details class="web-faq-item"><summary><span>האם יש החזר כספי?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">הרכישה מתבצעת באמצעות Paddle (Merchant of Record). חלים כללי ביטול העסקה הקבועים בחוק - הפרטים מופיעים כאן:
+                    <a href="/he/legal/withdrawal/">מדיניות ביטול עסקה</a>. לצרכנים עומדת זכות ביטול עסקה למשך 14 יום. מאחר שאפשר לבדוק את LetterLoom מראש בחינם, אנחנו ממליצים להשתמש בגרסת הניסיון לפני הרכישה.</div></details>
+
+            <details class="web-faq-item"><summary><span>האם העדכונים ניתנים בחינם?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">כן. העדכונים בתוך הגרסה הראשית הנוכחית (1.x) ניתנים
+                    <strong>חינם</strong>. אם אי פעם תצא גרסה ראשית חדשה, נודיע לך מראש בדוא"ל.</div></details></div>
+
+        <p class="web-faq-footer">השאלה שלך לא מופיעה כאן?
+            <a href="/he/contact/">טופס יצירת קשר</a>
+            - בדרך כלל אנחנו עונים תוך 1-2 ימי עסקים.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39 אירו חד-פעמי. בלי מינוי.</h2>
+                <p>אפשר לבדוק את LetterLoom ללא הגבלת זמן ולפתוח את המכתבים המקדימים המלאים בכל עת בתשלום חד-פעמי - כולל כל העדכונים בתוך הגרסה הראשית. בלי עלויות חודשיות ובלי התחייבות חוזית.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/he/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>פרטי המחיר</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>רוצים לנסות?</h2>
+            <p>אפשר להוריד את LetterLoom ולנסות אותה בחינם - בלי הרשמה ובלי הגבלת זמן.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>הורדה בחינם</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        או להוריד את הגרסה הניידת (ללא צורך בהתקנה)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/he/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>כלי AI שימושיים ל-Windows ול-.NET. מחירים הוגנים בתשלום חד-פעמי וקוד פתוח ברישיון MIT.</p></div>
+
+            <div class="web-footer-col"><h4>אפליקציות</h4>
+                <ul><li><a href="/he/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/he/letterloom/">LetterLoom</a></li><li><a href="/he/pricing/">מחירים</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/he/smartmediaorganizer/activate/">הפעלת רישיון (SmartMediaOrganizer)</a></li><li><a href="/he/letterloom/activate/">הפעלת רישיון (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>קוד פתוח</h4>
+                <ul><li><a href="/he/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/he/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>מידע משפטי</h4>
+                <ul><li><a href="/he/legal/imprint/">פרטי בעל האתר</a></li>
+                    <li><a href="/he/legal/privacy/">פרטיות</a></li>
+                    <li><a href="/he/legal/terms/">תנאים והגבלות</a></li>
+                    <li><a href="/he/legal/withdrawal/">זכות ביטול עסקה</a></li>
+                    <li><a href="/he/contact/">טופס יצירת קשר</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>נבנה עם .NET 11 ו-Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

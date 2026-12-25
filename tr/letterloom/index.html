@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/tr/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/tr/" class="web-nav-link">Ana sayfa</a><a href="/tr/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/tr/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/tr/opensource/" class="web-nav-link">Açık kaynak</a>
+            <a href="/tr/pricing/" class="web-nav-link">Fiyatlar</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Dil"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Dil"><optgroup label="Önerilen"><option value="tr" lang="tr" selected="">Türkçe</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Tüm diller"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Açık / koyu arasında geçiş yap" aria-label="Renk düzenini değiştir"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/tr/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom'u dene</span>
+                <span class="d-inline d-sm-none">İndir</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Yapay zekâ destekli iş başvuruları</span>
+                <h1 class="web-hero-title" tabindex="-1">İş ilanına <span class="text-accent">gerçekten uyan ön yazılar</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom iş ilanını analiz eder, CV'nizle karşılaştırır ve kişiye özel, profesyonel bir ön yazı oluşturur - bilgisayarınızda yerel olarak veya kendi API'niz üzerinden.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ücretsiz indir</span></a>
+
+                    <a href="/tr/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Fiyatı gör - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Veya taşınabilir sürümü indirin (yükleme gerekmez)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - ücretsiz deneyin - kayıt gerekmez</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/tr/letterloom/#how-it-works" class="web-hero-shot" aria-label="Tanıtım videosunu izle"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Örnek ön yazı<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Örnek ön yazı" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Tanıtımı izle</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="Bir bakışta LetterLoom"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Ücretsiz dene</strong>
+                    <span>Günde 2 bulut ön yazısı dahil</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>Tek seferlik 39 EUR</strong>
+                    <span>abonelik yok, gizli maliyet yok</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM yeterli</strong>
+                    <span>hatta GPU olmadan da olur</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Yaklaşık 80 dil</strong>
+                    <span>arayüz için – mektuplar ilanın dilinde</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Sayfa gezintisi"><div class="web-container web-section-nav-inner"><a href="/tr/letterloom/#features">Özellikler</a>
+        <a href="/tr/letterloom/#example">Örnek</a>
+        <a href="/tr/letterloom/#trial">Ücretsiz dene</a>
+        <a href="/tr/letterloom/#how-it-works">Nasıl çalışır</a>
+        <a href="/tr/letterloom/#screenshots">Uygulamadan görüntüler</a>
+        <a href="/tr/letterloom/#compare">Yerel ve API karşılaştırması</a>
+        <a href="/tr/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/tr/letterloom/#setup">Kurulum</a>
+        <a href="/tr/letterloom/#faq">SSS</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>İkna edici bir başvuru için ihtiyacınız olan her şey</h2>
+            <p>Artık kopyala-yapıştır yok. Karşılaştırmayı LetterLoom yapar ve ön yazıyı yazar.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>İş ilanını ekleyin</h3>
+                <p>Bir URL veya ilan metnini yapıştırın - LetterLoom gereksinimleri otomatik olarak ayıklar.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV'yi karşılaştırın</h3>
+                <p>CV, iş ilanına göre kontrol edilir. Eksik beceriler belirlenir ve eklenebilir.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>CV'nizdeki boşlukları doldurur</h3>
+                <p>Eksik becerilerle ilgili kısa sorular CV'nizi genişletir. Herhangi bir dilde yanıt verebilirsiniz.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>İlanları tek yerde toplar</h3>
+                <p>Birden fazla ilan bağlantısını tek seferde ekleyin. Her ilan için bir mektup veya kuyruktaki tüm mektupları tek seferde yazın.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>CV'nizi içe aktarır</h3>
+                <p>CV'nizi PDF, DOCX veya TXT dosyasından yükleyin. Yapay zekâ ona düzenli bir yapı kazandırır.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Ön yazıyı oluşturun</h3>
+                <p>İş ilanının dilinde, klişesiz ve en ilgili projelerle.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Yerel veya API</h3>
+                <p>Tam kontrol: bilgisayarınızda yerel modeller veya kendi OpenAI uyumlu uç noktanız.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Örnek</h2>
+        <p>Backend geliştirici için Almanca bir iş ilanı yapıştırıyorsunuz. LetterLoom şu yanıtı verir:</p>
+        <pre class="web-code"><code>Kısmi uyum. Eksik beceriler: Kubernetes.</code></pre>
+        <p>CV sayfasında kısa bir soruyu yanıtlarsınız ("Son işverenimde iki yıl Kubernetes") ve yanıtı CV'nize eklersiniz. Açık pozisyonlar sayfasına dönüp Ön yazı oluştur'a tıklarsınız ve pozisyonu adıyla anan, ilandaki gereksinimleri ele alan ve adınız, e-postanız ve şehrinizle imzalanmış Almanca bir mektup alırsınız.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Önce deneyin, sonra karar verin</h2>
+                <p>LetterLoom'u indirin ve lisans olmadan dilediğiniz kadar kullanın. Lisans olmadan her ön yazı şu şekilde gösterilir:
+                    <strong>filigranlı, kısmen karartılmış önizleme resmi</strong>.
+                    Buna ek olarak oluşturabilecekleriniz:
+                    <strong>ücretsiz bulut üzerinden günde 2 ön yazı</strong>
+                    - API anahtarı veya yerel model gerekmez. Böylece LetterLoom'un neler yapabildiğini görebilir ve ardından tam metnin kilidini tek seferlik 39 EUR karşılığında açmak isteyip istemediğinize karar verebilirsiniz.</p>
+                <p>Uygulamada, bulut üzerinden mektup oluşturmak için bir iş ilanının yanındaki Ücretsiz deneme'ye tıklayın.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Şimdi indir</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Taşınabilir sürüm</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Nasıl çalışır</h2>
+            <p>İş ilanından bitmiş ön yazıya - bir dakikadan kısa sürede.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Tanıtım videosunu izle" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Tarayıcınız bu videoyu oynatamıyor.
+        <a href="video/letterloom-en.mp4">Videoyu indir</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Sessiz kısa video. Adlar ve örnek veriler kurgusaldır, bekleme süreleri kısaltılmıştır.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>İş ilanını ekleyin</h3>
+                <p>Bir URL veya ilan metnini yapıştırın. LetterLoom ilgili içeriği ayıklar.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV'yi karşılaştırın</h3>
+                <p>LetterLoom, CV'nizin hangi gereksinimleri karşıladığını ve hangilerinin eksik olduğunu kontrol eder.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Ön yazıyı alın</h3>
+                <p>İlanın dilinde, en güçlü projelerinizle - doğrudan başvuru formuna kopyalanabilir.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Uygulamaya bir bakış</h2>
+            <p>LetterLoom'da iş akışı böyle görünür - iş ilanından bitmiş ön yazıya.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="İş ilanı, aşama 1 ve 2 ile oluşturulan ön yazıyı içeren açık pozisyonlar görünümü" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>İş ilanı ve ön yazı</strong>
+                <span>Bir URL veya ilan metnini yapıştırın - LetterLoom aşamaları algılar ve ön yazıyı oluşturur.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Eksik beceriler ve açık sorularla CV eksik analizi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Açık sorularla CV karşılaştırması</strong>
+                <span>Eksik beceriler belirlenir ve tek adımda eklenebilir.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Donanım denetimi ve ön ayar seçimi içeren kurulum sihirbazı" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Kurulum Sihirbazı</strong>
+                <span>Donanım denetimi, ön ayar seçimi ve model indirme - adım adım yönlendirmeyle.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="İş ilanı ve ön yazı" _bl_2=""><div class="web-lightbox-bar"><strong>İş ilanı ve ön yazı</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Kapat</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="İş ilanı, aşama 1 ve 2 ile oluşturulan ön yazıyı içeren açık pozisyonlar görünümü" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Önceki" title="Önceki"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Bir URL veya ilan metnini yapıştırın - LetterLoom aşamaları algılar ve ön yazıyı oluşturur.</span>
+        <button type="button" class="btn btn-light" aria-label="İleri" title="İleri"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekran görüntüleri sürüm 1.0'a aittir ve kurgusal örnek veriler içerir.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Yerel yapay zekâ veya kendi API'niz - karar sizin</h2>
+            <p>LetterLoom her iki yolu da destekler. İkisinin de güçlü ve zayıf yönleri vardır - kurulum sihirbazı doğru seçimi yapmanıza yardımcı olur.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Yerel yapay zekâ</h3>
+                    <p>Modeller doğrudan bilgisayarınızda çalışır. Tam gizlilik.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>En yüksek gizlilik</strong>
+                            <span>CV'niz ve iş ilanı bilgisayarınızdan asla çıkmaz. Üçüncü taraflara veri aktarımı yoktur.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Sürekli maliyet yok</strong>
+                            <span>Token ücreti yok. Satın aldıktan sonra sınırsız kullanım.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Çevrimdışı çalışır</strong>
+                            <span>İnternet, API anahtarı veya kayıt gerekmez.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Belirli bir donanım gerekli</strong>
+                            <span>Yerel modeller yalnızca 8 GB VRAM ve 16 GB RAM ile akıcı çalışır - GPU olmadan da çalışır, yalnızca daha yavaştır.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Daha yavaş</strong>
+                            <span>Bir ön yazı, donanıma bağlı olarak 1-5 dakika sürer.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Kendi API'niz</h3>
+                    <p>OpenAI uyumlu uç nokta. Kendinizinkini kullanın.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Çok hızlı</strong>
+                            <span>Dakikalar yerine saniyeler içinde ön yazı.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Donanım gerekmez</strong>
+                            <span>İnternet bağlantısı olan her bilgisayarda çalışır.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mümkün olan en yüksek kalite</strong>
+                            <span>GPT-4, Claude veya diğer güçlü modeller.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token maliyeti</strong>
+                            <span>Sağlayıcıya bağlı olarak ön yazı başına birkaç sentten birkaç euroya kadar.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Veriler sağlayıcıya gider</strong>
+                            <span>CV ve ilan API uç noktasına gönderilir.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>İnternet ve API anahtarı gerekli</strong>
+                            <span>Bağlantı yoksa oluşturma da yok.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Önerimiz:</strong>
+                Yerel yapay zekâ için şu kadarı yeterlidir:
+                <strong>8 GB VRAM</strong>
+                (GPU olmadan da çalışır, yalnızca daha yavaş) ve
+                <strong>16 GB RAM</strong>.
+                32 GB RAM ve 20 GB boş depolama alanı olanlar daha büyük olan Qwen3 30B modelini kullanıp daha da iyi ön yazılar alabilir. Kendi donanımınız olmadan en yüksek hız için bir API uç noktası uygundur (ör. OpenAI, OpenRouter, Azure OpenAI veya yerel bir Ollama). Kurulum sihirbazı donanımınızı otomatik olarak algılar ve doğru ön ayarı önerir.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Neden sadece ChatGPT değil?</h2>
+            <p>Elle yazmak, ChatGPT kullanmak veya LetterLoom - dürüst bir karşılaştırma.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Elle</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Ön yazı başına süre</td>
+                    <td>30-60 dk</td>
+                    <td>5-15 dk</td>
+                    <td class="web-vs-highlight">1–5 dk</td></tr>
+                <tr><td>Otomatik CV karşılaştırması</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Eksik becerilerin belirlenmesi</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Klişesiz ön yazılar</td>
+                    <td class="web-vs-mid">zor</td>
+                    <td class="web-vs-mid">değişken</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Veriler yerel kalır</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">hayır (sunucu)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> isteğe bağlı</td></tr>
+                <tr><td>Maliyet</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/ay</td>
+                    <td class="web-vs-highlight">Tek seferlik 39 EUR</td></tr>
+                <tr><td>Önce deneme</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">İstemi kendiniz yazarsınız</td>
+                    <td class="web-vs-highlight">Ücretsiz önizleme, süre sınırı yok</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT iyi ön yazılar üretebilir - doğru istemleri yazarsanız. LetterLoom ise tüm iş akışını üstlenir: ilanı ekleme, CV'yi karşılaştırma, ön yazıyı yazma. İsterseniz tamamen yerel olarak, verileriniz hiçbir sunucuya ulaşmadan.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Yükleme ve kurulum</h2>
+            <p>Birkaç dakikada kullanıma hazır. Yalnızca 8 GB VRAM ile (veya GPU olmadan) çalışır. Kurulum sihirbazı, donanım denetimi ve model indirme dahil olmak üzere yapılandırmada size adım adım yol gösterir.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>İndirin ve başlatın</h3>
+                <p>Yükleyiciyi çalıştırın veya taşınabilir sürümü başlatın. Uygulamanın ihtiyaç duyduğu her şey dahildir.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Kurulum sihirbazını çalıştırın</h3>
+                <p>Sihirbaz donanımınızı (CPU, RAM, VRAM, depolama) algılar ve doğru ön ayarı önerir.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Modelleri yapılandırın</h3>
+                <p>Yerel modeller otomatik olarak indirilir (10–20 GB); ardından kenar çubuğunda motoru başlatırsınız. Ya da kendi API uç noktanızı girersiniz.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Başlayın</h3>
+                <p>İmza için adınızı, e-postanızı ve şehrinizi Ayarlar → Kişisel veriler altında girin. Ardından CV'nizi ve bir iş ilanını ekleyip ön yazıyı oluşturun.</p></div></div>
+
+        <h3 class="web-setup-subhead">Dört kurulum seçeneği</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Güçlü bilgisayarlar için önerilir</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Yerel - Qwen3 30B</h4>
+                <p>En iyi yerel kalite. 8 GB VRAM ile de çalışır - daha yavaş, ancak tüm işlevleriyle.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (isteğe bağlı)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Orta seviye donanımlar için</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Yerel - Qwen2.5 14B</h4>
+                <p>Daha hızlı ve daha az kaynak kullanır. Çoğu başvuru için iyi kalite.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (isteğe bağlı)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX ve yeni nesil AMD kartlar için</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Yerel - Inkling 2 Mini (Strata)</h4>
+                <p>Ayrı Strata uygulamasıyla çalışır. Ekran kartını kullanır, geri kalanı RAM üzerinden çalışır.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX veya yeni nesil AMD kart, 4+ GB VRAM (12 GB önerilir)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Daha zayıf bilgisayarlar için</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Kendi API'niz</h4>
+                <p>Kendinizinkini kullanın: OpenAI uyumlu uç nokta. Yerel donanım gerekmez.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> İnternet bağlantısı</li>
+                    <li><i class="bi bi-key"></i> API anahtarı</li>
+                    <li><i class="bi bi-speedometer2"></i> En yüksek hız</li></ul>
+                <p class="web-setup-models">ör. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Sistem gereksinimleri</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bit) veya daha yenisi</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU çekirdeği</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB boş disk alanı</li>
+                        <li><i class="bi bi-cloud"></i> İnternet (indirme ve API modu için)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Önerilen</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU çekirdeği</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB boş disk alanı (Qwen3 30B için)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Ayrı bir GPU olmadan da yerel modeller çalışır – yalnızca daha yavaş. En yüksek hız için bir API uç noktası daha zayıf donanımda da çalışır.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Yaklaşık 80 dil</strong>
+                    <span>Oluşturulan ön yazı, arayüz dili ne olursa olsun otomatik olarak iş ilanının dilinde yazılır.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Yerel depolama</strong>
+                    <span>Tüm veriler (CV, ön yazılar, ayarlar) bilgisayarınızdaki yerel bir SQLite veritabanında saklanır. Taşınabilir sürüm her şeyi program dosyasının yanında tutar.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>İstediğiniz zaman geçiş yapın</strong>
+                    <span>Uygulamayı yeniden yüklemeden yerel ile API arasında geçiş yapabilirsiniz.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Sık sorulan sorular</h2>
+            <p>Satın almadan önce bilmek istediğiniz her şey.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom'u denemek gerçekten ücretsiz mi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Evet. LetterLoom'u indirip süre sınırı olmadan kullanabilirsiniz. Lisans olmadan ön yazılar şu şekilde gösterilir:
+                    <strong>filigranlı, kısmen karartılmış önizleme</strong>; tam metnin kopyalanması kilitlidir. Ücretsiz bulut, kendi modeliniz olmadan günde 2 ön yazı oluşturmanızı sağlar. Barındırılan ücretsiz modeller kullanıldığından hız ve kalite değişebilir. 39 EUR'luk lisansla tam metni alırsınız.</div></details>
+
+            <details class="web-faq-item"><summary><span>Güçlü bir ekran kartına ihtiyacım var mı?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Hayır. Yerel modellerin akıcı çalışması için şu kadarı yeterlidir:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Ayrı bir GPU olmadan da çalışır - bu durumda bir ön yazı biraz daha uzun sürer. En yüksek hızı istiyorsanız bunun yerine kendi API'nizi (OpenAI, OpenRouter, Ollama ...) bağlayabilirsiniz; o zaman yerel işlem gücüne hiç ihtiyacınız olmaz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Verilerim (CV, iş ilanı, ön yazı) nereye gidiyor?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yerel kullanımda verileriniz
+                    <strong>bilgisayarınızdan asla çıkmaz</strong>. CV, iş ilanları ve ön yazılar sabit diskinizdeki yerel bir SQLite veritabanında saklanır. Kayıt gerekmez. LetterLoom günde bir kez ürün web sitesine yeni bir sürüm olup olmadığını sorar; hakkınızda hiçbir veri gönderilmez ve bunu Ayarlar'dan kapatabilirsiniz. Ücretsiz bulutu kullanırsanız veya kendi API'nizi bağlarsanız CV ve iş ilanı o yapay zekâ sağlayıcısına gönderilir.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT'den farkı nedir?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>özel olarak iş başvuruları için geliştirildi</strong>: CV'nizi iş ilanıyla otomatik olarak karşılaştırır, eksik nitelikleri belirler, gereksiz becerileri eler ve ön yazıyı klişeleri önleyen sabit kurallara göre hazırlar. ChatGPT'de bu adımları her seferinde kendiniz yönetmeniz ve istemi kendiniz yazmanız gerekir. LetterLoom bunu tek bir iş akışında yapar - isterseniz yerel olarak, veri aktarımı olmadan. Doğrudan karşılaştırmayı yukarıdaki bölümde bulabilirsiniz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Bir iş sitesi okunamazsa ne olur?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LinkedIn gibi bazı iş siteleri otomatik okumayı engeller. LetterLoom bu durumda size haber verir. İlanı tarayıcınızda açın, metni kopyalayın ve İş ilanı yapıştır'ı kullanın.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom hangi dillerde çalışır?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kullanıcı arayüzü şu dillerde sunulur:
+                    <strong>yaklaşık 80 dil</strong>. Oluşturulan ön yazı, arayüz dili ne olursa olsun otomatik olarak iş ilanının dilinde yazılır.</div></details>
+
+            <details class="web-faq-item"><summary><span>Lisansı birden fazla bilgisayarda kullanabilir miyim?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Evet. Bir lisans tek kullanıcı içindir ve LetterLoom'u denetiminizdeki tüm cihazlara yükleyebilirsiniz. Lisans anahtarını başkalarına veremezsiniz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Para iadesi var mı?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Satın alma işlemi Paddle (Merchant of Record) üzerinden gerçekleştirilir. Yasal cayma hükümleri geçerlidir - ayrıntılar için bkz.
+                    <a href="/tr/legal/withdrawal/">cayma politikamız</a>. Tüketiciler için 14 günlük cayma hakkı geçerlidir. LetterLoom'u önceden ücretsiz test edebildiğiniz için, satın almadan önce deneme olanağını kullanmanızı öneririz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Güncellemeler ücretsiz mi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Evet. Geçerli ana sürüm (1.x) içindeki güncellemeler
+                    <strong>ücretsizdir</strong>. Yeni bir ana sürüm çıkacak olursa sizi önceden e-posta ile bilgilendiririz.</div></details></div>
+
+        <p class="web-faq-footer">Sorunuz listede yok mu?
+            <a href="/tr/contact/">İletişim formu</a>
+            - genellikle 1-2 iş günü içinde yanıt veririz.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Tek seferlik 39 EUR. Abonelik yok.</h2>
+                <p>LetterLoom'u dilediğiniz kadar test edin ve istediğiniz zaman tek seferlik ödemeyle ön yazıların tamamının kilidini açın - ana sürüm içindeki tüm güncellemeler dahildir. Aylık ücret yok, sözleşme yükümlülüğü yok.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/tr/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Fiyat ayrıntıları</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Denemeye hazır mısınız?</h2>
+            <p>LetterLoom'u indirin ve ücretsiz deneyin - kayıt yok, süre sınırı yok.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Ücretsiz indir</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Veya taşınabilir sürümü indirin (yükleme gerekmez)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/tr/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows ve .NET için pratik yapay zekâ araçları. Adil, tek seferlik fiyatlar ve MIT lisanslı açık kaynak.</p></div>
+
+            <div class="web-footer-col"><h4>Uygulamalar</h4>
+                <ul><li><a href="/tr/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/tr/letterloom/">LetterLoom</a></li><li><a href="/tr/pricing/">Fiyatlar</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/tr/smartmediaorganizer/activate/">Lisansı etkinleştir (SmartMediaOrganizer)</a></li><li><a href="/tr/letterloom/activate/">Lisansı etkinleştir (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Açık kaynak</h4>
+                <ul><li><a href="/tr/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/tr/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Yasal</h4>
+                <ul><li><a href="/tr/legal/imprint/">Künye</a></li>
+                    <li><a href="/tr/legal/privacy/">Gizlilik</a></li>
+                    <li><a href="/tr/legal/terms/">Hüküm ve Koşullar</a></li>
+                    <li><a href="/tr/legal/withdrawal/">Cayma hakkı</a></li>
+                    <li><a href="/tr/contact/">İletişim formu</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 ve Blazor WASM ile geliştirildi</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

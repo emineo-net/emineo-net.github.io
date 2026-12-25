@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET</title>
+    <title>เปิดใช้งาน SmartMediaOrganizer</title>
     <meta name="description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -106,7 +106,7 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/th/smartmediaorganizer/activate/"/>
-    <meta property="og:title" content="NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET"/>
+    <meta property="og:title" content="เปิดใช้งาน SmartMediaOrganizer"/>
     <meta property="og:description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
@@ -115,7 +115,7 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="th"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET"/>
+    <meta name="twitter:title" content="เปิดใช้งาน SmartMediaOrganizer"/>
     <meta name="twitter:description" content="แอปเดสก์ท็อปสำหรับงานประจำวันและเครื่องมือโอเพนซอร์สสำหรับนักพัฒนา .NET ใช้ AI ในเครื่องเมื่อทำได้ ใช้ API ของคุณเองเมื่อต้องการ - และราคาเป็นธรรมโดยไม่ต้องสมัครสมาชิก"/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
@@ -181,17 +181,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -201,11 +201,72 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/th/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/th/" class="web-nav-link">หน้าแรก</a><a href="/th/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/th/letterloom/" class="web-nav-link">LetterLoom</a><a href="/th/opensource/" class="web-nav-link">โอเพนซอร์ส</a>
+            <a href="/th/pricing/" class="web-nav-link">ราคา</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ภาษา"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ภาษา"><optgroup label="แนะนำ"><option value="th" lang="th" selected="">ไทย</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ทุกภาษา"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="สลับสว่าง / มืด" aria-label="สลับชุดสี"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/th/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">ลองใช้ SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">ดาวน์โหลด</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-section"><div class="web-container web-narrow"><h1 class="web-page-title" tabindex="-1">เปิดใช้งาน SmartMediaOrganizer</h1>
+        <p class="web-lead">ได้รับคีย์ไลเซนส์แล้วใช่ไหม นี่คือวิธีปลดล็อกเวอร์ชันเต็ม</p>
+
+        <div class="web-steps" style="grid-template-columns:1fr;"><div class="web-step" style="text-align:left;padding:0;"><div class="d-flex gap-3 align-items-start"><div class="web-step-num" style="margin:0;flex-shrink:0;">1</div>
+                    <div><h3>ค้นหาคีย์ไลเซนส์ของคุณ</h3>
+                        <p>หลังการซื้อ เราจะส่งคีย์ทางอีเมล เป็นข้อความยาวหนึ่งบรรทัดที่ขึ้นต้นดังนี้:</p>
+                        <pre class="web-setup-models" dir="ltr">llv1.…</pre></div></div></div>
+
+            <div class="web-step" style="text-align:left;padding:0;"><div class="d-flex gap-3 align-items-start"><div class="web-step-num" style="margin:0;flex-shrink:0;">2</div>
+                    <div><h3>เปิดหน้าไลเซนส์</h3>
+                        <p>เริ่ม SmartMediaOrganizer แล้วเลือก ไลเซนส์ ในแถบด้านข้าง</p></div></div></div>
+
+            <div class="web-step" style="text-align:left;padding:0;"><div class="d-flex gap-3 align-items-start"><div class="web-step-num" style="margin:0;flex-shrink:0;">3</div>
+                    <div><h3>วางและยืนยัน</h3>
+                        <p>วางคีย์ คลิก 'เปิดใช้งาน' - แล้วคุณสมบัติทั้งหมดจะปลดล็อกทันที ไม่ต้องเชื่อมต่ออินเทอร์เน็ตในการเปิดใช้งาน</p></div></div></div></div>
+
+        <div class="web-sysreq mt-4"><div class="web-sysreq-head"><i class="bi bi-question-circle"></i>
+                <h3>การแก้ไขปัญหา</h3></div>
+            <ul class="web-sysreq-col"><li><i class="bi bi-x-circle"></i> ระบบไม่ยอมรับคีย์ใช่ไหม คัดลอกให้ครบ ตั้งแต่ 'llv1' จนถึงอักขระสุดท้าย</li>
+                <li><i class="bi bi-envelope"></i> ไม่ได้รับอีเมลใช่ไหม ตรวจสอบโฟลเดอร์สแปมหรือติดต่อเรา</li>
+                <li><i class="bi bi-arrow-repeat"></i> ไลเซนส์หายใช่ไหม เขียนถึงเรา - เราจะส่งให้ใหม่</li></ul>
+            <p><a href="/th/contact/">แบบฟอร์มติดต่อ</a></p></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/th/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>เครื่องมือ AI ที่ใช้งานได้จริงสำหรับ Windows และ .NET ราคาเป็นธรรมแบบจ่ายครั้งเดียว และโอเพนซอร์สภายใต้สัญญาอนุญาต MIT</p></div>
+
+            <div class="web-footer-col"><h4>แอป</h4>
+                <ul><li><a href="/th/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/th/letterloom/">LetterLoom</a></li><li><a href="/th/pricing/">ราคา</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/th/smartmediaorganizer/activate/">เปิดใช้งานไลเซนส์ (SmartMediaOrganizer)</a></li><li><a href="/th/letterloom/activate/">เปิดใช้งานไลเซนส์ (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>โอเพนซอร์ส</h4>
+                <ul><li><a href="/th/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/th/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ข้อมูลทางกฎหมาย</h4>
+                <ul><li><a href="/th/legal/imprint/">ข้อมูลผู้ให้บริการ</a></li>
+                    <li><a href="/th/legal/privacy/">ความเป็นส่วนตัว</a></li>
+                    <li><a href="/th/legal/terms/">ข้อกำหนดและเงื่อนไข</a></li>
+                    <li><a href="/th/legal/withdrawal/">สิทธิ์ในการยกเลิกสัญญา</a></li>
+                    <li><a href="/th/contact/">แบบฟอร์มติดต่อ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>สร้างด้วย .NET 11 และ Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

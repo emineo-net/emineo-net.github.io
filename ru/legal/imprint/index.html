@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Практичные инструменты ИИ для Windows и .NET</title>
-    <meta name="description" content="Настольные приложения для повседневных задач и инструменты с открытым исходным кодом для разработчиков .NET. Локальный ИИ там, где это возможно, ваш собственный API там, где вы предпочитаете - и честные цены без подписок."/>
+    <title>Imprint - NetAi</title>
+    <meta name="description" content="Imprint of NetAi, Stephan Emmermann, Wittenberge, Germany: contact details and legal information."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -25,88 +25,12 @@
 
     <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
          see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
-    <link rel="canonical" href="https://emineo-net.com/ru/legal/imprint/"/>
-    <link rel="alternate" hreflang="en" href="https://emineo-net.com/legal/imprint/"/>
-    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/legal/imprint/"/>
-    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/legal/imprint/"/>
-    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/legal/imprint/"/>
-    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/legal/imprint/"/>
-    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/legal/imprint/"/>
-    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/legal/imprint/"/>
-    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/legal/imprint/"/>
-    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/legal/imprint/"/>
-    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/legal/imprint/"/>
-    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/legal/imprint/"/>
-    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/legal/imprint/"/>
-    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/legal/imprint/"/>
-    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/legal/imprint/"/>
-    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/legal/imprint/"/>
-    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/legal/imprint/"/>
-    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/legal/imprint/"/>
-    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/legal/imprint/"/>
-    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/legal/imprint/"/>
-    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/legal/imprint/"/>
-    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/legal/imprint/"/>
-    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/legal/imprint/"/>
-    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/legal/imprint/"/>
-    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/legal/imprint/"/>
-    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/legal/imprint/"/>
-    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/legal/imprint/"/>
-    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/legal/imprint/"/>
-    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/legal/imprint/"/>
-    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/legal/imprint/"/>
-    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/legal/imprint/"/>
-    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/legal/imprint/"/>
-    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/legal/imprint/"/>
-    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/legal/imprint/"/>
-    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/legal/imprint/"/>
-    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/legal/imprint/"/>
-    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/legal/imprint/"/>
-    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/legal/imprint/"/>
-    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/legal/imprint/"/>
-    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/legal/imprint/"/>
-    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/legal/imprint/"/>
-    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/legal/imprint/"/>
-    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/legal/imprint/"/>
-    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/legal/imprint/"/>
-    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/legal/imprint/"/>
-    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/legal/imprint/"/>
-    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/legal/imprint/"/>
-    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/legal/imprint/"/>
-    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/legal/imprint/"/>
-    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/legal/imprint/"/>
-    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/legal/imprint/"/>
-    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/legal/imprint/"/>
-    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/legal/imprint/"/>
-    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/legal/imprint/"/>
-    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/legal/imprint/"/>
-    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/legal/imprint/"/>
-    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/legal/imprint/"/>
-    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/legal/imprint/"/>
-    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/legal/imprint/"/>
-    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/legal/imprint/"/>
-    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/legal/imprint/"/>
-    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/legal/imprint/"/>
-    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/legal/imprint/"/>
-    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/legal/imprint/"/>
-    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/legal/imprint/"/>
-    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/legal/imprint/"/>
-    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/legal/imprint/"/>
-    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/legal/imprint/"/>
-    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/legal/imprint/"/>
-    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/legal/imprint/"/>
-    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/legal/imprint/"/>
-    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/legal/imprint/"/>
-    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/legal/imprint/"/>
-    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/legal/imprint/"/>
-    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/legal/imprint/"/>
-    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/legal/imprint/"/>
-    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/legal/imprint/"/>
+    <link rel="canonical" href="https://emineo-net.com/legal/imprint/"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
-    <meta property="og:url" content="https://emineo-net.com/ru/legal/imprint/"/>
-    <meta property="og:title" content="NetAi - Практичные инструменты ИИ для Windows и .NET"/>
-    <meta property="og:description" content="Настольные приложения для повседневных задач и инструменты с открытым исходным кодом для разработчиков .NET. Локальный ИИ там, где это возможно, ваш собственный API там, где вы предпочитаете - и честные цены без подписок."/>
+    <meta property="og:url" content="https://emineo-net.com/legal/imprint/"/>
+    <meta property="og:title" content="Imprint - NetAi"/>
+    <meta property="og:description" content="Imprint of NetAi, Stephan Emmermann, Wittenberge, Germany: contact details and legal information."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +38,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="ru_RU"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Практичные инструменты ИИ для Windows и .NET"/>
-    <meta name="twitter:description" content="Настольные приложения для повседневных задач и инструменты с открытым исходным кодом для разработчиков .NET. Локальный ИИ там, где это возможно, ваш собственный API там, где вы предпочитаете - и честные цены без подписок."/>
+    <meta name="twitter:title" content="Imprint - NetAi"/>
+    <meta name="twitter:description" content="Imprint of NetAi, Stephan Emmermann, Wittenberge, Germany: contact details and legal information."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +104,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +124,96 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ru/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ru/" class="web-nav-link">Главная</a><a href="/ru/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ru/letterloom/" class="web-nav-link">LetterLoom</a><a href="/ru/opensource/" class="web-nav-link">Открытый исходный код</a>
+            <a href="/ru/pricing/" class="web-nav-link">Цены</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Язык"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Язык"><optgroup label="Рекомендуемые"><option value="ru" lang="ru" selected="">Русский</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Все языки"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Переключить светлую / темную тему" aria-label="Сменить цветовую схему"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ru/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Попробовать SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Скачать</span></a></div></div></header>
+    <main class="web-main">
+
+<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Imprint</h1>
+        <p class="text-body-secondary fst-italic mb-4">Information pursuant to § 5 DDG</p>
+
+        <div class="card mb-4"><div class="card-body"><address class="mb-0"><strong>Stephan Emmermann</strong><br>
+                    Trading as <strong>NetAi</strong><br>
+                    Sandfurttrift 59<br>
+                    19322 Wittenberge<br>
+                    Germany
+                </address></div></div>
+
+        <dl class="row"><dt class="col-sm-4">Represented by</dt>
+            <dd class="col-sm-8">Stephan Emmermann (sole proprietor)</dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8"><span>stephan.emmermann[at]gmail.com</span></dd>
+
+            <dt class="col-sm-4">VAT ID</dt>
+            <dd class="col-sm-8">No VAT ID pursuant to § 27a German VAT Act is held.</dd></dl>
+
+        <section class="mt-4"><h2 class="h5 mb-3">Responsible for content pursuant to § 18(2) MStV</h2>
+            <p class="mb-0">Stephan Emmermann, address as above.</p></section>
+
+        <section class="mt-4"><h2 class="h5 mb-3">Consumer Dispute Resolution</h2>
+            <p class="mb-0">
+                We are neither obliged nor willing to participate in dispute resolution proceedings
+                before a consumer arbitration board.
+            </p></section>
+
+        <section class="mt-4"><h2 class="h5 mb-3">Liability for Content and Links</h2>
+            <p>
+                As a service provider, we are responsible for our own content on these pages under the general laws.
+                We are not obliged to monitor transmitted or stored third-party information or to investigate
+                circumstances that indicate illegal activity.
+            </p>
+            <p class="mb-0">
+                Our website contains links to external third-party websites whose content we cannot influence.
+                Therefore, we cannot assume any liability for this third-party content. The respective provider
+                or operator of the linked pages is always responsible for their content.
+            </p></section>
+
+        <section class="mt-4"><h2 class="h5 mb-3">Copyright</h2>
+            <p class="mb-0">
+                The content and works created by the site operator on these pages are subject to German copyright law.
+                The LetterLoom application includes open-source components licensed under their respective licenses;
+                the applicable license texts are provided with the application.
+            </p></section></div></div></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ru/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Практичные инструменты ИИ для Windows и .NET. Честные единоразовые цены и открытый исходный код под лицензией MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Приложения</h4>
+                <ul><li><a href="/ru/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ru/letterloom/">LetterLoom</a></li><li><a href="/ru/pricing/">Цены</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ru/smartmediaorganizer/activate/">Активировать лицензию (SmartMediaOrganizer)</a></li><li><a href="/ru/letterloom/activate/">Активировать лицензию (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Открытый исходный код</h4>
+                <ul><li><a href="/ru/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ru/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Правовая информация</h4>
+                <ul><li><a href="/ru/legal/imprint/">Выходные данные</a></li>
+                    <li><a href="/ru/legal/privacy/">Конфиденциальность</a></li>
+                    <li><a href="/ru/legal/terms/">Условия использования</a></li>
+                    <li><a href="/ru/legal/withdrawal/">Право на отказ</a></li>
+                    <li><a href="/ru/contact/">Форма обратной связи</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Создано с .NET 11 и Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

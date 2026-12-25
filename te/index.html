@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,123 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/te/" class="web-nav-link active" aria-current="page">హోమ్</a><a href="/te/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/te/letterloom/" class="web-nav-link">LetterLoom</a><a href="/te/opensource/" class="web-nav-link">ఓపెన్ సోర్స్</a>
+            <a href="/te/pricing/" class="web-nav-link">ధరలు</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="భాష"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="భాష"><optgroup label="సూచించినవి"><option value="te" lang="te" selected="">తెలుగు</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="అన్ని భాషలు"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="లైట్ / డార్క్ మార్చండి" aria-label="రంగుల థీమ్‌ను మార్చండి"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/te/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizerను ప్రయత్నించండి</span>
+                <span class="d-inline d-sm-none">డౌన్‌లోడ్ చేయండి</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">మీ ఫోటోలు, వీడియోలను కనుగొనండి <span class="text-accent">మీకు గుర్తున్న విధంగానే</span>.
+                </h1>
+                <p class="web-hero-subtitle">మీ ఫోటోలు, వీడియోలను మీరు వర్ణించే విధంగానే వెతకండి. ముఖాలు, కంటెంట్, ప్రదేశాలు మీ PCలోనే విశ్లేషించబడతాయి; AI మోడల్ ఐచ్ఛికం.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
+                        <span>ఉచితంగా డౌన్‌లోడ్ చేయండి</span></a>
+                    <a href="/te/smartmediaorganizer/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
+                        <span>మరింత తెలుసుకోండి</span></a></div>
+                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>మీ PCలోనే విశ్లేషణ - క్లౌడ్ ఖాతా లేదు, సబ్‌స్క్రిప్షన్ లేదు</span></div></div>
+
+            <div class="web-hero-visual"><a href="/te/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="డెమో వీడియోను చూడండి"><img src="img/screenshots/smo-search-content.webp" alt="జూలై నెల బీచ్ ఫోటోలతో శోధన పేజీ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>డెమో చూడండి</span></span></a></div></div></div></section>
+
+
+
+
+<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>యాప్‌లు</h2>
+            <p>ఉచితంగా ప్రయత్నించి, ఒక్కసారి చెల్లింపుతో అన్‌లాక్ చేయగల Windows అప్లికేషన్‌లు.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>ఒక్కసారి</small></span></div>
+
+        <h3>SmartMediaOrganizer</h3>
+        <p class="web-product-tagline">ఏ ఫోటోనైనా, వీడియోనైనా అందులో ఎవరున్నారు, ఎప్పుడు, ఎక్కడ తీశారు, ఏమి కనిపిస్తుంది అనే దాన్ని బట్టి కనుగొనండి.</p><p class="web-product-summary">మీ ఫోటోలు, వీడియోలను మీరు వర్ణించే విధంగానే వెతకండి. ముఖాలు, కంటెంట్, ప్రదేశాలు మీ PCలోనే విశ్లేషించబడతాయి; AI మోడల్ ఐచ్ఛికం.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> వ్యక్తి, ప్రదేశం, తేదీ, కంటెంట్ ద్వారా వెతకండి</li><li><i class="bi bi-check2"></i> ముఖ గుర్తింపు మీ PCలోనే రన్ అవుతుంది</li><li><i class="bi bi-check2"></i> వీడియోలను వర్గీకరిస్తుంది, సిరీస్‌లు, సినిమాలను గుర్తిస్తుంది</li><li><i class="bi bi-check2"></i> 500 ఫైల్‌ల వరకు ఉచితం, ఒక్కసారి EUR 39తో అపరిమితం</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/te/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>మరింత తెలుసుకోండి</span></a>
+                    <a href="/te/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ధరలు</span></a></div></div><a href="/te/smartmediaorganizer/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="జూలై నెల బీచ్ ఫోటోలతో శోధన పేజీ" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>ఒక్కసారి</small></span></div>
+
+        <h3>LetterLoom</h3>
+        <p class="web-product-tagline">ఉద్యోగ ప్రకటన, మీ CV నుండి ప్రత్యేకంగా రూపొందించిన కవర్ లెటర్‌లు.</p><p class="web-product-summary">LetterLoom ఉద్యోగ ప్రకటనను మీ CVతో పోల్చి, లేని నైపుణ్యాలను చూపి, ఆ నిర్దిష్ట ఉద్యోగానికి కవర్ లెటర్ రాస్తుంది - మీ PCలో స్థానిక AIతో లేదా మీ సొంత APIతో.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> రాసే ముందే సరిపోలిక తనిఖీ, లేని నైపుణ్యాలు</li><li><i class="bi bi-check2"></i> గ్యాప్ ప్రశ్నలు మీ CVని విస్తరిస్తాయి</li><li><i class="bi bi-check2"></i> స్థానిక AI, ఉచిత క్లౌడ్ ట్రయల్ లేదా మీ స్వంత API</li><li><i class="bi bi-check2"></i> ఉచితంగా ప్రయత్నించండి, పూర్తి టెక్స్ట్ ఒక్కసారి EUR 39కి</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/te/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>మరింత తెలుసుకోండి</span></a>
+                    <a href="/te/letterloom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ధరలు</span></a></div></div></article></div></div></section>
+
+
+
+
+<section id="opensource" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>.NET డెవలపర్‌ల కోసం ఓపెన్ సోర్స్</h2>
+            <p>MIT లైసెన్స్ కింద బిల్డ్ సాధనాలు. ఉచితంగా ఉపయోగించవచ్చు, స్వేచ్ఛగా మార్చవచ్చు, NuGet మరియు GitHubలో అందుబాటులో ఉన్నాయి.</p></div>
+
+        <div class="web-product-grid"><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-translate"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.ResxTranslator</h3>
+        <p class="web-product-tagline">మీరు బిల్డ్ చేసిన ప్రతిసారీ మీ .resx ఫైల్‌లలో లేని అనువాదాలను నింపుతుంది.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> లేని శాటిలైట్ .resx ఫైల్‌లను సృష్టిస్తుంది</li><li><i class="bi bi-check2"></i> ఖాళీగా ఉన్న లేదా లేని ఎంట్రీలను మాత్రమే అనువదిస్తుంది</li><li><i class="bi bi-check2"></i> ప్లేస్‌హోల్డర్‌లు దెబ్బతిన్న అనువాదాలను వదిలివేస్తుంది</li><li><i class="bi bi-check2"></i> స్థానిక సర్వర్ లేదా హోస్ట్ చేసిన API</li></ul><div class="web-product-tags"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div><div class="web-product-actions"><a href="/te/opensource/resx-translator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>మరింత తెలుసుకోండి</span></a><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-check2-square"></i></div><span class="web-product-flag">MIT</span></div>
+
+        <h3>NetAI.TestGenerator</h3>
+        <p class="web-product-tagline">మీ C# కోడ్ కోసం LLM రాసిన, ఇప్పటికే కంపైల్ అయ్యే యూనిట్ టెస్ట్‌లు.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Moq, NSubstitute లేదా FakeItEasyతో xUnit, NUnit లేదా MSTest</li><li><i class="bi bi-check2"></i> బిల్డ్ లోపాలు సరిదిద్దడానికి మోడల్‌కు తిరిగి వెళతాయి</li><li><i class="bi bi-check2"></i> ఇప్పటికే టెస్ట్‌లు ఉన్న మెథడ్‌లను దాటవేస్తుంది</li><li><i class="bi bi-check2"></i> ప్రతి బిల్డ్‌లో లేదా అవసరమైనప్పుడు రన్ అవుతుంది</li></ul><div class="web-product-tags"><span>NuGet</span><span>CLI</span><span>MIT</span></div><div class="web-product-actions"><a href="/te/opensource/test-generator/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>మరింత తెలుసుకోండి</span></a><a href="https://github.com/emineo-net/NetAI.TestGenerator" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.TestGenerator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></article></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>NetAi సాఫ్ట్‌వేర్‌ను ఎలా రూపొందిస్తుంది</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>ముందుగా స్థానికం</h3>
+                <p>ప్రతి AI సాధనం స్థానిక మోడల్‌తో రన్ కాగలదు, కాబట్టి మీ డేటా మీ కంప్యూటర్‌లోనే ఉండవచ్చు.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-plug"></i></div>
+                <h3>ఏదైనా OpenAI-అనుకూల ఎండ్‌పాయింట్</h3>
+                <p>Ollama, LM Studio, llama.cpp లేదా హోస్ట్ చేసిన API - మోడల్‌ను మీరే ఎంచుకుంటారు.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
+                <h3>సబ్‌స్క్రిప్షన్‌లు లేవు</h3>
+                <p>చెల్లింపు యాప్‌లు ఒక్కసారి కొనుగోలుతో లభిస్తాయి. ముందు ప్రయత్నించండి, అవి మీకు ఉపయోగపడితేనే చెల్లించండి.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
+                <h3>.NETతో రూపొందించబడింది</h3>
+                <p>WPF మరియు Blazorతో C#లో రాసిన డెస్క్‌టాప్ యాప్‌లు, లైబ్రరీలు.</p></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>ప్రశ్నలు లేదా ఆలోచనలు ఉన్నాయా?</h2>
+            <p>అభిప్రాయాలు, బగ్ నివేదికలు, ఫీచర్ అభ్యర్థనలకు స్వాగతం.</p>
+            <a href="/te/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
+                <span>సంప్రదింపు ఫారమ్</span></a></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు. న్యాయమైన ఒక్కసారి ధరలు, MIT కింద ఓపెన్ సోర్స్.</p></div>
+
+            <div class="web-footer-col"><h4>యాప్‌లు</h4>
+                <ul><li><a href="/te/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/te/letterloom/">LetterLoom</a></li><li><a href="/te/pricing/">ధరలు</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/te/smartmediaorganizer/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (SmartMediaOrganizer)</a></li><li><a href="/te/letterloom/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ఓపెన్ సోర్స్</h4>
+                <ul><li><a href="/te/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/te/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>చట్టపరమైన సమాచారం</h4>
+                <ul><li><a href="/te/legal/imprint/">ప్రచురణకర్త వివరాలు</a></li>
+                    <li><a href="/te/legal/privacy/">గోప్యత</a></li>
+                    <li><a href="/te/legal/terms/">నిబంధనలు మరియు షరతులు</a></li>
+                    <li><a href="/te/legal/withdrawal/">ఉపసంహరణ హక్కు</a></li>
+                    <li><a href="/te/contact/">సంప్రదింపు ఫారమ్</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 మరియు Blazor WASMతో రూపొందించబడింది</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

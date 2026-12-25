@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mn/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mn/" class="web-nav-link">Нүүр</a><a href="/mn/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/mn/letterloom/" class="web-nav-link">LetterLoom</a><a href="/mn/opensource/" class="web-nav-link">Нээлттэй эх</a>
+            <a href="/mn/pricing/" class="web-nav-link">Үнэ</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Хэл"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Хэл"><optgroup label="Санал болгосон"><option value="mn" lang="mn" selected="">Монгол</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Бүх хэл"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Цайвар / бараан горим сэлгэх" aria-label="Өнгөний схем солих"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mn/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer туршаад үзэх</span>
+                <span class="d-inline d-sm-none">Татах</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">Зураг, видеогоо <span class="text-accent">санаж байгаагаараа олоорой</span>.
+                </h1>
+                <p class="web-hero-subtitle">Хэн байгаа, хэзээ хаана авсан, юу харуулж буйгаар нь ямар ч зураг, видеог олоорой.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Үнэгүй татах</span></a>
+                    <a href="/mn/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Үнэ харах - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Эсвэл зөөврийн хувилбарыг татаж аваарай (суулгалт шаардахгүй)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Таны компьютер дээр шинжилнэ - клауд бүртгэлгүй, захиалгагүй</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (1809 хувилбар) эсвэл түүнээс шинэ - таны баталгаажуулалтгүйгээр юу ч устахгүй</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/mn/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Танилцуулга видео үзэх"><img src="video/smartmediaorganizer-en.webp" alt="Танилцуулга видео үзэх" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Танилцуулга үзэх</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Хуудасны цэс"><div class="web-container web-section-nav-inner"><a href="/mn/smartmediaorganizer/#video">Видео</a>
+        <a href="/mn/smartmediaorganizer/#example">Жишээ</a>
+        <a href="/mn/smartmediaorganizer/#screenshots">Дотроос нь харах</a>
+        <a href="/mn/smartmediaorganizer/#features">Боломжууд</a>
+        <a href="/mn/smartmediaorganizer/#organize">Цэгцлэх</a>
+        <a href="/mn/smartmediaorganizer/#setup">Хурдан эхлэх</a>
+        <a href="/mn/smartmediaorganizer/#versions">Үнэгүй турших</a>
+        <a href="/mn/smartmediaorganizer/#privacy">Нууцлал</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer 20 секундэд</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Танилцуулга видео үзэх" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        Таны хөтөч энэ видеог тоглуулах боломжгүй.
+        <a href="video/smartmediaorganizer-en.mp4">Видео татах</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Дуугүй богино видео. Нэрс болон жишээ өгөгдөл зохиомол, хүлээх хугацааг богиносгосон.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Жишээ</h2>
+        <p>Ctrl+K дараад бичнэ үү:</p>
+        <pre class="web-code"><code>Сабине зуны амралтаараа</code></pre>
+        <p>Сабинегийн царайг нэрлэсний дараа апп юуг ойлгосноо харуулна: хүн, зуны саруууд, агуулга. Доор нь тохирох зураг, видеог жагсаана. Сайн тохирох зүйл байхгүй бол мэдэгдэж, хамгийн ойрхныг санал болгоно.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Аппыг дотроос нь харах</h2>
+            <p>AI загвар тохируулаагүй үнэгүй хувилбарын бодит хайлтын үр дүн.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Долдугаар сарын далайн эргийн зургуудтай хайлтын хуудас" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Зурагт юу байгаагаар хайх</strong>
+                <span>Апп зурган дээрх далайн эргийг таньж, огноог уншина. Хэн ч шошго нэмэх шаардлагагүй.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Ижил царайны бүлгүүдтэй Хүмүүс таб" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Царайг нэг удаа нэрлэ</strong>
+                <span>Апп ижил царайг бүлэглэнэ. Бүлэгт нэр өгөөд бүх зургийг нь үзээрэй.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Миа, Бен хоёрын арванхоёрдугаар сарын зургуудтай хайлтын хуудас" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Хүн, цаг хугацаагаар хайх</strong>
+                <span>Хоёр нэр, нэг сар хангалттай. Апп хоёр хүн хамт байгаа зургуудыг олно.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Цувралын найман ангитай Видео хуудас" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Бүх анги нэг дор</strong>
+                <span>Апп файлын нэрнээс эдгээр нь ангиуд болохыг мэднэ. Зөвхөн цувралаа харахын тулд төрлөөр шүүнэ үү.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Анги бүрийн файлын нэр, гарчиг, үргэлжлэх хугацаа, төрөлтэй хүснэгт" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Файлын нэр, гарчиг зэрэгцээ</strong>
+                <span>Энд гарчгийг гараар оруулсан. AI загвартай бол апп санал болгож чадна.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Өвлийн зураг, видео бүхий хайлтын хуудас" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Нэг хайлтад зураг ба видео</strong>
+                <span>'Цас ба мод' гэвэл өвлийн зургууд болон тохирох цувралын анги олдоно.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Зурагт юу байгаагаар хайх" _bl_2=""><div class="web-lightbox-bar"><strong>Зурагт юу байгаагаар хайх</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Хаах</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Долдугаар сарын далайн эргийн зургуудтай хайлтын хуудас" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Өмнөх" title="Өмнөх"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Апп зурган дээрх далайн эргийг таньж, огноог уншина. Хэн ч шошго нэмэх шаардлагагүй.</span>
+        <button type="button" class="btn btn-light" aria-label="Дараах" title="Дараах"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Дэлгэцийн зургуудыг 1.0 хувилбараас авсан. Нэрс, огноо, цуврал зохиомол. Зургууд: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Юу хийдэг вэ</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Агуулгыг олно</h3>
+                <p>'2021 оны цас' гэх мэт харахыг хүссэн зүйлээ өөрийн хэлээр бичээрэй.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Хүмүүсийг олно</h3>
+                <p>Ижил царайг бүлэглэнэ. Та бүлэгт нэр өгч, дараагийн саналуудыг баталгаажуулна.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Газрыг олно</h3>
+                <p>Файлд хадгалсан GPS байрлал газрын нэр болдог тул 'Ром' гэвэл Ромд авсан зургууд олдоно.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Видеог ангилна</h3>
+                <p>Анги, кино, богино видео, баримтат кино, VR 180/360 болон таны өөрийн бичлэгийг тусад нь хадгална.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Цуврал, киног танина</h3>
+                <p>Нэр, улирал, ангийг нэмнэ. AI загвартай бол хамгийн сайн ажиллана.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Зураг дээрх бичвэрийг уншина</h3>
+                <p>Баримт, самбар, тасалбар, дэлгэцийн зургийг дээрх бичвэрээр нь хайна уу. Апп мөн урамшууллын карт, тасалбар, баримтад зориулсан цомог санал болгоно. Үүнд ойролцоогоор 48 MB-ын сонголттой татан авалт хэрэгтэй.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Таны зургуудыг дэлхийн газрын зураг дээр харуулна</h3>
+                <p>Газрын зургийг нэг удаа татаж авна уу (ойролцоогоор 190 MB) бөгөөд интернэтгүй ашиглана уу. GPS-гүй зургийн байршлыг гараар тохируулж, ойролцоо юу авсныг харна уу.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Цэгцэлж, шилдэг зургаа харуулаарай</h2>
+            <p>Үнэлгээ, шошго, цомгийг аппын өөрийн санд хадгална. Таны файлууд байгаагаараа үлдэнэ.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Давхардлыг олно</h3>
+                <p>Апп давхардлыг олж, аль файлыг үлдээхийг санал болгоно. Таны баталгаажуулалтгүйгээр юу ч устгахгүй.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Од, зүрх, шошго</h3>
+                <p>Зураг, видеогоо үнэлж, цомгийг гараар эсвэл дүрмээр бүрдүүлнэ үү.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Слайд шоу ба тоглуулах жагсаалт</h3>
+                <p>Хөгжимтэй бүтэн дэлгэцийн слайд шоу тоглуулах эсвэл видео тоглуулагчдаа тоглуулах жагсаалт үүсгэнэ үү.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Сонголтыг хуулах</h3>
+                <p>Сонгосон зургуудыг хавтас руу хуулна уу, жишээлбэл дижитал зургийн хүрээнд.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Хурдан эхлэх</h2>
+        <ol class="web-numbered"><li>Суулгагч эсвэл зөөврийн хувилбарыг татаж ажиллуулна уу.</li>
+            <li>Зураг хуудсанд 'AI бүрдэл татах' дээр дарна уу. Энэ нь ойролцоогоор хагас гигабайтын нэг удаагийн таталт юм.</li>
+            <li>Хавтсыг цонхон дээр чирэх эсвэл Цуглуулгууд хэсэгт нэмнэ үү. Дэд хавтсууд орно.</li>
+            <li>Шинжилгээ дуусмагц Хүмүүс таб нээж, хэдэн царайг нэрлээрэй.</li>
+            <li>Ctrl+K дарж хайна уу.</li></ol>
+        <p>Сонголттой: AI ба загварууд хуудсыг нээж, AI загвар сонгоно уу. Ингэснээр апп илүү урт хайлтыг ойлгож, илүү олон видео таньдаг. Хайлт үүнгүйгээр ч ажилладаг.</p>
+        <p>Шинжилгээний үеэр цонхыг хаавал апп Windows-ийн цагийн хажуудах мэдэгдлийн хэсэгт үргэлжлүүлэн ажиллана.</p><p>Тэр компьютерт интернэт байхгүй юу? Офлайн багцыг задалж, түүний offline хавтсыг ажиллуулахаасаа өмнө суулгах файлын хажууд байрлуулна уу. Суулгац дараа нь AI бүрэлдэхүүнийг хуулахыг санал болгоно.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Офлайн багц татах</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Эхлээд туршаад дараа нь шийд</h2>
+            <p>Үнэгүй хязгаарт хүрсэн ч санд байгаа бүхэн боломжтой хэвээр.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Үнэгүй хувилбар</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> 2 хүртэл цуглуулга (таны нэмсэн хавтас)</li>
+                    <li><i class="bi bi-images"></i> нийт 500 зураг, видео</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Бүрэн хувилбар - EUR 39 нэг удаа</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Хязгааргүй цуглуулга, зураг, видео</li>
+                    <li><i class="bi bi-person-check"></i> Нэг хэрэглэгчийн насан туршийн лиценз</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Ижил үндсэн хувилбар доторх бүх шинэчлэлт</li></ul>
+                <a href="/mn/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Үнэ</span></a>
+                <p class="small mt-3 mb-0"><a href="/mn/smartmediaorganizer/activate/">Лиценз идэвхжүүлэх</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Нууцлал ба хязгаарлалт</h2>
+        <ul><li><strong>Таны файлууд хэзээ ч өөрчлөгддөггүй.</strong> Нэр, од, шошгыг аппын өөрийн санд хадгална. Апп зөвхөн таны тэмдэглэж баталгаажуулсан файлуудыг устгаж, хогийн сав руу зөөнө. Хэрэв дискэнд хогийн сав байхгүй бол эхлээд дахин асууна.</li>
+            <li><strong>Анхдагчаар локал.</strong> Нүүр таних, агуулгаар хайх, газрын нэр болон зураг дээрх бичвэр таны компьютер дээр ажилладаг. Танигдсан иргэний үнэмлэх, банкны картын бичвэрийг хадгалахгүй бөгөөд данс, картын дугаарыг харлуулж нууна. Бичвэр уншихыг тохиргоонд унтрааж болно.</li>
+            <li><strong>Онлайн AI загвар, зөвхөн тохируулсан тохиолдолд:</strong> Нийлүүлэгч таны хайлтын бичвэрийг, файл танихын тулд файл, хавтасны нэр, тайлбар, хадмалын эхлэл зэрэг мэдээллийг хүлээн авна. Шинэ видеог скан бүрийн дараа автоматаар илгээнэ; үүнийг Тохиргоо хэсэгт унтрааж болно. Хөдөлгөөнгүй кадрыг зөвхөн та асаасан тохиолдолд илгээнэ.</li>
+            <li><strong>Вэб хайлт, зөвхөн өөрийн Brave Search эсвэл Tavily түлхүүрээр:</strong> Үйлчилгээ гарчиг, уран бүтээлчийн нэр, тайлбар, түлхүүр үгээс бүрдүүлсэн хайлтын үгсийг хүлээн авна.</li>
+            <li><strong>Хүмүүсийн нэр:</strong> Таны хувийн хүмүүсийн жагсаалтыг онлайн үйлчилгээнд илгээхгүй. Гэхдээ та онлайн загвартай хайлтад нэр бичсэн, эсвэл нэр файлын нэр, хавтасны нэр, тайлбарт байвал илгээгдэж болно. Нийтийн гэж тэмдэглэсэн хүмүүсийн төрсөн огноог апп Wikidata-аас хайж болно.</li>
+            <li><strong>Шинэчлэлтүүд:</strong> Өдөрт нэг удаа апп бүтээгдэхүүний вэбсайтаас хамгийн сүүлийн хувилбарыг асуудаг. Энэ нь таны болон таны сангийн тухай өгөгдөл илгээдэггүй бөгөөд таны зөвшөөрөлгүйгээр юу ч суулгадаггүй. Үүнийг Тохиргоо хэсэгт унтрааж болно.</li>
+            <li><strong>Нөөц хуулбарууд:</strong> Апп өөрийн санг өдөрт нэг удаа хуулж, сүүлийн 3 хуулбарыг хадгална. Буцахын тулд Тохиргоо → Сангийн нөөц хуулбарууд хэсгээс хуулбар сонгоод аппыг дахин эхлүүлнэ үү.</li>
+            <li><strong>Техник хангамж:</strong> Орон нутгийн AI загварт дор хаяж 16 GB санах ой, дискэнд 10 GB сул зай хэрэгтэй. Заримд нь тохирох видео карт болон тусдаа Strata апп хэрэгтэй. AI ба загварууд хуудас таны компьютерийг шалгаж, юу тохирохыг харуулна.</li>
+            <li><strong>Таних явцад алдаа гарч болно.</strong> Нэр, гарчиг, видеоны төрлийг гараар засаж болно.</li>
+            <li><strong>Интерфэйсийн хэлүүд:</strong> ойролцоогоор 80 хэл</li></ul>
+        <p><a href="/mn/legal/privacy/">Нууцлал</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mn/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows болон .NET-д зориулсан практик AI хэрэгслүүд. Шударга нэг удаагийн үнэ, MIT лицензтэй нээлттэй эх.</p></div>
+
+            <div class="web-footer-col"><h4>Программууд</h4>
+                <ul><li><a href="/mn/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mn/letterloom/">LetterLoom</a></li><li><a href="/mn/pricing/">Үнэ</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mn/smartmediaorganizer/activate/">Лиценз идэвхжүүлэх (SmartMediaOrganizer)</a></li><li><a href="/mn/letterloom/activate/">Лиценз идэвхжүүлэх (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Нээлттэй эх</h4>
+                <ul><li><a href="/mn/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mn/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Хууль эрх зүй</h4>
+                <ul><li><a href="/mn/legal/imprint/">Хэвлэлийн мэдээлэл</a></li>
+                    <li><a href="/mn/legal/privacy/">Нууцлал</a></li>
+                    <li><a href="/mn/legal/terms/">Үйлчилгээний нөхцөл</a></li>
+                    <li><a href="/mn/legal/withdrawal/">Гэрээнээс татгалзах эрх</a></li>
+                    <li><a href="/mn/contact/">Холбоо барих маягт</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 болон Blazor WASM дээр бүтээв</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

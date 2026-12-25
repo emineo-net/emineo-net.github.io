@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/uz/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/uz/" class="web-nav-link">Bosh sahifa</a><a href="/uz/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/uz/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/uz/opensource/" class="web-nav-link">Ochiq kod</a>
+            <a href="/uz/pricing/" class="web-nav-link">Narxlar</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Til"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Til"><optgroup label="Tavsiya etilgan"><option value="uz" lang="uz" selected="">Oʻzbekcha</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Barcha tillar"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Yorugʻ / tungi rejimni almashtirish" aria-label="Rang sxemasini almashtirish"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/uz/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoomni sinab koʻring</span>
+                <span class="d-inline d-sm-none">Yuklab olish</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI asosidagi ilovalar</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivatsion xatlar: <span class="text-accent">vakansiyaga chinakam mos</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom ish eʼlonini tahlil qiladi, uni rezyumengiz bilan solishtiradi va shaxsiy, professional motivatsion xat yaratadi - kompyuteringizda mahalliy yoki oʻz APIingiz orqali.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Bepul yuklab olish</span></a>
+
+                    <a href="/uz/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Narxni koʻrish - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Yoki portativ versiyani yuklab oling (oʻrnatish shart emas)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - bepul sinab koʻring - roʻyxatdan oʻtish shart emas</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/uz/letterloom/#how-it-works" class="web-hero-shot" aria-label="Demo videoni koʻrish"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Motivatsion xat namunasi<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Motivatsion xat namunasi" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Demoni koʻrish</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom bir qarashda"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Bepul sinab koʻrish</strong>
+                    <span>Kuniga 2 ta bulutli motivatsion xat kiritilgan</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>Bir martalik 39 EUR</strong>
+                    <span>obunasiz, yashirin xarajatlarsiz</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM yetarli</strong>
+                    <span>yoki hatto GPUsiz</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Taxminan 80 til</strong>
+                    <span>interfeys uchun – xatlar eʼlon tilida</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Sahifa navigatsiyasi"><div class="web-container web-section-nav-inner"><a href="/uz/letterloom/#features">Imkoniyatlar</a>
+        <a href="/uz/letterloom/#example">Misol</a>
+        <a href="/uz/letterloom/#trial">Bepul sinab koʻrish</a>
+        <a href="/uz/letterloom/#how-it-works">Qanday ishlaydi</a>
+        <a href="/uz/letterloom/#screenshots">Ilovadan lavhalar</a>
+        <a href="/uz/letterloom/#compare">Mahalliy va API</a>
+        <a href="/uz/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/uz/letterloom/#setup">Sozlash</a>
+        <a href="/uz/letterloom/#faq">Savol-javoblar</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ishonchli ariza uchun kerak boʻlgan hamma narsa</h2>
+            <p>Endi nusxa koʻchirish shart emas. LetterLoom solishtirishni bajaradi va motivatsion xatni yozadi.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Ish eʼlonini qoʻying</h3>
+                <p>URL yoki eʼlon matnini qoʻying - LetterLoom talablarni avtomatik ajratib oladi.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Rezyumeni solishtiring</h3>
+                <p>Rezyume vakansiyaga nisbatan tekshiriladi. Yetishmayotgan koʻnikmalar aniqlanadi va ularni qoʻshish mumkin.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Rezyumedagi boʻshliqlarni toʻldiradi</h3>
+                <p>Yetishmayotgan koʻnikmalar haqidagi qisqa savollar rezyumengizni toʻldiradi. Istalgan tilda javob berishingiz mumkin.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Vakansiyalarni bir joyga yigʻadi</h3>
+                <p>Bir nechta vakansiya havolasini birdaniga qoʻshing. Har bir vakansiya uchun bitta xat yoki navbatdagi barcha xatlarni bir yoʻla yozing.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Rezyumengizni import qiladi</h3>
+                <p>Rezyumengizni PDF, DOCX yoki TXT fayldan yuklang. AI unga tartibli tuzilma beradi.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Motivatsion xat yarating</h3>
+                <p>Ish eʼloni tilida, siyqa iboralarsiz, eng mos loyihalar bilan.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Mahalliy yoki API</h3>
+                <p>Toʻliq nazorat: kompyuteringizdagi mahalliy modellar yoki OpenAI bilan mos oʻz API manzilingiz.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Misol</h2>
+        <p>Siz backend dasturchi uchun nemischa ish eʼlonini qoʻyasiz. LetterLoom javob beradi:</p>
+        <pre class="web-code"><code>Qisman mos. Yetishmayotgan koʻnikmalar: Kubernetes.</code></pre>
+        <p>Rezyume sahifasida bitta qisqa savolga javob berasiz („Oxirgi ish beruvchimda ikki yil Kubernetes“) va javobni rezyumega qoʻshasiz. Vakansiyalar boʻlimiga qaytib, Motivatsion xat yaratish tugmasini bosasiz va lavozimni nomlaydigan, eʼlon talablarini aks ettiradigan hamda ismingiz, e-pochtangiz va shahringiz bilan imzolangan nemischa xat olasiz.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Avval sinab koʻring, keyin qaror qiling</h2>
+                <p>LetterLoomni yuklab oling va litsenziyasiz istagancha foydalaning. Litsenziyasiz har bir motivatsion xat shu koʻrinishda chiqadi:
+                    <strong>suv belgili, qisman yashirilgan oldindan koʻrish rasmi</strong>.
+                    Bundan tashqari, quyidagini yaratishingiz mumkin:
+                    <strong>bepul bulut orqali kuniga 2 ta motivatsion xat</strong>
+                    - API kaliti ham, mahalliy model ham kerak emas. Shunday qilib, LetterLoom nimalarga qodirligini koʻrasiz va keyin toʻliq matnni bir martalik 39 EUR evaziga ochish-ochmaslikni hal qilasiz.</p>
+                <p>Ilovada bulut orqali xat yaratish uchun ish eʼloni yonidagi Bepul sinov tugmasini bosing.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Hozir yuklab olish</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portativ versiya</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Qanday ishlaydi</h2>
+            <p>Ish eʼlonidan tayyor motivatsion xatgacha - bir daqiqadan kamroq vaqtda.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Demo videoni koʻrish" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Brauzeringiz bu videoni ijro eta olmaydi.
+        <a href="video/letterloom-en.mp4">Videoni yuklab olish</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Ovozsiz qisqa video. Ismlar va namunaviy maʼlumotlar toʻqima, kutish vaqtlari qisqartirilgan.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Ish eʼlonini qoʻying</h3>
+                <p>URL yoki eʼlon matnini qoʻying. LetterLoom tegishli mazmunni ajratib oladi.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Rezyumeni solishtiring</h3>
+                <p>LetterLoom rezyumengiz qaysi talablarga javob berishini va qaysilari yetishmasligini tekshiradi.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Motivatsion xatni oling</h3>
+                <p>Vakansiya tilida, eng kuchli loyihalaringiz bilan - toʻgʻridan-toʻgʻri ariza shakliga nusxalash mumkin.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ilovaga bir nazar</h2>
+            <p>LetterLoomda ish jarayoni shunday koʻrinadi - ish eʼlonidan tayyor motivatsion xatgacha.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Ish eʼloni, 1- va 2-bosqichlar hamda yaratilgan motivatsion xat aks etgan vakansiya koʻrinishi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kattalashtirish</span></button>
+            <figcaption><strong>Ish eʼloni va motivatsion xat</strong>
+                <span>URL yoki eʼlon matnini qoʻying - LetterLoom bosqichlarni aniqlaydi va motivatsion xat yaratadi.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Yetishmayotgan koʻnikmalar va ochiq savollar bilan rezyume kamchiliklari tahlili" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kattalashtirish</span></button>
+            <figcaption><strong>Ochiq savollar bilan rezyumeni solishtirish</strong>
+                <span>Yetishmayotgan koʻnikmalar aniqlanadi va ularni bir qadamda qoʻshish mumkin.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Qurilmani tekshirish va tayyor variantni tanlash imkoniyatiga ega sozlash ustasi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Kattalashtirish</span></button>
+            <figcaption><strong>Sozlash ustasi</strong>
+                <span>Qurilmani tekshirish, tayyor variantni tanlash va modelni yuklab olish - bosqichma-bosqich.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Ish eʼloni va motivatsion xat" _bl_2=""><div class="web-lightbox-bar"><strong>Ish eʼloni va motivatsion xat</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Yopish</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Ish eʼloni, 1- va 2-bosqichlar hamda yaratilgan motivatsion xat aks etgan vakansiya koʻrinishi" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Oldingisi" title="Oldingisi"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL yoki eʼlon matnini qoʻying - LetterLoom bosqichlarni aniqlaydi va motivatsion xat yaratadi.</span>
+        <button type="button" class="btn btn-light" aria-label="Keyingisi" title="Keyingisi"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Skrinshotlar 1.0 versiyasidan olingan va toʻqima namunaviy maʼlumotlarni koʻrsatadi.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Mahalliy AI yoki oʻz APIingiz - oʻzingiz tanlaysiz</h2>
+            <p>LetterLoom ikkala yoʻlni ham qoʻllab-quvvatlaydi. Ikkalasining ham kuchli va zaif tomonlari bor - sozlash ustasi toʻgʻri tanlashga yordam beradi.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Mahalliy AI</h3>
+                    <p>Modellar bevosita kompyuteringizda ishlaydi. Toʻliq maxfiylik.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maksimal maxfiylik</strong>
+                            <span>Rezyumengiz va ish eʼloni kompyuteringizdan hech qachon chiqmaydi. Maʼlumotlar uchinchi tomonlarga uzatilmaydi.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Doimiy xarajatlar yoʻq</strong>
+                            <span>Token toʻlovlari yoʻq. Xariddan keyin cheklovsiz foydalanish.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Oflayn ishlaydi</strong>
+                            <span>Internet ham, API kaliti ham, roʻyxatdan oʻtish ham shart emas.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Maʼlum darajada quvvatli kompyuter kerak</strong>
+                            <span>Mahalliy modellar 8 GB VRAM va 16 GB RAM bilanoq ravon ishlaydi - GPUsiz ham ishlaydi, faqat sekinroq.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Sekinroq</strong>
+                            <span>Kompyuterga qarab bitta motivatsion xat 1-5 daqiqa oladi.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Oʻz APIingiz</h3>
+                    <p>OpenAI bilan mos API manzili. Oʻzingiznikini ulang.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Juda tez</strong>
+                            <span>Motivatsion xat daqiqalarda emas, soniyalarda tayyor.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maxsus qurilma talab qilinmaydi</strong>
+                            <span>Internetga ulangan istalgan kompyuterda ishlaydi.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Eng yuqori sifatga erishish mumkin</strong>
+                            <span>GPT-4, Claude yoki boshqa kuchli modellar.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token xarajatlari</strong>
+                            <span>Provayderga qarab, har bir motivatsion xat uchun bir necha sentdan bir necha yevrogacha.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Maʼlumotlar provayderga yuboriladi</strong>
+                            <span>Rezyume va eʼlon API manziliga yuboriladi.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet va API kaliti kerak</strong>
+                            <span>Ulanish boʻlmasa, xat yaratilmaydi.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Bizning tavsiyamiz:</strong>
+                Mahalliy AI uchun shularning oʻzi yetarli:
+                <strong>8 GB VRAM</strong>
+                (GPUsiz ham ishlaydi, faqat sekinroq) va
+                <strong>16 GB RAM</strong>.
+                32 GB RAM va 20 GB boʻsh disk joyi borlar kattaroq Qwen3 30B modelidan foydalanib, yanada yaxshi motivatsion xatlar olishi mumkin. Kuchli kompyutersiz maksimal tezlik uchun API manzili mos keladi (masalan, OpenAI, OpenRouter, Azure OpenAI yoki mahalliy Ollama). Sozlash ustasi qurilmangizni avtomatik aniqlaydi va mos variantni taklif qiladi.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Nega shunchaki ChatGPT emas?</h2>
+            <p>Qoʻlda yozish, ChatGPT yoki LetterLoom - halol taqqoslash.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Qoʻlda</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Bitta motivatsion xat uchun vaqt</td>
+                    <td>30-60 daq.</td>
+                    <td>5-15 daq.</td>
+                    <td class="web-vs-highlight">1–5 daq</td></tr>
+                <tr><td>Rezyumeni avtomatik solishtirish</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Yetishmayotgan koʻnikmalarni aniqlash</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Siyqa iboralarsiz motivatsion xatlar</td>
+                    <td class="web-vs-mid">qiyin</td>
+                    <td class="web-vs-mid">turlicha</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Maʼlumotlar mahalliy qoladi</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">yoʻq (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> ixtiyoriy</td></tr>
+                <tr><td>Xarajatlar</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/oy</td>
+                    <td class="web-vs-highlight">Bir martalik 39 EUR</td></tr>
+                <tr><td>Oldindan sinab koʻrish</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Promptni oʻzingiz tuzasiz</td>
+                    <td class="web-vs-highlight">Bepul oldindan koʻrish, vaqt cheklovisiz</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT yaxshi motivatsion xatlar yozib bera oladi - agar toʻgʻri prompt yozsangiz. LetterLoom butun jarayonni oʻz zimmasiga oladi: eʼlonni qoʻyish, rezyumeni solishtirish, motivatsion xat yozish. Xohlasangiz toʻliq mahalliy, maʼlumotlaringiz hech qachon serverga tushmaydi.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Oʻrnatish va sozlash</h2>
+            <p>Bir necha daqiqada ishga tayyor. 8 GB VRAM bilanoq (yoki GPUsiz) ishlaydi. Sozlash ustasi sizni qadam-baqadam yoʻnaltiradi - qurilmani tekshirish va modelni yuklab olish ham shu jumladan.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Yuklab oling va ishga tushiring</h3>
+                <p>Oʻrnatuvchini ishga tushiring yoki koʻchma versiyani oching. Ilovaga kerak boʻlgan hamma narsa ichida.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Sozlash ustasini ishga tushiring</h3>
+                <p>Usta qurilmangizni (CPU, RAM, VRAM, disk joyi) aniqlaydi va mos variantni taklif qiladi.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Modellarni sozlang</h3>
+                <p>Mahalliy modellar avtomatik yuklab olinadi (10–20 GB); keyin yon panelda dvigatelni ishga tushirasiz. Yoki oʻz API soʻnggi nuqtangizni kiritasiz.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Ishni boshlang</h3>
+                <p>Imzo uchun ismingiz, e-pochtangiz va shahringizni Sozlamalar → Shaxsiy maʼlumotlar boʻlimida kiriting. Soʻng rezyume va ish eʼlonini qoʻshing va motivatsion xatni yarating.</p></div></div>
+
+        <h3 class="web-setup-subhead">Sozlashning toʻrtta varianti</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Kuchli kompyuterlar uchun tavsiya etiladi</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Mahalliy - Qwen3 30B</h4>
+                <p>Eng yaxshi mahalliy sifat. 8 GB VRAM bilan ham ishlaydi - sekinroq, lekin toʻliq imkoniyat bilan.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ixtiyoriy)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB boʻsh</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Oʻrta darajadagi kompyuterlar uchun</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Mahalliy - Qwen2.5 14B</h4>
+                <p>Tezroq va kamroq resurs talab qiladi. Aksariyat arizalar uchun yaxshi sifat.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ixtiyoriy)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB boʻsh</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX va yangi AMD videokartalari uchun</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Mahalliy - Inkling 2 Mini (Strata)</h4>
+                <p>Alohida Strata ilovasi bilan ishlaydi. Videokartadan foydalanadi, qolgan qismi RAMda ishlaydi.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX yoki yangi AMD videokartasi, 4+ GB VRAM (12 GB tavsiya etiladi)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB boʻsh</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Kuchsizroq kompyuterlar uchun</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Oʻz APIingiz</h4>
+                <p>Oʻzingiznikini ulang: OpenAI bilan mos API manzili. Kuchli kompyuter talab qilinmaydi.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internet aloqasi</li>
+                    <li><i class="bi bi-key"></i> API kaliti</li>
+                    <li><i class="bi bi-speedometer2"></i> Maksimal tezlik</li></ul>
+                <p class="web-setup-models">masalan, GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Tizim talablari</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimal</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bitli) yoki yangiroq</li>
+                        <li><i class="bi bi-cpu"></i> 4 ta CPU yadrosi</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB boʻsh disk joyi</li>
+                        <li><i class="bi bi-cloud"></i> Internet (yuklab olish va API rejimi uchun)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Tavsiya etiladi</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bitli)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ ta CPU yadrosi</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB boʻsh disk joyi (Qwen3 30B uchun)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Alohida GPU boʻlmasa ham mahalliy modellar ishlaydi – faqat sekinroq. Eng yuqori tezlik uchun API soʻnggi nuqtasi kuchsizroq qurilmada ham ishlaydi.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Taxminan 80 til</strong>
+                    <span>Yaratilgan motivatsion xat interfeys tilidan qatʼi nazar avtomatik ravishda ish eʼloni tilida yoziladi.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Mahalliy saqlash</strong>
+                    <span>Barcha maʼlumotlar (rezyume, motivatsion xatlar, sozlamalar) kompyuteringizdagi mahalliy SQLite maʼlumotlar bazasida saqlanadi. Koʻchma versiya hamma narsani dastur fayli yonida saqlaydi.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Istalgan vaqtda almashtirish</strong>
+                    <span>Ilovani qayta oʻrnatmasdan mahalliy rejim va API oʻrtasida almashishingiz mumkin.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Koʻp beriladigan savollar</h2>
+            <p>Xariddan oldin bilmoqchi boʻlgan hamma narsa.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoomni rostdan ham bepul sinab koʻrish mumkinmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ha. LetterLoomni yuklab olib, vaqt cheklovisiz foydalanishingiz mumkin. Litsenziyasiz motivatsion xatlar shu koʻrinishda chiqadi:
+                    <strong>suv belgili, qisman yashirilgan oldindan koʻrish</strong>, toʻliq matnni nusxalash esa bloklangan. Bepul bulut orqali oʻz modelingizsiz kuniga 2 ta motivatsion xat yaratishingiz mumkin. Unda bepul bulutdagi modellar ishlatiladi, shuning uchun tezlik va sifat har xil boʻlishi mumkin. 39 EUR turadigan litsenziya bilan toʻliq matnni olasiz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kuchli videokarta kerakmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yoʻq. Mahalliy modellar ravon ishlashi uchun shuning oʻzi yetarli:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Alohida GPUsiz ham ishlaydi - bunda motivatsion xat biroz koʻproq vaqt oladi. Maksimal tezlik kerak boʻlsa, oʻz APIingizni (OpenAI, OpenRouter, Ollama ...) ulashingiz mumkin, shunda mahalliy hisoblash quvvati umuman kerak boʻlmaydi.</div></details>
+
+            <details class="web-faq-item"><summary><span>Maʼlumotlarim (rezyume, ish eʼloni, motivatsion xat) qayerga boradi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Mahalliy foydalanishda maʼlumotlaringiz
+                    <strong>kompyuteringizdan hech qachon chiqmaydi</strong>. Rezyume, ish eʼlonlari va motivatsion xatlar qattiq diskingizdagi mahalliy SQLite maʼlumotlar bazasida saqlanadi. Roʻyxatdan oʻtish shart emas. Kuniga bir marta LetterLoom mahsulot veb-saytidan yangi versiya bor-yoʻqligini soʻraydi; siz haqingizda hech qanday maʼlumot yuborilmaydi va buni Sozlamalarda oʻchirib qoʻyishingiz mumkin. Agar bepul bulutdan foydalansangiz yoki oʻz API’ingizni ulasangiz, rezyume va ish eʼloni oʻsha AI provayderiga yuboriladi.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPTdan farqi nimada?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom -
+                    <strong>aynan ishga ariza topshirish uchun yaratilgan</strong>: u rezyumengizni ish eʼloni bilan avtomatik solishtiradi, yetishmayotgan malakalarni aniqlaydi, takroriy koʻnikmalarni chiqarib tashlaydi va siyqa iboralarga qarshi qatʼiy qoidalar asosida motivatsion xat tuzadi. ChatGPTda bu qadamlarni har safar oʻzingiz boshqarishingiz va promptni oʻzingiz yozishingiz kerak. LetterLoom buni yagona jarayonda bajaradi - xohlasangiz mahalliy, maʼlumot uzatmasdan. Bevosita taqqoslashni yuqoridagi boʻlimda topasiz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ish sayti oʻqilmasa nima qilish kerak?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Baʼzi ish saytlari, masalan LinkedIn, avtomatik oʻqishni bloklaydi. Bu sodir boʻlganda LetterLoom sizga xabar beradi. Eʼlonni brauzerda oching, matnni nusxalang va Ish eʼlonini qoʻyish funksiyasidan foydalaning.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom qaysi tillarda ishlaydi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Foydalanuvchi interfeysi quyidagi tillarda mavjud:
+                    <strong>taxminan 80 til</strong>. Yaratilgan motivatsion xat interfeys tilidan qatʼi nazar avtomatik ravishda ish eʼloni tilida yoziladi.</div></details>
+
+            <details class="web-faq-item"><summary><span>Litsenziyadan bir nechta kompyuterda foydalansam boʻladimi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ha. Litsenziya bitta foydalanuvchi uchun, va LetterLoom’ni nazoratingizdagi barcha qurilmalarga oʻrnatishingiz mumkin. Litsenziya kalitini boshqalarga berish mumkin emas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Pulni qaytarib olish mumkinmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Xarid Paddle (Merchant of Record) orqali amalga oshiriladi. Shartnomadan voz kechishning qonuniy qoidalari amal qiladi - tafsilotlar bu yerda:
+                    <a href="/uz/legal/withdrawal/">shartnomadan voz kechish shartlari</a>. Isteʼmolchilar 14 kun ichida shartnomadan voz kechish huquqiga ega. LetterLoomni oldindan bepul sinab koʻrish mumkin boʻlgani uchun xariddan oldin sinov imkoniyatidan foydalanishni tavsiya qilamiz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Yangilanishlarni bepul olamanmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ha. Joriy asosiy versiya (1.x) doirasidagi yangilanishlar:
+                    <strong>bepul</strong>. Agar yangi asosiy versiya chiqsa, sizni oldindan email orqali xabardor qilamiz.</div></details></div>
+
+        <p class="web-faq-footer">Savolingiz roʻyxatda yoʻqmi?
+            <a href="/uz/contact/">Aloqa shakli</a>
+            - odatda 1-2 ish kuni ichida javob beramiz.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Bir martalik 39 EUR. Obunasiz.</h2>
+                <p>LetterLoomni istagancha sinab koʻring va toʻliq motivatsion xatlarni istalgan vaqtda bir martalik toʻlov bilan oching - asosiy versiya doirasidagi barcha yangilanishlar ham kiradi. Oylik toʻlovlar va shartnoma majburiyatlari yoʻq.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/uz/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Narx tafsilotlari</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sinab koʻrishga tayyormisiz?</h2>
+            <p>LetterLoomni yuklab oling va bepul sinab koʻring - roʻyxatdan oʻtishsiz, vaqt cheklovisiz.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Bepul yuklab olish</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Yoki portativ versiyani yuklab oling (oʻrnatish shart emas)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/uz/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows va .NET uchun amaliy AI vositalari. Adolatli bir martalik narxlar va MIT litsenziyasidagi ochiq kod.</p></div>
+
+            <div class="web-footer-col"><h4>Ilovalar</h4>
+                <ul><li><a href="/uz/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/uz/letterloom/">LetterLoom</a></li><li><a href="/uz/pricing/">Narxlar</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/uz/smartmediaorganizer/activate/">Litsenziyani faollashtirish (SmartMediaOrganizer)</a></li><li><a href="/uz/letterloom/activate/">Litsenziyani faollashtirish (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Ochiq kod</h4>
+                <ul><li><a href="/uz/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/uz/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Huquqiy maʼlumot</h4>
+                <ul><li><a href="/uz/legal/imprint/">Nashr maʼlumotlari</a></li>
+                    <li><a href="/uz/legal/privacy/">Maxfiylik</a></li>
+                    <li><a href="/uz/legal/terms/">Foydalanish shartlari</a></li>
+                    <li><a href="/uz/legal/withdrawal/">Shartnomadan voz kechish huquqi</a></li>
+                    <li><a href="/uz/contact/">Aloqa shakli</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 va Blazor WASM bilan yaratilgan</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

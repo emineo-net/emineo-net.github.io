@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/mn/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/mn/" class="web-nav-link">Нүүр</a><a href="/mn/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/mn/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/mn/opensource/" class="web-nav-link">Нээлттэй эх</a>
+            <a href="/mn/pricing/" class="web-nav-link">Үнэ</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Хэл"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Хэл"><optgroup label="Санал болгосон"><option value="mn" lang="mn" selected="">Монгол</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Бүх хэл"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Цайвар / бараан горим сэлгэх" aria-label="Өнгөний схем солих"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/mn/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom-ийг турших</span>
+                <span class="d-inline d-sm-none">Татах</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI-аар бэлтгэсэн өргөдөл</span>
+                <h1 class="web-hero-title" tabindex="-1">Таны өргөдлийн захидал <span class="text-accent">яг тохирно</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom ажлын зарыг шинжилж, таны CV-тэй харьцуулан, хувь хүнд тохирсон мэргэжлийн өргөдлийн захидлыг таны компьютер дээр локал эсвэл таны API-аар үүсгэнэ.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Үнэгүй татах</span></a>
+
+                    <a href="/mn/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Үнэ харах - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Эсвэл зөөврийн хувилбарыг татаж аваарай (суулгалт шаардахгүй)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - үнэгүй турших - бүртгэл шаардахгүй</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/mn/letterloom/#how-it-works" class="web-hero-shot" aria-label="Танилцуулга видео үзэх"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Өргөдлийн захидлын жишээ<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Өргөдлийн захидлын жишээ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Танилцуулга үзэх</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom товчхон"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Үнэгүй турших</strong>
+                    <span>Өдөрт 2 клауд өргөдлийн захидал орно</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>Нэг удаа 39 EUR</strong>
+                    <span>захиалгагүй, далд зардалгүй</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM хангалттай</strong>
+                    <span>GPU-гүй ч болно</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Ойролцоогоор 80 хэл</strong>
+                    <span>интерфейсэд – захидлыг зарын хэлээр</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Хуудасны цэс"><div class="web-container web-section-nav-inner"><a href="/mn/letterloom/#features">Боломжууд</a>
+        <a href="/mn/letterloom/#example">Жишээ</a>
+        <a href="/mn/letterloom/#trial">Үнэгүй турших</a>
+        <a href="/mn/letterloom/#how-it-works">Хэрхэн ажилладаг</a>
+        <a href="/mn/letterloom/#screenshots">Дотроос нь харах</a>
+        <a href="/mn/letterloom/#compare">Локал ба API</a>
+        <a href="/mn/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/mn/letterloom/#setup">Тохируулга</a>
+        <a href="/mn/letterloom/#faq">Түгээмэл асуулт</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Итгүүлэх өргөдөлд хэрэгтэй бүхэн</h2>
+            <p>Хуулж буулгах хэрэггүй. LetterLoom тулгалт хийж, өргөдлийн захидлыг бичнэ.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Ажлын зар оруулах</h3>
+                <p>URL эсвэл зарын бичвэрийг буулгахад LetterLoom шаардлагыг автоматаар задална.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV тулгах</h3>
+                <p>CV-г ажилтай тулган шалгана. Дутуу ур чадварыг тодорхойлж, нэмэх боломжтой.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>CV-ийн цоорхойг нөхнө</h3>
+                <p>Дутуу ур чадварын тухай богино асуултууд таны CV-г нөхнө. Та ямар ч хэлээр хариулж болно.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Ажлын байруудыг нэг дор цуглуулна</h3>
+                <p>Хэд хэдэн ажлын холбоосыг нэг дор нэмнэ үү. Ажил бүрт нэг захидал эсвэл дараалал дахь бүх захидлыг нэг дор бичнэ үү.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Таны CV-г импортолно</h3>
+                <p>CV-гээ PDF, DOCX эсвэл TXT файлаас ачаална уу. AI түүнд цэгцтэй бүтэц өгнө.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Өргөдлийн захидал үүсгэх</h3>
+                <p>Ажлын зарын хэлээр, хэвшмэл хэллэггүй, хамгийн холбогдох төслүүдтэй.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Локал эсвэл API</h3>
+                <p>Бүрэн хяналт: таны компьютер дээрх локал загвар эсвэл таны OpenAI-тай нийцтэй эндпойнт.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Жишээ</h2>
+        <p>Та backend хөгжүүлэгчийн германаар бичсэн ажлын зарыг буулгана. LetterLoom хариулна:</p>
+        <pre class="web-code"><code>Хэсэгчлэн тохирсон. Дутуу ур чадварууд: Kubernetes.</code></pre>
+        <p>CV хуудсан дээр та нэг богино асуултад хариулж („Сүүлийн ажил олгогч дээрээ хоёр жил Kubernetes“), хариултыг CV-дээ нэмнэ. Ажлын байрууд руу буцаж Өргөдлийн захидал үүсгэх дээр дарахад албан тушаалыг нэрлэсэн, зарын шаардлагыг тусгасан, таны нэр, имэйл, хотоор гарын үсэг зурсан германаар бичсэн захидал гарна.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Эхлээд туршаад дараа нь шийд</h2>
+                <p>LetterLoom-ийг татаж аваад лицензгүйгээр хүссэн хугацаандаа ашиглаарай. Лицензгүй үед өргөдлийн захидал бүрийг дараах байдлаар харуулна:
+                    <strong>усан тэмдэгтэй, хэсэгчлэн нууцалсан урьдчилан харах зураг</strong>.
+                    Мөн та дараахыг үүсгэж болно:
+                    <strong>үнэгүй клаудаар өдөрт 2 өргөдлийн захидал</strong>
+                    - API түлхүүр, локал загвар шаардахгүй. Ингэснээр LetterLoom юу хийж чадахыг үзээд, нэг удаагийн 39 EUR-оор бүтэн эхийг нээх эсэхээ шийдэж болно.</p>
+                <p>Аппад үүлээр дамжуулан захидал үүсгэхийн тулд ажлын зарын хажууд байгаа Үнэгүй туршилт дээр дарна уу.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Одоо татах</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Зөөврийн хувилбар</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Хэрхэн ажилладаг</h2>
+            <p>Ажлын зараас бэлэн захидал хүртэл - нэг минут хүрэхгүй хугацаанд.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Танилцуулга видео үзэх" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Таны хөтөч энэ видеог тоглуулах боломжгүй.
+        <a href="video/letterloom-en.mp4">Видео татах</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Дуугүй богино видео. Нэрс болон жишээ өгөгдөл зохиомол, хүлээх хугацааг богиносгосон.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Ажлын зар оруулах</h3>
+                <p>URL эсвэл зарын бичвэр буулгана уу. LetterLoom холбогдох агуулгыг задална.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV тулгах</h3>
+                <p>LetterLoom таны CV аль шаардлагыг хангаж, алийг нь хангахгүй байгааг шалгана.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Өргөдлийн захидал авах</h3>
+                <p>Ажлын зарын хэлээр, таны хамгийн сайн төслүүдтэй - өргөдлийн маягтад шууд хуулж болно.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Аппыг дотроос нь харах</h2>
+            <p>LetterLoom дахь ажлын урсгал ийм харагдана - ажлын зараас бэлэн захидал хүртэл.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Ажлын зар, 1 ба 2-р шат, үүсгэсэн өргөдлийн захидалтай ажлын байрны харагдац" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Ажлын зар ба өргөдлийн захидал</strong>
+                <span>URL эсвэл зарын бичвэр буулгана уу - LetterLoom шатуудыг таньж, өргөдлийн захидал үүсгэнэ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Дутуу ур чадвар, нээлттэй асуултуудтай CV зөрүүний шинжилгээ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Нээлттэй асуулттай CV тулгалт</strong>
+                <span>Дутуу ур чадварыг тодорхойлж, нэг алхмаар нэмэх боломжтой.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Техник хангамжийн шалгалт, бэлэн тохиргооны сонголттой тохируулгын туслах" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Томруулах</span></button>
+            <figcaption><strong>Тохируулгын туслах</strong>
+                <span>Техник хангамжийн шалгалт, бэлэн тохиргооны сонголт, загвар татах - бүгд алхам алхмаар.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Ажлын зар ба өргөдлийн захидал" _bl_2=""><div class="web-lightbox-bar"><strong>Ажлын зар ба өргөдлийн захидал</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Хаах</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Ажлын зар, 1 ба 2-р шат, үүсгэсэн өргөдлийн захидалтай ажлын байрны харагдац" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Өмнөх" title="Өмнөх"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL эсвэл зарын бичвэр буулгана уу - LetterLoom шатуудыг таньж, өргөдлийн захидал үүсгэнэ.</span>
+        <button type="button" class="btn btn-light" aria-label="Дараах" title="Дараах"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Дэлгэцийн зургуудыг 1.0 хувилбараас авсан бөгөөд зохиомол жишээ өгөгдөл харуулна.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Локал AI эсвэл өөрийн API - та өөрөө шийднэ</h2>
+            <p>LetterLoom хоёр замыг хоёуланг нь дэмждэг. Хоёулаа давуу болон сул талтай - тохируулгын туслах зөв сонголт хийхэд тусална.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Локал AI</h3>
+                    <p>Загварууд таны компьютер дээр шууд ажиллана. Бүрэн нууцлал.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Дээд зэргийн нууцлал</strong>
+                            <span>Таны CV болон ажлын зар компьютерээс хэзээ ч гарахгүй. Гуравдагч этгээдэд өгөгдөл дамжуулахгүй.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Тогтмол зардалгүй</strong>
+                            <span>Токены төлбөргүй. Худалдаж авсны дараа хязгааргүй ашиглана.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Интернэтгүй ажиллана</strong>
+                            <span>Интернэт, API түлхүүр, бүртгэл шаардахгүй.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Тодорхой техник хангамж шаардана</strong>
+                            <span>Локал загварууд ердөө 8 GB VRAM, 16 GB RAM дээр саадгүй ажиллана - GPU-гүй ч ажиллах боловч удаан.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Удаан</strong>
+                            <span>Нэг өргөдлийн захидал техник хангамжаас хамаарч 1-5 минут болно.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Өөрийн API</h3>
+                    <p>OpenAI-тай нийцтэй эндпойнт. Өөрийнхөө.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Маш хурдан</strong>
+                            <span>Өргөдлийн захидал минутын оронд секундэд.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Техник хангамж шаардахгүй</strong>
+                            <span>Интернэттэй ямар ч компьютер дээр ажиллана.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Хамгийн дээд чанар боломжтой</strong>
+                            <span>GPT-4, Claude болон бусад хүчирхэг загварууд.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Токены зардал</strong>
+                            <span>Нийлүүлэгчээс хамаарч нэг захидал центээс евро хүртэл.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Өгөгдөл нийлүүлэгчид очно</strong>
+                            <span>CV болон зарыг API эндпойнт руу илгээнэ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Интернэт болон API түлхүүр шаардлагатай</strong>
+                            <span>Холболтгүй бол үүсгэхгүй.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Манай зөвлөмж:</strong>
+                Локал AI-д ердөө
+                <strong>8 GB VRAM</strong>
+                (GPU-гүй ч болно, зөвхөн удаан) болон
+                <strong>16 GB RAM</strong>.
+                32 GB RAM, 20 GB сул зайтай бол том Qwen3 30B-г ашиглаж, илүү сайн захидал авах боломжтой. Өөрийн техник хангамжгүйгээр хамгийн өндөр хурд хүсвэл API эндпойнт тохиромжтой (жишээ нь OpenAI, OpenRouter, Azure OpenAI эсвэл локал Ollama). Тохируулгын туслах таны техник хангамжийг автоматаар илрүүлж, тохирох бэлэн тохиргоог санал болгоно.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Яагаад зүгээр л ChatGPT биш гэж?</h2>
+            <p>Гараар бичих, ChatGPT ашиглах, LetterLoom - шударга харьцуулалт.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Гараар</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Нэг захидалд зарцуулах хугацаа</td>
+                    <td>30-60 мин</td>
+                    <td>5-15 мин</td>
+                    <td class="web-vs-highlight">1–5 мин</td></tr>
+                <tr><td>Автомат CV тулгалт</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Дутуу ур чадварыг илрүүлэх</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Хэвшмэл хэллэггүй захидал</td>
+                    <td class="web-vs-mid">хэцүү</td>
+                    <td class="web-vs-mid">янз бүр</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Өгөгдөл локалд үлдэнэ</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">үгүй (сервер)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> сонголтоор</td></tr>
+                <tr><td>Зардал</td>
+                    <td>0 EUR</td>
+                    <td>сард 0-20 EUR</td>
+                    <td class="web-vs-highlight">Нэг удаа 39 EUR</td></tr>
+                <tr><td>Өмнө нь турших</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Промптоо өөрөө бичих</td>
+                    <td class="web-vs-highlight">Хугацааны хязгааргүй үнэгүй урьдчилан харах</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT зөв промпт бичвэл сайн захидал гаргаж чадна. LetterLoom бол ажлын урсгалыг бүхэлд нь хариуцна: зар оруулах, CV тулгах, захидал бичих. Хүсвэл бүрэн локал, таны өгөгдөл ямар ч серверт хүрэхгүй.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Суулгалт ба тохируулга</h2>
+            <p>Хэдхэн минутад ашиглахад бэлэн. Ердөө 8 GB VRAM (эсвэл GPU-гүй) дээр ажиллана. Тохируулгын туслах техник хангамжийн шалгалт, загвар татах зэргийг алхам алхмаар хийлгэнэ.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Татаад эхлүүлэх</h3>
+                <p>Суулгагчийг ажиллуулах эсвэл зөөврийн хувилбарыг эхлүүлнэ үү. Аппад хэрэгтэй бүх зүйл багтсан.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Тохируулгын туслахыг ажиллуулах</h3>
+                <p>Туслах таны техник хангамжийг (CPU, RAM, VRAM, зай) илрүүлж, тохирох бэлэн тохиргоог санал болгоно.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Загваруудыг тохируулах</h3>
+                <p>Орон нутгийн загварууд автоматаар татагдана (10–20 GB); дараа нь хажуугийн самбарт хөдөлгүүрийг эхлүүлнэ. Эсвэл өөрийн API төгсгөлийн цэгийг оруулна.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Эхлэх</h3>
+                <p>Гарын үсэгт зориулж нэр, имэйл, хотоо Тохиргоо → Хувийн мэдээлэл хэсэгт оруулна уу. Дараа нь CV болон ажлын зар нэмээд өргөдлийн захидлыг үүсгэнэ үү.</p></div></div>
+
+        <h3 class="web-setup-subhead">Тохируулгын дөрвөн хувилбар</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Хүчтэй компьютерт зөвлөнө</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Локал - Qwen3 30B</h4>
+                <p>Локалын хамгийн сайн чанар. 8 GB VRAM дээр ч ажиллана - удаан ч бүрэн ажиллагаатай.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (сонголтоор)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB сул</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Дунд зэргийн техник хангамжид</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Локал - Qwen2.5 14B</h4>
+                <p>Хурдан, шаардлага багатай. Ихэнх өргөдөлд хангалттай чанар.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (сонголтоор)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB сул</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX болон сүүлийн үеийн AMD картад</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Локал - Inkling 2 Mini (Strata)</h4>
+                <p>Тусдаа Strata программаар ажиллана. График картыг ашиглаж, үлдсэнийг RAM-аас ажиллуулна.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX эсвэл сүүлийн үеийн AMD карт, 4+ GB VRAM (12 GB зөвлөнө)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB сул</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Сул компьютерт</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Өөрийн API</h4>
+                <p>Өөрийнхөө: OpenAI-тай нийцтэй эндпойнт. Локал техник хангамж шаардахгүй.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Интернэт холболт</li>
+                    <li><i class="bi bi-key"></i> API түлхүүр</li>
+                    <li><i class="bi bi-speedometer2"></i> Дээд хурд</li></ul>
+                <p class="web-setup-models">жишээ нь GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Системийн шаардлага</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Доод</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 бит) эсвэл түүнээс шинэ</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU цөм</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB дискний сул зай</li>
+                        <li><i class="bi bi-cloud"></i> Интернэт (таталт болон API горимд)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Зөвлөмжит</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 бит)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU цөм</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB дискний сул зай (Qwen3 30B-д)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Тусдаа GPU-гүйгээр ч орон нутгийн загварууд ажилладаг – зөвхөн удаан. Хамгийн их хурдны тулд API төгсгөлийн цэг сул тоног төхөөрөмж дээр ч ажилладаг.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Ойролцоогоор 80 хэл</strong>
+                    <span>Үүсгэсэн өргөдлийн захидал ажлын зарын хэлийг автоматаар ашиглана - интерфэйсийн хэл ямар байхаас үл хамаарна.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Локал хадгалалт</strong>
+                    <span>Бүх өгөгдлийг (CV, өргөдлийн захидал, тохиргоо) таны компьютер дээрх орон нутгийн SQLite өгөгдлийн санд хадгална. Зөөврийн хувилбар бүх зүйлийг програмын файлын хажууд хадгална.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Хэдийд ч сэлгэх</strong>
+                    <span>Аппыг дахин суулгалгүйгээр локал болон API хооронд сэлгэж болно.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Түгээмэл асуултууд</h2>
+            <p>Худалдаж авахаасаа өмнө мэдэхийг хүссэн бүхэн.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom-ийг үнэхээр үнэгүй туршиж болох уу?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Тийм. LetterLoom-ийг татаж аваад хугацааны хязгааргүй ашиглаж болно. Лицензгүй үед захидлыг дараах байдлаар харуулна:
+                    <strong>усан тэмдэгтэй, хэсэгчлэн нууцалсан урьдчилан харах горим</strong>, мөн бүтэн эхийг хуулах боломжгүй. Үнэгүй клаудаар өөрийн загваргүйгээр өдөрт 2 захидал үүсгэж болно. Энэ нь үнэгүй байршуулсан загвар ашигладаг тул хурд, чанар янз бүр байж болно. 39 EUR-ийн лицензээр бүтэн эхийг авна.</div></details>
+
+            <details class="web-faq-item"><summary><span>Хүчтэй график карт хэрэгтэй юу?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Үгүй. Локал загварууд дараах үзүүлэлтээр саадгүй ажиллана:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Тусдаа GPU-гүй ч бүрэн ажиллана - тэгэхэд захидал арай удаан гарна. Хамгийн өндөр хурд хүсвэл өөрийн API (OpenAI, OpenRouter, Ollama ...) холбож болно, тэгвэл локал тооцоолох хүчин чадал огт хэрэггүй.</div></details>
+
+            <details class="web-faq-item"><summary><span>Миний өгөгдөл (CV, ажлын зар, захидал) хаашаа очдог вэ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Локал ашиглахад таны өгөгдөл
+                    <strong>таны компьютерээс хэзээ ч гарахгүй</strong>. CV, ажлын зар, өргөдлийн захидлыг таны хатуу диск дээрх орон нутгийн SQLite өгөгдлийн санд хадгална. Бүртгүүлэх шаардлагагүй. Өдөрт нэг удаа LetterLoom бүтээгдэхүүний вэбсайтаас шинэ хувилбар байгаа эсэхийг асуудаг; таны тухай өгөгдөл илгээгддэггүй бөгөөд үүнийг Тохиргоо хэсэгт унтрааж болно. Хэрэв та үнэгүй үүлийг ашиглах эсвэл өөрийн API-г холбовол CV болон зарыг тэр AI үйлчилгээ үзүүлэгч рүү илгээнэ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT-ээс юугаараа ялгаатай вэ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom нь
+                    <strong>өргөдөлд тусгайлан зориулж бүтээгдсэн</strong>: Энэ нь таны CV-г ажлын зартай автоматаар харьцуулж, дутуу мэргэшлийг тодорхойлон, илүүдэл ур чадварыг шүүж, хэвшмэл хэллэгийн эсрэг тогтсон дүрмийн дагуу захидал боловсруулна. ChatGPT-д эдгээр алхмыг та өөрөө тухай бүр зохион байгуулж, промптоо бичих хэрэгтэй. LetterLoom үүнийг нэг урсгалаар хийнэ - хүсвэл локал, өгөгдөл дамжуулалгүйгээр. Шууд харьцуулалтыг дээрх хэсгээс үзнэ үү.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ажлын сайтыг уншиж чадахгүй бол яах вэ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Зарим ажлын сайт, жишээлбэл LinkedIn, автомат уншилтыг хаадаг. Ийм зүйл болоход LetterLoom танд мэдэгдэнэ. Зарыг хөтчид нээж, бичвэрийг хуулаад Ажлын зар буулгах функцийг ашиглана уу.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom ямар хэл дээр ажилладаг вэ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Хэрэглэгчийн интерфэйс дараах хэлээр боломжтой:
+                    <strong>ойролцоогоор 80 хэл</strong>. Үүсгэсэн өргөдлийн захидал ажлын зарын хэлийг автоматаар ашиглана - интерфэйсийн хэл ямар байхаас үл хамаарна.</div></details>
+
+            <details class="web-faq-item"><summary><span>Лицензийг олон компьютерт ашиглаж болох уу?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Тийм. Лиценз нэг хэрэглэгчид зориулагдсан бөгөөд та LetterLoom-г өөрийн хяналтад байгаа бүх төхөөрөмжид суулгаж болно. Лицензийн түлхүүрийг бусдад шилжүүлж болохгүй.</div></details>
+
+            <details class="web-faq-item"><summary><span>Төлбөрөө буцаан авч болох уу?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Худалдан авалтыг Paddle (Merchant of Record)-оор боловсруулдаг. Хуульд заасан гэрээнээс татгалзах дүрэм үйлчилнэ - дэлгэрэнгүйг дараахаас үзнэ үү:
+                    <a href="/mn/legal/withdrawal/">гэрээнээс татгалзах журам</a>. Хэрэглэгчдэд 14 хоногийн дотор гэрээнээс татгалзах эрх үйлчилнэ. LetterLoom-ийг урьдчилан үнэгүй туршиж болох тул худалдаж авахаасаа өмнө туршилтыг ашиглахыг зөвлөж байна.</div></details>
+
+            <details class="web-faq-item"><summary><span>Шинэчлэлтийг үнэгүй авах уу?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Тийм. Одоогийн үндсэн хувилбарын (1.x) шинэчлэлтүүд
+                    <strong>үнэгүй</strong>. Хэрэв шинэ үндсэн хувилбар гарвал бид танд урьдчилан имэйлээр мэдэгдэнэ.</div></details></div>
+
+        <p class="web-faq-footer">Таны асуулт жагсаалтад алга уу?
+            <a href="/mn/contact/">Холбоо барих маягт</a>
+            - бид ихэвчлэн ажлын 1-2 өдөрт хариулна.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Нэг удаагийн 39 EUR. Захиалгагүй.</h2>
+                <p>LetterLoom-ийг хүссэн хугацаандаа туршаад, нэг удаагийн төлбөрөөр бүтэн захидлуудыг хэдийд ч нээгээрэй - үндсэн хувилбар доторх бүх шинэчлэлт орно. Сар бүрийн зардалгүй, гэрээний үүрэггүй.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/mn/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Үнийн дэлгэрэнгүй</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Туршиж үзэхэд бэлэн үү?</h2>
+            <p>LetterLoom-ийг татаж аваад үнэгүй туршаарай - бүртгэлгүй, хугацааны хязгааргүй.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Үнэгүй татах</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Эсвэл зөөврийн хувилбарыг татаж аваарай (суулгалт шаардахгүй)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/mn/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows болон .NET-д зориулсан практик AI хэрэгслүүд. Шударга нэг удаагийн үнэ, MIT лицензтэй нээлттэй эх.</p></div>
+
+            <div class="web-footer-col"><h4>Программууд</h4>
+                <ul><li><a href="/mn/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/mn/letterloom/">LetterLoom</a></li><li><a href="/mn/pricing/">Үнэ</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/mn/smartmediaorganizer/activate/">Лиценз идэвхжүүлэх (SmartMediaOrganizer)</a></li><li><a href="/mn/letterloom/activate/">Лиценз идэвхжүүлэх (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Нээлттэй эх</h4>
+                <ul><li><a href="/mn/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/mn/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Хууль эрх зүй</h4>
+                <ul><li><a href="/mn/legal/imprint/">Хэвлэлийн мэдээлэл</a></li>
+                    <li><a href="/mn/legal/privacy/">Нууцлал</a></li>
+                    <li><a href="/mn/legal/terms/">Үйлчилгээний нөхцөл</a></li>
+                    <li><a href="/mn/legal/withdrawal/">Гэрээнээс татгалзах эрх</a></li>
+                    <li><a href="/mn/contact/">Холбоо барих маягт</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 болон Blazor WASM дээр бүтээв</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

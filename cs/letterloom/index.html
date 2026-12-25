@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/cs/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/cs/" class="web-nav-link">Domů</a><a href="/cs/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/cs/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/cs/opensource/" class="web-nav-link">Open source</a>
+            <a href="/cs/pricing/" class="web-nav-link">Ceny</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Jazyk"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Jazyk"><optgroup label="Navrhované"><option value="cs" lang="cs" selected="">Čeština</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Všechny jazyky"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Přepnout světlý / tmavý režim" aria-label="Přepnout barevné schéma"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/cs/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Vyzkoušet LetterLoom</span>
+                <span class="d-inline d-sm-none">Stáhnout</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Žádosti o zaměstnání s podporou AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivační dopisy, které <span class="text-accent">opravdu sedí</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analyzuje inzerát, porovná jej s vaším životopisem a vytvoří individuální, profesionální motivační dopis - lokálně na vašem počítači nebo přes vlastní API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Stáhnout zdarma</span></a>
+
+                    <a href="/cs/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Zobrazit cenu - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Nebo si stáhněte přenosnou verzi (bez instalace)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - vyzkoušejte zdarma - bez registrace</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/cs/letterloom/#how-it-works" class="web-hero-shot" aria-label="Přehrát ukázkové video"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Ukázkový motivační dopis<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Ukázkový motivační dopis" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Přehrát ukázku</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom v kostce"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Vyzkoušet zdarma</strong>
+                    <span>Včetně 2 motivačních dopisů denně přes cloud</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR jednorázově</strong>
+                    <span>bez předplatného, bez skrytých nákladů</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Stačí 8 GB VRAM</strong>
+                    <span>nebo dokonce i bez GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Asi 80 jazyků</strong>
+                    <span>pro rozhraní – dopisy v jazyce inzerátu</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigace na stránce"><div class="web-container web-section-nav-inner"><a href="/cs/letterloom/#features">Funkce</a>
+        <a href="/cs/letterloom/#example">Příklad</a>
+        <a href="/cs/letterloom/#trial">Vyzkoušet zdarma</a>
+        <a href="/cs/letterloom/#how-it-works">Jak to funguje</a>
+        <a href="/cs/letterloom/#screenshots">Ukázky</a>
+        <a href="/cs/letterloom/#compare">Lokálně vs. API</a>
+        <a href="/cs/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/cs/letterloom/#setup">Nastavení</a>
+        <a href="/cs/letterloom/#faq">Časté dotazy</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Vše, co potřebujete pro přesvědčivou žádost</h2>
+            <p>Konec kopírování. LetterLoom se postará o porovnání a napíše motivační dopis.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Vložte inzerát</h3>
+                <p>Vložte adresu URL nebo text inzerátu - LetterLoom automaticky vytáhne požadavky.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Porovnejte životopis</h3>
+                <p>Životopis se porovná s nabízenou pozicí. Chybějící dovednosti se rozpoznají a lze je doplnit.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Doplní mezery v životopisu</h3>
+                <p>Krátké otázky na chybějící dovednosti rozšíří váš životopis. Odpovídat můžete v jakémkoli jazyce.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Shromažďuje nabídky na jednom místě</h3>
+                <p>Přidejte několik odkazů na nabídky najednou. Napište jeden dopis na nabídku, nebo všechny dopisy ve frontě najednou.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importuje váš životopis</h3>
+                <p>Načtěte životopis z PDF, DOCX nebo TXT. AI mu dá přehlednou strukturu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Vygenerujte motivační dopis</h3>
+                <p>V jazyce inzerátu, bez klišé, s nejrelevantnějšími projekty.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokálně nebo přes API</h3>
+                <p>Plná kontrola: lokální modely na vašem počítači nebo vlastní koncový bod kompatibilní s OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Příklad</h2>
+        <p>Vložíte německý inzerát na backendového vývojáře. LetterLoom odpoví:</p>
+        <pre class="web-code"><code>Částečná shoda. Chybějící dovednosti: Kubernetes.</code></pre>
+        <p>Na stránce Životopis odpovíte na jednu krátkou otázku („Dva roky s Kubernetes u mého posledního zaměstnavatele“) a přidáte odpověď do životopisu. Zpět ve Volných místech kliknete na Vytvořit motivační dopis a dostanete dopis v němčině, který jmenuje pozici, přebírá požadavky z inzerátu a je podepsaný vaším jménem, e-mailem a městem.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Nejdřív vyzkoušejte, pak se rozhodněte</h2>
+                <p>Stáhněte si LetterLoom a používejte jej bez licence, jak dlouho chcete. Bez licence se každý motivační dopis zobrazí jako
+                    <strong>částečně začerněný náhled s vodoznakem</strong>.
+                    Kromě toho můžete vytvořit
+                    <strong>2 motivační dopisy denně přes bezplatný cloud</strong>
+                    - bez klíče API a bez lokálního modelu. Uvidíte tak, co LetterLoom umí, a pak se rozhodnete, zda si jednorázově za 39 EUR odemknete celý text.</p>
+                <p>V aplikaci klikněte na Zkouška zdarma vedle inzerátu a vytvořte dopis přes cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Stáhnout nyní</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Přenosná verze</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Jak to funguje</h2>
+            <p>Od inzerátu k hotovému motivačnímu dopisu - za méně než minutu.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Přehrát ukázkové video" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Váš prohlížeč nedokáže toto video přehrát.
+        <a href="video/letterloom-en.mp4">Stáhnout video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Krátké video bez zvuku. Jména a ukázková data jsou smyšlená, čekací doby jsou zkrácené.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Vložte inzerát</h3>
+                <p>Vložte adresu URL nebo text inzerátu. LetterLoom vytáhne relevantní obsah.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Porovnejte životopis</h3>
+                <p>LetterLoom zkontroluje, které požadavky váš životopis splňuje - a které chybí.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Získejte motivační dopis</h3>
+                <p>V jazyce nabídky práce, s vašimi nejsilnějšími projekty - lze jej zkopírovat přímo do formuláře žádosti.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pohled do aplikace</h2>
+            <p>Takto vypadá práce v aplikaci LetterLoom - od inzerátu k hotovému motivačnímu dopisu.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Zobrazení volných míst s inzerátem, fázemi 1 a 2 a vygenerovaným motivačním dopisem" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
+            <figcaption><strong>Inzerát a motivační dopis</strong>
+                <span>Vložte adresu URL nebo text inzerátu - LetterLoom rozpozná fáze a vygeneruje motivační dopis.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Analýza mezer v životopise s chybějícími dovednostmi a otevřenými otázkami" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
+            <figcaption><strong>Porovnání životopisu s otevřenými otázkami</strong>
+                <span>Chybějící dovednosti se rozpoznají a lze je doplnit v jednom kroku.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Průvodce nastavením s kontrolou hardwaru a výběrem předvolby" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
+            <figcaption><strong>Průvodce nastavením</strong>
+                <span>Kontrola hardwaru, výběr předvolby a stažení modelu - v jednom průvodci.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Inzerát a motivační dopis" _bl_2=""><div class="web-lightbox-bar"><strong>Inzerát a motivační dopis</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Zavřít</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Zobrazení volných míst s inzerátem, fázemi 1 a 2 a vygenerovaným motivačním dopisem" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Předchozí" title="Předchozí"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Vložte adresu URL nebo text inzerátu - LetterLoom rozpozná fáze a vygeneruje motivační dopis.</span>
+        <button type="button" class="btn btn-light" aria-label="Další" title="Další"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Snímky obrazovky jsou z verze 1.0 a zobrazují smyšlená ukázková data.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Lokální AI nebo vlastní API - rozhodujete vy</h2>
+            <p>LetterLoom podporuje obě cesty. Každá má své silné a slabé stránky - se správnou volbou vám pomůže průvodce nastavením.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Lokální AI</h3>
+                    <p>Modely běží přímo na vašem počítači. Plné soukromí.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maximální soukromí</strong>
+                            <span>Váš životopis ani inzerát nikdy neopustí váš počítač. Žádný přenos dat třetím stranám.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Žádné průběžné náklady</strong>
+                            <span>Žádné poplatky za tokeny. Po zakoupení neomezené používání.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Funguje offline</strong>
+                            <span>Bez internetu, bez klíče API, bez registrace.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Vyžaduje určitý hardware</strong>
+                            <span>Lokální modely běží plynule už s 8 GB VRAM a 16 GB RAM - fungují i bez GPU, jen pomaleji.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Pomalejší</strong>
+                            <span>Motivační dopis trvá podle hardwaru 1-5 minut.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Vlastní API</h3>
+                    <p>Koncový bod kompatibilní s OpenAI. Použijte vlastní.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Velmi rychlé</strong>
+                            <span>Motivační dopis za sekundy místo minut.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Bez nároků na hardware</strong>
+                            <span>Běží na každém počítači s připojením k internetu.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nejvyšší možná kvalita</strong>
+                            <span>GPT-4, Claude nebo jiné silné modely.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Náklady na tokeny</strong>
+                            <span>Podle poskytovatele centy až eura za motivační dopis.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Data putují k poskytovateli</strong>
+                            <span>Životopis a inzerát se odesílají na koncový bod API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Nutný internet a klíč API</strong>
+                            <span>Bez připojení nelze generovat.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Naše doporučení:</strong>
+                Lokální AI běží už s
+                <strong>8 GB VRAM</strong>
+                (nebo i bez GPU, jen pomaleji) a
+                <strong>16 GB RAM</strong>.
+                Kdo má 32 GB RAM a 20 GB volného místa, může používat větší model Qwen3 30B a získat ještě lepší motivační dopisy. Pro maximální rychlost bez vlastního hardwaru se hodí koncový bod API (např. OpenAI, OpenRouter, Azure OpenAI nebo lokální Ollama). Průvodce nastavením automaticky rozpozná váš hardware a navrhne vhodnou předvolbu.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Proč ne prostě ChatGPT?</h2>
+            <p>Psát ručně, použít ChatGPT, nebo LetterLoom - poctivé srovnání.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Ručně</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Čas na jeden motivační dopis</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Automatické porovnání s životopisem</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Rozpoznání chybějících dovedností</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Motivační dopisy bez klišé</td>
+                    <td class="web-vs-mid">obtížné</td>
+                    <td class="web-vs-mid">různě</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Data zůstávají lokálně</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ne (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> volitelně</td></tr>
+                <tr><td>Náklady</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/měsíc</td>
+                    <td class="web-vs-highlight">39 EUR jednorázově</td></tr>
+                <tr><td>Vyzkoušení předem</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Prompt si sestavíte sami</td>
+                    <td class="web-vs-highlight">Bezplatný náhled bez časového omezení</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT dokáže napsat dobré motivační dopisy - pokud zadáte správné prompty. LetterLoom převezme celý postup: vložení inzerátu, porovnání s životopisem, napsání motivačního dopisu. Na přání zcela lokálně, aniž by se vaše data dostala na nějaký server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalace a nastavení</h2>
+            <p>Připraveno k použití za pár minut. Běží už s 8 GB VRAM (nebo bez GPU). Průvodce nastavením vás krok za krokem provede konfigurací - včetně kontroly hardwaru a stažení modelu.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Stáhněte a spusťte</h3>
+                <p>Spusťte instalační program nebo přenosnou verzi. Vše, co aplikace potřebuje, je součástí.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Spusťte průvodce nastavením</h3>
+                <p>Průvodce rozpozná váš hardware (CPU, RAM, VRAM, úložiště) a navrhne vhodnou předvolbu.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Nakonfigurujte modely</h3>
+                <p>Místní modely se stáhnou automaticky (10–20 GB); potom spustíte engine na postranním panelu. Nebo zadáte vlastní koncový bod API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Začněte</h3>
+                <p>Zadejte jméno, e-mail a město v Nastavení → Osobní údaje pro podpis. Potom přidejte životopis a inzerát a vytvořte motivační dopis.</p></div></div>
+
+        <h3 class="web-setup-subhead">Čtyři varianty nastavení</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Doporučeno pro výkonné počítače</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokálně - Qwen3 30B</h4>
+                <p>Nejlepší lokální kvalita. Běží i s 8 GB VRAM - pomaleji, ale plně funkčně.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (volitelně)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB volné</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pro středně výkonný hardware</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokálně - Qwen2.5 14B</h4>
+                <p>Rychlejší a méně náročný. Dobrá kvalita pro většinu žádostí.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (volitelně)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB volné</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pro karty RTX a novější karty AMD</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokálně - Inkling 2 Mini (Strata)</h4>
+                <p>Běží se samostatnou aplikací Strata. Využívá grafickou kartu, zbytek běží z RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX nebo novější karta AMD, 4+ GB VRAM (doporučeno 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB volné</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pro slabší počítače</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Vlastní API</h4>
+                <p>Použijte vlastní: koncový bod kompatibilní s OpenAI. Bez nároků na místní hardware.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Připojení k internetu</li>
+                    <li><i class="bi bi-key"></i> Klíč API</li>
+                    <li><i class="bi bi-speedometer2"></i> Maximální rychlost</li></ul>
+                <p class="web-setup-models">např. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Systémové požadavky</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64bitový) nebo novější</li>
+                        <li><i class="bi bi-cpu"></i> 4 jádra CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB volného místa na disku</li>
+                        <li><i class="bi bi-cloud"></i> Internet (pro stahování a režim API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Doporučeno</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64bitový)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ jader CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB volného místa na disku (pro Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Bez samostatné grafické karty místní modely také fungují – jen pomaleji. Pro maximální rychlost funguje koncový bod API i na slabším hardwaru.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Asi 80 jazyků</strong>
+                    <span>Vygenerovaný motivační dopis automaticky používá jazyk inzerátu - bez ohledu na nastavený jazyk rozhraní.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lokální úložiště</strong>
+                    <span>Všechna data (životopis, motivační dopisy, nastavení) se ukládají do místní databáze SQLite na vašem počítači. Přenosná verze ukládá vše vedle souboru programu.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Přepnutí kdykoli</strong>
+                    <span>Mezi lokálním režimem a API můžete přepínat bez přeinstalace aplikace.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Časté dotazy</h2>
+            <p>Vše, co chcete vědět před koupí.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Lze LetterLoom opravdu vyzkoušet zdarma?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ano. LetterLoom si můžete stáhnout a používat bez časového omezení. Bez licence se motivační dopisy zobrazují jako
+                    <strong>částečně začerněný náhled s vodoznakem</strong>, přičemž kopírování celého textu je uzamčeno. Bezplatný cloud umožňuje vytvořit 2 motivační dopisy denně bez vlastního modelu. Používá bezplatné hostované modely, takže rychlost a kvalita se mohou lišit. S licencí za 39 EUR získáte celý text.</div></details>
+
+            <details class="web-faq-item"><summary><span>Potřebuji výkonnou grafickou kartu?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ne. Lokální modely běží plynule s
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Funguje to i zcela bez samostatné grafické karty - motivační dopis pak trvá o něco déle. Pokud chcete maximální rychlost, můžete místo toho připojit vlastní API (OpenAI, OpenRouter, Ollama ...) a nepotřebujete žádný místní výpočetní výkon.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kam putují moje data (životopis, inzerát, motivační dopis)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Při lokálním použití vaše data
+                    <strong>nikdy neopustí váš počítač</strong>. Životopis, inzeráty a motivační dopisy se ukládají do místní databáze SQLite na vašem pevném disku. Registrace není potřeba. Jednou denně se LetterLoom zeptá webu produktu na novou verzi; neodesílají se žádné údaje o vás a tuto kontrolu můžete vypnout v Nastavení. Pokud používáte bezplatný cloud nebo připojíte vlastní API, životopis a inzerát se odešlou tomuto poskytovateli AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Jaký je rozdíl oproti ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom je
+                    <strong>vytvořen speciálně pro žádosti o zaměstnání</strong>: Automaticky porovná váš životopis s inzerátem, zjistí chybějící kvalifikace, odfiltruje nadbytečné dovednosti a zformuluje motivační dopis podle pevných pravidel proti klišé. U ChatGPT musíte tyto kroky pokaždé řídit a prompt napsat sami. LetterLoom to zvládne v jednom postupu - a volitelně lokálně, bez přenosu dat. Přímé srovnání najdete v části výše.</div></details>
+
+            <details class="web-faq-item"><summary><span>Co když web s nabídkami nejde přečíst?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Některé weby s nabídkami, například LinkedIn, blokují automatické čtení. LetterLoom vám dá vědět, když se to stane. Otevřete inzerát v prohlížeči, zkopírujte text a použijte Vložit inzerát.</div></details>
+
+            <details class="web-faq-item"><summary><span>V jakých jazycích LetterLoom funguje?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Uživatelské rozhraní je k dispozici v těchto jazycích:
+                    <strong>asi 80 jazyků</strong>. Vygenerovaný motivační dopis automaticky používá jazyk inzerátu - bez ohledu na nastavený jazyk rozhraní.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mohu licenci používat na více počítačích?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ano. Licence platí pro jednoho uživatele a LetterLoom můžete nainstalovat na všechna zařízení, která máte pod kontrolou. Licenční klíč nesmíte předávat dalším osobám.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mohu dostat peníze zpět?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nákup zpracovává společnost Paddle (Merchant of Record). Platí zákonná pravidla pro odstoupení od smlouvy - podrobnosti najdete zde:
+                    <a href="/cs/legal/withdrawal/">poučení o odstoupení od smlouvy</a>. Spotřebitelé mají právo odstoupit od smlouvy do 14 dnů. Protože si LetterLoom můžete předem zdarma vyzkoušet, doporučujeme tuto možnost před koupí využít.</div></details>
+
+            <details class="web-faq-item"><summary><span>Dostanu aktualizace zdarma?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ano. Aktualizace v rámci aktuální hlavní verze (1.x) jsou
+                    <strong>zdarma</strong>. Pokud by někdy vyšla nová hlavní verze, budeme vás předem informovat e-mailem.</div></details></div>
+
+        <p class="web-faq-footer">Nenašli jste svou otázku?
+            <a href="/cs/contact/">Kontaktní formulář</a>
+            - obvykle odpovídáme do 1-2 pracovních dnů.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Jednorázově 39 EUR. Žádné předplatné.</h2>
+                <p>Testujte LetterLoom, jak dlouho chcete, a celé motivační dopisy kdykoli odemkněte jednorázovou platbou - včetně všech aktualizací v rámci hlavní verze. Žádné měsíční náklady, žádný smluvní závazek.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/cs/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Podrobnosti o ceně</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Chcete to vyzkoušet?</h2>
+            <p>Stáhněte si LetterLoom a vyzkoušejte jej zdarma - bez registrace, bez časového omezení.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Stáhnout zdarma</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Nebo si stáhněte přenosnou verzi (bez instalace)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/cs/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktické nástroje AI pro Windows a .NET. Férové jednorázové ceny a open source pod licencí MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplikace</h4>
+                <ul><li><a href="/cs/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/cs/letterloom/">LetterLoom</a></li><li><a href="/cs/pricing/">Ceny</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/cs/smartmediaorganizer/activate/">Aktivovat licenci (SmartMediaOrganizer)</a></li><li><a href="/cs/letterloom/activate/">Aktivovat licenci (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/cs/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/cs/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Právní informace</h4>
+                <ul><li><a href="/cs/legal/imprint/">Provozovatel</a></li>
+                    <li><a href="/cs/legal/privacy/">Ochrana soukromí</a></li>
+                    <li><a href="/cs/legal/terms/">Obchodní podmínky</a></li>
+                    <li><a href="/cs/legal/withdrawal/">Právo na odstoupení od smlouvy</a></li>
+                    <li><a href="/cs/contact/">Kontaktní formulář</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Vytvořeno v .NET 11 a Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/my/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/my/" class="web-nav-link">ပင်မ</a><a href="/my/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/my/letterloom/" class="web-nav-link">LetterLoom</a><a href="/my/opensource/" class="web-nav-link">Open source</a>
+            <a href="/my/pricing/" class="web-nav-link">ဈေးနှုန်း</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ဘာသာစကား"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ဘာသာစကား"><optgroup label="အကြံပြုထားသည်"><option value="my" lang="my" selected="">မြန်မာ</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ဘာသာစကားအားလုံး"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="အလင်း / အမှောင် ပြောင်းရန်" aria-label="အရောင်အစီအစဉ် ပြောင်းရန်"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/my/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizer စမ်းသုံးရန်</span>
+                <span class="d-inline d-sm-none">ဒေါင်းလုဒ်</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">သင့်ဓာတ်ပုံနှင့် ဗီဒီယိုများကို ရှာပါ <span class="text-accent">သင်မှတ်မိသည့်အတိုင်း</span>.
+                </h1>
+                <p class="web-hero-subtitle">မည်သူပါသည်၊ မည်သည့်အချိန် မည်သည့်နေရာတွင် ရိုက်ခဲ့သည်၊ ဘာကို ပြသည်ဆိုသည်ဖြင့် မည်သည့် ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုကိုမဆို ရှာပါ။</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>အခမဲ့ ဒေါင်းလုဒ်လုပ်ရန်</span></a>
+                    <a href="/my/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>ဈေးနှုန်းကြည့်ရန် - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            သို့မဟုတ် portable ဗားရှင်းကို ဒေါင်းလုဒ်လုပ်ပါ (ထည့်သွင်းရန် မလိုပါ)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>သင့် PC တွင် ခွဲခြမ်းစိတ်ဖြာသည် - cloud အကောင့် မလို၊ စာရင်းသွင်းရန် မလို</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (ဗားရှင်း 1809) သို့မဟုတ် နောက်ပိုင်း - သင်၏ အတည်ပြုချက်မပါဘဲ မည်သည့်အရာကိုမျှ မဖျက်ပါ</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/my/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်"><img src="video/smartmediaorganizer-en.webp" alt="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>သရုပ်ပြ ကြည့်ရန်</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="စာမျက်နှာ လမ်းညွှန်"><div class="web-container web-section-nav-inner"><a href="/my/smartmediaorganizer/#video">ဗီဒီယို</a>
+        <a href="/my/smartmediaorganizer/#example">ဥပမာ</a>
+        <a href="/my/smartmediaorganizer/#screenshots">အတွင်းပိုင်း မြင်ကွင်း</a>
+        <a href="/my/smartmediaorganizer/#features">အင်္ဂါရပ်များ</a>
+        <a href="/my/smartmediaorganizer/#organize">ရှင်းလင်းရန်</a>
+        <a href="/my/smartmediaorganizer/#setup">အမြန်စတင်ခြင်း</a>
+        <a href="/my/smartmediaorganizer/#versions">အခမဲ့ စမ်းသုံးရန်</a>
+        <a href="/my/smartmediaorganizer/#privacy">ကိုယ်ရေးကိုယ်တာလုံခြုံမှု</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>စက္ကန့် 20 အတွင်း SmartMediaOrganizer</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        သင့်ဘရောက်ဇာသည် ဤဗီဒီယိုကို ဖွင့်၍မရပါ။
+        <a href="video/smartmediaorganizer-en.mp4">ဗီဒီယို ဒေါင်းလုဒ်လုပ်ရန်</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    အသံမပါသော ဗီဒီယိုတို။ အမည်များနှင့် နမူနာဒေတာများသည် စိတ်ကူးယဉ်ဖြစ်ပြီး စောင့်ဆိုင်းချိန်များကို တိုထားသည်။</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ဥပမာ</h2>
+        <p>Ctrl+K ကို နှိပ်ပြီး ရိုက်ထည့်ပါ-</p>
+        <pre class="web-code"><code>နွေရာသီအားလပ်ရက်တွင် Sabine</code></pre>
+        <p>Sabine ၏ မျက်နှာကို အမည်ပေးပြီးသည်နှင့် အက်ပ်က ၎င်းနားလည်သည်များကို ပြသည်- လူ၊ နွေရာသီလများနှင့် အကြောင်းအရာ။ ၎င်းအောက်တွင် ကိုက်ညီသော ဓာတ်ပုံနှင့် ဗီဒီယိုများကို စာရင်းပြသည်။ ကောင်းစွာ ကိုက်ညီသည် မရှိလျှင် အသိပေးပြီး အနီးစပ်ဆုံးများကို ပြပေးသည်။</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>အက်ပ်အတွင်းပိုင်း တစ်ချက်ကြည့်ခြင်း</h2>
+            <p>AI မော်ဒယ် မသတ်မှတ်ဘဲ အခမဲ့ ဗားရှင်းမှ ရရှိသော တကယ့် ရှာဖွေမှုရလဒ်များ။</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ</strong>
+                <span>အက်ပ်က ဓာတ်ပုံရှိ ကမ်းခြေကို သိရှိပြီး ရက်စွဲကို ဖတ်သည်။ မည်သူမျှ တဂ်တပ်စရာ မလိုခဲ့ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="ဆင်တူသော မျက်နှာအုပ်စုများပါသော လူများ တဘ်" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>မျက်နှာကို တစ်ကြိမ်သာ အမည်ပေးပါ</strong>
+                <span>အက်ပ်က ဆင်တူသော မျက်နှာများကို အုပ်စုဖွဲ့သည်။ အုပ်စုတစ်ခုကို အမည်ပေးပြီး ၎င်း၏ ဓာတ်ပုံအားလုံးကို ကြည့်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="ဒီဇင်ဘာလရှိ Mia နှင့် Ben ၏ ဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>လူနှင့် အချိန်ဖြင့် ရှာပါ</strong>
+                <span>အမည်နှစ်ခုနှင့် လတစ်လ ဆိုလျှင် လုံလောက်သည်။ အက်ပ်က လူနှစ်ဦးလုံး ပါသော ဓာတ်ပုံများကို ရှာပေးသည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="စီးရီးတစ်ခု၏ အပိုင်းရှစ်ပိုင်းပါသော ဗီဒီယိုများ စာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>အပိုင်းအားလုံးကို တစ်ချက်ကြည့်ရုံဖြင့်</strong>
+                <span>၎င်းတို့သည် ဇာတ်လမ်းတွဲအပိုင်းများ ဖြစ်ကြောင်း အက်ပ်က ဖိုင်အမည်မှ သိရှိသည်။ သင့်စီးရီးများကိုသာ ကြည့်ရန် အမျိုးအစားအလိုက် စစ်ထုတ်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="အပိုင်းတစ်ခုစီ၏ ဖိုင်အမည်၊ ခေါင်းစဉ်၊ ကြာချိန်နှင့် အမျိုးအစားပါသော ဇယား" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>ဖိုင်အမည်နှင့် ခေါင်းစဉ် ဘေးချင်းယှဉ်</strong>
+                <span>ဤနေရာတွင် ခေါင်းစဉ်များကို ကိုယ်တိုင် ထည့်သွင်းထားသည်။ AI မော်ဒယ်ဖြင့် အက်ပ်က ၎င်းတို့ကို အကြံပြုနိုင်သည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ဆောင်းရာသီဓာတ်ပုံများနှင့် ဗီဒီယိုတစ်ခုပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
+            <figcaption><strong>ဓာတ်ပုံနှင့် ဗီဒီယိုများကို တစ်ကြိမ်တည်း ရှာပါ</strong>
+                <span>'နှင်းနှင့် သစ်ပင်များ' က ဆောင်းရာသီဓာတ်ပုံများနှင့် ကိုက်ညီသော စီးရီးအပိုင်းကို ရှာပေးသည်။</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ" _bl_2=""><div class="web-lightbox-bar"><strong>ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ပိတ်ရန်</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ယခင်" title="ယခင်"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">အက်ပ်က ဓာတ်ပုံရှိ ကမ်းခြေကို သိရှိပြီး ရက်စွဲကို ဖတ်သည်။ မည်သူမျှ တဂ်တပ်စရာ မလိုခဲ့ပါ။</span>
+        <button type="button" class="btn btn-light" aria-label="ရှေ့သို့" title="ရှေ့သို့"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            မျက်နှာပြင်ပုံများသည် ဗားရှင်း 1.0 မှ ဖြစ်သည်။ အမည်များ၊ ရက်စွဲများနှင့် စီးရီးသည် စိတ်ကူးယဉ် ဖြစ်သည်။ ဓာတ်ပုံများ- Pexels။</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>၎င်း၏ လုပ်ဆောင်ချက်</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>အကြောင်းအရာကို ရှာပေးသည်</h3>
+                <p>သင်မြင်လိုသည်ကို သင့်ဘာသာစကားဖြင့် ရိုက်ထည့်ပါ၊ ဥပမာ 'နှင်း 2021'။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>လူများကို ရှာပေးသည်</h3>
+                <p>ဆင်တူသော မျက်နှာများကို အုပ်စုဖွဲ့ပေးသည်။ သင်က အုပ်စုတစ်ခုကို အမည်ပေးပြီး နောက်ထပ် အကြံပြုချက်များကို အတည်ပြုပါ။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>နေရာများကို ရှာပေးသည်</h3>
+                <p>ဖိုင်တွင် သိမ်းထားသော GPS တည်နေရာကို နေရာအမည်အဖြစ် ပြောင်းပေးသဖြင့် 'ရောမ' ဟု ရှာလျှင် သင့်ရောမဓာတ်ပုံများကို တွေ့ရသည်။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>သင့်ဗီဒီယိုများကို စီစဉ်ပေးသည်</h3>
+                <p>အပိုင်းများ၊ ရုပ်ရှင်များ၊ ဗီဒီယိုတိုများ၊ မှတ်တမ်းရုပ်ရှင်များ၊ VR 180/360 နှင့် သင့်ကိုယ်ပိုင် ရိုက်ကူးမှုများကို သီးခြားစီ ထားသည်။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>စီးရီးနှင့် ရုပ်ရှင်များကို သိရှိသည်</h3>
+                <p>ခေါင်းစဉ်၊ ရာသီနှင့် အပိုင်းကို ထည့်ပေးသည်။ AI မော်ဒယ်ဖြင့် အကောင်းဆုံး အလုပ်လုပ်သည်။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>ဓာတ်ပုံများထဲက စာသားကို ဖတ်သည်</h3>
+                <p>ငွေလက်ခံဖြတ်ပိုင်းများ၊ ဆိုင်းဘုတ်များ၊ လက်မှတ်များနှင့် screenshot များကို ၎င်းတို့ပေါ်ရှိ စာသားဖြင့် ရှာပါ။ အက်ပ်က အဖွဲ့ဝင်ကတ်များ၊ လက်မှတ်များနှင့် ငွေလက်ခံဖြတ်ပိုင်းများအတွက် အယ်လ်ဘမ်များကိုလည်း အကြံပြုသည်။ ၎င်းအတွက် 48 MB ခန့် ရွေးချယ်နိုင်သော ဒေါင်းလုဒ် လိုအပ်သည်။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>သင့်ဓာတ်ပုံများကို ကမ္ဘာ့မြေပုံပေါ်တွင် ပြသည်</h3>
+                <p>မြေပုံကို တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်ပြီး (190 MB ခန့်) အင်တာနက်မပါဘဲ သုံးပါ။ GPS မပါသော ဓာတ်ပုံများ၏ နေရာကို ကိုယ်တိုင်သတ်မှတ်ပြီး အနီးတွင် ဘာရိုက်ထားသည်ကို ကြည့်ပါ။</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>သပ်ရပ်အောင်လုပ်ပြီး အကောင်းဆုံးပုံများကို ပြပါ</h2>
+            <p>အဆင့်သတ်မှတ်ချက်များ၊ တဂ်များနှင့် အယ်လ်ဘမ်များကို အက်ပ်၏ ကိုယ်ပိုင် လိုက်ဘရီတွင် သိမ်းထားသည်။ သင့်ဖိုင်များသည် မူလအတိုင်း ရှိနေသည်။</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>ထပ်နေသည်များကို ရှာသည်</h3>
+                <p>အက်ပ်က ထပ်နေသော ဖိုင်များကို ရှာပြီး မည်သည့်ဖိုင်ကို ထားရမည်ကို အကြံပြုသည်။ သင့်အတည်ပြုချက်မပါဘဲ ဘာမှ မဖျက်ပါ။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>ကြယ်များ၊ နှလုံးများနှင့် တဂ်များ</h3>
+                <p>ဓာတ်ပုံနှင့် ဗီဒီယိုများကို အဆင့်သတ်မှတ်ပြီး အယ်လ်ဘမ်များကို ကိုယ်တိုင် သို့မဟုတ် စည်းမျဉ်းဖြင့် ဖန်တီးပါ။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>ဆလိုက်ရှိုးနှင့် ပလေးလစ်များ</h3>
+                <p>ဂီတပါသော မျက်နှာပြင်အပြည့် ဆလိုက်ရှိုးကို ဖွင့်ပါ သို့မဟုတ် သင့်ဗီဒီယိုပလေယာအတွက် ပလေးလစ်များ ဖန်တီးပါ။</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>ရွေးထားသည်ကို ကူးယူရန်</h3>
+                <p>ရွေးထားသော ဓာတ်ပုံများကို ဖိုင်တွဲတစ်ခုသို့ ကူးယူပါ၊ ဥပမာ ဒစ်ဂျစ်တယ် ဓာတ်ပုံဘောင်အတွက်။</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>အမြန်စတင်ခြင်း</h2>
+        <ol class="web-numbered"><li>ထည့်သွင်းရေးပရိုဂရမ် သို့မဟုတ် portable ဗားရှင်းကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ပါ။</li>
+            <li>ပုံများ စာမျက်နှာတွင် 'AI အစိတ်အပိုင်းများ ဒေါင်းလုဒ်လုပ်ရန်' ကို နှိပ်ပါ။ ၎င်းသည် တစ်ကြိမ်တည်း ဒေါင်းလုဒ်ဖြစ်ပြီး ဂစ်ဂါဘိုက် တစ်ဝက်ခန့် ရှိသည်။</li>
+            <li>ဖိုင်တွဲတစ်ခုကို ဝင်းဒိုးပေါ်သို့ ဆွဲထည့်ပါ သို့မဟုတ် စုစည်းမှုများ တွင် ထည့်ပါ။ ဖိုင်တွဲခွဲများလည်း ပါဝင်သည်။</li>
+            <li>ခွဲခြမ်းစိတ်ဖြာမှု ပြီးသောအခါ လူများ တဘ်ကို ဖွင့်ပြီး မျက်နှာအချို့ကို အမည်ပေးပါ။</li>
+            <li>Ctrl+K ကို နှိပ်ပြီး ရှာပါ။</li></ol>
+        <p>ရွေးချယ်နိုင်သည်- AI နှင့် မော်ဒယ်များ ကိုဖွင့်ပြီး AI မော်ဒယ်တစ်ခု ရွေးပါ။ ထို့နောက် အက်ပ်သည် ပိုရှည်သော ရှာဖွေမှုများကို နားလည်ပြီး ဗီဒီယိုများကို ပိုမိုမှတ်မိသည်။ ၎င်းမပါဘဲလည်း ရှာဖွေမှု အလုပ်လုပ်သည်။</p>
+        <p>ခွဲခြမ်းစိတ်ဖြာနေစဉ် ဝင်းဒိုးကို ပိတ်လိုက်လျှင် အက်ပ်သည် Windows နာရီဘေးရှိ အကြောင်းကြားချက်နေရာတွင် ဆက်လက်အလုပ်လုပ်သည်။</p><p>ထို PC တွင် အင်တာနက်မရှိဘူးလား။ အော့ဖ်လိုင်းပက်ကေ့ဂျ်ကို ဖြည်ပြီး ၎င်း၏ offline ဖိုင်တွဲကို တပ်ဆင်ဖိုင်မဖွင့်မီ ၎င်းဘေးတွင် ထားပါ။ ထို့နောက် တပ်ဆင်မှုက AI အစိတ်အပိုင်းများကို ကူးယူရန် ကမ်းလှမ်းပါမည်။
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">အော့ဖ်လိုင်း package ဒေါင်းလုဒ်လုပ်ရန်</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>အရင်စမ်းသုံးပါ၊ ပြီးမှ ဆုံးဖြတ်ပါ</h2>
+            <p>အခမဲ့ ကန့်သတ်ချက် ပြည့်သွားလျှင်လည်း သင့်လိုက်ဘရီတွင် ရှိပြီးသား အားလုံးကို ဆက်သုံးနိုင်သည်။</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>အခမဲ့ ဗားရှင်း</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> စုစည်းမှု 2 ခုအထိ (သင်ထည့်သော ဖိုင်တွဲများ)</li>
+                    <li><i class="bi bi-images"></i> ဓာတ်ပုံနှင့် ဗီဒီယို စုစုပေါင်း 500</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>ဗားရှင်းအပြည့် - EUR 39 တစ်ကြိမ်တည်း</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> အကန့်အသတ်မရှိ စုစည်းမှုများ၊ ဓာတ်ပုံများနှင့် ဗီဒီယိုများ</li>
+                    <li><i class="bi bi-person-check"></i> အသုံးပြုသူတစ်ဦးအတွက် တစ်သက်တာ လိုင်စင်</li>
+                    <li><i class="bi bi-arrow-repeat"></i> အဓိကဗားရှင်းတူအတွင်း အပ်ဒိတ်အားလုံး</li></ul>
+                <a href="/my/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>ဈေးနှုန်း</span></a>
+                <p class="small mt-3 mb-0"><a href="/my/smartmediaorganizer/activate/">လိုင်စင် အသက်သွင်းရန်</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ကိုယ်ရေးကိုယ်တာလုံခြုံမှုနှင့် ကန့်သတ်ချက်များ</h2>
+        <ul><li><strong>သင့်ဖိုင်များကို ဘယ်တော့မှ မပြောင်းလဲပါ။</strong> အမည်များ၊ ကြယ်များနှင့် တဂ်များကို အက်ပ်၏ ကိုယ်ပိုင် လိုက်ဘရီတွင် သိမ်းထားသည်။ အက်ပ်သည် သင်အမှတ်အသားပြုပြီး အတည်ပြုထားသော ဖိုင်များကိုသာ ဖျက်ပြီး အမှိုက်ပုံးသို့ ရွှေ့သည်။ ဒရိုက်တစ်ခုတွင် အမှိုက်ပုံးမရှိပါက အရင် ထပ်မေးသည်။</li>
+            <li><strong>မူရင်းအားဖြင့် စက်တွင်း။</strong> မျက်နှာမှတ်မိခြင်း၊ အကြောင်းအရာရှာဖွေခြင်း၊ နေရာအမည်များနှင့် ဓာတ်ပုံထဲက စာသားတို့သည် သင့် PC ပေါ်တွင် အလုပ်လုပ်သည်။ မှတ်မိထားသော မှတ်ပုံတင်ကတ်များနှင့် ဘဏ်ကတ်များ၏ စာသားကို မသိမ်းပါ၊ အကောင့်နံပါတ်နှင့် ကတ်နံပါတ်များကို အမည်းဖုံးသည်။ စာသားဖတ်ခြင်းကို ဆက်တင်များတွင် ပိတ်နိုင်သည်။</li>
+            <li><strong>အွန်လိုင်း AI မော်ဒယ်၊ သင်သတ်မှတ်မှသာ-</strong> ဝန်ဆောင်မှုပေးသူသည် သင့်ရှာဖွေစာသားကို ရရှိပြီး ဖိုင်များကို သိရှိရန်အတွက် ဖိုင်နှင့် ဖိုင်တွဲအမည်များ၊ ပုံစာများ၊ စာတန်းထိုးအစပိုင်း စသည့် အသေးစိတ်များကို ရရှိသည်။ ဗီဒီယိုအသစ်များကို စကင်ဖတ်ပြီးတိုင်း အလိုအလျောက် ပေးပို့သည်၊ ၎င်းကို ဆက်တင်များ တွင် ပိတ်နိုင်သည်။ ဖရိမ်ပုံများကို သင်ဖွင့်ထားမှသာ ပေးပို့သည်။</li>
+            <li><strong>ဝဘ်ရှာဖွေမှု၊ သင့်ကိုယ်ပိုင် Brave Search သို့မဟုတ် Tavily ကီးဖြင့်သာ-</strong> ဝန်ဆောင်မှုသည် ခေါင်းစဉ်များ၊ သရုပ်ဆောင်အမည်များ၊ ပုံစာများနှင့် သော့ချက်စကားလုံးများမှ တည်ဆောက်ထားသော ရှာဖွေစကားလုံးများကို ရရှိသည်။</li>
+            <li><strong>လူအမည်များ-</strong> သင့်သီးသန့်လူများ စာရင်းကို အွန်လိုင်းဝန်ဆောင်မှုများသို့ မပေးပို့ပါ။ သို့သော် အွန်လိုင်းမော်ဒယ်ဖြင့် ရှာဖွေရာတွင် အမည်ကို သင်ရိုက်ထည့်လျှင် သို့မဟုတ် ဖိုင်အမည်၊ ဖိုင်တွဲအမည်၊ ပုံစာတွင် ပါဝင်လျှင် အမည်ကို ပေးပို့မိနိုင်သည်။ လူသိများသူအဖြစ် မှတ်သားထားသူများအတွက် အက်ပ်က မွေးသက္ကရာဇ်ကို Wikidata တွင် ရှာနိုင်သည်။</li>
+            <li><strong>အပ်ဒိတ်များ-</strong> တစ်ရက်တစ်ကြိမ် အက်ပ်သည် နောက်ဆုံးဗားရှင်းအကြောင်း ထုတ်ကုန်ဝက်ဘ်ဆိုက်ကို မေးသည်။ သင့်အကြောင်း သို့မဟုတ် သင့်လိုက်ဘရီအကြောင်း ဒေတာ မပို့ဘဲ သင့်ခွင့်ပြုချက်မပါဘဲ ဘာမှ မတပ်ဆင်ပါ။ ၎င်းကို ဆက်တင်များတွင် ပိတ်နိုင်သည်။</li>
+            <li><strong>အရန်သိမ်းမိတ္တူများ-</strong> အက်ပ်သည် ၎င်း၏ လိုက်ဘရီကို တစ်ရက်တစ်ကြိမ် ကူးယူပြီး နောက်ဆုံး မိတ္တူ 3 ခုကို ထားသည်။ ပြန်သွားရန် ဆက်တင်များ → လိုက်ဘရီ အရန်သိမ်းမိတ္တူများ တွင် မိတ္တူတစ်ခုကို ရွေးပြီး အက်ပ်ကို ပြန်စပါ။</li>
+            <li><strong>ဟာ့ဒ်ဝဲ-</strong> ဒေသတွင်း AI မော်ဒယ်တစ်ခုအတွက် အနည်းဆုံး 16 GB မမ်မိုရီနှင့် လွတ်နေသော ဒစ်ခ်နေရာ 10 GB လိုအပ်သည်။ အချို့တွင် သင့်တော်သော ဂရပ်ဖစ်ကတ်နှင့် သီးခြား Strata အက်ပ်လည်း လိုအပ်သည်။ AI နှင့် မော်ဒယ်များ စာမျက်နှာက သင့် PC ကို စစ်ဆေးပြီး ကိုက်ညီသည်ကို ပြသည်။</li>
+            <li><strong>သိရှိမှုတွင် အမှားများ ရှိတတ်သည်။</strong> အမည်များ၊ ခေါင်းစဉ်များနှင့် ဗီဒီယိုအမျိုးအစားများကို ကိုယ်တိုင် ပြင်နိုင်သည်။</li>
+            <li><strong>မျက်နှာပြင် ဘာသာစကားများ-</strong> ဘာသာစကား 80 ခန့်</li></ul>
+        <p><a href="/my/legal/privacy/">ကိုယ်ရေးကိုယ်တာလုံခြုံမှု</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/my/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows နှင့် .NET အတွက် လက်တွေ့ကျသော AI ကိရိယာများ။ မျှတသော တစ်ကြိမ်တည်းဈေးနှုန်းများနှင့် MIT လိုင်စင်ဖြင့် open source။</p></div>
+
+            <div class="web-footer-col"><h4>အက်ပ်များ</h4>
+                <ul><li><a href="/my/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/my/letterloom/">LetterLoom</a></li><li><a href="/my/pricing/">ဈေးနှုန်း</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/my/smartmediaorganizer/activate/">လိုင်စင် အသက်သွင်းရန် (SmartMediaOrganizer)</a></li><li><a href="/my/letterloom/activate/">လိုင်စင် အသက်သွင်းရန် (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/my/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/my/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ဥပဒေရေးရာ</h4>
+                <ul><li><a href="/my/legal/imprint/">ထုတ်ဝေသူ အချက်အလက်</a></li>
+                    <li><a href="/my/legal/privacy/">ကိုယ်ရေးကိုယ်တာလုံခြုံမှု</a></li>
+                    <li><a href="/my/legal/terms/">စည်းမျဉ်းနှင့် သတ်မှတ်ချက်များ</a></li>
+                    <li><a href="/my/legal/withdrawal/">ရုပ်သိမ်းခွင့်</a></li>
+                    <li><a href="/my/contact/">ဆက်သွယ်ရန် ပုံစံ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 နှင့် Blazor WASM ဖြင့် ပြုလုပ်ထားသည်</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

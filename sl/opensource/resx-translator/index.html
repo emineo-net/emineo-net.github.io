@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Praktična orodja z UI za Windows in .NET</title>
-    <meta name="description" content="Namizne aplikacije za vsakdanja opravila in odprtokodna orodja za razvijalce .NET. Lokalna UI, kjer je mogoče, vaš API, kjer vam je ljubše – in poštene cene brez naročnin."/>
+    <title>NetAI.ResxTranslator - NetAi</title>
+    <meta name="description" content="Opravilo MSBuild, ki s katerim koli LLM, združljivim z OpenAI, ustvari manjkajoče jezikovne datoteke in prevede le vrzeli – označbe mest ostanejo nedotaknjene, obstoječi prevodi se ne spreminjajo."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -105,8 +105,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/sl/opensource/resx-translator/"/>
-    <meta property="og:title" content="NetAi - Praktična orodja z UI za Windows in .NET"/>
-    <meta property="og:description" content="Namizne aplikacije za vsakdanja opravila in odprtokodna orodja za razvijalce .NET. Lokalna UI, kjer je mogoče, vaš API, kjer vam je ljubše – in poštene cene brez naročnin."/>
+    <meta property="og:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta property="og:description" content="Opravilo MSBuild, ki s katerim koli LLM, združljivim z OpenAI, ustvari manjkajoče jezikovne datoteke in prevede le vrzeli – označbe mest ostanejo nedotaknjene, obstoječi prevodi se ne spreminjajo."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +114,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="sl"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Praktična orodja z UI za Windows in .NET"/>
-    <meta name="twitter:description" content="Namizne aplikacije za vsakdanja opravila in odprtokodna orodja za razvijalce .NET. Lokalna UI, kjer je mogoče, vaš API, kjer vam je ljubše – in poštene cene brez naročnin."/>
+    <meta name="twitter:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta name="twitter:description" content="Opravilo MSBuild, ki s katerim koli LLM, združljivim z OpenAI, ustvari manjkajoče jezikovne datoteke in prevede le vrzeli – označbe mest ostanejo nedotaknjene, obstoječi prevodi se ne spreminjajo."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,92 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sl/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/sl/" class="web-nav-link">Domov</a><a href="/sl/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sl/letterloom/" class="web-nav-link">LetterLoom</a><a href="/sl/opensource/" class="web-nav-link active" aria-current="page">Odprta koda</a>
+            <a href="/sl/pricing/" class="web-nav-link">Cenik</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Jezik"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Jezik"><optgroup label="Predlagano"><option value="sl" lang="sl" selected="">Slovenščina</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Vsi jeziki"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Preklopi svetlo / temno" aria-label="Preklopi barvno shemo"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/sl/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Preizkusite SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Prenos</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-hero web-hero-compact"><div class="web-container web-narrow"><a href="/sl/opensource/" class="web-back-link"><i class="bi bi-arrow-left"></i> Odprta koda</a>
+        <div class="web-feature-icon mt-3"><i class="bi bi-translate"></i></div>
+        <h1 class="web-page-title" tabindex="-1">NetAI.ResxTranslator</h1>
+        <p class="web-lead">Ob vsaki gradnji zapolni manjkajoče prevode v vaših datotekah .resx.</p>
+
+        <div class="web-product-tags mb-4"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div>
+
+        <div class="web-hero-actions"><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-primary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>Ogled na GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></section>
+
+<section class="web-section"><div class="web-container web-narrow web-prose"><h2>Težava</h2>
+        <p>V Resources.resx dodate nov niz in od takrat sta Resources.de.resx in Resources.fr.resx zastarela. Nihče tega ne opazi, dokler uporabnik sredi nemškega zaslona ne zagleda angleškega besedila. Ročno prevajanje ali kopiranje nizov v okno za klepet je počasno in ga je lahko pozabiti.</p>
+
+        <h2>Kaj naredi</h2>
+        <ul class="web-check-list"><li><strong>Ustvari</strong> satelitsko datoteko (.resx za en jezik) za vsak navedeni jezik, če manjka.</li>
+            <li><strong>Zapolni le vrzeli:</strong> prazne ali manjkajoče vnose. Obstoječi prevodi se nikoli ne pošiljajo in ne prepisujejo.</li>
+            <li><strong>Ohranja označbe mest:</strong> prevod, v katerem se {0}, {name} ali %s razlikuje od izvirnika, se zavrže in ob naslednji gradnji znova poskusi.</li>
+            <li><strong>Prevaja v kontekstu:</strong> modelu se posredujeta opis vašega projekta in komentar vsakega vnosa.</li>
+            <li><strong>Deluje s katero koli končno točko, združljivo z OpenAI:</strong> z lokalnim strežnikom (Ollama, LM Studio, llama.cpp) ali gostovanim API.</li></ul>
+
+        <h2>Primer</h2>
+        <p>Vaš nevtralni Resources.resx vsebuje Save in Total: {0}, v nastavitvah pa je kot ciljni jezik navedena nemščina. Zaženete dotnet build:</p>
+        <pre class="web-code"><code>[AI-Translator] File 'Resources.de.resx' recognized as language 'de'. 2 gaps found. Requesting API translation...
+[AI-Translator] 'Resources.de.resx': 2 translation(s) written.</code></pre>
+        <p>Resources.de.resx zdaj obstaja in vsebuje na primer Speichern in Gesamt: {0}. Nova datoteka je vdelana v isto gradnjo.</p>
+
+        <h2>Hiter začetek</h2>
+        <ol class="web-numbered"><li>Dodajte paket v projekt, ki vsebuje datoteke .resx:
+                <pre class="web-code"><code>dotnet add package NetAI.ResxTranslator.Tasks</code></pre></li>
+            <li>Enkrat zgradite. S tem se v mapi projekta ustvarita aitranssettings.json in njegova shema JSON.
+                <pre class="web-code"><code>dotnet build</code></pre></li>
+            <li>V aitranssettings.json nastavite jezike in končno točko, na primer za lokalni strežnik Ollama:
+                <pre class="web-code"><code>"translator":      { "defaultLanguage": "en", "supportedLanguages": ["de", "fr"] },
+"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b" }</code></pre></li>
+            <li>Preverite, da strežnik modela teče, in znova zgradite.</li></ol>
+
+        <h2>Zasebnost in omejitve</h2>
+        <ul><li>Izvorna besedila in komentarji manjkajočih vnosov se pošljejo nastavljeni končni točki. Pri lokalnem strežniku nič ne zapusti vašega računalnika.</li>
+            <li>Če prevodi manjkajo in končna točka ni dosegljiva, gradnja ne uspe. Če želite to za eno gradnjo preskočiti, nastavite lastnost MSBuild ResxTranslatorEnabled na false.</li>
+            <li>Strojni prevodi so lahko napačni. Pred potrditvijo (commit) preglejte spremembe.</li></ul>
+
+        <p class="web-pricing-note mt-4"><i class="bi bi-file-earmark-text"></i>
+            Celotna dokumentacija in referenca konfiguracije sta v datoteki README na GitHub.</p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sl/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktična orodja z UI za Windows in .NET. Poštene enkratne cene in odprta koda pod licenco MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplikacije</h4>
+                <ul><li><a href="/sl/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/sl/letterloom/">LetterLoom</a></li><li><a href="/sl/pricing/">Cenik</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/sl/smartmediaorganizer/activate/">Aktiviraj licenco (SmartMediaOrganizer)</a></li><li><a href="/sl/letterloom/activate/">Aktiviraj licenco (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Odprta koda</h4>
+                <ul><li><a href="/sl/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/sl/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Pravne informacije</h4>
+                <ul><li><a href="/sl/legal/imprint/">Impresum</a></li>
+                    <li><a href="/sl/legal/privacy/">Zasebnost</a></li>
+                    <li><a href="/sl/legal/terms/">Splošni pogoji</a></li>
+                    <li><a href="/sl/legal/withdrawal/">Pravica do odstopa od pogodbe</a></li>
+                    <li><a href="/sl/contact/">Kontaktni obrazec</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Narejeno z .NET 11 in Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

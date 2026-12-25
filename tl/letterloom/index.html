@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/tl/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/tl/" class="web-nav-link">Home</a><a href="/tl/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/tl/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/tl/opensource/" class="web-nav-link">Open source</a>
+            <a href="/tl/pricing/" class="web-nav-link">Presyo</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Wika"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Wika"><optgroup label="Iminumungkahi"><option value="tl" lang="tl" selected="">Tagalog</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Lahat ng wika"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Magpalit sa maliwanag / madilim" aria-label="Palitan ang color scheme"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/tl/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Subukan ang LetterLoom</span>
+                <span class="d-inline d-sm-none">I-download</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Mga aplikasyong pinapagana ng AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Mga cover letter na <span class="text-accent">talagang bagay</span>.
+                </h1>
+                <p class="web-hero-subtitle">Sinusuri ng LetterLoom ang job ad, inihahambing ito sa iyong CV, at gumagawa ng natatangi at propesyonal na cover letter - lokal sa iyong PC o sa pamamagitan ng sarili mong API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>I-download nang libre</span></a>
+
+                    <a href="/tl/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Tingnan ang presyo - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            O i-download ang portable na bersyon (hindi kailangang i-install)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - subukan ito nang libre - hindi kailangang magparehistro</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/tl/letterloom/#how-it-works" class="web-hero-shot" aria-label="Panoorin ang demo video"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Halimbawang cover letter<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Halimbawang cover letter" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Panoorin ang demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="Ang LetterLoom sa isang sulyap"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Subukan nang libre</strong>
+                    <span>Kasama ang 2 cloud cover letter bawat araw</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39, isang beses lang</strong>
+                    <span>walang subscription, walang nakatagong bayad</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Sapat na ang 8 GB VRAM</strong>
+                    <span>o kahit walang GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Mga 80 wika</strong>
+                    <span>para sa interface – mga liham sa wika ng job ad</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigation ng page"><div class="web-container web-section-nav-inner"><a href="/tl/letterloom/#features">Mga feature</a>
+        <a href="/tl/letterloom/#example">Halimbawa</a>
+        <a href="/tl/letterloom/#trial">Subukan nang libre</a>
+        <a href="/tl/letterloom/#how-it-works">Paano ito gumagana</a>
+        <a href="/tl/letterloom/#screenshots">Silip sa app</a>
+        <a href="/tl/letterloom/#compare">Lokal vs. API</a>
+        <a href="/tl/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/tl/letterloom/#setup">Setup</a>
+        <a href="/tl/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Lahat ng kailangan mo para sa nakakakumbinsing aplikasyon</h2>
+            <p>Wala nang copy-paste. Ang LetterLoom ang maghahambing at susulat ng cover letter.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Ipasok ang job ad</h3>
+                <p>Mag-paste ng URL o ng text ng ad - awtomatikong ine-extract ng LetterLoom ang mga kinakailangan.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Ihambing ang CV</h3>
+                <p>Inihahambing ang CV sa trabaho. Tinutukoy ang mga kulang na kasanayan at maaaring idagdag ang mga ito.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Pinupunan ang mga puwang sa iyong CV</h3>
+                <p>Pinapalawak ng maiikling tanong tungkol sa mga kulang na kasanayan ang iyong CV. Maaari kang sumagot sa anumang wika.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Inipon ang mga trabaho sa iisang lugar</h3>
+                <p>Magdagdag ng ilang job link nang sabay-sabay. Sumulat ng isang liham bawat trabaho o lahat ng liham sa queue nang minsanan.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Ini-import ang iyong CV</h3>
+                <p>I-load ang iyong CV mula sa PDF, DOCX o TXT. Inaayos ito ng AI sa malinis na istruktura.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Gumawa ng cover letter</h3>
+                <p>Sa wika ng job ad, walang gasgas na parirala, kasama ang mga pinakanauugnay na proyekto.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokal o API</h3>
+                <p>Ganap na kontrol: mga lokal na modelo sa iyong PC o sarili mong endpoint na compatible sa OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Halimbawa</h2>
+        <p>Nag-paste ka ng job ad sa wikang German para sa backend developer. Sumasagot ang LetterLoom:</p>
+        <pre class="web-code"><code>Bahagyang tugma. Mga kulang na kasanayan: Kubernetes.</code></pre>
+        <p>Sa pahinang CV, sumasagot ka sa isang maikling tanong ("Dalawang taon ng Kubernetes sa huli kong employer") at idinadagdag ito sa iyong CV. Pagbalik sa Mga bakanteng trabaho, i-click mo ang Gumawa ng cover letter at makakakuha ka ng liham sa wikang German na binabanggit ang posisyon, tinutugunan ang mga kailangan sa ad at may pirma ng iyong pangalan, email at lungsod.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Subukan muna bago magpasya</h2>
+                <p>I-download ang LetterLoom at gamitin ito nang walang lisensya hangga't gusto mo. Kung walang lisensya, ipinapakita ang bawat cover letter bilang
+                    <strong>larawan ng preview na may mga bahaging tinakpan at watermark</strong>.
+                    Bukod dito, maaari kang gumawa ng
+                    <strong>2 cover letter bawat araw gamit ang libreng cloud</strong>
+                    - hindi kailangan ng API key o lokal na modelo. Sa ganitong paraan, makikita mo kung ano ang kaya ng LetterLoom at saka magpapasya kung gusto mong i-unlock ang buong text sa isang beses na bayad na EUR 39.</p>
+                <p>Sa app, i-click ang Libreng pagsubok sa tabi ng job ad para gumawa ng liham sa pamamagitan ng cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>I-download ngayon</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portable na bersyon</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Paano ito gumagana</h2>
+            <p>Mula job ad hanggang tapos na cover letter - wala pang isang minuto.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Panoorin ang demo video" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Hindi ma-play ng iyong browser ang video na ito.
+        <a href="video/letterloom-en.mp4">I-download ang video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Maikling video na walang tunog. Kathang-isip ang mga pangalan at halimbawang data, at pinaikli ang mga oras ng paghihintay.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Ipasok ang job ad</h3>
+                <p>Mag-paste ng URL o text ng ad. Ine-extract ng LetterLoom ang mahalagang nilalaman.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Ihambing ang CV</h3>
+                <p>Tinitingnan ng LetterLoom kung aling mga kinakailangan ang natutugunan ng iyong CV - at kung alin ang kulang.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Kunin ang cover letter</h3>
+                <p>Sa wika ng trabaho, kasama ang iyong pinakamahuhusay na proyekto - direktang makokopya sa application form.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Silipin ang app</h2>
+            <p>Ganito ang daloy ng trabaho sa LetterLoom - mula job ad hanggang tapos na cover letter.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="View ng bakanteng trabaho na may job ad, phase 1 at 2, at nagawang cover letter" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palakihin</span></button>
+            <figcaption><strong>Job ad at cover letter</strong>
+                <span>Mag-paste ng URL o text ng ad - tinutukoy ng LetterLoom ang mga phase at ginagawa ang cover letter.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Gap analysis ng CV na may mga kulang na kasanayan at bukas na tanong" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palakihin</span></button>
+            <figcaption><strong>Paghahambing ng CV na may mga bukas na tanong</strong>
+                <span>Tinutukoy ang mga kulang na kasanayan at maaaring idagdag sa isang hakbang.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Setup wizard na may pagsusuri ng hardware at pagpili ng preset" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palakihin</span></button>
+            <figcaption><strong>Setup Wizard</strong>
+                <span>Pagsusuri ng hardware, pagpili ng preset, at pag-download ng modelo - sa isang ginagabayang proseso.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Job ad at cover letter" _bl_2=""><div class="web-lightbox-bar"><strong>Job ad at cover letter</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Isara</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="View ng bakanteng trabaho na may job ad, phase 1 at 2, at nagawang cover letter" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Nakaraan" title="Nakaraan"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Mag-paste ng URL o text ng ad - tinutukoy ng LetterLoom ang mga phase at ginagawa ang cover letter.</span>
+        <button type="button" class="btn btn-light" aria-label="Susunod" title="Susunod"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Mula sa bersyon 1.0 ang mga screenshot at kathang-isip na halimbawang data ang ipinapakita ng mga ito.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Lokal na AI o sarili mong API - ikaw ang magpapasya</h2>
+            <p>Sinusuportahan ng LetterLoom ang dalawang paraan. Parehong may kalakasan at kahinaan ang mga ito - tutulungan ka ng setup wizard na pumili nang tama.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Lokal na AI</h3>
+                    <p>Direktang tumatakbo ang mga modelo sa iyong PC. Ganap na privacy.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Pinakamataas na privacy</strong>
+                            <span>Hindi kailanman umaalis sa iyong computer ang CV at job ad mo. Walang paglilipat ng data sa mga third party.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Walang tuloy-tuloy na gastos</strong>
+                            <span>Walang bayad sa token. Walang limitasyong paggamit pagkatapos bumili.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Gumagana offline</strong>
+                            <span>Hindi kailangan ng internet, API key, o pag-sign up.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kailangan ng kaunting hardware</strong>
+                            <span>Maayos na tumatakbo ang mga lokal na modelo sa 8 GB VRAM at 16 GB RAM lang - gumagana rin ito nang walang GPU, mas mabagal nga lang.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Mas mabagal</strong>
+                            <span>Tumatagal nang 1-5 minuto ang isang cover letter depende sa hardware.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Sarili mong API</h3>
+                    <p>Endpoint na compatible sa OpenAI. Gamitin ang sarili mo.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Napakabilis</strong>
+                            <span>Cover letter sa loob ng ilang segundo sa halip na ilang minuto.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Hindi kailangan ng espesyal na hardware</strong>
+                            <span>Tumatakbo sa anumang PC na may koneksyon sa internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Pinakamataas na posibleng kalidad</strong>
+                            <span>GPT-4, Claude, o iba pang malalakas na modelo.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Gastos sa token</strong>
+                            <span>Depende sa provider, ilang sentimo hanggang ilang euro bawat cover letter.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Napupunta ang data sa provider</strong>
+                            <span>Ipinapadala ang CV at ad sa API endpoint.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kailangan ng internet + API key</strong>
+                            <span>Walang koneksyon, walang magagawang cover letter.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Ang aming rekomendasyon:</strong>
+                Tumatakbo ang lokal na AI sa
+                <strong>8 GB VRAM</strong>
+                (o kahit walang GPU, mas mabagal nga lang) at
+                <strong>16 GB RAM</strong>.
+                Ang mga may 32 GB RAM at 20 GB bakanteng storage ay maaaring gumamit ng mas malaking Qwen3 30B at makakuha ng mas magagandang cover letter. Para sa pinakamabilis na takbo nang walang sariling hardware, angkop ang isang API endpoint (hal. OpenAI, OpenRouter, Azure OpenAI, o lokal na Ollama). Awtomatikong tinutukoy ng setup wizard ang iyong hardware at iminumungkahi ang tamang preset.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Bakit hindi na lang ChatGPT?</h2>
+            <p>Mano-manong pagsulat, paggamit ng ChatGPT, o LetterLoom - isang tapat na paghahambing.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Mano-mano</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Oras bawat cover letter</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Awtomatikong paghahambing ng CV</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Pagtukoy ng mga kulang na kasanayan</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Mga cover letter na walang gasgas na parirala</td>
+                    <td class="web-vs-mid">mahirap</td>
+                    <td class="web-vs-mid">nag-iiba</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Nananatiling lokal ang data</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">hindi (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> opsyonal</td></tr>
+                <tr><td>Gastos</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/buwan</td>
+                    <td class="web-vs-highlight">EUR 39, isang beses lang</td></tr>
+                <tr><td>Masusubukan muna</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Ikaw ang gagawa ng prompt</td>
+                    <td class="web-vs-highlight">Libreng preview, walang limitasyon sa oras</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            Kayang gumawa ng ChatGPT ng magagandang cover letter - kung tama ang isusulat mong mga prompt. Ang LetterLoom ang bahala sa buong proseso: ipasok ang ad, ihambing ang CV, isulat ang cover letter. Ganap na lokal kung gusto mo, nang hindi kailanman napupunta sa isang server ang iyong data.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Pag-install at setup</h2>
+            <p>Handa nang gamitin sa loob ng ilang minuto. Tumatakbo sa 8 GB VRAM lang (o walang GPU). Gagabayan ka ng setup wizard sa bawat hakbang ng configuration - kasama ang pagsusuri ng hardware at pag-download ng modelo.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>I-download at simulan</h3>
+                <p>Patakbuhin ang installer o simulan ang portable na bersyon. Kasama na ang lahat ng kailangan ng app.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Patakbuhin ang setup wizard</h3>
+                <p>Tinutukoy ng wizard ang iyong hardware (CPU, RAM, VRAM, storage) at iminumungkahi ang tamang preset.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>I-configure ang mga modelo</h3>
+                <p>Awtomatikong nada-download ang mga lokal na modelo (10–20 GB); pagkatapos ay sinisimulan mo ang engine sa sidebar. O ilalagay mo ang sarili mong API endpoint.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Magsimula</h3>
+                <p>Ilagay ang iyong pangalan, email at lungsod para sa pirma sa Mga Setting → Personal na data. Pagkatapos ay idagdag ang iyong CV at isang job ad at gawin ang cover letter.</p></div></div>
+
+        <h3 class="web-setup-subhead">Ang apat na variant ng setup</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Inirerekomenda para sa malalakas na PC</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokal - Qwen3 30B</h4>
+                <p>Pinakamataas na lokal na kalidad. Tumatakbo rin sa 8 GB VRAM - mas mabagal, pero ganap na gumagana.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsyonal)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB bakante</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para sa mid-range na hardware</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokal - Qwen2.5 14B</h4>
+                <p>Mas mabilis at mas magaan. Magandang kalidad para sa karamihan ng aplikasyon.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opsyonal)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB bakante</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para sa mga RTX at bagong AMD card</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokal - Inkling 2 Mini (Strata)</h4>
+                <p>Tumatakbo gamit ang hiwalay na Strata app. Ginagamit ang graphics card, at sa RAM tumatakbo ang iba pa.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX o bagong AMD card, 4+ GB VRAM (12 GB ang inirerekomenda)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB bakante</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Para sa mas mahihinang PC</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Sarili mong API</h4>
+                <p>Gamitin ang sarili mo: endpoint na compatible sa OpenAI. Hindi kailangan ng lokal na hardware.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Koneksyon sa internet</li>
+                    <li><i class="bi bi-key"></i> API key</li>
+                    <li><i class="bi bi-speedometer2"></i> Pinakamabilis na takbo</li></ul>
+                <p class="web-setup-models">hal. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Mga kinakailangan sa system</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) o mas bago</li>
+                        <li><i class="bi bi-cpu"></i> 4 na CPU core</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB bakanteng espasyo sa disk</li>
+                        <li><i class="bi bi-cloud"></i> Internet (para sa pag-download at API mode)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Inirerekomenda</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU core</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB bakanteng espasyo sa disk (para sa Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Kahit walang hiwalay na graphics card, tumatakbo pa rin ang mga lokal na modelo – mas mabagal lang. Para sa pinakamabilis na takbo, gumagana rin ang API endpoint sa mas mahinang hardware.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Mga 80 wika</strong>
+                    <span>Awtomatikong ginagamit ng nagawang cover letter ang wika ng job ad - anuman ang wikang nakatakda sa UI.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lokal na storage</strong>
+                    <span>Lahat ng data (CV, mga cover letter, mga setting) ay naka-save sa isang lokal na SQLite database sa iyong PC. Itinatago ng portable na bersyon ang lahat sa tabi ng program file.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Magpalit anumang oras</strong>
+                    <span>Maaari kang magpalit sa pagitan ng lokal at API nang hindi ini-install muli ang app.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Mga madalas itanong</h2>
+            <p>Lahat ng gusto mong malaman bago bumili.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Libre ba talagang subukan ang LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Oo. Maaari mong i-download ang LetterLoom at gamitin ito nang walang limitasyon sa oras. Kung walang lisensya, ipinapakita ang mga cover letter bilang
+                    <strong>preview na may mga bahaging tinakpan at watermark</strong>, at naka-lock ang pagkopya ng buong text. Sa libreng cloud, maaari kang gumawa ng 2 cover letter bawat araw nang walang sariling modelo. Gumagamit ito ng mga libreng naka-host na modelo, kaya maaaring mag-iba ang bilis at kalidad. Sa lisensyang EUR 39, makukuha mo ang buong text.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kailangan ko ba ng malakas na graphics card?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Hindi. Maayos na tumatakbo ang mga lokal na modelo sa
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Gumagana rin ito nang walang hiwalay na GPU - medyo mas matagal nga lang ang isang cover letter. Kung gusto mo ng pinakamabilis na takbo, maaari mong ikonekta ang sarili mong API (OpenAI, OpenRouter, Ollama ...) at hindi mo na kailangan ng anumang lokal na lakas sa pag-compute.</div></details>
+
+            <details class="web-faq-item"><summary><span>Saan napupunta ang aking data (CV, job ad, cover letter)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Sa lokal na paggamit, ang iyong data ay
+                    <strong>hindi kailanman umaalis sa iyong PC</strong>. Ang CV, mga job ad at mga cover letter ay naka-save sa isang lokal na SQLite database sa iyong hard drive. Hindi kailangang magparehistro. Isang beses kada araw, tinatanong ng LetterLoom ang website ng produkto kung may bagong bersyon; walang ipinapadalang data tungkol sa iyo, at maaari mo itong i-off sa Mga Setting. Kung gagamitin mo ang libreng cloud o ikokonekta ang sarili mong API, ipapadala ang CV at job ad sa AI provider na iyon.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ano ang pagkakaiba nito sa ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ang LetterLoom ay
+                    <strong>sadyang ginawa para sa pag-a-apply sa trabaho</strong>: Awtomatiko nitong inihahambing ang iyong CV sa job ad, tinutukoy ang mga kulang na kwalipikasyon, sinasala ang mga paulit-ulit na kasanayan, at binubuo ang cover letter ayon sa mga nakapirming tuntunin laban sa mga gasgas na parirala. Sa ChatGPT, ikaw mismo ang kailangang mag-ayos ng mga hakbang na ito at sumulat ng prompt sa bawat pagkakataon. Ginagawa ito ng LetterLoom sa iisang proseso - at opsyonal na lokal, nang walang paglilipat ng data. May direktang paghahambing sa seksyon sa itaas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Paano kung hindi mabasa ang isang job site?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ang ilang job site, halimbawa ang LinkedIn, ay humaharang sa awtomatikong pagbasa. Sinasabi sa iyo ng LetterLoom kapag nangyari iyon. Buksan ang ad sa iyong browser, kopyahin ang teksto at gamitin ang I-paste ang job ad.</div></details>
+
+            <details class="web-faq-item"><summary><span>Sa aling mga wika gumagana ang LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Available ang user interface sa
+                    <strong>mga 80 wika</strong>. Awtomatikong ginagamit ng nagawang cover letter ang wika ng job ad - anuman ang wikang nakatakda sa UI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Magagamit ko ba ang lisensya sa maraming PC?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Oo. Ang isang lisensya ay para sa isang user, at maaari mong i-install ang LetterLoom sa lahat ng device na hawak mo. Hindi mo maaaring ibigay sa iba ang license key.</div></details>
+
+            <details class="web-faq-item"><summary><span>May refund ba?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Pinoproseso ang pagbili sa pamamagitan ng Paddle (Merchant of Record). Nalalapat ang mga tuntunin ng batas sa pag-withdraw - makikita ang mga detalye sa aming
+                    <a href="/tl/legal/withdrawal/">patakaran sa pag-withdraw</a>. Para sa mga consumer, may 14 na araw na karapatang mag-withdraw sa pagbili. Dahil masusubukan mo muna ang LetterLoom nang libre, inirerekomenda naming gamitin ang pagsubok bago bumili.</div></details>
+
+            <details class="web-faq-item"><summary><span>Libre ba ang mga update?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Oo. Ang mga update sa loob ng kasalukuyang major version (1.x) ay
+                    <strong>libre</strong>. Sakaling magkaroon ng bagong major version, ipapaalam namin ito sa iyo nang maaga sa pamamagitan ng email.</div></details></div>
+
+        <p class="web-faq-footer">Wala rito ang tanong mo?
+            <a href="/tl/contact/">Form sa pakikipag-ugnayan</a>
+            - karaniwan kaming sumasagot sa loob ng 1-2 araw ng trabaho.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Isang beses na bayad na EUR 39. Walang subscription.</h2>
+                <p>Subukan ang LetterLoom hangga't gusto mo at i-unlock ang buong mga cover letter anumang oras sa isang beses na bayad - kasama ang lahat ng update sa loob ng major version. Walang buwanang bayad, walang nakataling kontrata.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/tl/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Mga detalye ng presyo</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Handa ka na bang subukan ito?</h2>
+            <p>I-download ang LetterLoom at subukan ito nang libre - walang pagpaparehistro, walang limitasyon sa oras.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>I-download nang libre</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        O i-download ang portable na bersyon (hindi kailangang i-install)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/tl/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Mga praktikal na AI tool para sa Windows at .NET. Patas na isang beses na presyo at open source sa ilalim ng MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Mga app</h4>
+                <ul><li><a href="/tl/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/tl/letterloom/">LetterLoom</a></li><li><a href="/tl/pricing/">Presyo</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/tl/smartmediaorganizer/activate/">I-activate ang lisensya (SmartMediaOrganizer)</a></li><li><a href="/tl/letterloom/activate/">I-activate ang lisensya (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/tl/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/tl/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legal</h4>
+                <ul><li><a href="/tl/legal/imprint/">Impormasyon ng publisher</a></li>
+                    <li><a href="/tl/legal/privacy/">Privacy</a></li>
+                    <li><a href="/tl/legal/terms/">Mga Tuntunin at Kundisyon</a></li>
+                    <li><a href="/tl/legal/withdrawal/">Karapatang mag-withdraw</a></li>
+                    <li><a href="/tl/contact/">Form sa pakikipag-ugnayan</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Ginawa gamit ang .NET 11 at Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,232 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ar/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ar/" class="web-nav-link">الرئيسية</a><a href="/ar/smartmediaorganizer/" class="web-nav-link active" aria-current="page">SmartMediaOrganizer</a><a href="/ar/letterloom/" class="web-nav-link">LetterLoom</a><a href="/ar/opensource/" class="web-nav-link">مفتوح المصدر</a>
+            <a href="/ar/pricing/" class="web-nav-link">التسعير</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="اللغة"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="اللغة"><optgroup label="مقترحة"><option value="ar" lang="ar" selected="">العربية</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="جميع اللغات"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل مخطط الألوان"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ar/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">جرّب SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">تنزيل</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> SmartMediaOrganizer</span>
+                <h1 class="web-hero-title" tabindex="-1">اعثر على صورك ومقاطع الفيديو الخاصة بك <span class="text-accent">بالطريقة التي تتذكرها بها</span>.
+                </h1>
+                <p class="web-hero-subtitle">اعثر على أي صورة أو فيديو بمن هو فيها، ومتى وأين التقطت، وما تظهره.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>تنزيل مجاني</span></a>
+                    <a href="/ar/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>عرض السعر - 39 يورو</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            أو قم بتنزيل النسخة المحمولة (لا يتطلب التثبيت)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>التحليل على جهازك - بلا حساب سحابي وبلا اشتراك</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>ويندوز 10 (الإصدار 1809) أو أحدث - لا يُحذف شيء دون تأكيدك</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/ar/smartmediaorganizer/#video" class="web-hero-shot web-hero-shot-wide" aria-label="مشاهدة فيديو العرض التوضيحي"><img src="video/smartmediaorganizer-en.webp" alt="مشاهدة فيديو العرض التوضيحي" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>مشاهدة العرض التوضيحي</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="تنقل الصفحات"><div class="web-container web-section-nav-inner"><a href="/ar/smartmediaorganizer/#video">فيديو</a>
+        <a href="/ar/smartmediaorganizer/#example">مثال</a>
+        <a href="/ar/smartmediaorganizer/#screenshots">رؤى</a>
+        <a href="/ar/smartmediaorganizer/#features">الميزات</a>
+        <a href="/ar/smartmediaorganizer/#organize">تنظيف</a>
+        <a href="/ar/smartmediaorganizer/#setup">بدء سريع</a>
+        <a href="/ar/smartmediaorganizer/#versions">جرب مجاناً</a>
+        <a href="/ar/smartmediaorganizer/#privacy">الخصوصية</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>SmartMediaOrganizer في 20 ثانية</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="مشاهدة فيديو العرض التوضيحي" poster="video/smartmediaorganizer-en.webp" preload="none" controls="" playsinline=""><source src="video/smartmediaorganizer-en.mp4" type="video/mp4">
+        لا يستطيع متصفحك تشغيل هذا الفيديو.
+        <a href="video/smartmediaorganizer-en.mp4">تنزيل الفيديو</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    فيديو قصير بدون صوت. الأسماء وبيانات العينات وهمية، وأوقات الانتظار مختصرة.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>مثال</h2>
+        <p>اضغط Ctrl+K واكتب:</p>
+        <pre class="web-code"><code>سابين في إجازة الصيف</code></pre>
+        <p>بمجرد أن تسمي وجه سابينا، يعرض التطبيق ما فهمه: الشخص، أشهر الصيف والمحتوى. أسفل ذلك، يسرد الصور ومقاطع الفيديو المطابقة. إذا لم يناسب شيء جيداً، يخبرك ويعرض العناصر الأقرب.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>نظرة داخل التطبيق</h2>
+            <p>نتائج بحث حقيقية من النسخة المجانية، بدون إعداد نموذج ذكاء اصطناعي.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="صفحة البحث مع صور الشاطئ من شهر يوليو" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>البحث عما في الصورة</strong>
+                <span>يتعرف التطبيق على الشاطئ في الصورة ويقرأ التاريخ. لم يضطر أحد إلى إضافة وسوم.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="علامة تبويب الأشخاص مع مجموعات من الوجوه المتشابهة" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>تسمية وجه مرة واحدة</strong>
+                <span>يجمع التطبيق الوجوه المتشابهة. امنح المجموعة اسماً وشاهد كل صورها.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="صفحة البحث مع صور ميا وبن في ديسمبر" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>البحث حسب الأشخاص والوقت</strong>
+                <span>يكفي اسمان وشهر. يعثر التطبيق على الصور التي يظهر فيها الشخصان معاً.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="صفحة الفيديوهات مع ثماني حلقات من مسلسل" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>كل الحلقات في لمحة</strong>
+                <span>يعرف التطبيق من اسم الملف أن هذه حلقات. قم بالتصفية حسب النوع لعرض مسلسلاتك فقط.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="جدول يضم اسم الملف والعنوان والمدة والنوع لكل حلقة" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>اسم الملف والعنوان جنباً إلى جنب</strong>
+                <span>أُدخلت العناوين هنا يدوياً. مع نموذج ذكاء اصطناعي، يمكن للتطبيق اقتراحها.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="صفحة البحث مع صور شتوية وفيديو" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>الصور والفيديوهات في بحث واحد</strong>
+                <span>يعثر البحث عن "Snow and trees" على صور الشتاء والحلقة المناسبة من مسلسل.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="البحث عما في الصورة" _bl_2=""><div class="web-lightbox-bar"><strong>البحث عما في الصورة</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>إغلاق</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="صفحة البحث مع صور الشاطئ من شهر يوليو" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="السابق" title="السابق"><i class="bi bi-chevron-right"></i></button>
+        <span class="web-lightbox-text">يتعرف التطبيق على الشاطئ في الصورة ويقرأ التاريخ. لم يضطر أحد إلى إضافة وسوم.</span>
+        <button type="button" class="btn btn-light" aria-label="التالي" title="التالي"><i class="bi bi-chevron-left"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            لقطات الشاشة من الإصدار 1.0. الأسماء والتواريخ والمسلسل من وحي الخيال. الصور: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ما يفعله</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>يعثر على المحتوى</h3>
+                <p>اكتب ما تريد رؤيته، مثل 'ثلج 2021'، بلغتك الخاصة.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>يعثر على الأشخاص</h3>
+                <p>يتم تجميع الوجوه المتشابهة. تسمي مجموعة وتؤكد الاقتراحات الإضافية.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>يعثر على الأماكن</h3>
+                <p>يصبح موقع GPS المخزن في ملف اسم مكان، لذا فإن 'روما' تعثر على صور روما الخاصة بك.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>يفرز مقاطع الفيديو الخاصة بك</h3>
+                <p>تُفصل الحلقات والأفلام والمقاطع القصيرة والأفلام الوثائقية وVR 180/360 وتسجيلاتك الخاصة عن بعضها.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>يتعرف على المسلسلات والأفلام</h3>
+                <p>يضيف العنوان، الموسم والحلقة. يعمل هذا بشكل أفضل مع نموذج ذكاء اصطناعي.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>يقرأ النص في الصور</h3>
+                <p>ابحث في الإيصالات واللافتات والتذاكر ولقطات الشاشة بحسب النص المكتوب عليها. ويقترح التطبيق أيضاً ألبومات لبطاقات الولاء والتذاكر والإيصالات. يتطلب ذلك تنزيلاً اختيارياً بحجم 48 ميغابايت تقريباً.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>يعرض صورك على خريطة العالم</h3>
+                <p>نزّل الخريطة مرة واحدة (حوالي 190 ميغابايت) واستخدمها بدون إنترنت. حدّد مكان الصور التي لا تحمل GPS يدوياً وشاهد ما التُقط بالقرب منها.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>رتّب واعرض أفضل لقطاتك</h2>
+            <p>تُحفظ التقييمات والوسوم والألبومات في مكتبة التطبيق الخاصة. تبقى ملفاتك كما هي.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>يعثر على النسخ المكررة</h3>
+                <p>يعثر التطبيق على النسخ المكررة ويقترح الملف الذي تحتفظ به. لا يحذف شيئاً دون تأكيدك.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>نجوم وقلوب ووسوم</h3>
+                <p>قيّم صورك ومقاطع الفيديو وأنشئ ألبومات يدوياً أو بالقواعد.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>عرض الشرائح وقوائم التشغيل</h3>
+                <p>شغّل عرض شرائح بملء الشاشة مع موسيقى، أو أنشئ قوائم تشغيل لمشغّل الفيديو لديك.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>نسخ التحديد</h3>
+                <p>انسخ الصور المحددة إلى مجلد، مثلاً لإطار صور رقمي.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>بدء سريع</h2>
+        <ol class="web-numbered"><li>قم بتنزيل وتشغيل المثبت أو النسخة المحمولة.</li>
+            <li>في صفحة الصور، انقر فوق 'تنزيل مكونات الذكاء الاصطناعي'. هذا تنزيل لمرة واحدة بحجم نصف جيجابايت تقريباً.</li>
+            <li>اسحب مجلداً إلى النافذة أو أضفه تحت المجموعات. يتم تضمين المجلدات الفرعية.</li>
+            <li>عند انتهاء التحليل، افتح علامة التبويب الأشخاص وسمِّ بعض الوجوه.</li>
+            <li>اضغط Ctrl+K وابحث.</li></ol>
+        <p>اختياري: افتح الذكاء الاصطناعي والنماذج واختر نموذج ذكاء اصطناعي. عندها يفهم التطبيق عمليات البحث الأطول ويتعرّف على مزيد من مقاطع الفيديو. يعمل البحث بدونه أيضاً.</p>
+        <p>إذا أغلقت النافذة أثناء التحليل، يواصل التطبيق العمل في منطقة الإشعارات بجوار ساعة Windows.</p><p>لا يوجد إنترنت على ذلك الحاسوب؟ فُكّ ضغط الحزمة غير المتصلة وضع مجلد offline الخاص بها بجوار ملف الإعداد قبل تشغيله. سيعرض الإعداد عندها نسخ مكونات الذكاء الاصطناعي.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">تنزيل حزمة عدم الاتصال</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>جرب أولاً، ثم قرر</h2>
+            <p>عندما تصل إلى الحد المجاني، يبقى كل شيء موجود بالفعل في مكتبتك متاحاً.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>النسخة المجانية</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> ما يصل إلى مجموعتين (مجلدات تضيفها)</li>
+                    <li><i class="bi bi-images"></i> 500 صورة ومقطع فيديو إجمالاً</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>النسخة الكاملة - EUR 39 لمرة واحدة</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> مجموعات وصور ومقاطع فيديو غير محدودة</li>
+                    <li><i class="bi bi-person-check"></i> رخصة مدى الحياة لمستخدم واحد</li>
+                    <li><i class="bi bi-arrow-repeat"></i> جميع التحديثات ضمن نفس الإصدار الرئيسي</li></ul>
+                <a href="/ar/smartmediaorganizer/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>التسعير</span></a>
+                <p class="small mt-3 mb-0"><a href="/ar/smartmediaorganizer/activate/">تفعيل الرخصة</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>الخصوصية والقيود</h2>
+        <ul><li><strong>لا تُغيَّر ملفاتك أبداً.</strong> تُحفظ الأسماء والنجوم والوسوم في مكتبة التطبيق الخاصة. لا يحذف التطبيق إلا الملفات التي حدّدتها وأكّدتها، وينقلها إلى سلة المحذوفات. وإذا لم يكن في القرص سلة محذوفات، يسأل مجدداً أولاً.</li>
+            <li><strong>محلي افتراضياً.</strong> يعمل التعرف على الوجوه والبحث في المحتوى وأسماء الأماكن والنص في الصور على حاسوبك. لا يُحفظ نص بطاقات الهوية والبطاقات المصرفية المتعرَّف عليها، وتُحجب أرقام الحسابات والبطاقات. يمكنك إيقاف قراءة النص في الإعدادات.</li>
+            <li><strong>نموذج ذكاء اصطناعي عبر الإنترنت، فقط إذا قمت بإعداده:</strong> يستلم المزود نص البحث الخاص بك، وللتعرف على الملفات، تفاصيل مثل أسماء الملفات والمجلدات، التسميات التوضيحية وبداية الترجمات. يتم إرسال مقاطع الفيديو الجديدة تلقائياً بعد كل مسح؛ يمكنك إيقاف هذا في الإعدادات. يتم إرسال الإطارات الثابتة فقط إذا قمت بتشغيل ذلك.</li>
+            <li><strong>بحث الويب، فقط بمفتاح Brave Search أو Tavily الخاص بك:</strong> تستلم الخدمة مصطلحات البحث المبنية من العناوين، أسماء المؤدين، التسميات التوضيحية والكلمات الرئيسية.</li>
+            <li><strong>أسماء الأشخاص:</strong> لا يتم إرسال قائمة الأشخاص الخاصين بك إلى الخدمات عبر الإنترنت. لا يزال من الممكن إرسال الاسم إذا كتبته في بحث مع نموذج عبر الإنترنت، أو إذا ظهر في اسم ملف، اسم مجلد أو تسمية توضيحية. للأشخاص المحددين كعامين، قد يبحث التطبيق عن تاريخ الميلاد على Wikidata.</li>
+            <li><strong>التحديثات:</strong> مرة يومياً يسأل التطبيق موقع المنتج عن أحدث إصدار. لا يرسل أي بيانات عنك أو عن مكتبتك ولا يثبّت شيئاً دون موافقتك. يمكنك إيقاف ذلك في الإعدادات.</li>
+            <li><strong>النسخ الاحتياطية:</strong> ينسخ التطبيق مكتبته مرة يومياً ويحتفظ بآخر 3 نسخ. للرجوع، اختر نسخة من الإعدادات → النسخ الاحتياطية للمكتبة ثم أعد تشغيل التطبيق.</li>
+            <li><strong>الأجهزة:</strong> يحتاج نموذج الذكاء الاصطناعي المحلي إلى 16 غيغابايت من الذاكرة على الأقل و10 غيغابايت من المساحة الحرة على القرص. ويحتاج بعضها أيضاً إلى بطاقة رسومات مناسبة وتطبيق Strata المنفصل. تفحص صفحة الذكاء الاصطناعي والنماذج حاسوبك وتعرض ما يناسبه.</li>
+            <li><strong>يخطئ التعرف.</strong> يمكنك تصحيح الأسماء، العناوين وأنواع الفيديو يدوياً.</li>
+            <li><strong>لغات الواجهة:</strong> حوالي 80 لغة</li></ul>
+        <p><a href="/ar/legal/privacy/">الخصوصية</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ar/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>أدوات ذكاء اصطناعي عملية لـ Windows و .NET. أسعار عادلة لمرة واحدة ومفتوحة المصدر تحت رخصة MIT.</p></div>
+
+            <div class="web-footer-col"><h4>التطبيقات</h4>
+                <ul><li><a href="/ar/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ar/letterloom/">LetterLoom</a></li><li><a href="/ar/pricing/">التسعير</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ar/smartmediaorganizer/activate/">تفعيل الرخصة (SmartMediaOrganizer)</a></li><li><a href="/ar/letterloom/activate/">تفعيل الرخصة (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>مفتوح المصدر</h4>
+                <ul><li><a href="/ar/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ar/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>قانوني</h4>
+                <ul><li><a href="/ar/legal/imprint/">البصمة القانونية</a></li>
+                    <li><a href="/ar/legal/privacy/">الخصوصية</a></li>
+                    <li><a href="/ar/legal/terms/">الشروط والأحكام</a></li>
+                    <li><a href="/ar/legal/withdrawal/">حق الانسحاب</a></li>
+                    <li><a href="/ar/contact/">نموذج الاتصال</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>صنع بـ .NET 11 و Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/eu/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/eu/" class="web-nav-link">Hasiera</a><a href="/eu/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/eu/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/eu/opensource/" class="web-nav-link">Kode irekia</a>
+            <a href="/eu/pricing/" class="web-nav-link">Prezioak</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Hizkuntza"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Hizkuntza"><optgroup label="Iradokitakoak"><option value="eu" lang="eu" selected="">Euskara</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Hizkuntza guztiak"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Txandakatu argia / iluna" aria-label="Aldatu kolore-eskema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/eu/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Probatu LetterLoom</span>
+                <span class="d-inline d-sm-none">Deskargatu</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AAz bultzatutako aplikazioak</span>
+                <h1 class="web-hero-title" tabindex="-1">Aurkezpen-gutunak <span class="text-accent">benetan doazenak</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoomek lan-eskaintza analizatzen du, zure CVarekin alderatzen du eta aurkezpen-gutun indibidual eta profesional bat sortzen du - lokalki zure PCan edo zure API propioaren bidez.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Deskargatu doan</span></a>
+
+                    <a href="/eu/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ikusi prezioa - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Edo deskargatu bertsio eramangarria (instalaziorik beharrezkoa ez)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - probatu doan - erregistrorik beharrezkoa ez</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/eu/letterloom/#how-it-works" class="web-hero-shot" aria-label="Ikusi demo bideoa"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Lagin aurkezpen-gutuna<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Lagin aurkezpen-gutuna" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Ikusi demoa</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom begirada batean"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Probatu doan</strong>
+                    <span>2 hodei aurkezpen-gutun egunean barne</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR behin-behinekoa</strong>
+                    <span>harpidetzarik ez, ezkutuko kosturik ez</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM nahikoa da</strong>
+                    <span>edo are GPU gabe ere</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>80 bat hizkuntza</strong>
+                    <span>interfazerako – gutunak eskaintzaren hizkuntzan</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Orrialde nabigazioa"><div class="web-container web-section-nav-inner"><a href="/eu/letterloom/#features">Ezaugarriak</a>
+        <a href="/eu/letterloom/#example">Adibidea</a>
+        <a href="/eu/letterloom/#trial">Probatu doan</a>
+        <a href="/eu/letterloom/#how-it-works">Nola funtzionatzen duen</a>
+        <a href="/eu/letterloom/#screenshots">Ikuspegiak</a>
+        <a href="/eu/letterloom/#compare">Tokikoa vs. APIa</a>
+        <a href="/eu/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/eu/letterloom/#setup">Konfigurazioa</a>
+        <a href="/eu/letterloom/#faq">MEG</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Konbentzigarria den eskabide baterako behar duzun guztia</h2>
+            <p>Kopiatu-itsatsi gehiago ez. LetterLoomek bat-etortzea egiten du eta aurkezpen-gutuna idazten du.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Sartu lan-eskaintza</h3>
+                <p>Itsatsi URL bat edo eskaintzaren testua - LetterLoomek automatikoki ateratzen ditu eskakizunak.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Bateratu CVa</h3>
+                <p>CVa lanarekin egiaztatzen da. Falta diren trebetasunak identifikatzen dira eta gehitu daitezke.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Zure CVko hutsuneak betetzen ditu</h3>
+                <p>Falta diren trebetasunei buruzko galdera laburrek zure CVa osatzen dute. Edozein hizkuntzatan erantzun dezakezu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Lan-postuak leku bakarrean biltzen ditu</h3>
+                <p>Gehitu lan-postuen hainbat esteka batera. Idatzi gutun bat lan-postu bakoitzeko edo ilarako gutun guztiak aldi bakarrean.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Zure CVa inportatzen du</h3>
+                <p>Kargatu zure CVa PDF, DOCX edo TXT fitxategitik. AAk egitura txukun bat ematen dio.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Sortu aurkezpen-gutuna</h3>
+                <p>Lan-eskaintzaren hizkuntzan, kliserik gabe, proiektu garrantzitsuenekin.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Tokikoa edo APIa</h3>
+                <p>Kontrol osoa: tokiko ereduak zure PCan edo zure OpenAI-rekin bateragarria den mutur-puntu propioa.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Adibidea</h2>
+        <p>Backend garatzaile baterako lan-eskaintza alemaniar bat itsasten duzu. LetterLoomek erantzuten du:</p>
+        <pre class="web-code"><code>Bat-etortze partziala. Falta diren trebetasunak: Kubernetes.</code></pre>
+        <p>CV orrian galdera labur bati erantzuten diozu («Bi urte Kubernetesekin nire azken enpresan») eta zure CVra gehitzen duzu. Lan-postuak atalera itzulita, Sortu aurkezpen-gutuna sakatzen duzu eta alemanezko gutun bat jasotzen duzu: lanpostua aipatzen du, eskaintzako baldintzak jasotzen ditu eta zure izenarekin, posta elektronikoarekin eta herriarekin sinatuta dago.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Probatu lehenik, gero erabaki</h2>
+                <p>Deskargatu LetterLoom eta erabili lizentziarik gabe nahi duzun denboran. Lizentziarik gabe, aurkezpen-gutun bakoitza honela erakusten da:
+                    <strong>zati bat zentsuratutako aurreikuspen-irudia ureztarekin</strong>.
+                    Gainera, sortu dezakezu
+                    <strong>2 aurkezpen-gutun egunean hodei doakoaren bidez</strong>
+                    - API gakorik ez, tokiko eredua beharrezkoa ez. Modu honetan ikus dezakezu zer egin dezakeen LetterLoomek eta gero erabaki testu osoa desblokeatu nahi duzun 39 EUR behin-behineko ordainketaren truke.</p>
+                <p>Aplikazioan, sakatu Proba doakoa lan-eskaintza baten ondoan, gutun bat hodeiaren bidez sortzeko.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Deskargatu orain</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Bertsio eramangarria</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Nola funtzionatzen duen</h2>
+            <p>Lan-eskaintzatik amaitutako aurkezpen-gutunera - minutu bat baino gutxiagoan.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Ikusi demo bideoa" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Zure arakatzaileak ezin du bideo hau erreproduzitu.
+        <a href="video/letterloom-en.mp4">Deskargatu bideoa</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Bideo laburra soinurik gabe. Izenak eta lagin-datuak fikziozkoak dira, itxaron-denborak laburtuta daude.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Sartu lan-eskaintza</h3>
+                <p>Itsatsi URL bat edo eskaintzaren testua. LetterLoomek edukia garrantzitsua ateratzen du.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Bateratu CVa</h3>
+                <p>LetterLoomek egiaztatzen du zure CVak zein eskakizun betetzen dituen - eta zein falta diren.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Lortu aurkezpen-gutuna</h3>
+                <p>Lanaren hizkuntzan, zure proiektu indartsuenekin - eskabide-orrian zuzenean kopiatzeko moduan.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Begirada bat aplikaziora</h2>
+            <p>Hona hemen LetterLoomeko lan-fluxuaren itxura - lan-eskaintzatik amaitutako aurkezpen-gutunera.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Lan-postu ikuspegia lan-eskaintzarekin, 1. eta 2. faseekin, eta sortutako aurkezpen-gutunarekin" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Handitu</span></button>
+            <figcaption><strong>Lan-eskaintza eta aurkezpen-gutuna</strong>
+                <span>Itsatsi URL bat edo eskaintzaren testua - LetterLoomek faseak detektatzen ditu eta aurkezpen-gutuna sortzen du.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV hutsuneen analisia falta diren trebetasunekin eta zabalik dauden galderarekin" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Handitu</span></button>
+            <figcaption><strong>CV bat-etortzea zabalik dauden galderarekin</strong>
+                <span>Falta diren trebetasunak identifikatzen dira eta pauso bakarrean gehitu daitezke.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Konfigurazio morroia hardware egiaztapenarekin eta aurrezarpen hautaketarekin" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Handitu</span></button>
+            <figcaption><strong>Konfigurazio Morroia</strong>
+                <span>Hardware egiaztapena, aurrezarpen hautaketa eta eredu deskarga - prozesu gidatu batean.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Lan-eskaintza eta aurkezpen-gutuna" _bl_2=""><div class="web-lightbox-bar"><strong>Lan-eskaintza eta aurkezpen-gutuna</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Itxi</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Lan-postu ikuspegia lan-eskaintzarekin, 1. eta 2. faseekin, eta sortutako aurkezpen-gutunarekin" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Aurrekoa" title="Aurrekoa"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Itsatsi URL bat edo eskaintzaren testua - LetterLoomek faseak detektatzen ditu eta aurkezpen-gutuna sortzen du.</span>
+        <button type="button" class="btn btn-light" aria-label="Hurrengoa" title="Hurrengoa"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Pantaila-argazkiak 1.0 bertsioak dira eta fikziozko lagin-datuak erakusten dituzte.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Tokiko AA edo zure API propioa - zuk erabakitzen duzu</h2>
+            <p>LetterLoomek bi bideak onartzen ditu. Biek dituzte indarguneak eta ahulguneak - konfigurazio morroiak aukera zuzena egiten laguntzen dizu.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Tokiko AA</h3>
+                    <p>Ereduak zuzenean exekatzen dira zure PCan. Pribatutasun osoa.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Pribatutasun maximoa</strong>
+                            <span>Zure CVak eta lan-eskaintzak ez dute inoiz zure ordenadoretik irteten. Datuen transferentziarik ez hirugarrengoei.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ez dago etengabeko kosturik</strong>
+                            <span>Token kuotarik ez. Erabilera mugagabea erosketaren ondoren.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Lineaz kanpo funtzionatzen du</strong>
+                            <span>Internetik ez, API gakorik ez, izen-ematerik beharrezkoa ez.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Hardware pixka bat beharrezkoa</strong>
+                            <span>Tokiko ereduak leunki exekatzen dira 8 GB VRAM eta 16 GB RAM besterik ez dutelako - GPU gabe ere funtzionatzen du, motelago bai ordea.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Motelagoa</strong>
+                            <span>Aurkezpen-gutun batek 1-5 minutu hartzen ditu hardwarearen arabera.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Zure API propioa</h3>
+                    <p>OpenAI-rekin bateragarria den mutur-puntua. Ekarrizu zeurea.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Oso azkarra</strong>
+                            <span>Aurkezpen-gutuna segundotan minutuen ordez.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Hardwarea beharrezkoa ez</strong>
+                            <span>Internet konexioa duen PC edozeinetan exekatzen da.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Kalitate altuena posiblea</strong>
+                            <span>GPT-4, Claude, edo beste eredu indartsu batzuk.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token kostuak</strong>
+                            <span>Hornitzailearen arabera, zentimo batzuk euroetaraino aurkezpen-gutun bakoitzeko.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Datuak hornitzaileari joaten zaizkio</strong>
+                            <span>CVa eta eskaintza API mutur-puntura bidaltzen dira.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Interneta + API gakoa beharrezkoa</strong>
+                            <span>Konexiorik ez, sorrerarik ez.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Gure gomendioa:</strong>
+                Tokiko AA honekin exekatzen da:
+                <strong>8 GB VRAM</strong>
+                (edo GPU gabe ere, motelago besterik ez) eta
+                <strong>16 GB RAM</strong>.
+                32 GB RAM eta 20 GB biltegiratze libre dituztenek Qwen3 30B handiagoa erabili dezakete eta are hobeto diren aurkezpen-gutunak lortu. Zure hardware propioa gabe abiadura maximorako, API mutur-puntu egokia da (adib. OpenAI, OpenRouter, Azure OpenAI, edo tokiko Ollama). Konfigurazio morroiak automatikoki detektatzen du zure hardwarea eta aurrezarpen egokia iradokitzen du.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Zergatik ez ChatGPT besterik?</h2>
+            <p>Eskuz idaztea, ChatGPT erabiltzea, edo LetterLoom - konparaketa zintzoa.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Eskuzkoa</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Denbora aurkezpen-gutun bakoitzeko</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>CV bat-etortze automatikoa</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Falta diren trebetasunen detekzioa</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Aurkezpen-gutunak kliserik gabe</td>
+                    <td class="web-vs-mid">zaila</td>
+                    <td class="web-vs-mid">aldakorra</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Datuak lokal geratzen dira</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ez (zerbitzaria)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> aukerazkoa</td></tr>
+                <tr><td>Kostuak</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/hilabeteko</td>
+                    <td class="web-vs-highlight">39 EUR behin-behinekoa</td></tr>
+                <tr><td>Probatu aurretik</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Eraiki eskaera zeuk</td>
+                    <td class="web-vs-highlight">Aurreikuspen doakoa, denbora-mugarik ez</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPTek aurkezpen-gutun onak eman ditzake - eskaera zuzenak idazten badituzu. LetterLoomek lan-fluxu osoa kudeatzen du: sartu eskaintza, bateratu CVa, idatzi aurkezpen-gutuna. Guztiz lokala nahi izanez gero, zure datuak zerbitzari batera iritsi gabe.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalazioa eta konfigurazioa</h2>
+            <p>Minutu gutxitan erabiltzeko prest. 8 GB VRAM besterik ez du behar (edo GPU gabe). Konfigurazio morroiak pauso ka pauso gidatzen zaitu konfigurazioan zehar - hardware egiaztapena eta eredu deskarga barne.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Deskargatu eta hasi</h3>
+                <p>Exekutatu instalatzailea edo abiarazi bertsio eramangarria. Aplikazioak behar duen guztia barne dago.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Exekutatu konfigurazio morroia</h3>
+                <p>Morroiak zure hardwarea detektatzen du (PUZ, RAM, VRAM, biltegiratzea) eta aurrezarpen egokia iradokitzen du.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfiguratu ereduak</h3>
+                <p>Tokiko ereduak automatikoki deskargatzen dira (10–20 GB); ondoren, motorra abiarazten duzu alboko barran. Edo zure API amaiera-puntua sartzen duzu.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Hasi</h3>
+                <p>Sartu zure izena, posta elektronikoa eta herria Ezarpenak → Datu pertsonalak atalean sinadurarako. Ondoren, gehitu zure CVa eta lan-eskaintza bat eta sortu aurkezpen-gutuna.</p></div></div>
+
+        <h3 class="web-setup-subhead">Konfigurazio lau aldaerak</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">PC indartsuentzat gomendatua</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Tokikoa - Qwen3 30B</h4>
+                <p>Kalitate lokal onena. 8 GB VRAM-rekin ere exekatzen da - motelago, baina erabat funtzionala.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (aukerazkoa)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB librea</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Maila ertaineko hardwarearentzat</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Tokikoa - Qwen2.5 14B</h4>
+                <p>Azkarragoa eta eskakizun gutxiago. Kalitate ona aplikazio gehienetarako.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (aukerazkoa)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB librea</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX eta AMD txartel berrientzat</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Tokikoa - Inkling 2 Mini (Strata)</h4>
+                <p>Strata aplikazio bereiziarekin exekatzen da. Grafiko txartela erabiltzen du, gainerakoa RAMetik exekatzen da.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX edo AMD txartel berria, 4+ GB VRAM (12 GB gomendatua)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB librea</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">PC ahulagoentzat</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Zure API propioa</h4>
+                <p>Ekarrizu zeurea: OpenAI-rekin bateragarria den mutur-puntua. Tokiko hardwarea beharrezkoa ez.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internet konexioa</li>
+                    <li><i class="bi bi-key"></i> API gakoa</li>
+                    <li><i class="bi bi-speedometer2"></i> Abiadura maximoa</li></ul>
+                <p class="web-setup-models">adb. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Sistemaren eskakizunak</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimoa</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) edo berriagoa</li>
+                        <li><i class="bi bi-cpu"></i> 4 PUZ nukleo</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB disko espazio librea</li>
+                        <li><i class="bi bi-cloud"></i> Interneta (deskarga eta API modurako)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Gomendatua</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ PUZ nukleo</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB disko espazio librea (Qwen3 30B-rako)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                GPU dedikaturik gabe ere tokiko ereduek funtzionatzen dute – motelago, besterik ez. Abiadura handiena lortzeko, API amaiera-puntu batek hardware ahulagoan ere funtzionatzen du.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>80 bat hizkuntza</strong>
+                    <span>Sortutako aurkezpen-gutunak automatikoki erabiltzen du lan-eskaintzaren hizkuntza - EI hizkuntza zein ezarrita dagoen kontuan hartu gabe.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Tokiko biltegiratzea</strong>
+                    <span>Datu guztiak (CVa, aurkezpen-gutunak, ezarpenak) tokiko SQLite datu-base batean gordetzen dira zure PCan. Bertsio eramangarriak dena gordetzen du programa-fitxategiaren ondoan.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Aldatu noiznahi</strong>
+                    <span>Tokikoaren eta APIaren artean alda dezakezu aplikazioa berrinstalatu gabe.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Maiz egindako galderak</h2>
+            <p>Erosi aurretik jakin nahi duzun guztia.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Benetan doan proba daiteke LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bai. LetterLoom deskargatu eta denbora-mugarik gabe erabili dezakezu. Lizentziarik gabe, aurkezpen-gutunak honela erakusten dira:
+                    <strong>zati bat zentsuratutako aurreikuspena ureztarekin</strong>, eta testu osoa kopiatzea blokeatuta dago. Hodei doakoak 2 aurkezpen-gutun sortzeko aukera ematen dizu egunean zure eredu propioa gabe. Ostatatutako eredu doakoak erabiltzen ditu, beraz abiadura eta kalitatea aldakorrak izan daitezke. 39 EUR-ko lizentziarekin, testu osoa lortzen duzu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Grafiko txartel indartsua behar dut?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ez. Tokiko ereduak leunki exekatzen dira
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. GPU dedikatu gabe ere funtzionatzen du erabat - orduan aurkezpen-gutun batek denbora pixka bat gehiago hartzen du. Abiadura maximoa nahi baduzu, zure API propioa konektatu dezakezu (OpenAI, OpenRouter, Ollama ...) eta ez duzu tokiko konputazio-ahalmenik behar.</div></details>
+
+            <details class="web-faq-item"><summary><span>Nora joaten dira nire datuak (CV, lan-eskaintza, aurkezpen-gutuna)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Erabilera lokalarekin, zure datuak
+                    <strong>ez dira inoiz zure PCtik irteten</strong>. CVa, lan-eskaintzak eta aurkezpen-gutunak tokiko SQLite datu-base batean gordetzen dira zure disko gogorrean. Ez da erregistratu behar. Egunean behin, LetterLoomek produktuaren webgunean bertsio berririk dagoen galdetzen du; ez da zuri buruzko daturik bidaltzen, eta Ezarpenak atalean desaktiba dezakezu. Hodei doakoa erabiltzen baduzu edo zure APIa konektatzen baduzu, CVa eta lan-eskaintza AA hornitzaile horri bidaltzen zaizkio.</div></details>
+
+            <details class="web-faq-item"><summary><span>Zein da ChatGPT-rekiko aldea?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>eskabideetarako bereziki eraikia da</strong>: Automatikan alderatzen du zure CVa lan-eskaintzarekin, falta diren kualifikazioak identifikatzen ditu, gehiegizko trebetasunak iragazten ditu eta aurkezpen-gutuna anti-klise arauen arabera formulatzen du. ChatGPT-rekin, pauso hauek zeuk antolatu behar dituzu aldiro eta eskaera zeuk idatzi. LetterLoomek hau lan-fluxu bakarrean egiten du - eta aukeran lokalki, datuen transferentziarik gabe. Konparaketa zuzena goiko atalean aurki daiteke.</div></details>
+
+            <details class="web-faq-item"><summary><span>Zer gertatzen da lan-webgune bat ezin bada irakurri?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Lan-webgune batzuek, adibidez LinkedInek, irakurketa automatikoa blokeatzen dute. LetterLoomek jakinarazten dizu hori gertatzen denean. Ireki eskaintza nabigatzailean, kopiatu testua eta erabili Itsatsi lan-eskaintza.</div></details>
+
+            <details class="web-faq-item"><summary><span>Zein hizkuntzatan funtzionatzen du LetterLoomek?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Erabiltzaile-interfazea eskuragarri dago
+                    <strong>80 bat hizkuntza</strong>. Sortutako aurkezpen-gutunak automatikoki erabiltzen du lan-eskaintzaren hizkuntza - EI hizkuntza zein ezarrita dagoen kontuan hartu gabe.</div></details>
+
+            <details class="web-faq-item"><summary><span>Lizentzia PC anitzetan erabili dezaket?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bai. Lizentzia bat erabiltzaile batentzat da, eta zure kontrolpeko gailu guztietan instala dezakezu LetterLoom. Ezin diezu besteei lizentzia-gakoa eman.</div></details>
+
+            <details class="web-faq-item"><summary><span>Diru-itzulketarik badago?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Erosketa Paddle bidez prozesatzen da (Merkataritza Erregistroa). Legezko atzera-egite arauak aplikatzen dira - xehetasunak gure
+                    <a href="/eu/legal/withdrawal/">atzera-egite politikan</a>. Kontsumitzaileentzat, 14 eguneko atzera-egite eskubidea aplikatzen da. LetterLoom doan probatu dezakezunez aurretik, erosketa egin aurretik proba erabiltzea gomendatzen dugu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Eguneraketak doan jasotzen ditut?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bai. Uneko bertsio nagusiaren (1.x) barruko eguneraketak
+                    <strong>doan</strong>dira. Bertsio nagusi berri bat agertuko balitz, aurretik informatuko zaitugu posta elektroniko bidez.</div></details></div>
+
+        <p class="web-faq-footer">Zure galdera ez dago zerrendatuta?
+            <a href="/eu/contact/">Harremanetarako inprimakia</a>
+            - normalean 1-2 lan egunetan erantzuten dugu.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Behin-behineko 39 EUR. Harpidetzarik ez.</h2>
+                <p>Probatu LetterLoom nahi duzun denboran eta desblokeatu aurkezpen-gutun osoak noiznahi behin-behineko ordainketa batekin - bertsio nagusiaren barruko eguneraketa guztiak barne. Hilabeteko kosturik ez, kontratu konpromisorik ez.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/eu/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Prezio xehetasunak</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Probatzeko prest?</h2>
+            <p>Deskargatu LetterLoom eta probatu doan - erregistrorik ez, denbora-mugarik ez.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Deskargatu doan</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Edo deskargatu bertsio eramangarria (instalaziorik beharrezkoa ez)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/eu/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>AA tresna praktikoak Windows eta .NETentzat. Prezio zuzenak behin-behinekoak eta kode irekia MIT lizentziarekin.</p></div>
+
+            <div class="web-footer-col"><h4>Aplikazioak</h4>
+                <ul><li><a href="/eu/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/eu/letterloom/">LetterLoom</a></li><li><a href="/eu/pricing/">Prezioak</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/eu/smartmediaorganizer/activate/">Aktibatu lizentzia (SmartMediaOrganizer)</a></li><li><a href="/eu/letterloom/activate/">Aktibatu lizentzia (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Kode irekia</h4>
+                <ul><li><a href="/eu/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/eu/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Legea</h4>
+                <ul><li><a href="/eu/legal/imprint/">Lege oharrak</a></li>
+                    <li><a href="/eu/legal/privacy/">Pribatutasuna</a></li>
+                    <li><a href="/eu/legal/terms/">Baldintzak</a></li>
+                    <li><a href="/eu/legal/withdrawal/">Atzera-egite eskubidea</a></li>
+                    <li><a href="/eu/contact/">Harremanetarako inprimakia</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 eta Blazor WASM-rekin egina</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

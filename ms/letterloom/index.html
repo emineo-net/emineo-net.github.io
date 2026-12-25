@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ms/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ms/" class="web-nav-link">Laman utama</a><a href="/ms/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ms/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ms/opensource/" class="web-nav-link">Sumber terbuka</a>
+            <a href="/ms/pricing/" class="web-nav-link">Harga</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Bahasa"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Bahasa"><optgroup label="Dicadangkan"><option value="ms" lang="ms" selected="">Bahasa Melayu</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Semua bahasa"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Togol cerah / gelap" aria-label="Tukar skema warna"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ms/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Cuba LetterLoom</span>
+                <span class="d-inline d-sm-none">Muat turun</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Permohonan dikuasakan AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Surat iringan yang <span class="text-accent">benar-benar sesuai</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom menganalisis iklan kerja, membandingkannya dengan CV anda dan mencipta surat iringan profesional yang tersendiri - secara setempat pada PC anda atau melalui API anda sendiri.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Muat turun percuma</span></a>
+
+                    <a href="/ms/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Lihat harga - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Atau muat turun versi mudah alih (tanpa pemasangan)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - cuba percuma - tanpa pendaftaran</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ms/letterloom/#how-it-works" class="web-hero-shot" aria-label="Tonton video demo"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Contoh surat iringan<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Contoh surat iringan" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Tonton demo</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom secara ringkas"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Cuba percuma</strong>
+                    <span>2 surat iringan awan sehari disertakan</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 sekali bayar</strong>
+                    <span>tanpa langganan, tanpa kos tersembunyi</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>VRAM 8 GB sudah memadai</strong>
+                    <span>atau tanpa GPU sekalipun</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Kira-kira 80 bahasa</strong>
+                    <span>untuk antara muka – surat dalam bahasa iklan kerja</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigasi halaman"><div class="web-container web-section-nav-inner"><a href="/ms/letterloom/#features">Ciri-ciri</a>
+        <a href="/ms/letterloom/#example">Contoh</a>
+        <a href="/ms/letterloom/#trial">Cuba percuma</a>
+        <a href="/ms/letterloom/#how-it-works">Cara ia berfungsi</a>
+        <a href="/ms/letterloom/#screenshots">Gambaran</a>
+        <a href="/ms/letterloom/#compare">Setempat berbanding API</a>
+        <a href="/ms/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ms/letterloom/#setup">Persediaan</a>
+        <a href="/ms/letterloom/#faq">Soalan Lazim</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Segala yang anda perlukan untuk permohonan yang meyakinkan</h2>
+            <p>Tiada lagi salin-tampal. LetterLoom melakukan pemadanan dan menulis surat iringan.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Sisipkan iklan kerja</h3>
+                <p>Tampal URL atau teks iklan - LetterLoom mengekstrak keperluan secara automatik.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Padankan CV</h3>
+                <p>CV disemak berbanding kerja tersebut. Kemahiran yang tiada dikenal pasti dan boleh ditambah.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Mengisi jurang dalam CV anda</h3>
+                <p>Soalan ringkas tentang kemahiran yang tiada meluaskan CV anda. Anda boleh menjawab dalam apa-apa bahasa.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Mengumpul kerja di satu tempat</h3>
+                <p>Tambah beberapa pautan kerja sekali gus. Tulis satu surat bagi setiap kerja atau semua surat dalam baris gilir sekali jalan.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Mengimport CV anda</h3>
+                <p>Muatkan CV anda daripada PDF, DOCX atau TXT. AI menyusunnya ke dalam struktur yang kemas.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Jana surat iringan</h3>
+                <p>Dalam bahasa iklan kerja, tanpa klise, dengan projek yang paling relevan.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Setempat atau API</h3>
+                <p>Kawalan penuh: model setempat pada PC anda atau titik akhir sendiri yang serasi dengan OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Contoh</h2>
+        <p>Anda menampal iklan kerja dalam bahasa Jerman untuk pembangun backend. LetterLoom menjawab:</p>
+        <pre class="web-code"><code>Padanan separa. Kemahiran yang tiada: Kubernetes.</code></pre>
+        <p>Di halaman CV anda menjawab satu soalan ringkas ("Dua tahun Kubernetes di majikan terakhir saya") dan menambahkannya ke CV anda. Kembali ke Kekosongan, anda klik Cipta surat iringan dan mendapat surat dalam bahasa Jerman yang menyebut jawatan, mengambil kira keperluan iklan dan ditandatangani dengan nama, e-mel dan bandar anda.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Cuba dahulu, kemudian putuskan</h2>
+                <p>Muat turun LetterLoom dan gunakannya tanpa lesen selama yang anda mahu. Tanpa lesen, setiap surat iringan ditunjukkan sebagai
+                    <strong>imej pratonton yang disembunyikan sebahagiannya dengan tera air</strong>.
+                    Selain itu, anda boleh mencipta
+                    <strong>2 surat iringan sehari melalui awan percuma</strong>
+                    - tanpa kunci API, tanpa model setempat. Dengan cara ini anda boleh melihat keupayaan LetterLoom, kemudian memutuskan sama ada mahu membuka kunci teks penuh dengan bayaran sekali EUR 39.</p>
+                <p>Dalam aplikasi, klik Percubaan percuma di sebelah iklan kerja untuk mencipta surat melalui awan.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Muat turun sekarang</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Versi mudah alih</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Cara ia berfungsi</h2>
+            <p>Daripada iklan kerja kepada surat iringan yang siap - dalam masa kurang seminit.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Tonton video demo" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Pelayar anda tidak dapat memainkan video ini.
+        <a href="video/letterloom-en.mp4">Muat turun video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Video pendek tanpa bunyi. Nama dan data contoh adalah rekaan, masa menunggu dipendekkan.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Sisipkan iklan kerja</h3>
+                <p>Tampal URL atau teks iklan. LetterLoom mengekstrak kandungan yang relevan.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Padankan CV</h3>
+                <p>LetterLoom menyemak keperluan mana yang dipenuhi oleh CV anda - dan yang mana tiada.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Dapatkan surat iringan</h3>
+                <p>Dalam bahasa kerja tersebut, dengan projek terbaik anda - boleh disalin terus ke dalam borang permohonan.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Sekilas pandang aplikasi</h2>
+            <p>Beginilah rupa aliran kerja dalam LetterLoom - daripada iklan kerja kepada surat iringan yang siap.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Paparan kekosongan dengan iklan kerja, fasa 1 dan 2, serta surat iringan yang dijana" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Besarkan</span></button>
+            <figcaption><strong>Iklan kerja dan surat iringan</strong>
+                <span>Tampal URL atau teks iklan - LetterLoom mengesan fasa dan menjana surat iringan.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Analisis jurang CV dengan kemahiran yang tiada dan soalan terbuka" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Besarkan</span></button>
+            <figcaption><strong>Pemadanan CV dengan soalan terbuka</strong>
+                <span>Kemahiran yang tiada dikenal pasti dan boleh ditambah dalam satu langkah.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Wizard persediaan dengan semakan perkakasan dan pemilihan pratetap" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Besarkan</span></button>
+            <figcaption><strong>Wizard Persediaan</strong>
+                <span>Semakan perkakasan, pemilihan pratetap dan muat turun model - dalam proses berpandu.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Iklan kerja dan surat iringan" _bl_2=""><div class="web-lightbox-bar"><strong>Iklan kerja dan surat iringan</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Tutup</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Paparan kekosongan dengan iklan kerja, fasa 1 dan 2, serta surat iringan yang dijana" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Sebelumnya" title="Sebelumnya"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Tampal URL atau teks iklan - LetterLoom mengesan fasa dan menjana surat iringan.</span>
+        <button type="button" class="btn btn-light" aria-label="Seterusnya" title="Seterusnya"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Tangkapan skrin ini daripada versi 1.0 dan menunjukkan data contoh rekaan.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI setempat atau API sendiri - anda tentukan</h2>
+            <p>LetterLoom menyokong kedua-dua cara. Kedua-duanya ada kekuatan dan kelemahan - wizard persediaan membantu anda membuat pilihan yang tepat.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI setempat</h3>
+                    <p>Model berjalan terus pada PC anda. Privasi penuh.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Privasi maksimum</strong>
+                            <span>CV dan iklan kerja anda tidak pernah meninggalkan komputer anda. Tiada pemindahan data kepada pihak ketiga.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Tiada kos berterusan</strong>
+                            <span>Tiada yuran token. Penggunaan tanpa had selepas pembelian.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Berfungsi di luar talian</strong>
+                            <span>Tiada internet, kunci API atau pendaftaran diperlukan.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Sedikit perkakasan diperlukan</strong>
+                            <span>Model setempat berjalan lancar dengan hanya VRAM 8 GB dan RAM 16 GB - ia juga berfungsi tanpa GPU, cuma lebih perlahan.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Lebih perlahan</strong>
+                            <span>Sepucuk surat iringan mengambil 1-5 minit bergantung pada perkakasan.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API anda sendiri</h3>
+                    <p>Titik akhir yang serasi dengan OpenAI. Bawa sendiri.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Sangat pantas</strong>
+                            <span>Surat iringan dalam beberapa saat, bukan beberapa minit.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Tiada perkakasan diperlukan</strong>
+                            <span>Berjalan pada mana-mana PC yang mempunyai sambungan internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Kualiti tertinggi yang mungkin</strong>
+                            <span>GPT-4, Claude atau model lain yang berkuasa.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Kos token</strong>
+                            <span>Bergantung pada penyedia, beberapa sen hingga beberapa euro bagi setiap surat iringan.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Data dihantar kepada penyedia</strong>
+                            <span>CV dan iklan dihantar kepada titik akhir API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Internet + kunci API diperlukan</strong>
+                            <span>Tiada sambungan, tiada penjanaan.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Cadangan kami:</strong>
+                AI setempat berjalan dengan hanya
+                <strong>8 GB VRAM</strong>
+                (atau tanpa GPU sekalipun, cuma lebih perlahan) dan
+                <strong>16 GB RAM</strong>.
+                Mereka yang mempunyai RAM 32 GB dan storan bebas 20 GB boleh menggunakan Qwen3 30B yang lebih besar dan mendapat surat iringan yang lebih baik. Untuk kelajuan maksimum tanpa perkakasan sendiri, titik akhir API adalah sesuai (cth. OpenAI, OpenRouter, Azure OpenAI atau Ollama setempat). Wizard persediaan mengesan perkakasan anda secara automatik dan mencadangkan pratetap yang sesuai.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Mengapa tidak ChatGPT sahaja?</h2>
+            <p>Menulis secara manual, menggunakan ChatGPT atau LetterLoom - perbandingan yang jujur.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Manual</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Masa bagi setiap surat iringan</td>
+                    <td>30-60 minit</td>
+                    <td>5-15 minit</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Pemadanan CV automatik</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Pengesanan kemahiran yang tiada</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Surat iringan tanpa klise</td>
+                    <td class="web-vs-mid">sukar</td>
+                    <td class="web-vs-mid">berbeza-beza</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Data kekal setempat</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">tidak (pelayan)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> pilihan</td></tr>
+                <tr><td>Kos</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/bulan</td>
+                    <td class="web-vs-highlight">EUR 39 sekali bayar</td></tr>
+                <tr><td>Cuba sebelum</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Bina prom sendiri</td>
+                    <td class="web-vs-highlight">Pratonton percuma, tanpa had masa</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT boleh menghasilkan surat iringan yang baik - jika anda menulis prom yang betul. LetterLoom mengendalikan keseluruhan aliran kerja: sisipkan iklan, padankan CV, tulis surat iringan. Sepenuhnya setempat jika mahu, tanpa data anda sampai ke mana-mana pelayan.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Pemasangan dan persediaan</h2>
+            <p>Sedia digunakan dalam beberapa minit. Berjalan dengan hanya VRAM 8 GB (atau tanpa GPU). Wizard persediaan memandu anda langkah demi langkah melalui konfigurasi - termasuk semakan perkakasan dan muat turun model.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Muat turun dan mulakan</h3>
+                <p>Jalankan pemasang atau mulakan versi mudah alih. Semua yang diperlukan aplikasi sudah disertakan.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Jalankan wizard persediaan</h3>
+                <p>Wizard mengesan perkakasan anda (CPU, RAM, VRAM, storan) dan mencadangkan pratetap yang sesuai.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfigurasikan model</h3>
+                <p>Model setempat dimuat turun secara automatik (10–20 GB); kemudian anda memulakan enjin di bar sisi. Atau anda memasukkan titik akhir API anda sendiri.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Bermula</h3>
+                <p>Masukkan nama, e-mel dan bandar anda di bawah Tetapan → Data peribadi untuk tandatangan. Kemudian tambah CV dan iklan kerja, dan cipta surat iringan.</p></div></div>
+
+        <h3 class="web-setup-subhead">Empat varian persediaan</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Disyorkan untuk PC berkuasa</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Setempat - Qwen3 30B</h4>
+                <p>Kualiti setempat terbaik. Juga berjalan dengan VRAM 8 GB - lebih perlahan, tetapi berfungsi sepenuhnya.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (pilihan)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB bebas</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Untuk perkakasan pertengahan</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Setempat - Qwen2.5 14B</h4>
+                <p>Lebih pantas dan kurang membebankan. Kualiti yang baik untuk kebanyakan permohonan.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (pilihan)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB bebas</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Untuk kad RTX dan AMD terkini</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Setempat - Inkling 2 Mini (Strata)</h4>
+                <p>Berjalan dengan aplikasi Strata yang berasingan. Menggunakan kad grafik, selebihnya berjalan daripada RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> Kad NVIDIA RTX atau AMD terkini, VRAM 4+ GB (12 GB disyorkan)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB bebas</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Untuk PC yang lebih lemah</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API anda sendiri</h4>
+                <p>Bawa sendiri: titik akhir yang serasi dengan OpenAI. Tiada perkakasan setempat diperlukan.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Sambungan internet</li>
+                    <li><i class="bi bi-key"></i> Kunci API</li>
+                    <li><i class="bi bi-speedometer2"></i> Kelajuan maksimum</li></ul>
+                <p class="web-setup-models">cth. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Keperluan sistem</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) atau lebih baharu</li>
+                        <li><i class="bi bi-cpu"></i> 4 teras CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB ruang cakera bebas</li>
+                        <li><i class="bi bi-cloud"></i> Internet (untuk muat turun dan mod API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Disyorkan</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ teras CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB ruang cakera bebas (untuk Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Tanpa kad grafik khusus, model setempat tetap berjalan – cuma lebih perlahan. Untuk kelajuan maksimum, titik akhir API juga berfungsi pada perkakasan yang lebih lemah.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Kira-kira 80 bahasa</strong>
+                    <span>Surat iringan yang dijana menggunakan bahasa iklan kerja secara automatik - tanpa mengira bahasa antara muka yang ditetapkan.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Storan setempat</strong>
+                    <span>Semua data (CV, surat iringan, tetapan) disimpan dalam pangkalan data SQLite setempat pada PC anda. Versi mudah alih menyimpan semuanya di sebelah fail program.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Tukar bila-bila masa</strong>
+                    <span>Anda boleh bertukar antara setempat dan API tanpa memasang semula aplikasi.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Soalan lazim</h2>
+            <p>Semua yang anda mahu tahu sebelum membeli.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Benarkah LetterLoom percuma untuk dicuba?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ya. Anda boleh memuat turun LetterLoom dan menggunakannya tanpa had masa. Tanpa lesen, surat iringan ditunjukkan sebagai
+                    <strong>pratonton yang disembunyikan sebahagiannya dengan tera air</strong>, dan penyalinan teks penuh dikunci. Awan percuma membolehkan anda mencipta 2 surat iringan sehari tanpa model sendiri. Ia menggunakan model percuma yang dihoskan, jadi kelajuan dan kualiti mungkin berbeza. Dengan lesen berharga EUR 39, anda mendapat teks penuh.</div></details>
+
+            <details class="web-faq-item"><summary><span>Adakah saya memerlukan kad grafik yang berkuasa?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Tidak. Model setempat berjalan lancar dengan
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Ia juga berfungsi sepenuhnya tanpa GPU khusus - cuma sepucuk surat iringan mengambil masa sedikit lebih lama. Jika anda mahukan kelajuan maksimum, anda boleh menyambungkan API sendiri (OpenAI, OpenRouter, Ollama ...) sebagai ganti dan langsung tidak memerlukan kuasa pengkomputeran setempat.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ke manakah data saya pergi (CV, iklan kerja, surat iringan)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Dengan penggunaan setempat, data anda
+                    <strong>tidak pernah meninggalkan PC anda</strong>. CV, iklan kerja dan surat iringan disimpan dalam pangkalan data SQLite setempat pada cakera keras anda. Tiada pendaftaran diperlukan. Sekali sehari LetterLoom bertanya kepada laman web produk tentang versi baharu; tiada data tentang anda dihantar, dan anda boleh mematikannya dalam Tetapan. Jika anda menggunakan awan percuma atau menyambungkan API anda sendiri, CV dan iklan kerja dihantar kepada penyedia AI tersebut.</div></details>
+
+            <details class="web-faq-item"><summary><span>Apakah bezanya dengan ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>dibina khusus untuk permohonan kerja</strong>: Ia secara automatik membandingkan CV anda dengan iklan kerja, mengenal pasti kelayakan yang tiada, menapis kemahiran berulang dan merangka surat iringan mengikut peraturan anti-klise yang tetap. Dengan ChatGPT, anda perlu mengatur langkah-langkah ini sendiri setiap kali dan menulis prom sendiri. LetterLoom melakukannya dalam satu aliran kerja - dan secara setempat jika mahu, tanpa pemindahan data. Perbandingan langsung boleh didapati dalam bahagian di atas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Bagaimana jika laman kerja tidak dapat dibaca?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Sesetengah laman kerja, contohnya LinkedIn, menyekat pembacaan automatik. LetterLoom memberitahu anda apabila ini berlaku. Buka iklan dalam pelayar anda, salin teks dan gunakan Tampal iklan kerja.</div></details>
+
+            <details class="web-faq-item"><summary><span>Dalam bahasa apakah LetterLoom berfungsi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Antara muka pengguna tersedia dalam
+                    <strong>kira-kira 80 bahasa</strong>. Surat iringan yang dijana menggunakan bahasa iklan kerja secara automatik - tanpa mengira bahasa antara muka yang ditetapkan.</div></details>
+
+            <details class="web-faq-item"><summary><span>Bolehkah saya menggunakan lesen pada beberapa PC?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ya. Satu lesen untuk seorang pengguna, dan anda boleh memasang LetterLoom pada semua peranti di bawah kawalan anda. Anda tidak boleh memberikan kunci lesen kepada orang lain.</div></details>
+
+            <details class="web-faq-item"><summary><span>Adakah terdapat bayaran balik?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Pembelian diproses melalui Paddle (Merchant of Record). Peraturan penarikan balik berkanun terpakai - butiran boleh didapati dalam
+                    <a href="/ms/legal/withdrawal/">dasar penarikan balik</a>. Bagi pengguna, hak penarikan balik selama 14 hari terpakai. Memandangkan anda boleh menguji LetterLoom secara percuma terlebih dahulu, kami mengesyorkan anda menggunakan percubaan sebelum membeli.</div></details>
+
+            <details class="web-faq-item"><summary><span>Adakah saya mendapat kemas kini secara percuma?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ya. Kemas kini dalam versi utama semasa (1.x) adalah
+                    <strong>percuma</strong>. Sekiranya versi utama baharu dikeluarkan, kami akan memaklumkan anda terlebih dahulu melalui e-mel.</div></details></div>
+
+        <p class="web-faq-footer">Soalan anda tiada dalam senarai?
+            <a href="/ms/contact/">Borang hubungan</a>
+            - kami biasanya membalas dalam 1-2 hari bekerja.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Bayaran sekali EUR 39. Tanpa langganan.</h2>
+                <p>Uji LetterLoom selama yang anda mahu dan buka kunci surat iringan penuh pada bila-bila masa dengan bayaran sekali - termasuk semua kemas kini dalam versi utama. Tiada kos bulanan, tiada komitmen kontrak.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ms/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Butiran harga</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sedia untuk mencubanya?</h2>
+            <p>Muat turun LetterLoom dan cuba secara percuma - tanpa pendaftaran, tanpa had masa.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Muat turun percuma</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Atau muat turun versi mudah alih (tanpa pemasangan)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ms/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Alat AI praktikal untuk Windows dan .NET. Harga sekali bayar yang berpatutan dan sumber terbuka di bawah MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplikasi</h4>
+                <ul><li><a href="/ms/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ms/letterloom/">LetterLoom</a></li><li><a href="/ms/pricing/">Harga</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ms/smartmediaorganizer/activate/">Aktifkan lesen (SmartMediaOrganizer)</a></li><li><a href="/ms/letterloom/activate/">Aktifkan lesen (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Sumber terbuka</h4>
+                <ul><li><a href="/ms/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ms/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Perundangan</h4>
+                <ul><li><a href="/ms/legal/imprint/">Maklumat penerbit</a></li>
+                    <li><a href="/ms/legal/privacy/">Privasi</a></li>
+                    <li><a href="/ms/legal/terms/">Terma dan Syarat</a></li>
+                    <li><a href="/ms/legal/withdrawal/">Hak penarikan balik</a></li>
+                    <li><a href="/ms/contact/">Borang hubungan</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Dibuat dengan .NET 11 dan Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

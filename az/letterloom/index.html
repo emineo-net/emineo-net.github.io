@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/az/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/az/" class="web-nav-link">Ana səhifə</a><a href="/az/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/az/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/az/opensource/" class="web-nav-link">Açıq mənbə</a>
+            <a href="/az/pricing/" class="web-nav-link">Qiymətləndirmə</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Dil"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Dil"><optgroup label="Təklif olunan"><option value="az" lang="az" selected="">Azərbaycan dili</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Bütün dillər"><option value="af" lang="af">Afrikaans</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="İşıqlı / qaranlıq rejimi dəyiş" aria-label="Rəng sxemini dəyiş"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/az/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom-u sınayın</span>
+                <span class="d-inline d-sm-none">Yüklə</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Süni intellektlə gücləndirilmiş proqramlar</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivasiya məktubları ki, <span class="text-accent">həqiqətən uyğun gəlir</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom iş elanını təhlil edir, CV-nizlə müqayisə edir və fərdi, peşəkar motivasiya məktubu yaradır - yerli olaraq PC-nizdə və ya öz API-niz vasitəsilə.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Pulsuz yüklə</span></a>
+
+                    <a href="/az/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Qiymətə bax - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Və ya portativ versiyanı yükləyin (quraşdırma tələb olunmur)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - pulsuz sınayın - qeydiyyat tələb olunmur</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/az/letterloom/#how-it-works" class="web-hero-shot" aria-label="Demo videonu izlə"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Nümunə motivasiya məktubu<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Nümunə motivasiya məktubu" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Demonu izlə</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom-a ümumi baxış"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Pulsuz sınayın</strong>
+                    <span>Gündə 2 bulud motivasiya məktubu daxildir</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR bir dəfəlik</strong>
+                    <span>abunə yoxdur, gizli xərc yoxdur</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM kifayətdir</strong>
+                    <span>və ya hətta GPU olmadan</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Təxminən 80 dil</strong>
+                    <span>interfeys üçün – məktublar elanın dilində</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Səhifə naviqasiyası"><div class="web-container web-section-nav-inner"><a href="/az/letterloom/#features">Xüsusiyyətlər</a>
+        <a href="/az/letterloom/#example">Nümunə</a>
+        <a href="/az/letterloom/#trial">Pulsuz sınayın</a>
+        <a href="/az/letterloom/#how-it-works">Necə işləyir</a>
+        <a href="/az/letterloom/#screenshots">İnsightlar</a>
+        <a href="/az/letterloom/#compare">Yerli vs. API</a>
+        <a href="/az/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/az/letterloom/#setup">Quraşdırma</a>
+        <a href="/az/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>İnanıcı ərizə üçün lazım olan hər şey</h2>
+            <p>Artıq kopyala-yapıştır yoxdur. LetterLoom uyğunlaşdırmanı edir və motivasiya məktubunu yazır.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>İş elanı daxil et</h3>
+                <p>URL və ya elan mətnini yapışdırın - LetterLoom tələbləri avtomatik çıxarır.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>CV-ni uyğunlaşdır</h3>
+                <p>CV işə qarşı yoxlanılır. Çatışmayan bacarıqlar müəyyən edilir və əlavə edilə bilər.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>CV-nizdəki boşluqları doldurur</h3>
+                <p>Çatışmayan bacarıqlar haqqında qısa suallar CV-nizi tamamlayır. İstənilən dildə cavab verə bilərsiniz.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Vakansiyaları bir yerdə toplayır</h3>
+                <p>Bir neçə vakansiya linkini bir dəfəyə əlavə edin. Hər vakansiya üçün bir məktub və ya növbədəki bütün məktubları bir dəfəyə yazın.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>CV-nizi idxal edir</h3>
+                <p>CV-nizi PDF, DOCX və ya TXT faylından yükləyin. AI ona səliqəli struktur verir.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Motivasiya məktubu yarat</h3>
+                <p>İş elanının dilində, klişesiz, ən əlaqəli layihələrlə.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Yerli və ya API</h3>
+                <p>Tam nəzarət: PC-nizdə yerli modellər və ya öz OpenAI ilə uyğun son nöqtəniz.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Nümunə</h2>
+        <p>Backend proqramçısı üçün alman dilində iş elanı yapışdırırsınız. LetterLoom cavab verir:</p>
+        <pre class="web-code"><code>Qismən uyğunluq. Çatışmayan bacarıqlar: Kubernetes.</code></pre>
+        <p>CV səhifəsində bir qısa suala cavab verirsiniz («Son işəgötürənimdə iki il Kubernetes») və cavabı CV-yə əlavə edirsiniz. Vakansiyalar bölməsinə qayıdıb Motivasiya məktubu yarat düyməsinə klikləyirsiniz və vəzifənin adını çəkən, elanın tələblərini nəzərə alan və adınız, e-poçtunuz və şəhərinizlə imzalanmış alman dilində məktub alırsınız.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Əvvəlcə sınayın, sonra qərar verin</h2>
+                <p>LetterLoom-u yükləyin və lisenziyasız istədiyiniz qədər istifadə edin. Lisenziya olmadan, hər motivasiya məktubu
+                    <strong>watermark ilə qismən redaktə edilmiş önizləmə şəkli kimi göstərilir</strong>.
+                    Əlavə olaraq, yarada bilərsiniz
+                    <strong>pulsuz bulud vasitəsilə gündə 2 motivasiya məktubu</strong>
+                    - API açarı, yerli model tələb olunmur. Bu yolla LetterLoom-un nə edə biləcəyini görə bilərsiniz və sonra tam mətni bir dəfəlik 39 EUR-a açmaq istədiyinizə qərar verə bilərsiniz.</p>
+                <p>Tətbiqdə bulud vasitəsilə məktub yaratmaq üçün iş elanının yanındakı Pulsuz sınaq düyməsinə klikləyin.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>İndi yüklə</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portativ versiya</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Necə işləyir</h2>
+            <p>İş elanından hazır motivasiya məktubuna - bir dəqiqədən az.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Demo videonu izlə" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Brauzeriniz bu videonu oynada bilmir.
+        <a href="video/letterloom-en.mp4">Videonu yüklə</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Səssiz qısa video. Adlar və nümunə məlumatlar uydurmadır, gözləmə müddətləri qısaldılıb.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>İş elanı daxil et</h3>
+                <p>URL və ya elan mətnini yapışdırın. LetterLoom əlaqəli məzmunu çıxarır.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>CV-ni uyğunlaşdır</h3>
+                <p>LetterLoom CV-nizin hansı tələblərə cavab verdiyini - və hansılarının çatışmadığını yoxlayır.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Motivasiya məktubu al</h3>
+                <p>İşin dilində, ən güclü layihələrinizlə - birbaşa ərizə formasına kopyalana bilər.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Proqrama nəzər</h2>
+            <p>LetterLoom-da iş axını belə görünür - iş elanından hazır motivasiya məktubuna.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="İş elanı, 1 və 2-ci mərhələlər və yaradılmış motivasiya məktubu ilə vakansiya görünüşü" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Böyüt</span></button>
+            <figcaption><strong>İş elanı və motivasiya məktubu</strong>
+                <span>URL və ya elan mətnini yapışdırın - LetterLoom mərhələləri aşkar edir və motivasiya məktubunu yaradır.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Çatışmayan bacarıqlar və açıq suallar ilə CV boşluq təhlili" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Böyüt</span></button>
+            <figcaption><strong>Açıq suallar ilə CV uyğunlaşması</strong>
+                <span>Çatışmayan bacarıqlar müəyyən edilir və bir addımda əlavə edilə bilər.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Avadanlıq yoxlanışı və hazır seçim seçimi ilə quraşdırma sehrbazı" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Böyüt</span></button>
+            <figcaption><strong>Quraşdırma Sehrbazı</strong>
+                <span>Avadanlıq yoxlanışı, hazır seçim seçimi və model yükləməsi - yönəldilmiş prosesdə.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="İş elanı və motivasiya məktubu" _bl_2=""><div class="web-lightbox-bar"><strong>İş elanı və motivasiya məktubu</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Bağla</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="İş elanı, 1 və 2-ci mərhələlər və yaradılmış motivasiya məktubu ilə vakansiya görünüşü" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Əvvəlki" title="Əvvəlki"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL və ya elan mətnini yapışdırın - LetterLoom mərhələləri aşkar edir və motivasiya məktubunu yaradır.</span>
+        <button type="button" class="btn btn-light" aria-label="Növbəti" title="Növbəti"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekran görüntüləri 1.0 versiyasındandır və uydurma nümunə məlumatları göstərir.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Yerli Süni İntellekt və ya öz API-niz - siz qərar verin</h2>
+            <p>LetterLoom hər iki yolu dəstəkləyir. Hər ikisinin güclü və zəif tərəfləri var - quraşdırma sehrbazı doğru seçimi etməyinizə kömək edir.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Yerli Süni İntellekt</h3>
+                    <p>Modellər birbaşa PC-nizdə işləyir. Tam məxfilik.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maksimum məxfilik</strong>
+                            <span>CV-niz və iş elanınız heç vaxt kompüterinizi tərk etmir. Üçüncü tərəflərə məlumat ötürülmür.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Davam edən xərc yoxdur</strong>
+                            <span>Token haqqı yoxdur. Satınalmadan sonra limitsiz istifadə.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Oflayn işləyir</strong>
+                            <span>İnternet yoxdur, API açarı yoxdur, qeydiyyat tələb olunmur.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Bəzi avadanlıq tələb olunur</strong>
+                            <span>Yerli modellər cəmi 8 GB VRAM və 16 GB RAM ilə problemsiz işləyir - GPU olmadan da işləyir, sadəcə daha yavaş.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Daha yavaş</strong>
+                            <span>Motivasiya məktubu avadanlıqdan asılı olaraq 1-5 dəqiqə çəkir.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Öz API-niz</h3>
+                    <p>OpenAI ilə uyğun son nöqtə. Özünüz gətirin.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Çox sürətli</strong>
+                            <span>Dəqiqələr əvəzinə saniyələr içində motivasiya məktubu.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Avadanlıq tələb olunmur</strong>
+                            <span>İnternet bağlantısı olan hər hansı PC-də işləyir.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Mümkün olan ən yüksək keyfiyyət</strong>
+                            <span>GPT-4, Claude və ya digər güclü modellər.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Token xərci</strong>
+                            <span>Provayderdən asılı olaraq, hər motivasiya məktubu üçün sentlərdən avrolara qədər.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Məlumat provayderə gedir</strong>
+                            <span>CV və elan API son nöqtəsinə göndərilir.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>İnternet + API açarı tələb olunur</strong>
+                            <span>Bağlantı yoxdur, yaratma yoxdur.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Bizim tövsiyəmiz:</strong>
+                Yerli Süni İntellekt cəmi
+                <strong>8 GB VRAM</strong>
+                (və ya hətta GPU olmadan, sadəcə daha yavaş) və
+                <strong>16 GB RAM</strong>.
+                32 GB RAM və 20 GB boş yaddaşı olanlar daha böyük Qwen3 30B istifadə edə və daha yaxşı motivasiya məktubları ala bilərlər. Öz avadanlığınız olmadan maksimum sürət üçün API son nöqtəsi uyğundur (məs., OpenAI, OpenRouter, Azure OpenAI və ya yerli Ollama). Quraşdırma sehrbazı avadanlığınızı avtomatik aşkar edir və doğru hazır seçimi təklif edir.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Niyə sadəcə ChatGPT deyil?</h2>
+            <p>Əl ilə yazmaq, ChatGPT istifadə etmək və ya LetterLoom - dürüst müqayisə.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Əl ilə</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Hər motivasiya məktubu üçün vaxt</td>
+                    <td>30-60 dəq</td>
+                    <td>5-15 dəq</td>
+                    <td class="web-vs-highlight">1–5 dəq</td></tr>
+                <tr><td>Avtomatik CV uyğunlaşması</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Çatışmayan bacarıqların aşkarlanması</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Klişesiz motivasiya məktubları</td>
+                    <td class="web-vs-mid">çətin</td>
+                    <td class="web-vs-mid">dəyişir</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Məlumat yerli qalır</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">yox (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> istəyə bağlı</td></tr>
+                <tr><td>Xərclər</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/ay</td>
+                    <td class="web-vs-highlight">39 EUR bir dəfəlik</td></tr>
+                <tr><td>Əvvəlcə sınayın</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Promptu özünüz qurun</td>
+                    <td class="web-vs-highlight">Pulsuz önizləmə, vaxt limiti yoxdur</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT yaxşı motivasiya məktubları təqdim edə bilər - əgər doğru promptlar yazsanız. LetterLoom bütün iş axınını idarə edir: elanı daxil et, CV-ni uyğunlaşdır, motivasiya məktubu yaz. İstəsəniz tamamilə yerli, məlumatlarınız heç vaxt serverə çatmadan.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Quraşdırma və ayarlama</h2>
+            <p>Bir neçə dəqiqə ərzində istifadəyə hazırdır. Cəmi 8 GB VRAM (və ya GPU olmadan) ilə işləyir. Quraşdırma sehrbazı sizi addım-addım konfiqurasiya prosesində yönləndirir - avadanlıq yoxlanışı və model yükləməsi daxil.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Yüklə və başlat</h3>
+                <p>Quraşdırıcını işə salın və ya portativ versiyanı başladın. Tətbiqə lazım olan hər şey daxildir.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Quraşdırma sehrbazını işə sal</h3>
+                <p>Sehrbaz avadanlığınızı (CPU, RAM, VRAM, yaddaş) aşkar edir və doğru hazır seçimi təklif edir.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Modelləri konfiqurasiya et</h3>
+                <p>Lokal modellər avtomatik yüklənir (10–20 GB); sonra yan paneldə mühərriki işə salırsınız. Ya da öz API son nöqtənizi daxil edirsiniz.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Başlayın</h3>
+                <p>İmza üçün adınızı, e-poçtunuzu və şəhərinizi Ayarlar → Şəxsi məlumatlar bölməsində daxil edin. Sonra CV-nizi və iş elanını əlavə edin və motivasiya məktubunu yaradın.</p></div></div>
+
+        <h3 class="web-setup-subhead">Dörd quraşdırma variantı</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Güclü PC-lər üçün tövsiyə olunur</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Yerli - Qwen3 30B</h4>
+                <p>Ən yaxşı yerli keyfiyyət. 8 GB VRAM ilə də işləyir - daha yavaş, lakin tam funksional.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (istəyə bağlı)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Orta səviyyəli avadanlıq üçün</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Yerli - Qwen2.5 14B</h4>
+                <p>Daha sürətli və az tələbatlı. Əksər tətbiqlər üçün yaxşı keyfiyyət.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (istəyə bağlı)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX və yeni AMD kartları üçün</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Yerli - Inkling 2 Mini (Strata)</h4>
+                <p>Ayrı Strata proqramı ilə işləyir. Qrafik kartını istifadə edir, qalanı RAM-dan işləyir.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX və ya yeni AMD kartı, 4+ GB VRAM (12 GB tövsiyə olunur)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB boş</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Zəif PC-lər üçün</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Öz API-niz</h4>
+                <p>Özünüz gətirin: OpenAI ilə uyğun son nöqtə. Yerli avadanlıq tələb olunmur.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> İnternet bağlantısı</li>
+                    <li><i class="bi bi-key"></i> API açarı</li>
+                    <li><i class="bi bi-speedometer2"></i> Maksimum sürət</li></ul>
+                <p class="web-setup-models">məs. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Sistem tələbləri</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) və ya daha yenisi</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU nüvəsi</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB boş disk sahəsi</li>
+                        <li><i class="bi bi-cloud"></i> İnternet (yükləmə və API rejimi üçün)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Tövsiyə olunan</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU nüvəsi</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB boş disk sahəsi (Qwen3 30B üçün)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Ayrıca GPU olmadan da lokal modellər işləyir – sadəcə daha yavaş. Maksimum sürət üçün API son nöqtəsi zəif avadanlıqda da işləyir.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Təxminən 80 dil</strong>
+                    <span>Yaradılan motivasiya məktubu avtomatik olaraq iş elanının dilini istifadə edir - hansı UI dilinin təyin edilməsindən asılı olmayaraq.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Yerli yaddaş</strong>
+                    <span>Bütün məlumatlar (CV, motivasiya məktubları, ayarlar) kompüterinizdəki lokal SQLite verilənlər bazasında saxlanılır. Portativ versiya hər şeyi proqram faylının yanında saxlayır.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>İstənilən vaxt keçid et</strong>
+                    <span>Proqramı yenidən quraşdırmadan yerli və API arasında keçid edə bilərsiniz.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Tez-tez verilən suallar</h2>
+            <p>Satınalmadan əvvəl bilmək istədiyiniz hər şey.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom həqiqətən pulsuz sınanıla bilərmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bəli. LetterLoom-u yükləyə və vaxt limiti olmadan istifadə edə bilərsiniz. Lisenziya olmadan, motivasiya məktubları
+                    <strong>watermark ilə qismən redaktə edilmiş önizləmə kimi göstərilir</strong>, və tam mətni kopyalamaq bloklanır. Pulsuz bulud öz modeliniz olmadan gündə 2 motivasiya məktubu yaratmağa imkan verir. Pulsuz host edilmiş modellər istifadə edir, buna görə sürət və keyfiyyət dəyişə bilər. 39 EUR lisenziya ilə tam mətni alırsınız.</div></details>
+
+            <details class="web-faq-item"><summary><span>Güclü qrafik kartına ehtiyacım var?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yox. Yerli modellər
+                    <strong>8 GB VRAM and 16 GB RAM</strong>ilə problemsiz işləyir. Dedikasiya olunmuş GPU olmadan da tam işləyir - onda motivasiya məktubu bir az daha uzun çəkir. Maksimum sürət istəyirsinizsə, öz API-nizi (OpenAI, OpenRouter, Ollama ...) bağlaya bilərsiniz və heç bir yerli hesablama gücünə ehtiyacınız qalmaz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Mənim məlumatlarım hara gedir (CV, iş elanı, motivasiya məktubu)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Yerli istifadədə, məlumatlarınız
+                    <strong>heç vaxt PC-nizi tərk etmir</strong>. CV, iş elanları və motivasiya məktubları sərt diskinizdəki lokal SQLite verilənlər bazasında saxlanılır. Qeydiyyat tələb olunmur. Gündə bir dəfə LetterLoom məhsulun veb-saytından yeni versiya olub-olmadığını soruşur; sizin haqqınızda heç bir məlumat göndərilmir və bunu Ayarlar bölməsində söndürə bilərsiniz. Pulsuz buluddan istifadə etsəniz və ya öz API-nizi qoşsanız, CV və iş elanı həmin AI provayderinə göndərilir.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT-dən fərqi nədir?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>xüsusi olaraq ərizələr üçün hazırlanıb</strong>: O, CV-nizi iş elanı ilə avtomatik müqayisə edir, çatışmayan ixtisasları müəyyənləşdirir, təkrarlanan bacarıqları süzür və motivasiya məktubunu klişelərə qarşı sabit qaydalara uyğun tərtib edir. ChatGPT ilə bu addımları hər dəfə özünüz əlaqələndirməli və promptu özünüz yazmalısınız. LetterLoom bunu bir iş axınında edir - istəsəniz, məlumat ötürülmədən yerli olaraq. Birbaşa müqayisəni yuxarıdakı bölmədə tapa bilərsiniz.</div></details>
+
+            <details class="web-faq-item"><summary><span>İş saytı oxuna bilmirsə nə etməli?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bəzi iş saytları, məsələn LinkedIn, avtomatik oxumanı bloklayır. Bu baş verəndə LetterLoom sizə xəbər verir. Elanı brauzerdə açın, mətni kopyalayın və İş elanı yapışdır funksiyasından istifadə edin.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom hansı dillərdə işləyir?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">İstifadəçi interfeysi mövcuddur
+                    <strong>təxminən 80 dil</strong>. Yaradılan motivasiya məktubu avtomatik olaraq iş elanının dilini istifadə edir - hansı UI dilinin təyin edilməsindən asılı olmayaraq.</div></details>
+
+            <details class="web-faq-item"><summary><span>Lisenziyanı bir neçə PC-də istifadə edə bilərəmmi?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bəli. Lisenziya bir istifadəçi üçündür və LetterLoom-u nəzarətinizdə olan bütün cihazlara quraşdıra bilərsiniz. Lisenziya açarını başqalarına verə bilməzsiniz.</div></details>
+
+            <details class="web-faq-item"><summary><span>Geri qaytarma varmı?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Alış Paddle (Merchant of Record) vasitəsilə emal olunur. Qanuni geri çəkilmə qaydaları tətbiq olunur - detalları
+                    <a href="/az/legal/withdrawal/">geri çəkilmə siyasətimizdə</a>. İstehlakçılar üçün 14 günlük geri çəkilmə hüququ tətbiq olunur. LetterLoom-u əvvəlcədən pulsuz sınaya bildiyiniz üçün, satınalmadan əvvəl sınaqdan istifadə etməyi tövsiyə edirik.</div></details>
+
+            <details class="web-faq-item"><summary><span>Yenilənmələri pulsuz alıram?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Bəli. Cari əsas versiyanın (1.x) daxilindəki yenilənmələr
+                    <strong>pulsuzdur</strong>. Yeni əsas versiya çıxsa, sizi əvvəlcədən e-poçtla məlumatlandıracağıq.</div></details></div>
+
+        <p class="web-faq-footer">Sualınız siyahıda yoxdur?
+            <a href="/az/contact/">Əlaqə forması</a>
+            - biz adətən 1-2 iş günü ərzində cavab veririk.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Bir dəfəlik 39 EUR. Abunə yoxdur.</h2>
+                <p>LetterLoom-u istədiyiniz qədər sınayın və tam motivasiya məktublarını istənilən vaxt bir dəfəlik ödənişlə açın - əsas versiyanın daxilindəki bütün yenilənmələr daxil. Aylıq xərc yoxdur, müqavilə öhdəliyi yoxdur.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/az/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Qiymət detalları</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sınamağa hazırsınız?</h2>
+            <p>LetterLoom-u yükləyin və pulsuz sınayın - qeydiyyat yoxdur, vaxt limiti yoxdur.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Pulsuz yüklə</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Və ya portativ versiyanı yükləyin (quraşdırma tələb olunmur)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/az/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows və .NET üçün praktiki AI alətləri. Ədalətli bir dəfəlik qiymətlər və MIT altında açıq mənbə.</p></div>
+
+            <div class="web-footer-col"><h4>Proqramlar</h4>
+                <ul><li><a href="/az/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/az/letterloom/">LetterLoom</a></li><li><a href="/az/pricing/">Qiymətləndirmə</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/az/smartmediaorganizer/activate/">Lisenziyanı aktivləşdir (SmartMediaOrganizer)</a></li><li><a href="/az/letterloom/activate/">Lisenziyanı aktivləşdir (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Açıq mənbə</h4>
+                <ul><li><a href="/az/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/az/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Hüquqi</h4>
+                <ul><li><a href="/az/legal/imprint/">Nəşr məlumatı</a></li>
+                    <li><a href="/az/legal/privacy/">Məxfilik</a></li>
+                    <li><a href="/az/legal/terms/">Şərtlər və Qaydalar</a></li>
+                    <li><a href="/az/legal/withdrawal/">Geri çəkilmə hüququ</a></li>
+                    <li><a href="/az/contact/">Əlaqə forması</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 və Blazor WASM ilə hazırlanıb</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

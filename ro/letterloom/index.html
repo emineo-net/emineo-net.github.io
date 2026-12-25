@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ro/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ro/" class="web-nav-link">Acasă</a><a href="/ro/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ro/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ro/opensource/" class="web-nav-link">Open source</a>
+            <a href="/ro/pricing/" class="web-nav-link">Prețuri</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Limbă"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Limbă"><optgroup label="Sugerate"><option value="ro" lang="ro" selected="">Română</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Toate limbile"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Comută între luminos și întunecat" aria-label="Schimbă schema de culori"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ro/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Încearcă LetterLoom</span>
+                <span class="d-inline d-sm-none">Descarcă</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Candidaturi asistate de AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Scrisori de intenție care <span class="text-accent">chiar se potrivesc</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analizează anunțul, îl compară cu CV-ul dvs. și creează o scrisoare de intenție individuală și profesionistă - local pe PC sau prin propriul API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Descarcă gratuit</span></a>
+
+                    <a href="/ro/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Vezi prețul - 39 EUR</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Sau descărcați versiunea portabilă (fără instalare)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - testați gratuit - fără înregistrare</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ro/letterloom/#how-it-works" class="web-hero-shot" aria-label="Vezi videoclipul demonstrativ"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Exemplu de scrisoare de intenție<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Exemplu de scrisoare de intenție" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Vezi demonstrația</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom pe scurt"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Testează gratuit</strong>
+                    <span>2 scrisori din cloud pe zi incluse</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 EUR o singură dată</strong>
+                    <span>fără abonament, fără costuri ascunse</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM sunt suficienți</strong>
+                    <span>sau chiar fără GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Aproximativ 80 de limbi</strong>
+                    <span>pentru interfață – scrisori în limba anunțului</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigare în pagină"><div class="web-container web-section-nav-inner"><a href="/ro/letterloom/#features">Funcții</a>
+        <a href="/ro/letterloom/#example">Exemplu</a>
+        <a href="/ro/letterloom/#trial">Testează gratuit</a>
+        <a href="/ro/letterloom/#how-it-works">Cum funcționează</a>
+        <a href="/ro/letterloom/#screenshots">Imagini din aplicație</a>
+        <a href="/ro/letterloom/#compare">Local sau API</a>
+        <a href="/ro/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ro/letterloom/#setup">Configurare</a>
+        <a href="/ro/letterloom/#faq">Întrebări frecvente</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Tot ce vă trebuie pentru o candidatură convingătoare</h2>
+            <p>Gata cu copierea și lipirea. LetterLoom face comparația și scrie scrisoarea de intenție.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Introduceți anunțul</h3>
+                <p>Lipiți un URL sau textul anunțului - LetterLoom extrage automat cerințele.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Comparați CV-ul</h3>
+                <p>CV-ul este verificat în raport cu postul. Competențele lipsă sunt identificate și pot fi adăugate.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Completează golurile din CV</h3>
+                <p>Întrebări scurte despre competențele lipsă vă completează CV-ul. Puteți răspunde în orice limbă.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Adună posturile într-un singur loc</h3>
+                <p>Adăugați mai multe linkuri de posturi deodată. Scrieți câte o scrisoare pentru fiecare post sau toate scrisorile din coadă dintr-odată.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importă CV-ul</h3>
+                <p>Încărcați CV-ul din PDF, DOCX sau TXT. AI-ul îi dă o structură clară.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Generați scrisoarea</h3>
+                <p>În limba anunțului, fără clișee, cu cele mai relevante proiecte.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Local sau API</h3>
+                <p>Control deplin: modele locale pe PC sau propriul endpoint compatibil cu OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exemplu</h2>
+        <p>Lipiți un anunț în germană pentru un dezvoltator backend. LetterLoom răspunde:</p>
+        <pre class="web-code"><code>Potrivire parțială. Competențe lipsă: Kubernetes.</code></pre>
+        <p>Pe pagina CV răspundeți la o întrebare scurtă („Doi ani de Kubernetes la ultimul angajator”) și adăugați răspunsul în CV. Înapoi la Posturi vacante, faceți clic pe Creează scrisoarea de intenție și primiți o scrisoare în germană care numește postul, preia cerințele din anunț și este semnată cu numele, e-mailul și orașul dumneavoastră.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Testați întâi, apoi decideți</h2>
+                <p>Descărcați LetterLoom și folosiți-l fără licență oricât doriți. Fără licență, fiecare scrisoare de intenție este afișată ca
+                    <strong>imagine de previzualizare parțial ascunsă, cu filigran</strong>.
+                    În plus, puteți crea
+                    <strong>2 scrisori de intenție pe zi prin cloudul gratuit</strong>
+                    - fără cheie API și fără model local. Astfel puteți vedea ce poate LetterLoom și apoi decide dacă doriți să deblocați textul integral pentru 39 EUR, plătiți o singură dată.</p>
+                <p>În aplicație, faceți clic pe Test gratuit lângă un anunț pentru a crea o scrisoare prin cloud.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Descarcă acum</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Versiune portabilă</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Cum funcționează</h2>
+            <p>De la anunț la scrisoarea de intenție finală - în mai puțin de un minut.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Vezi videoclipul demonstrativ" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Browserul dvs. nu poate reda acest videoclip.
+        <a href="video/letterloom-en.mp4">Descarcă videoclipul</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Videoclip scurt fără sunet. Numele și datele exemplificative sunt fictive, timpii de așteptare sunt scurtați.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Introduceți anunțul</h3>
+                <p>Lipiți un URL sau textul anunțului. LetterLoom extrage conținutul relevant.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Comparați CV-ul</h3>
+                <p>LetterLoom verifică ce cerințe îndeplinește CV-ul dvs. - și care lipsesc.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Obțineți scrisoarea</h3>
+                <p>În limba postului, cu cele mai puternice proiecte ale dvs. - gata de copiat direct în formularul de candidatură.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>O privire în aplicație</h2>
+            <p>Așa arată fluxul de lucru în LetterLoom - de la anunț la scrisoarea de intenție finală.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Vizualizarea postului cu anunțul, fazele 1 și 2 și scrisoarea de intenție generată" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Anunț și scrisoare de intenție</strong>
+                <span>Lipiți un URL sau textul anunțului - LetterLoom detectează fazele și generează scrisoarea de intenție.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Analiza lacunelor din CV cu competențe lipsă și întrebări deschise" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Comparația CV-ului cu întrebări deschise</strong>
+                <span>Competențele lipsă sunt identificate și pot fi adăugate într-un singur pas.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Asistent de configurare cu verificarea hardware-ului și alegerea unei presetări" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Asistent de configurare</strong>
+                <span>Verificarea hardware-ului, alegerea presetării și descărcarea modelului - într-un proces ghidat.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Anunț și scrisoare de intenție" _bl_2=""><div class="web-lightbox-bar"><strong>Anunț și scrisoare de intenție</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Închide</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Vizualizarea postului cu anunțul, fazele 1 și 2 și scrisoarea de intenție generată" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Anterior" title="Anterior"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Lipiți un URL sau textul anunțului - LetterLoom detectează fazele și generează scrisoarea de intenție.</span>
+        <button type="button" class="btn btn-light" aria-label="Înainte" title="Înainte"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Capturile de ecran sunt din versiunea 1.0 și prezintă date fictive.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI local sau propriul API - dvs. decideți</h2>
+            <p>LetterLoom acceptă ambele variante. Ambele au puncte forte și puncte slabe - asistentul de configurare vă ajută să alegeți corect.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI local</h3>
+                    <p>Modelele rulează direct pe PC-ul dvs. Confidențialitate deplină.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Confidențialitate maximă</strong>
+                            <span>CV-ul și anunțul nu părăsesc niciodată computerul. Niciun transfer de date către terți.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Fără costuri recurente</strong>
+                            <span>Fără taxe pe token. Utilizare nelimitată după cumpărare.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Funcționează offline</strong>
+                            <span>Nu necesită internet, cheie API sau înregistrare.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Necesită ceva hardware</strong>
+                            <span>Modelele locale rulează fluid cu doar 8 GB VRAM și 16 GB RAM - funcționează și fără GPU, doar mai lent.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Mai lent</strong>
+                            <span>O scrisoare de intenție durează 1-5 minute, în funcție de hardware.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Propriul API</h3>
+                    <p>Endpoint compatibil cu OpenAI. Aduceți-l pe al dvs.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Foarte rapid</strong>
+                            <span>Scrisoarea de intenție în câteva secunde, nu minute.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Fără hardware special</strong>
+                            <span>Rulează pe orice PC cu conexiune la internet.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Cea mai înaltă calitate posibilă</strong>
+                            <span>GPT-4, Claude sau alte modele puternice.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Costuri pe token</strong>
+                            <span>În funcție de furnizor, de la câțiva cenți la câțiva euro per scrisoare.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Datele ajung la furnizor</strong>
+                            <span>CV-ul și anunțul sunt trimise către endpointul API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Necesită internet și cheie API</strong>
+                            <span>Fără conexiune, fără generare.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Recomandarea noastră:</strong>
+                AI-ul local funcționează cu doar
+                <strong>8 GB VRAM</strong>
+                (sau chiar fără GPU, doar mai lent) și
+                <strong>16 GB RAM</strong>.
+                Cei cu 32 GB RAM și 20 GB spațiu liber pot folosi modelul mai mare Qwen3 30B și obțin scrisori și mai bune. Pentru viteză maximă fără hardware propriu este potrivit un endpoint API (de ex. OpenAI, OpenRouter, Azure OpenAI sau un Ollama local). Asistentul de configurare detectează automat hardware-ul și propune presetarea potrivită.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>De ce nu pur și simplu ChatGPT?</h2>
+            <p>Scriere manuală, ChatGPT sau LetterLoom - o comparație onestă.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Manual</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Timp per scrisoare</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Comparare automată a CV-ului</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Detectarea competențelor lipsă</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Scrisori fără clișee</td>
+                    <td class="web-vs-mid">dificil</td>
+                    <td class="web-vs-mid">variază</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Datele rămân local</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nu (server)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> opțional</td></tr>
+                <tr><td>Costuri</td>
+                    <td>0 EUR</td>
+                    <td>0-20 EUR/lună</td>
+                    <td class="web-vs-highlight">39 EUR o singură dată</td></tr>
+                <tr><td>Testare înainte de</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Construiți singur promptul</td>
+                    <td class="web-vs-highlight">Previzualizare gratuită, fără limită de timp</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT poate produce scrisori de intenție bune - dacă scrieți prompturile potrivite. LetterLoom preia întregul flux: introducerea anunțului, compararea CV-ului, redactarea scrisorii. La dorință complet local, fără ca datele să ajungă vreodată pe un server.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalare și configurare</h2>
+            <p>Gata de utilizare în câteva minute. Rulează cu doar 8 GB VRAM (sau fără GPU). Asistentul de configurare vă ghidează pas cu pas - inclusiv verificarea hardware-ului și descărcarea modelului.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Descărcați și porniți</h3>
+                <p>Rulați programul de instalare sau porniți versiunea portabilă. Tot ce are nevoie aplicația este inclus.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Rulați asistentul de configurare</h3>
+                <p>Asistentul detectează hardware-ul (CPU, RAM, VRAM, spațiu de stocare) și propune presetarea potrivită.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Configurați modelele</h3>
+                <p>Modelele locale se descarcă automat (10–20 GB); apoi porniți motorul din bara laterală. Sau introduceți propriul endpoint API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Începeți</h3>
+                <p>Introduceți numele, e-mailul și orașul în Setări → Date personale pentru semnătură. Apoi adăugați CV-ul și un anunț și creați scrisoarea de intenție.</p></div></div>
+
+        <h3 class="web-setup-subhead">Cele patru variante de configurare</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Recomandat pentru PC-uri puternice</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Local - Qwen3 30B</h4>
+                <p>Cea mai bună calitate locală. Rulează și cu 8 GB VRAM - mai lent, dar complet funcțional.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opțional)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB liber</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pentru hardware mediu</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Local - Qwen2.5 14B</h4>
+                <p>Mai rapid și mai puțin solicitant. Calitate bună pentru majoritatea candidaturilor.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (opțional)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB liber</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pentru plăci RTX și AMD recente</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Local - Inkling 2 Mini (Strata)</h4>
+                <p>Rulează cu aplicația separată Strata. Folosește placa grafică, restul rulează din RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> Placă NVIDIA RTX sau AMD recentă, 4+ GB VRAM (12 GB recomandat)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB liber</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Pentru PC-uri mai slabe</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Propriul API</h4>
+                <p>Aduceți-l pe al dvs.: endpoint compatibil cu OpenAI. Nu necesită hardware local.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Conexiune la internet</li>
+                    <li><i class="bi bi-key"></i> Cheie API</li>
+                    <li><i class="bi bi-speedometer2"></i> Viteză maximă</li></ul>
+                <p class="web-setup-models">de ex. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Cerințe de sistem</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minime</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 de biți) sau mai nou</li>
+                        <li><i class="bi bi-cpu"></i> 4 nuclee CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB spațiu liber pe disc</li>
+                        <li><i class="bi bi-cloud"></i> Internet (pentru descărcare și modul API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Recomandat</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 de biți)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ nuclee CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB spațiu liber pe disc (pentru Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Fără GPU dedicat, modelele locale rulează și ele – doar mai încet. Pentru viteză maximă, un endpoint API funcționează și pe hardware mai slab.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Aproximativ 80 de limbi</strong>
+                    <span>Scrisoarea de intenție generată folosește automat limba anunțului - indiferent de limba interfeței.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Stocare locală</strong>
+                    <span>Toate datele (CV, scrisori de intenție, setări) sunt stocate într-o bază de date SQLite locală pe PC-ul dumneavoastră. Versiunea portabilă păstrează totul lângă fișierul programului.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Comutați oricând</strong>
+                    <span>Puteți comuta între local și API fără a reinstala aplicația.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Întrebări frecvente</h2>
+            <p>Tot ce doriți să știți înainte de cumpărare.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom chiar poate fi testat gratuit?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Da. Puteți descărca LetterLoom și îl puteți folosi fără limită de timp. Fără licență, scrisorile de intenție sunt afișate ca
+                    <strong>previzualizare parțial ascunsă, cu filigran</strong>, iar copierea textului integral este blocată. Cloudul gratuit vă permite să creați 2 scrisori de intenție pe zi fără model propriu. Folosește modele găzduite gratuite, deci viteza și calitatea pot varia. Cu o licență de 39 EUR primiți textul integral.</div></details>
+
+            <details class="web-faq-item"><summary><span>Am nevoie de o placă grafică puternică?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nu. Modelele locale rulează fluid cu
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Funcționează și complet fără GPU dedicat - atunci o scrisoare durează puțin mai mult. Dacă doriți viteză maximă, puteți conecta în schimb propriul API (OpenAI, OpenRouter, Ollama ...) și nu aveți nevoie de nicio putere de calcul locală.</div></details>
+
+            <details class="web-faq-item"><summary><span>Unde ajung datele mele (CV, anunț, scrisoare)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">La utilizarea locală, datele dvs.
+                    <strong>nu părăsesc niciodată PC-ul</strong>. CV-ul, anunțurile și scrisorile de intenție sunt stocate într-o bază de date SQLite locală pe hard diskul dumneavoastră. Nu este nevoie de înregistrare. O dată pe zi, LetterLoom întreabă site-ul produsului dacă există o versiune nouă; nu se trimit date despre dumneavoastră, iar verificarea se poate dezactiva din Setări. Dacă folosiți cloudul gratuit sau vă conectați propriul API, CV-ul și anunțul sunt trimise către acel furnizor AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Care este diferența față de ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom este
+                    <strong>creat special pentru candidaturi</strong>: compară automat CV-ul cu anunțul, identifică calificările lipsă, filtrează competențele redundante și formulează scrisoarea după reguli fixe anti-clișee. Cu ChatGPT trebuie să orchestrați singur acești pași de fiecare dată și să scrieți singur promptul. LetterLoom face totul într-un singur flux - opțional local, fără transfer de date. O comparație directă găsiți în secțiunea de mai sus.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ce faceți dacă un site de joburi nu poate fi citit?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Unele site-uri de joburi, de exemplu LinkedIn, blochează citirea automată. LetterLoom vă anunță când se întâmplă asta. Deschideți anunțul în browser, copiați textul și folosiți Lipește anunțul.</div></details>
+
+            <details class="web-faq-item"><summary><span>În ce limbi funcționează LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Interfața este disponibilă în
+                    <strong>aproximativ 80 de limbi</strong>. Scrisoarea de intenție generată folosește automat limba anunțului - indiferent de limba interfeței.</div></details>
+
+            <details class="web-faq-item"><summary><span>Pot folosi licența pe mai multe PC-uri?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Da. O licență este pentru un utilizator, iar LetterLoom poate fi instalat pe toate dispozitivele aflate sub controlul dumneavoastră. Cheia de licență nu poate fi transmisă altor persoane.</div></details>
+
+            <details class="web-faq-item"><summary><span>Se pot returna banii?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Cumpărarea este procesată prin Paddle (Merchant of Record). Se aplică regulile legale de retragere - detalii găsiți în
+                    <a href="/ro/legal/withdrawal/">politica de retragere</a>. Pentru consumatori se aplică dreptul de retragere de 14 zile. Deoarece puteți testa LetterLoom gratuit în prealabil, vă recomandăm să folosiți perioada de probă înainte de cumpărare.</div></details>
+
+            <details class="web-faq-item"><summary><span>Primesc actualizările gratuit?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Da. Actualizările din cadrul versiunii majore curente (1.x) sunt
+                    <strong>gratuite</strong>. Dacă va apărea vreodată o nouă versiune majoră, vă vom informa în prealabil prin e-mail.</div></details></div>
+
+        <p class="web-faq-footer">Întrebarea dvs. nu se află în listă?
+            <a href="/ro/contact/">Formular de contact</a>
+            - de obicei răspundem în 1-2 zile lucrătoare.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39 EUR o singură dată. Fără abonament.</h2>
+                <p>Testați LetterLoom oricât doriți și deblocați oricând scrisorile integrale printr-o plată unică - inclusiv toate actualizările din versiunea majoră. Fără costuri lunare, fără obligații contractuale.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ro/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Detalii despre preț</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sunteți gata să îl încercați?</h2>
+            <p>Descărcați LetterLoom și testați-l gratuit - fără înregistrare, fără limită de timp.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Descarcă gratuit</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Sau descărcați versiunea portabilă (fără instalare)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ro/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Instrumente AI practice pentru Windows și .NET. Prețuri corecte, cu plată unică, și software open source sub licența MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplicații</h4>
+                <ul><li><a href="/ro/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ro/letterloom/">LetterLoom</a></li><li><a href="/ro/pricing/">Prețuri</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ro/smartmediaorganizer/activate/">Activează licența (SmartMediaOrganizer)</a></li><li><a href="/ro/letterloom/activate/">Activează licența (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/ro/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ro/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Informații juridice</h4>
+                <ul><li><a href="/ro/legal/imprint/">Date editoriale</a></li>
+                    <li><a href="/ro/legal/privacy/">Confidențialitate</a></li>
+                    <li><a href="/ro/legal/terms/">Termeni și condiții</a></li>
+                    <li><a href="/ro/legal/withdrawal/">Dreptul de retragere</a></li>
+                    <li><a href="/ro/contact/">Formular de contact</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Realizat cu .NET 11 și Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/am/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/am/" class="web-nav-link">መነሻ</a><a href="/am/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/am/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/am/opensource/" class="web-nav-link">ክፍት ምንጭ</a>
+            <a href="/am/pricing/" class="web-nav-link">ዋጋ</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ቋንቋ"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ቋንቋ"><optgroup label="የተጠቆሙ"><option value="am" lang="am" selected="">አማርኛ</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ሁሉም ቋንቋዎች"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ብርሃን / ጨለማ ቀይር" aria-label="የቀለም ዘይቤ ቀይር"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/am/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoomን ይሞክሩ</span>
+                <span class="d-inline d-sm-none">አውርድ</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> በAI የተጎለበቱ መተግበሪያዎች</span>
+                <h1 class="web-hero-title" tabindex="-1">የሽፋን ደብዳቤዎች እነዚህ <span class="text-accent">በእውነት የሚስማሙ</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom የሥራ ማስታወቂያውን ይተነትናል፣ ከሲቪዎ ጋር ያነጻጽራል፣ እና ግለሰባዊ፣ ሙያዊ የሽፋን ደብዳቤ ይፈጥራል - በእርስዎ ፒሲ ላይ በአካባቢያዊ ወይም በራስዎ API በኩል።</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>በነጻ አውርድ</span></a>
+
+                    <a href="/am/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>ዋጋ ተመልከት - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            ወይም ተንቀሳቃሹን ስሪት ያውርዱ (መጫን አያስፈልግም)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - በነጻ ይሞክሩት - ምዝገባ አያስፈልግም</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/am/letterloom/#how-it-works" class="web-hero-shot" aria-label="የማሳያ ቪዲዮ ተመልከት"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>ናሙና የሽፋን ደብዳቤ<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="ናሙና የሽፋን ደብዳቤ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ማሳያ ተመልከት</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom በአጭሩ"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>በነጻ ሞክር</strong>
+                    <span>በቀን 2 የክላውድ የሽፋን ደብዳቤዎች ተካትተዋል</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 የአንድ ጊዜ</strong>
+                    <span>ደንበኝነት የለም፣ ድብቅ ወጪ የለም</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM በቂ ነው</strong>
+                    <span>ወይም ያለ GPU እንኳን</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>ወደ 80 ቋንቋዎች</strong>
+                    <span>ለበይነገጹ – ደብዳቤዎች በማስታወቂያው ቋንቋ</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="የገጽ አሰሳ"><div class="web-container web-section-nav-inner"><a href="/am/letterloom/#features">ባህሪያት</a>
+        <a href="/am/letterloom/#example">ምሳሌ</a>
+        <a href="/am/letterloom/#trial">በነጻ ሞክር</a>
+        <a href="/am/letterloom/#how-it-works">እንዴት እንደሚሠራ</a>
+        <a href="/am/letterloom/#screenshots">ግንዛቤዎች</a>
+        <a href="/am/letterloom/#compare">አካባቢያዊ vs. API</a>
+        <a href="/am/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/am/letterloom/#setup">ማዋቀር</a>
+        <a href="/am/letterloom/#faq">ተደጋጋሚ ጥያቄዎች</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ለአሳማኝ ማመልከቻ የሚያስፈልግዎ ሁሉ</h2>
+            <p>ከእንግዲህ ኮፒ-መለጠፍ የለም። LetterLoom ተመሳሳይነቱን ያደርጋል፣ የሽፋን ደብዳቤውንም ይጽፋል።</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>የሥራ ማስታወቂያ አስገባ</h3>
+                <p>URL ወይም የማስታወቂያ ጽሑፍ ይለጥፉ - LetterLoom መስፈርቶቹን በራስ-ሰር ያወጣል።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>ሲቪ አነጻጽር</h3>
+                <p>ሲቪው ከሥራው ጋር ይመረመራል። የጎደሉ ክህሎቶች ይለያሉ እና ሊጨመሩ ይችላሉ።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>በሲቪዎ ውስጥ ያሉ ክፍተቶችን ይሞላል</h3>
+                <p>ስለጎደሉ ክህሎቶች አጫጭር ጥያቄዎች ሲቪዎን ያሰፋሉ። በማንኛውም ቋንቋ መመለስ ይችላሉ።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>ሥራዎችን በአንድ ቦታ ይሰበስባል</h3>
+                <p>በርካታ የሥራ አገናኞችን በአንድ ጊዜ ያክሉ። ለእያንዳንዱ ሥራ አንድ ደብዳቤ ይጻፉ ወይም በወረፋው ያሉትን ደብዳቤዎች ሁሉ በአንድ ጊዜ።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>ሲቪዎን ያስመጣል</h3>
+                <p>ሲቪዎን ከPDF፣ DOCX ወይም TXT ይጫኑ። AI ንጹህ መዋቅር ይሰጠዋል።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>የሽፋን ደብዳቤ ፍጠር</h3>
+                <p>በሥራ ማስታወቂያው ቋንቋ፣ ያለ አረፍተ ነገር፣ ከሚመለከቱት ፕሮጀክቶች ጋር።</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>አካባቢያዊ ወይም API</h3>
+                <p>ሙሉ ቁጥጥር፦ በእርስዎ ፒሲ ላይ የአካባቢ ሞዴሎች ወይም ከOpenAI ጋር ተኳሃኝ የሆነ የራስዎ አቅጣጫ።</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ምሳሌ</h2>
+        <p>ለbackend ገንቢ የጀርመንኛ የሥራ ማስታወቂያ ይለጥፋሉ። LetterLoom እንዲህ ይመልሳል፦</p>
+        <pre class="web-code"><code>ከፊል ተመሳሳይነት። የጎደሉ ክህሎቶች፦ Kubernetes።</code></pre>
+        <p>በሲቪ ገጽ ላይ አንድ አጭር ጥያቄ ይመልሳሉ («በመጨረሻው አሠሪዬ ዘንድ ሁለት ዓመት Kubernetes») እና ወደ ሲቪዎ ያክሉታል። ወደ ቅጥሮች ተመልሰው የሽፋን ደብዳቤ ፍጠር ሲጫኑ የሥራ መደቡን የሚጠቅስ፣ የማስታወቂያውን መስፈርቶች የሚያነሳ እና በስምዎ፣ በኢሜይልዎና በከተማዎ የተፈረመ የጀርመንኛ ደብዳቤ ያገኛሉ።</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>መጀመሪያ ይሞክሩ፣ ከዚያ ይወስኑ</h2>
+                <p>LetterLoomን ያውርዱና ያለ ፍቃድ ለፈለጉት ጊዜ ይጠቀሙበት። ያለ ፍቃድ እያንዳንዱ የሽፋን ደብዳቤ እንደ
+                    <strong>በከፊል የተሸፈነ ቅድመ እይታ ምስል ከውሃ ምልክት ጋር ይታያል</strong>.
+                    በተጨማሪም መፍጠር ይችላሉ
+                    <strong>በቀን 2 የሽፋን ደብዳቤዎች በነጻው ክላውድ በኩል</strong>
+                    - API ቁልፍ አያስፈልግም፣ የአካባቢ ሞዴልም አያስፈልግም። በዚህ መንገድ LetterLoom ምን ማድረግ እንደሚችል ማየት ይችላሉ፣ ከዚያም ሙሉውን ጽሑፍ በአንድ ጊዜ EUR 39 ለመክፈት ይፈልጉ እንደሆነ ይወስናሉ።</p>
+                <p>በመተግበሪያው ውስጥ በደመና በኩል ደብዳቤ ለመፍጠር ከሥራ ማስታወቂያው አጠገብ ያለውን ነጻ ሙከራ ይጫኑ።</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>አሁን አውርድ</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            ተንቀሳቃሽ ስሪት</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>እንዴት እንደሚሠራ</h2>
+            <p>ከሥራ ማስታወቂያ እስከ የተጠናቀቀ የሽፋን ደብዳቤ - ከአንድ ደቂቃ በታች።</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="የማሳያ ቪዲዮ ተመልከት" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        አሳሽዎ ይህን ቪዲዮ ማጫወት አይችልም።
+        <a href="video/letterloom-en.mp4">ቪዲዮ አውርድ</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    አጭር ቪዲዮ ያለድምጽ። ስሞችና ናሙና ውሂብ ምናባዊ ናቸው፣ የመጠበቂያ ጊዜዎች አጠር ተደርገዋል።</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>የሥራ ማስታወቂያ አስገባ</h3>
+                <p>URL ወይም የማስታወቂያ ጽሑፍ ይለጥፉ። LetterLoom አግባብነት ያለውን ይዘት ያወጣል።</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>ሲቪ አነጻጽር</h3>
+                <p>LetterLoom ሲቪዎ የትኞቹን መስፈርቶች እንደሚያሟላ - እና የትኞቹ እንደጎደሉ ያረጋግጣል።</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>የሽፋን ደብዳቤ አግኝ</h3>
+                <p>በሥራው ቋንቋ፣ ከእርስዎ ጠንካራ ፕሮጀክቶች ጋር - በቀጥታ ወደ ማመልከቻ ቅጹ ሊቀዳ የሚችል።</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ወደ መተግበሪያው አንድ እይታ</h2>
+            <p>በLetterLoom ውስጥ የሥራ ፍሰቱ ይህን ይመስላል - ከሥራ ማስታወቂያ እስከ የተጠናቀቀ የሽፋን ደብዳቤ።</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="የቅጥር እይታ ከሥራ ማስታወቂያ፣ ደረጃዎች 1 እና 2፣ እና ከተፈጠረ የሽፋን ደብዳቤ ጋር" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> አሳድግ</span></button>
+            <figcaption><strong>የሥራ ማስታወቂያና የሽፋን ደብዳቤ</strong>
+                <span>URL ወይም የማስታወቂያ ጽሑፍ ይለጥፉ - LetterLoom ደረጃዎችን ይለያል፣ የሽፋን ደብዳቤውንም ይፈጥራል።</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="የሲቪ ክፍተት ትንተና ከጎደሉ ክህሎቶችና ከክፍት ጥያቄዎች ጋር" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> አሳድግ</span></button>
+            <figcaption><strong>የሲቪ ማነጻጸር ከክፍት ጥያቄዎች ጋር</strong>
+                <span>የጎደሉ ክህሎቶች ይለያሉ፣ በአንድ ደረጃም ሊጨመሩ ይችላሉ።</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="የማዋቀር አዋቂ ከሃርድዌር ማረጋገጫና ከቅድመ-ቅንብር ምርጫ ጋር" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> አሳድግ</span></button>
+            <figcaption><strong>የማዋቀር አዋቂ</strong>
+                <span>የሃርድዌር ማረጋገጫ፣ የቅድመ-ቅንብር ምርጫ፣ እና የሞዴል ማውረድ - በመመሪያ ሂደት።</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="የሥራ ማስታወቂያና የሽፋን ደብዳቤ" _bl_2=""><div class="web-lightbox-bar"><strong>የሥራ ማስታወቂያና የሽፋን ደብዳቤ</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ዝጋ</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="የቅጥር እይታ ከሥራ ማስታወቂያ፣ ደረጃዎች 1 እና 2፣ እና ከተፈጠረ የሽፋን ደብዳቤ ጋር" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ቀዳሚ" title="ቀዳሚ"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL ወይም የማስታወቂያ ጽሑፍ ይለጥፉ - LetterLoom ደረጃዎችን ይለያል፣ የሽፋን ደብዳቤውንም ይፈጥራል።</span>
+        <button type="button" class="btn btn-light" aria-label="ቀጣይ" title="ቀጣይ"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            ስክሪንሾቶቹ ከስሪት 1.0 የተወሰዱ ሲሆኑ ምናባዊ ናሙና ውሂብ ያሳያሉ።</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>የአካባቢ AI ወይም የራስዎ API - እርስዎ ይወስኑ</h2>
+            <p>LetterLoom ሁለቱንም መንገዶች ይደግፋል። ሁለቱም ጥንካሬና ድክመት አላቸው - የማዋቀር አዋቂው ትክክለኛውን ምርጫ እንዲያደርጉ ይረዳዎታል።</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>የአካባቢ AI</h3>
+                    <p>ሞዴሎች በቀጥታ በእርስዎ ፒሲ ላይ ይሄዳሉ። ሙሉ ግላዊነት።</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ከፍተኛ ግላዊነት</strong>
+                            <span>ሲቪዎና የሥራ ማስታወቂያዎ ከኮምፒውተርዎ ፈጽሞ አይወጡም። ወደ ሦስተኛ ወገኖች ውሂብ ማስተላለፍ የለም።</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ተደጋጋሚ ወጪ የለም</strong>
+                            <span>የቶከን ክፍያ የለም። ከግዢ በኋላ ያልተገደበ አጠቃቀም።</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ከመስመር ውጭ ይሠራል</strong>
+                            <span>ኢንተርኔት አያስፈልግም፣ API ቁልፍ አያስፈልግም፣ ምዝገባ አያስፈልግም።</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>የተወሰነ ሃርድዌር ያስፈልጋል</strong>
+                            <span>የአካባቢ ሞዴሎቹ በ8 GB VRAM እና 16 GB RAM ብቻ በትክክል ይሠራሉ - ያለ GPUም ይሠራል፣ ግን ቀርፋፋ ነው።</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ቀርፋፋ</strong>
+                            <span>አንድ የሽፋን ደብዳቤ እንደ ሃርድዌሩ 1-5 ደቂቃዎችን ይወስዳል።</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>የራስዎ API</h3>
+                    <p>ከOpenAI ጋር ተኳሃኝ አቅጣጫ። የራስዎን ያምጡ።</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>በጣም ፈጣን</strong>
+                            <span>የሽፋን ደብዳቤ በደቂቃዎች ሳይሆን በሰከንዶች።</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ሃርድዌር አያስፈልግም</strong>
+                            <span>ኢንተርኔት ባለው ማንኛውም ፒሲ ላይ ይሠራል።</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ከፍተኛው ሊቻል የሚችል ጥራት</strong>
+                            <span>GPT-4፣ Claude፣ ወይም ሌሎች ኃያል ሞዴሎች።</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>የቶከን ወጪዎች</strong>
+                            <span>እንደ አቅራቢው ለአንድ የሽፋን ደብዳቤ ከሳንቲም እስከ ዩሮ።</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ውሂብ ወደ አቅራቢ ይሄዳል</strong>
+                            <span>ሲቪና ማስታወቂያ ወደ API አቅጣጫ ይላካሉ።</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ኢንተርኔት + API ቁልፍ ያስፈልጋል</strong>
+                            <span>ግንኙነት ከሌለ ማመንጨት የለም።</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>የእኛ ምክር፦</strong>
+                የአካባቢ AI የሚሠራው በ
+                <strong>8 GB VRAM</strong>
+                (ወይም ያለ GPUም እንኳን፣ ግን ቀርፋፋ) እና
+                <strong>16 GB RAM</strong>.
+                32 GB RAM እና 20 GB ነጻ ማከማቻ ያላቸው ትልቁን Qwen3 30B ተጠቅመው ይበልጥ ጥሩ የሽፋን ደብዳቤዎችን ማግኘት ይችላሉ። ያለ የራስዎ ሃርድዌር ከፍተኛ ፍጥነት ለማግኘት የAPI አቅጣጫ ተስማሚ ነው (ለምሳሌ OpenAI, OpenRouter, Azure OpenAI, ወይም የአካባቢ Ollama)። የማዋቀር አዋቂው ሃርድዌርዎን በራስ-ሰር ይለያል፣ ትክክለኛውንም ቅድመ-ቅንብር ይጠቁማል።</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ለምን በቀላሉ ChatGPT አይሆንም?</h2>
+            <p>በእጅ መጻፍ፣ ChatGPTን መጠቀም፣ ወይም LetterLoom - ታማኝ ንጽጽር።</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>በእጅ</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>ለአንድ የሽፋን ደብዳቤ የሚወስደው ጊዜ</td>
+                    <td>30-60 ደቂቃ</td>
+                    <td>5-15 ደቂቃ</td>
+                    <td class="web-vs-highlight">1–5 ደቂቃ</td></tr>
+                <tr><td>አውቶማቲክ የሲቪ ማነጻጸር</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>የጎደሉ ክህሎቶችን መለየት</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ያለ አረፍተ ነገር የሽፋን ደብዳቤዎች</td>
+                    <td class="web-vs-mid">አስቸጋሪ</td>
+                    <td class="web-vs-mid">ይለያያል</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ውሂብ በአካባቢያዊ ይቆያል</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">አይ (አገልጋይ)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> አማራጭ</td></tr>
+                <tr><td>ወጪዎች</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/ወር</td>
+                    <td class="web-vs-highlight">EUR 39 የአንድ ጊዜ</td></tr>
+                <tr><td>መጀመሪያ ይሞክሩ</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">ፕሮምፕቱን እርስዎ ይሥሩ</td>
+                    <td class="web-vs-highlight">ነጻ ቅድመ እይታ፣ የጊዜ ገደብ የለም</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT ጥሩ የሽፋን ደብዳቤዎችን ማቅረብ ይችላል - ትክክለኛውን ፕሮምፕት ከጻፉ። LetterLoom አጠቃላይ የሥራ ፍሰቱን ይይዛል፦ ማስታወቂያ አስገባ፣ ሲቪ አነጻጽር፣ የሽፋን ደብዳቤ ጻፍ። ከተፈለገ ሙሉ በሙሉ በአካባቢያዊ፣ ውሂብዎ ወደ አገልጋይ ሳይደርስ።</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>መጫንና ማዋቀር</h2>
+            <p>በጥቂት ደቂቃዎች ውስጥ ለመጠቀም ዝግጁ። በ8 GB VRAM ብቻ ይሠራል (ወይም ያለ GPU)። የማዋቀር አዋቂው በደረጃ በደረጃ ያዘጋጅዎታል - የሃርድዌር ማረጋገጫና የሞዴል ማውረድን ጨምሮ።</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>አውርድና ጀምር</h3>
+                <p>ጫኚውን ያስኪዱ ወይም ተንቀሳቃሽ ሥሪቱን ይጀምሩ። መተግበሪያው የሚፈልገው ሁሉ ተካትቷል።</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>የማዋቀር አዋቂ አሂድ</h3>
+                <p>አዋቂው ሃርድዌርዎን (CPU፣ RAM፣ VRAM፣ ማከማቻ) ይለያል፣ ትክክለኛውንም ቅድመ-ቅንብር ይጠቁማል።</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>ሞዴሎችን አዋቅር</h3>
+                <p>አካባቢያዊ ሞዴሎች በራስ-ሰር ይወርዳሉ (10–20 GB)፤ ከዚያ በጎን አሞሌው ውስጥ ሞተሩን ያስጀምራሉ። ወይም የራስዎን የAPI መጨረሻ ነጥብ ያስገባሉ።</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>ጀምር</h3>
+                <p>ለፊርማው ስምዎን፣ ኢሜይልዎንና ከተማዎን በቅንብሮች → የግል ውሂብ ስር ያስገቡ። ከዚያ ሲቪዎንና የሥራ ማስታወቂያ ያክሉና የሽፋን ደብዳቤውን ይፍጠሩ።</p></div></div>
+
+        <h3 class="web-setup-subhead">አራቱ የማዋቀር ተለዋጮች</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">ለኃያል ፒሲዎች የሚመከር</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>አካባቢያዊ - Qwen3 30B</h4>
+                <p>ምርጥ የአካባቢ ጥራት። በ8 GB VRAMም ይሠራል - ቀርፋፋ፣ ግን ሙሉ በሙሉ ይሠራል።</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (አማራጭ)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ነጻ</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ለመካከለኛ ደረጃ ሃርድዌር</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>አካባቢያዊ - Qwen2.5 14B</h4>
+                <p>ፈጣንና ብዙም የማይጠይቅ። ለአብዛኞቹ ማመልከቻዎች ጥሩ ጥራት።</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (አማራጭ)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ነጻ</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ለRTX እና ለቅርብ ጊዜ AMD ካርዶች</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>አካባቢያዊ - Inkling 2 Mini (Strata)</h4>
+                <p>በተለየው የStrata መተግበሪያ ይሠራል። ግራፊክስ ካርዱን ይጠቀማል፣ ቀሪው ከRAM ይሠራል።</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX ወይም የቅርብ ጊዜ AMD ካርድ፣ 4+ GB VRAM (12 GB ይመከራል)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ነጻ</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ለደካማ ፒሲዎች</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>የራስዎ API</h4>
+                <p>የራስዎን ያምጡ፦ ከOpenAI ጋር ተኳሃኝ አቅጣጫ። የአካባቢ ሃርድዌር አያስፈልግም።</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> የኢንተርኔት ግንኙነት</li>
+                    <li><i class="bi bi-key"></i> የAPI ቁልፍ</li>
+                    <li><i class="bi bi-speedometer2"></i> ከፍተኛ ፍጥነት</li></ul>
+                <p class="web-setup-models">ለምሳሌ GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>የስርዓት መስፈርቶች</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>አነስተኛ</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) ወይም አዲስ</li>
+                        <li><i class="bi bi-cpu"></i> 4 የCPU ኮሮች</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB ነጻ የዲስክ ቦታ</li>
+                        <li><i class="bi bi-cloud"></i> ኢንተርኔት (ለማውረድና ለAPI ሁነታ)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>የሚመከር</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ የCPU ኮሮች</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB ነጻ የዲስክ ቦታ (ለQwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                የተለየ የግራፊክስ ካርድ ባይኖርም አካባቢያዊ ሞዴሎች ይሠራሉ – በዝግታ ብቻ። ለከፍተኛ ፍጥነት የAPI መጨረሻ ነጥብ በደካማ ሃርድዌር ላይም ይሠራል።</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>ወደ 80 ቋንቋዎች</strong>
+                    <span>የተፈጠረው የሽፋን ደብዳቤ የሥራ ማስታወቂያውን ቋንቋ በራስ-ሰር ይጠቀማል - የትኛውም የበይነገጽ ቋንቋ ቢቀመጥም።</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>የአካባቢያዊ ማከማቻ</strong>
+                    <span>ሁሉም ውሂብ (ሲቪ፣ የሽፋን ደብዳቤዎች፣ ቅንብሮች) በኮምፒውተርዎ ላይ ባለ አካባቢያዊ SQLite የውሂብ ጎታ ውስጥ ይቀመጣል። ተንቀሳቃሹ ሥሪት ሁሉንም ከፕሮግራሙ ፋይል አጠገብ ያስቀምጣል።</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>በፈለጉት ጊዜ ቀይር</strong>
+                    <span>መተግበሪያውን እንደገና ሳይጭኑ በአካባቢያዊና በAPI መካከል መቀየር ይችላሉ።</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>በተደጋጋሚ የሚጠየቁ ጥያቄዎች</h2>
+            <p>ከመግዛት በፊት ማወቅ የሚፈልጉት ሁሉ።</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom በእርግጥ ለመሞከር ነጻ ነው?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">አዎ። LetterLoomን አውርደው ያለ የጊዜ ገደብ መጠቀም ይችላሉ። ያለ ፍቃድ የሽፋን ደብዳቤዎች እንደ
+                    <strong>በከፊል የተሸፈነ ቅድመ እይታ ከውሃ ምልክት ጋር ይታያሉ</strong>፣ ሙሉውን ጽሑፍ መቅዳትም ተቆልፏል። ነጻው ክላውድ ያለ የራስዎ ሞዴል በቀን 2 የሽፋን ደብዳቤዎችን እንዲፈጥሩ ይፈቅድልዎታል። ነጻ በአስተናጋጅ የተስተናገዱ ሞዴሎችን ይጠቀማል፣ ስለዚህ ፍጥነትና ጥራት ሊለያዩ ይችላሉ። በEUR 39 ፍቃድ ሙሉውን ጽሑፍ ያገኛሉ።</div></details>
+
+            <details class="web-faq-item"><summary><span>ኃያል ግራፊክስ ካርድ ያስፈልገኛል?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">አይ። የአካባቢ ሞዴሎቹ በትክክል የሚሠሩት በ
+                    <strong>8 GB VRAM and 16 GB RAM</strong>ነው። ያለ የተለየ GPUም ሙሉ በሙሉ ይሠራል - ከዚያ የሽፋን ደብዳቤው ትንሽ ይበልጥ ጊዜ ይወስዳል። ከፍተኛ ፍጥነት ከፈለጉ በምትኩ የራስዎን API (OpenAI, OpenRouter, Ollama ...) ማገናኘት ይችላሉ፣ ምንም አይነት የአካባቢ የስሌት ኃይልም አያስፈልግዎትም።</div></details>
+
+            <details class="web-faq-item"><summary><span>ውሂቤ የት ይሄዳል (ሲቪ፣ የሥራ ማስታወቂያ፣ የሽፋን ደብዳቤ)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">በአካባቢያዊ አጠቃቀም ውሂብዎ
+                    <strong>ከፒሲዎ ፈጽሞ አይወጣም</strong>። ሲቪ፣ የሥራ ማስታወቂያዎችና የሽፋን ደብዳቤዎች በሃርድ ዲስክዎ ላይ ባለ አካባቢያዊ SQLite የውሂብ ጎታ ውስጥ ይቀመጣሉ። ምዝገባ አያስፈልግም። በቀን አንድ ጊዜ LetterLoom ስለ አዲስ ሥሪት የምርቱን ድር ጣቢያ ይጠይቃል፤ ስለእርስዎ ምንም ውሂብ አይላክም፣ ይህንንም በቅንብሮች ውስጥ ማጥፋት ይችላሉ። ነጻውን ደመና ከተጠቀሙ ወይም የራስዎን API ካገናኙ፣ ሲቪው እና የሥራ ማስታወቂያው ወደዚያ የAI አቅራቢ ይላካሉ።</div></details>
+
+            <details class="web-faq-item"><summary><span>ከChatGPT ጋር ያለው ልዩነት ምንድን ነው?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>ለማመልከቻዎች በተለይ የተሠራ ነው</strong>፦ ሲቪዎን ከሥራ ማስታወቂያው ጋር በራስ-ሰር ያነጻጽራል፣ የጎደሉ ብቃቶችን ይለያል፣ ትርፍ የሆኑ ክህሎቶችን ያጣራል፣ እና የሽፋን ደብዳቤውን በተወሰኑ የፀረ-አረፍተ ነገር ህጎች መሠረት ይቀርጻል። በChatGPT እነዚህን ደረጃዎች በየጊዜው እርስዎ ማስተባበርና ፕሮምፕቱን መጻፍ ይኖርብዎታል። LetterLoom ይህን በአንድ የሥራ ፍሰት ያከናውናል - እንዲሁም በአማራጭ በአካባቢያዊ፣ ያለ ውሂብ ማስተላለፍ። ቀጥተኛ ንጽጽር ከላይ ባለው ክፍል ውስጥ ይገኛል።</div></details>
+
+            <details class="web-faq-item"><summary><span>የሥራ ድር ጣቢያ ማንበብ ካልተቻለስ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">አንዳንድ የሥራ ድር ጣቢያዎች፣ ለምሳሌ LinkedIn፣ ራስ-ሰር ንባብን ያግዳሉ። ይህ ሲሆን LetterLoom ያሳውቅዎታል። ማስታወቂያውን በአሳሽዎ ውስጥ ይክፈቱ፣ ጽሑፉን ይቅዱና የሥራ ማስታወቂያ ለጥፍ ይጠቀሙ።</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom በየትኞቹ ቋንቋዎች ይሠራል?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">የተጠቃሚ በይነገጹ በሚከተሉት ይገኛል
+                    <strong>ወደ 80 ቋንቋዎች</strong>። የተፈጠረው የሽፋን ደብዳቤ የሥራ ማስታወቂያውን ቋንቋ በራስ-ሰር ይጠቀማል - የትኛውም የበይነገጽ ቋንቋ ቢቀመጥም።</div></details>
+
+            <details class="web-faq-item"><summary><span>ፍቃዱን በብዙ ፒሲዎች ላይ መጠቀም እችላለሁ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">አዎ። አንድ ፈቃድ ለአንድ ተጠቃሚ ነው፣ LetterLoomንም በእርስዎ ቁጥጥር ስር ባሉ ሁሉም መሣሪያዎች ላይ መጫን ይችላሉ። የፈቃድ ቁልፉን ለሌሎች መስጠት አይፈቀድም።</div></details>
+
+            <details class="web-faq-item"><summary><span>ተመላሽ ክፍያ አለ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ግዢው በPaddle (Merchant of Record) በኩል ይከናወናል። የህጋዊ መልሶ ማውጣት ደንቦች ይተገበራሉ - ዝርዝሮቹ በ
+                    <a href="/am/legal/withdrawal/">የመልሶ ማውጣት መመሪያ</a>። ለተጠቃሚዎች የ14 ቀን የመልሶ ማውጣት መብት ይተገበራል። LetterLoomን አስቀድመው በነጻ መሞከር ስለሚችሉ ከመግዛት በፊት ሙከራውን እንዲጠቀሙ እንመክራለን።</div></details>
+
+            <details class="web-faq-item"><summary><span>ዝማኔዎችን በነጻ አገኛለሁ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">አዎ። በአሁኑ ዋና ስሪት (1.x) ውስጥ ያሉ ዝማኔዎች
+                    <strong>ነጻ ናቸው</strong>። አዲስ ዋና ስሪት ከተለቀቀ አስቀድመን በኢሜይል እናሳውቅዎታለን።</div></details></div>
+
+        <p class="web-faq-footer">ጥያቄዎ አልተዘረዘረም?
+            <a href="/am/contact/">የእውቂያ ቅጽ</a>
+            - አብዛኛውን ጊዜ በ1-2 የሥራ ቀናት ውስጥ እንመልሳለን።</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>የአንድ ጊዜ EUR 39። ደንበኝነት የለም።</h2>
+                <p>LetterLoomን ለፈለጉት ጊዜ ይሞክሩት፣ ሙሉ የሽፋን ደብዳቤዎችንም በፈለጉት ጊዜ በአንድ ጊዜ ክፍያ ይክፈቱ - በዋናው ስሪት ውስጥ ያሉ ሁሉም ዝማኔዎችን ጨምሮ። ወርሃዊ ወጪ የለም፣ የውል ግዴታ የለም።</p></div>
+            <div class="web-pricing-teaser-right"><a href="/am/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>የዋጋ ዝርዝሮች</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>ለመሞከር ዝግጁ ነዎት?</h2>
+            <p>LetterLoomን ያውርዱና በነጻ ይሞክሩት - ምዝገባ የለም፣ የጊዜ ገደብ የለም።</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>በነጻ አውርድ</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        ወይም ተንቀሳቃሹን ስሪት ያውርዱ (መጫን አያስፈልግም)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/am/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>ለWindowsና .NET ተግባራዊ AI መሣሪያዎች። ተገቢ የአንድ ጊዜ ዋጋዎችና በMIT ስር ክፍት ምንጭ።</p></div>
+
+            <div class="web-footer-col"><h4>መተግበሪያዎች</h4>
+                <ul><li><a href="/am/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/am/letterloom/">LetterLoom</a></li><li><a href="/am/pricing/">ዋጋ</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/am/smartmediaorganizer/activate/">ፍቃድ አግብር (SmartMediaOrganizer)</a></li><li><a href="/am/letterloom/activate/">ፍቃድ አግብር (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ክፍት ምንጭ</h4>
+                <ul><li><a href="/am/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/am/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ሕጋዊ</h4>
+                <ul><li><a href="/am/legal/imprint/">ማንነት መግለጫ</a></li>
+                    <li><a href="/am/legal/privacy/">ግላዊነት</a></li>
+                    <li><a href="/am/legal/terms/">ውሎችና ሁኔታዎች</a></li>
+                    <li><a href="/am/legal/withdrawal/">የመልሶ ማውጣት መብት</a></li>
+                    <li><a href="/am/contact/">የእውቂያ ቅጽ</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>በ.NET 11 እና Blazor WASM የተሠራ</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

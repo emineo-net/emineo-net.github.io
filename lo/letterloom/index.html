@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lo/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/lo/" class="web-nav-link">ໜ້າຫຼັກ</a><a href="/lo/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/lo/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/lo/opensource/" class="web-nav-link">ໂອເພນຊອດ</a>
+            <a href="/lo/pricing/" class="web-nav-link">ລາຄາ</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="ພາສາ"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="ພາສາ"><optgroup label="ແນະນຳ"><option value="lo" lang="lo" selected="">ລາວ</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="ທຸກພາສາ"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ສະຫຼັບ ສະຫວ່າງ / ມືດ" aria-label="ສະຫຼັບໂທນສີ"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lo/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">ທົດລອງ LetterLoom</span>
+                <span class="d-inline d-sm-none">ດາວໂຫຼດ</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> ການສະໝັກງານທີ່ຂັບເຄື່ອນດ້ວຍ AI</span>
+                <h1 class="web-hero-title" tabindex="-1">ຈົດໝາຍສະໝັກງານທີ່ <span class="text-accent">ເໝາະສົມແທ້ໆ</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom ວິເຄາະປະກາດຮັບສະໝັກງານ, ທຽບກັບ CV ຂອງທ່ານ ແລະ ສ້າງຈົດໝາຍສະໝັກງານສະເພາະບຸກຄົນແບບມືອາຊີບ - ໃນ PC ຂອງທ່ານ ຫຼື ຜ່ານ API ຂອງທ່ານເອງ.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>ດາວໂຫຼດຟຣີ</span></a>
+
+                    <a href="/lo/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>ເບິ່ງລາຄາ - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            ຫຼື ດາວໂຫຼດລຸ້ນພົກພາ (ບໍ່ຕ້ອງຕິດຕັ້ງ)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - ທົດລອງໃຊ້ຟຣີ - ບໍ່ຕ້ອງລົງທະບຽນ</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/lo/letterloom/#how-it-works" class="web-hero-shot" aria-label="ເບິ່ງວິດີໂອສາທິດ"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>ຕົວຢ່າງຈົດໝາຍສະໝັກງານ<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="ຕົວຢ່າງຈົດໝາຍສະໝັກງານ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ເບິ່ງການສາທິດ</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom ໂດຍຫຍໍ້"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>ທົດລອງໃຊ້ຟຣີ</strong>
+                    <span>ລວມຈົດໝາຍສະໝັກງານຜ່ານຄລາວ 2 ສະບັບຕໍ່ມື້</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 ຈ່າຍຄັ້ງດຽວ</strong>
+                    <span>ບໍ່ມີການສະໝັກສະມາຊິກ, ບໍ່ມີຄ່າໃຊ້ຈ່າຍແອບແຝງ</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>VRAM 8 GB ກໍພຽງພໍ</strong>
+                    <span>ຫຼື ແມ່ນແຕ່ບໍ່ມີ GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>ປະມານ 80 ພາສາ</strong>
+                    <span>ສຳລັບສ່ວນຕິດຕໍ່ – ຈົດໝາຍເປັນພາສາຂອງປະກາດ</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="ການນຳທາງໜ້າ"><div class="web-container web-section-nav-inner"><a href="/lo/letterloom/#features">ຄຸນສົມບັດ</a>
+        <a href="/lo/letterloom/#example">ຕົວຢ່າງ</a>
+        <a href="/lo/letterloom/#trial">ທົດລອງໃຊ້ຟຣີ</a>
+        <a href="/lo/letterloom/#how-it-works">ວິທີເຮັດວຽກ</a>
+        <a href="/lo/letterloom/#screenshots">ຂໍ້ມູນເຈາະເລິກ</a>
+        <a href="/lo/letterloom/#compare">ໃນເຄື່ອງ ທຽບກັບ API</a>
+        <a href="/lo/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/lo/letterloom/#setup">ການຕິດຕັ້ງ</a>
+        <a href="/lo/letterloom/#faq">ຄຳຖາມທີ່ພົບເລື້ອຍ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ທຸກຢ່າງທີ່ທ່ານຕ້ອງການສຳລັບການສະໝັກງານທີ່ໜ້າເຊື່ອຖື</h2>
+            <p>ບໍ່ຕ້ອງສຳເນົາວາງອີກຕໍ່ໄປ. LetterLoom ທຽບຂໍ້ມູນ ແລະ ຂຽນຈົດໝາຍສະໝັກງານໃຫ້.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>ໃສ່ປະກາດຮັບສະໝັກງານ</h3>
+                <p>ວາງ URL ຫຼື ຂໍ້ຄວາມປະກາດ - LetterLoom ສະກັດຂໍ້ກຳນົດໂດຍອັດຕະໂນມັດ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>ທຽບ CV</h3>
+                <p>CV ຖືກກວດທຽບກັບວຽກ. ທັກສະທີ່ຂາດຈະຖືກລະບຸ ແລະ ສາມາດເພີ່ມໄດ້.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>ເຕີມຊ່ອງຫວ່າງໃນ CV ຂອງທ່ານ</h3>
+                <p>ຄຳຖາມສັ້ນໆກ່ຽວກັບທັກສະທີ່ຂາດຊ່ວຍເພີ່ມ CV ຂອງທ່ານ. ທ່ານຕອບເປັນພາສາໃດກໍໄດ້.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>ລວບລວມວຽກໄວ້ບ່ອນດຽວ</h3>
+                <p>ເພີ່ມລິ້ງວຽກຫຼາຍລາຍການພ້ອມກັນ. ຂຽນຈົດໝາຍໜຶ່ງສະບັບຕໍ່ວຽກ ຫຼື ຂຽນຈົດໝາຍທັງໝົດໃນຄິວເທື່ອດຽວ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>ນຳເຂົ້າ CV ຂອງທ່ານ</h3>
+                <p>ໂຫຼດ CV ຈາກ PDF, DOCX ຫຼື TXT. AI ຈະຈັດໂຄງສ້າງໃຫ້ເປັນລະບຽບ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>ສ້າງຈົດໝາຍສະໝັກງານ</h3>
+                <p>ເປັນພາສາຂອງປະກາດຮັບສະໝັກງານ, ບໍ່ມີຄຳເວົ້າຊ້ຳຊາກ, ພ້ອມກັບໂຄງການທີ່ກ່ຽວຂ້ອງທີ່ສຸດ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>ໃນເຄື່ອງ ຫຼື API</h3>
+                <p>ຄວບຄຸມໄດ້ເຕັມທີ່: ໂມເດລໃນເຄື່ອງໃນ PC ຂອງທ່ານ ຫຼື endpoint ທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI ຂອງທ່ານເອງ.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ຕົວຢ່າງ</h2>
+        <p>ທ່ານວາງປະກາດວຽກພາສາເຢຍລະມັນສຳລັບນັກພັດທະນາແບັກເອນ. LetterLoom ຕອບວ່າ:</p>
+        <pre class="web-code"><code>ກົງກັນບາງສ່ວນ. ທັກສະທີ່ຂາດ: Kubernetes.</code></pre>
+        <p>ໃນໜ້າ CV ທ່ານຕອບຄຳຖາມສັ້ນໆໜຶ່ງຂໍ້ ("ສອງປີກັບ Kubernetes ຢູ່ນາຍຈ້າງຫຼ້າສຸດ") ແລະ ເພີ່ມໃສ່ CV. ເມື່ອກັບໄປ ຕຳແໜ່ງວ່າງ ແລ້ວຄລິກ ສ້າງຈົດໝາຍສະໝັກງານ, ທ່ານຈະໄດ້ຈົດໝາຍພາສາເຢຍລະມັນທີ່ລະບຸຕຳແໜ່ງ, ກ່າວເຖິງຂໍ້ກຳນົດໃນປະກາດ ແລະ ລົງຊື່ດ້ວຍຊື່, ອີເມວ ແລະ ເມືອງຂອງທ່ານ.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>ທົດລອງກ່ອນ, ແລ້ວຄ່ອຍຕັດສິນໃຈ</h2>
+                <p>ດາວໂຫຼດ LetterLoom ແລະ ໃຊ້ໂດຍບໍ່ມີໃບອະນຸຍາດໄດ້ດົນເທົ່າທີ່ທ່ານຕ້ອງການ. ຖ້າບໍ່ມີໃບອະນຸຍາດ, ຈົດໝາຍສະໝັກງານທຸກສະບັບຈະສະແດງເປັນ
+                    <strong>ຮູບຕົວຢ່າງທີ່ປິດບັງບາງສ່ວນ ແລະ ມີລາຍນ້ຳ</strong>.
+                    ນອກຈາກນັ້ນ, ທ່ານສາມາດສ້າງ
+                    <strong>ຈົດໝາຍສະໝັກງານ 2 ສະບັບຕໍ່ມື້ຜ່ານຄລາວຟຣີ</strong>
+                    - ບໍ່ຕ້ອງມີກະແຈ API, ບໍ່ຕ້ອງມີໂມເດລໃນເຄື່ອງ. ດ້ວຍວິທີນີ້ ທ່ານສາມາດເບິ່ງວ່າ LetterLoom ເຮັດຫຍັງໄດ້ ແລ້ວຄ່ອຍຕັດສິນໃຈວ່າຈະປົດລັອກຂໍ້ຄວາມເຕັມດ້ວຍການຈ່າຍຄັ້ງດຽວ EUR 39 ຫຼື ບໍ່.</p>
+                <p>ໃນແອັບ, ຄລິກ ທົດລອງໃຊ້ຟຣີ ຂ້າງປະກາດວຽກເພື່ອສ້າງຈົດໝາຍຜ່ານຄລາວ.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>ດາວໂຫຼດດຽວນີ້</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            ລຸ້ນພົກພາ</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ວິທີເຮັດວຽກ</h2>
+            <p>ຈາກປະກາດຮັບສະໝັກງານສູ່ຈົດໝາຍສະໝັກງານທີ່ສຳເລັດ - ພາຍໃນບໍ່ຮອດໜຶ່ງນາທີ.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="ເບິ່ງວິດີໂອສາທິດ" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        ເບຣົາເຊີຂອງທ່ານບໍ່ສາມາດຫຼິ້ນວິດີໂອນີ້ໄດ້.
+        <a href="video/letterloom-en.mp4">ດາວໂຫຼດວິດີໂອ</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    ວິດີໂອສັ້ນບໍ່ມີສຽງ. ຊື່ ແລະ ຂໍ້ມູນຕົວຢ່າງເປັນເລື່ອງສົມມຸດ, ເວລາລໍຖ້າຖືກຕັດໃຫ້ສັ້ນລົງ.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>ໃສ່ປະກາດຮັບສະໝັກງານ</h3>
+                <p>ວາງ URL ຫຼື ຂໍ້ຄວາມປະກາດ. LetterLoom ສະກັດເນື້ອຫາທີ່ກ່ຽວຂ້ອງ.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>ທຽບ CV</h3>
+                <p>LetterLoom ກວດວ່າ CV ຂອງທ່ານຕອບສະໜອງຂໍ້ກຳນົດໃດ - ແລະ ຂາດຂໍ້ໃດ.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>ຮັບຈົດໝາຍສະໝັກງານ</h3>
+                <p>ເປັນພາສາຂອງວຽກ, ພ້ອມໂຄງການທີ່ເດັ່ນທີ່ສຸດຂອງທ່ານ - ສຳເນົາໃສ່ແບບຟອມສະໝັກງານໄດ້ໂດຍກົງ.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ເບິ່ງພາຍໃນແອັບ</h2>
+            <p>ນີ້ຄືຂັ້ນຕອນການເຮັດວຽກໃນ LetterLoom - ຈາກປະກາດຮັບສະໝັກງານສູ່ຈົດໝາຍສະໝັກງານທີ່ສຳເລັດ.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="ມຸມມອງຕຳແໜ່ງວ່າງທີ່ມີປະກາດຮັບສະໝັກງານ, ໄລຍະ 1 ແລະ 2 ແລະ ຈົດໝາຍສະໝັກງານທີ່ສ້າງແລ້ວ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
+            <figcaption><strong>ປະກາດຮັບສະໝັກງານ ແລະ ຈົດໝາຍສະໝັກງານ</strong>
+                <span>ວາງ URL ຫຼື ຂໍ້ຄວາມປະກາດ - LetterLoom ກວດຫາໄລຍະຕ່າງໆ ແລະ ສ້າງຈົດໝາຍສະໝັກງານ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="ການວິເຄາະຊ່ອງວ່າງໃນ CV ທີ່ມີທັກສະທີ່ຂາດ ແລະ ຄຳຖາມທີ່ຍັງເປີດຢູ່" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
+            <figcaption><strong>ການທຽບ CV ທີ່ມີຄຳຖາມທີ່ຍັງເປີດຢູ່</strong>
+                <span>ທັກສະທີ່ຂາດຈະຖືກລະບຸ ແລະ ສາມາດເພີ່ມໄດ້ໃນຂັ້ນຕອນດຽວ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="ຕົວຊ່ວຍຕິດຕັ້ງທີ່ມີການກວດຮາດແວ ແລະ ການເລືອກຄ່າຕັ້ງລ່ວງໜ້າ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
+            <figcaption><strong>ຕົວຊ່ວຍຕິດຕັ້ງ</strong>
+                <span>ກວດຮາດແວ, ເລືອກຄ່າຕັ້ງລ່ວງໜ້າ ແລະ ດາວໂຫຼດໂມເດລ - ໃນຂະບວນການທີ່ມີການແນະນຳ.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="ປະກາດຮັບສະໝັກງານ ແລະ ຈົດໝາຍສະໝັກງານ" _bl_2=""><div class="web-lightbox-bar"><strong>ປະກາດຮັບສະໝັກງານ ແລະ ຈົດໝາຍສະໝັກງານ</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ປິດ</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="ມຸມມອງຕຳແໜ່ງວ່າງທີ່ມີປະກາດຮັບສະໝັກງານ, ໄລຍະ 1 ແລະ 2 ແລະ ຈົດໝາຍສະໝັກງານທີ່ສ້າງແລ້ວ" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ກ່ອນໜ້າ" title="ກ່ອນໜ້າ"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">ວາງ URL ຫຼື ຂໍ້ຄວາມປະກາດ - LetterLoom ກວດຫາໄລຍະຕ່າງໆ ແລະ ສ້າງຈົດໝາຍສະໝັກງານ.</span>
+        <button type="button" class="btn btn-light" aria-label="ຕໍ່ໄປ" title="ຕໍ່ໄປ"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            ຮູບໜ້າຈໍມາຈາກລຸ້ນ 1.0 ແລະ ສະແດງຂໍ້ມູນຕົວຢ່າງທີ່ສົມມຸດຂຶ້ນ.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>AI ໃນເຄື່ອງ ຫຼື API ຂອງທ່ານເອງ - ທ່ານຕັດສິນໃຈເອງ</h2>
+            <p>LetterLoom ຮອງຮັບທັງສອງທາງ. ທັງສອງມີຈຸດແຂງ ແລະ ຈຸດອ່ອນ - ຕົວຊ່ວຍຕິດຕັ້ງຈະຊ່ວຍທ່ານເລືອກໃຫ້ຖືກຕ້ອງ.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>AI ໃນເຄື່ອງ</h3>
+                    <p>ໂມເດລເຮັດວຽກໃນ PC ຂອງທ່ານໂດຍກົງ. ເປັນສ່ວນຕົວຢ່າງເຕັມທີ່.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ຄວາມເປັນສ່ວນຕົວສູງສຸດ</strong>
+                            <span>CV ແລະ ປະກາດຮັບສະໝັກງານຂອງທ່ານບໍ່ອອກຈາກຄອມພິວເຕີຂອງທ່ານເລີຍ. ບໍ່ມີການສົ່ງຂໍ້ມູນໃຫ້ບຸກຄົນທີສາມ.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ບໍ່ມີຄ່າໃຊ້ຈ່າຍຕໍ່ເນື່ອງ</strong>
+                            <span>ບໍ່ມີຄ່າ token. ໃຊ້ໄດ້ບໍ່ຈຳກັດຫຼັງຈາກຊື້.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ເຮັດວຽກແບບອອບລາຍ</strong>
+                            <span>ບໍ່ຕ້ອງມີອິນເຕີເນັດ, ກະແຈ API ຫຼື ການລົງທະບຽນ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ຕ້ອງການຮາດແວບາງຢ່າງ</strong>
+                            <span>ໂມເດລໃນເຄື່ອງເຮັດວຽກໄດ້ລື່ນໄຫຼດ້ວຍ VRAM ພຽງ 8 GB ແລະ RAM 16 GB - ບໍ່ມີ GPU ກໍໃຊ້ໄດ້ ພຽງແຕ່ຊ້າກວ່າ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ຊ້າກວ່າ</strong>
+                            <span>ຈົດໝາຍສະໝັກງານໜຶ່ງສະບັບໃຊ້ເວລາ 1-5 ນາທີ ຂຶ້ນກັບຮາດແວ.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>API ຂອງທ່ານເອງ</h3>
+                    <p>endpoint ທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI. ນຳມາເອງ.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ໄວຫຼາຍ</strong>
+                            <span>ໄດ້ຈົດໝາຍສະໝັກງານໃນບໍ່ເທົ່າໃດວິນາທີ ແທນທີ່ຈະເປັນນາທີ.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ບໍ່ຕ້ອງໃຊ້ຮາດແວສະເພາະ</strong>
+                            <span>ໃຊ້ໄດ້ກັບ PC ທຸກເຄື່ອງທີ່ມີອິນເຕີເນັດ.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>ຄຸນນະພາບສູງທີ່ສຸດເທົ່າທີ່ເປັນໄປໄດ້</strong>
+                            <span>GPT-4, Claude ຫຼື ໂມເດລທີ່ມີປະສິດທິພາບອື່ນໆ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ຄ່າ token</strong>
+                            <span>ຂຶ້ນກັບຜູ້ໃຫ້ບໍລິການ, ຕັ້ງແຕ່ບໍ່ເທົ່າໃດເຊັນຈົນເຖິງຫຼາຍເອີໂຣຕໍ່ຈົດໝາຍສະໝັກງານໜຶ່ງສະບັບ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ຂໍ້ມູນຖືກສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການ</strong>
+                            <span>CV ແລະ ປະກາດຈະຖືກສົ່ງໄປຫາ API endpoint.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>ຕ້ອງມີອິນເຕີເນັດ + ກະແຈ API</strong>
+                            <span>ບໍ່ມີການເຊື່ອມຕໍ່, ກໍສ້າງບໍ່ໄດ້.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>ຄຳແນະນຳຂອງພວກເຮົາ:</strong>
+                AI ໃນເຄື່ອງເຮັດວຽກໄດ້ດ້ວຍພຽງ
+                <strong>8 GB VRAM</strong>
+                (ຫຼື ແມ່ນແຕ່ບໍ່ມີ GPU ພຽງແຕ່ຊ້າກວ່າ) ແລະ
+                <strong>16 GB RAM</strong>.
+                ຜູ້ທີ່ມີ RAM 32 GB ແລະ ບ່ອນເກັບຫວ່າງ 20 GB ສາມາດໃຊ້ Qwen3 30B ທີ່ໃຫຍ່ກວ່າ ແລະ ໄດ້ຈົດໝາຍສະໝັກງານທີ່ດີຍິ່ງຂຶ້ນ. ຖ້າຕ້ອງການຄວາມໄວສູງສຸດໂດຍບໍ່ໃຊ້ຮາດແວຂອງຕົນເອງ, API endpoint ແມ່ນເໝາະສົມ (ເຊັ່ນ OpenAI, OpenRouter, Azure OpenAI ຫຼື Ollama ໃນເຄື່ອງ). ຕົວຊ່ວຍຕິດຕັ້ງຈະກວດຫາຮາດແວຂອງທ່ານໂດຍອັດຕະໂນມັດ ແລະ ແນະນຳຄ່າຕັ້ງທີ່ເໝາະສົມ.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ເປັນຫຍັງບໍ່ໃຊ້ ChatGPT ເລີຍ?</h2>
+            <p>ຂຽນດ້ວຍຕົນເອງ, ໃຊ້ ChatGPT ຫຼື LetterLoom - ການປຽບທຽບຢ່າງຊື່ສັດ.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>ດ້ວຍຕົນເອງ</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>ເວລາຕໍ່ຈົດໝາຍສະໝັກງານ</td>
+                    <td>30-60 ນາທີ</td>
+                    <td>5-15 ນາທີ</td>
+                    <td class="web-vs-highlight">1–5 ນາທີ</td></tr>
+                <tr><td>ທຽບ CV ອັດຕະໂນມັດ</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ກວດຫາທັກສະທີ່ຂາດ</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ຈົດໝາຍສະໝັກງານທີ່ບໍ່ມີຄຳເວົ້າຊ້ຳຊາກ</td>
+                    <td class="web-vs-mid">ຍາກ</td>
+                    <td class="web-vs-mid">ແຕກຕ່າງກັນ</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>ຂໍ້ມູນຢູ່ໃນເຄື່ອງ</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ບໍ່ (ເຊີບເວີ)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> ເລືອກໄດ້</td></tr>
+                <tr><td>ຄ່າໃຊ້ຈ່າຍ</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/ເດືອນ</td>
+                    <td class="web-vs-highlight">EUR 39 ຈ່າຍຄັ້ງດຽວ</td></tr>
+                <tr><td>ທົດລອງກ່ອນ</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">ສ້າງ prompt ດ້ວຍຕົນເອງ</td>
+                    <td class="web-vs-highlight">ຕົວຢ່າງຟຣີ, ບໍ່ຈຳກັດເວລາ</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT ສາມາດສ້າງຈົດໝາຍສະໝັກງານທີ່ດີໄດ້ - ຖ້າທ່ານຂຽນ prompt ທີ່ຖືກຕ້ອງ. LetterLoom ຈັດການຂັ້ນຕອນທັງໝົດ: ໃສ່ປະກາດ, ທຽບ CV, ຂຽນຈົດໝາຍສະໝັກງານ. ເຮັດໃນເຄື່ອງທັງໝົດໄດ້ຖ້າຕ້ອງການ, ໂດຍທີ່ຂໍ້ມູນຂອງທ່ານບໍ່ໄປຮອດເຊີບເວີໃດເລີຍ.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ການຕິດຕັ້ງ ແລະ ການຕັ້ງຄ່າ</h2>
+            <p>ພ້ອມໃຊ້ໃນບໍ່ເທົ່າໃດນາທີ. ເຮັດວຽກດ້ວຍ VRAM ພຽງ 8 GB (ຫຼື ບໍ່ມີ GPU). ຕົວຊ່ວຍຕິດຕັ້ງຈະແນະນຳທ່ານເທື່ອລະຂັ້ນຕອນໃນການກຳນົດຄ່າ - ລວມທັງການກວດຮາດແວ ແລະ ການດາວໂຫຼດໂມເດລ.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>ດາວໂຫຼດ ແລະ ເລີ່ມ</h3>
+                <p>ເປີດໂປຣແກຣມຕິດຕັ້ງ ຫຼື ເລີ່ມເວີຊັນພົກພາ. ທຸກຢ່າງທີ່ແອັບຕ້ອງການມີມາພ້ອມແລ້ວ.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>ເປີດຕົວຊ່ວຍຕິດຕັ້ງ</h3>
+                <p>ຕົວຊ່ວຍຈະກວດຫາຮາດແວຂອງທ່ານ (CPU, RAM, VRAM, ບ່ອນເກັບ) ແລະ ແນະນຳຄ່າຕັ້ງທີ່ເໝາະສົມ.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>ກຳນົດຄ່າໂມເດລ</h3>
+                <p>ໂມເດລໃນເຄື່ອງຈະດາວໂຫຼດອັດຕະໂນມັດ (10–20 GB); ຈາກນັ້ນທ່ານເລີ່ມເອັນຈິນຢູ່ແຖບຂ້າງ. ຫຼື ປ້ອນປາຍທາງ API ຂອງທ່ານເອງ.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>ເລີ່ມນຳໃຊ້</h3>
+                <p>ປ້ອນຊື່, ອີເມວ ແລະ ເມືອງສຳລັບລາຍເຊັນໃນ ການຕັ້ງຄ່າ → ຂໍ້ມູນສ່ວນຕົວ. ຈາກນັ້ນເພີ່ມ CV ແລະ ປະກາດວຽກ ແລ້ວສ້າງຈົດໝາຍສະໝັກງານ.</p></div></div>
+
+        <h3 class="web-setup-subhead">ສີ່ຮູບແບບການຕິດຕັ້ງ</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">ແນະນຳສຳລັບ PC ທີ່ແຮງ</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>ໃນເຄື່ອງ - Qwen3 30B</h4>
+                <p>ຄຸນນະພາບໃນເຄື່ອງທີ່ດີທີ່ສຸດ. ໃຊ້ VRAM 8 GB ກໍໄດ້ - ຊ້າກວ່າ ແຕ່ໃຊ້ໄດ້ຄົບຖ້ວນ.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ເລືອກໄດ້)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB ວ່າງ</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ສຳລັບຮາດແວລະດັບກາງ</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>ໃນເຄື່ອງ - Qwen2.5 14B</h4>
+                <p>ໄວກວ່າ ແລະ ໃຊ້ຊັບພະຍາກອນໜ້ອຍກວ່າ. ຄຸນນະພາບດີສຳລັບການສະໝັກງານສ່ວນໃຫຍ່.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (ເລືອກໄດ້)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB ວ່າງ</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ສຳລັບກາດ RTX ແລະ AMD ລຸ້ນໃໝ່</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>ໃນເຄື່ອງ - Inkling 2 Mini (Strata)</h4>
+                <p>ເຮັດວຽກກັບແອັບ Strata ແຍກຕ່າງຫາກ. ໃຊ້ກາດຈໍ, ສ່ວນທີ່ເຫຼືອເຮັດວຽກຈາກ RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> ກາດ NVIDIA RTX ຫຼື AMD ລຸ້ນໃໝ່, VRAM 4+ GB (ແນະນຳ 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB ວ່າງ</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">ສຳລັບ PC ທີ່ອ່ອນກວ່າ</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>API ຂອງທ່ານເອງ</h4>
+                <p>ນຳມາເອງ: endpoint ທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI. ບໍ່ຕ້ອງໃຊ້ຮາດແວໃນເຄື່ອງ.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> ການເຊື່ອມຕໍ່ອິນເຕີເນັດ</li>
+                    <li><i class="bi bi-key"></i> ກະແຈ API</li>
+                    <li><i class="bi bi-speedometer2"></i> ຄວາມໄວສູງສຸດ</li></ul>
+                <p class="web-setup-models">ເຊັ່ນ GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>ຄວາມຕ້ອງການຂອງລະບົບ</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>ຂັ້ນຕ່ຳ</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) ຫຼື ໃໝ່ກວ່າ</li>
+                        <li><i class="bi bi-cpu"></i> CPU 4 cores</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> ພື້ນທີ່ດິສຫວ່າງ 10 GB</li>
+                        <li><i class="bi bi-cloud"></i> ອິນເຕີເນັດ (ສຳລັບການດາວໂຫຼດ ແລະ ໂໝດ API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>ແນະນຳ</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
+                        <li><i class="bi bi-cpu"></i> CPU 8+ cores</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> ພື້ນທີ່ດິສຫວ່າງ 20 GB (ສຳລັບ Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                ບໍ່ມີກາດຈໍແຍກ ໂມເດລໃນເຄື່ອງກໍເຮັດວຽກໄດ້ – ພຽງແຕ່ຊ້າກວ່າ. ສຳລັບຄວາມໄວສູງສຸດ, ປາຍທາງ API ກໍໃຊ້ໄດ້ກັບຮາດແວທີ່ອ່ອນກວ່າ.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>ປະມານ 80 ພາສາ</strong>
+                    <span>ຈົດໝາຍສະໝັກງານທີ່ສ້າງຈະໃຊ້ພາສາຂອງປະກາດຮັບສະໝັກງານໂດຍອັດຕະໂນມັດ - ບໍ່ວ່າຈະຕັ້ງພາສາໜ້າຈໍເປັນພາສາໃດ.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>ບ່ອນເກັບໃນເຄື່ອງ</strong>
+                    <span>ຂໍ້ມູນທັງໝົດ (CV, ຈົດໝາຍສະໝັກງານ, ການຕັ້ງຄ່າ) ຖືກບັນທຶກໃນຖານຂໍ້ມູນ SQLite ໃນຄອມພິວເຕີຂອງທ່ານ. ເວີຊັນພົກພາເກັບທຸກຢ່າງໄວ້ຂ້າງໄຟລ໌ໂປຣແກຣມ.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>ສະຫຼັບໄດ້ທຸກເວລາ</strong>
+                    <span>ທ່ານສາມາດສະຫຼັບລະຫວ່າງແບບໃນເຄື່ອງ ແລະ API ໄດ້ໂດຍບໍ່ຕ້ອງຕິດຕັ້ງແອັບໃໝ່.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>ຄຳຖາມທີ່ພົບເລື້ອຍ</h2>
+            <p>ທຸກຢ່າງທີ່ທ່ານຕ້ອງການຮູ້ກ່ອນຊື້.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom ທົດລອງໃຊ້ຟຣີແທ້ບໍ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ແທ້. ທ່ານສາມາດດາວໂຫຼດ LetterLoom ແລະ ໃຊ້ໄດ້ໂດຍບໍ່ຈຳກັດເວລາ. ຖ້າບໍ່ມີໃບອະນຸຍາດ, ຈົດໝາຍສະໝັກງານຈະສະແດງເປັນ
+                    <strong>ຕົວຢ່າງທີ່ປິດບັງບາງສ່ວນ ແລະ ມີລາຍນ້ຳ</strong>, ແລະ ການສຳເນົາຂໍ້ຄວາມເຕັມຖືກລັອກໄວ້. ຄລາວຟຣີໃຫ້ທ່ານສ້າງຈົດໝາຍສະໝັກງານ 2 ສະບັບຕໍ່ມື້ໂດຍບໍ່ຕ້ອງມີໂມເດລຂອງຕົນເອງ. ມັນໃຊ້ໂມເດລຟຣີທີ່ໃຫ້ບໍລິການຜ່ານຄລາວ, ດັ່ງນັ້ນຄວາມໄວ ແລະ ຄຸນນະພາບອາດແຕກຕ່າງກັນ. ດ້ວຍໃບອະນຸຍາດລາຄາ EUR 39, ທ່ານຈະໄດ້ຂໍ້ຄວາມເຕັມ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ຂ້ອຍຕ້ອງການກາດຈໍທີ່ແຮງບໍ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ບໍ່. ໂມເດລໃນເຄື່ອງເຮັດວຽກໄດ້ລື່ນໄຫຼດ້ວຍ
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. ມັນຍັງເຮັດວຽກໄດ້ໂດຍບໍ່ມີ GPU ແຍກ - ໃນກໍລະນີນັ້ນຈົດໝາຍສະໝັກງານຈະໃຊ້ເວລາດົນກວ່າເລັກນ້ອຍ. ຖ້າຕ້ອງການຄວາມໄວສູງສຸດ, ທ່ານສາມາດເຊື່ອມຕໍ່ API ຂອງທ່ານເອງ (OpenAI, OpenRouter, Ollama ...) ແທນ ແລະ ບໍ່ຕ້ອງໃຊ້ພະລັງປະມວນຜົນໃນເຄື່ອງເລີຍ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ຂໍ້ມູນຂອງຂ້ອຍໄປໃສ (CV, ປະກາດຮັບສະໝັກງານ, ຈົດໝາຍສະໝັກງານ)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ເມື່ອໃຊ້ແບບໃນເຄື່ອງ, ຂໍ້ມູນຂອງທ່ານ
+                    <strong>ບໍ່ອອກຈາກ PC ຂອງທ່ານເລີຍ</strong>. CV, ປະກາດຮັບສະໝັກງານ ແລະ ຈົດໝາຍສະໝັກງານຖືກບັນທຶກໃນຖານຂໍ້ມູນ SQLite ໃນຮາດດິສກ໌ຂອງທ່ານ. ບໍ່ຕ້ອງລົງທະບຽນ. ມື້ລະເທື່ອ LetterLoom ຈະຖາມເວັບໄຊຜະລິດຕະພັນກ່ຽວກັບເວີຊັນໃໝ່; ບໍ່ມີການສົ່ງຂໍ້ມູນກ່ຽວກັບທ່ານ, ແລະ ທ່ານປິດສິ່ງນີ້ໄດ້ໃນການຕັ້ງຄ່າ. ຖ້າທ່ານໃຊ້ຄລາວຟຣີ ຫຼື ເຊື່ອມຕໍ່ API ຂອງທ່ານເອງ, CV ແລະ ປະກາດຈະຖືກສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການ AI ນັ້ນ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ແຕກຕ່າງຈາກ ChatGPT ແນວໃດ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom ຖືກ
+                    <strong>ສ້າງຂຶ້ນສະເພາະສຳລັບການສະໝັກງານ</strong>: ມັນທຽບ CV ຂອງທ່ານກັບປະກາດຮັບສະໝັກງານໂດຍອັດຕະໂນມັດ, ລະບຸຄຸນສົມບັດທີ່ຂາດ, ກອງທັກສະທີ່ຊ້ຳຊ້ອນອອກ ແລະ ຂຽນຈົດໝາຍສະໝັກງານຕາມກົດທີ່ຕາຍຕົວເພື່ອຫຼີກລ່ຽງຄຳເວົ້າຊ້ຳຊາກ. ກັບ ChatGPT, ທ່ານຕ້ອງຈັດການຂັ້ນຕອນເຫຼົ່ານີ້ເອງທຸກຄັ້ງ ແລະ ຂຽນ prompt ເອງ. LetterLoom ເຮັດສິ່ງນີ້ໃນຂັ້ນຕອນດຽວ - ແລະ ເລືອກເຮັດໃນເຄື່ອງໄດ້ໂດຍບໍ່ສົ່ງຂໍ້ມູນ. ເບິ່ງການປຽບທຽບໂດຍກົງໄດ້ໃນພາກຂ້າງເທິງ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ຖ້າອ່ານເວັບໄຊຫາວຽກບໍ່ໄດ້ຈະເຮັດແນວໃດ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ບາງເວັບໄຊຫາວຽກ ເຊັ່ນ LinkedIn ບລັອກການອ່ານອັດຕະໂນມັດ. LetterLoom ຈະແຈ້ງໃຫ້ທ່ານຮູ້ເມື່ອເປັນແບບນັ້ນ. ເປີດປະກາດໃນບຣາວເຊີ, ສຳເນົາຂໍ້ຄວາມ ແລ້ວໃຊ້ ວາງປະກາດຮັບສະໝັກງານ.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom ໃຊ້ໄດ້ກັບພາສາໃດແດ່?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ໜ້າຈໍຜູ້ໃຊ້ມີໃຫ້ເປັນພາສາ
+                    <strong>ປະມານ 80 ພາສາ</strong>. ຈົດໝາຍສະໝັກງານທີ່ສ້າງຈະໃຊ້ພາສາຂອງປະກາດຮັບສະໝັກງານໂດຍອັດຕະໂນມັດ - ບໍ່ວ່າຈະຕັ້ງພາສາໜ້າຈໍເປັນພາສາໃດ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ຂ້ອຍສາມາດໃຊ້ໃບອະນຸຍາດໃນ PC ຫຼາຍເຄື່ອງໄດ້ບໍ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ແມ່ນ. ໃບອະນຸຍາດໜຶ່ງສຳລັບຜູ້ໃຊ້ໜຶ່ງຄົນ, ແລະ ທ່ານຕິດຕັ້ງ LetterLoom ໄດ້ໃນທຸກອຸປະກອນທີ່ທ່ານຄວບຄຸມ. ທ່ານບໍ່ສາມາດມອບລະຫັດໃບອະນຸຍາດໃຫ້ຄົນອື່ນ.</div></details>
+
+            <details class="web-faq-item"><summary><span>ມີການຄືນເງິນບໍ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ການຊື້ດຳເນີນການຜ່ານ Paddle (Merchant of Record). ໃຊ້ກົດລະບຽບການຖອນຕົວຕາມກົດໝາຍ - ເບິ່ງລາຍລະອຽດໄດ້ໃນ
+                    <a href="/lo/legal/withdrawal/">ນະໂຍບາຍການຖອນຕົວ</a>. ສຳລັບຜູ້ບໍລິໂພກ, ມີສິດຖອນຕົວພາຍໃນ 14 ວັນ. ເນື່ອງຈາກທ່ານສາມາດທົດລອງ LetterLoom ຟຣີກ່ອນ, ພວກເຮົາແນະນຳໃຫ້ໃຊ້ຊ່ວງທົດລອງກ່ອນຊື້.</div></details>
+
+            <details class="web-faq-item"><summary><span>ຂ້ອຍໄດ້ຮັບການອັບເດດຟຣີບໍ?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">ໄດ້. ການອັບເດດພາຍໃນລຸ້ນຫຼັກປັດຈຸບັນ (1.x) ແມ່ນ
+                    <strong>ຟຣີ</strong>. ຖ້າມີລຸ້ນຫຼັກໃໝ່ອອກມາ, ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຊາບລ່ວງໜ້າທາງອີເມວ.</div></details></div>
+
+        <p class="web-faq-footer">ບໍ່ມີຄຳຖາມຂອງທ່ານໃນລາຍການບໍ?
+            <a href="/lo/contact/">ແບບຟອມຕິດຕໍ່</a>
+            - ໂດຍປົກກະຕິພວກເຮົາຕອບພາຍໃນ 1-2 ວັນເຮັດການ.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>EUR 39 ຈ່າຍຄັ້ງດຽວ. ບໍ່ມີການສະໝັກສະມາຊິກ.</h2>
+                <p>ທົດລອງ LetterLoom ໄດ້ດົນເທົ່າທີ່ທ່ານຕ້ອງການ ແລະ ປົດລັອກຈົດໝາຍສະໝັກງານສະບັບເຕັມໄດ້ທຸກເວລາດ້ວຍການຈ່າຍຄັ້ງດຽວ - ລວມທັງການອັບເດດທັງໝົດພາຍໃນລຸ້ນຫຼັກ. ບໍ່ມີຄ່າລາຍເດືອນ, ບໍ່ມີສັນຍາຜູກມັດ.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/lo/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>ລາຍລະອຽດລາຄາ</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>ພ້ອມທົດລອງໃຊ້ແລ້ວບໍ?</h2>
+            <p>ດາວໂຫຼດ LetterLoom ແລະ ທົດລອງໃຊ້ຟຣີ - ບໍ່ຕ້ອງລົງທະບຽນ, ບໍ່ຈຳກັດເວລາ.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>ດາວໂຫຼດຟຣີ</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        ຫຼື ດາວໂຫຼດລຸ້ນພົກພາ (ບໍ່ຕ້ອງຕິດຕັ້ງ)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lo/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>ເຄື່ອງມື AI ທີ່ໃຊ້ໄດ້ຈິງສຳລັບ Windows ແລະ .NET. ລາຄາຈ່າຍຄັ້ງດຽວທີ່ເປັນທຳ ແລະ ໂອເພນຊອດພາຍໃຕ້ MIT.</p></div>
+
+            <div class="web-footer-col"><h4>ແອັບ</h4>
+                <ul><li><a href="/lo/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/lo/letterloom/">LetterLoom</a></li><li><a href="/lo/pricing/">ລາຄາ</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lo/smartmediaorganizer/activate/">ເປີດໃຊ້ໃບອະນຸຍາດ (SmartMediaOrganizer)</a></li><li><a href="/lo/letterloom/activate/">ເປີດໃຊ້ໃບອະນຸຍາດ (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ໂອເພນຊອດ</h4>
+                <ul><li><a href="/lo/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lo/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ຂໍ້ມູນທາງກົດໝາຍ</h4>
+                <ul><li><a href="/lo/legal/imprint/">ຂໍ້ມູນຜູ້ເຜີຍແຜ່</a></li>
+                    <li><a href="/lo/legal/privacy/">ຄວາມເປັນສ່ວນຕົວ</a></li>
+                    <li><a href="/lo/legal/terms/">ຂໍ້ກຳນົດ ແລະ ເງື່ອນໄຂ</a></li>
+                    <li><a href="/lo/legal/withdrawal/">ສິດຖອນຕົວ</a></li>
+                    <li><a href="/lo/contact/">ແບບຟອມຕິດຕໍ່</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>ສ້າງດ້ວຍ .NET 11 ແລະ Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

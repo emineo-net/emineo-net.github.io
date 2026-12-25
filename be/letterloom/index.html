@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/be/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/be/" class="web-nav-link">Галоўная</a><a href="/be/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/be/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/be/opensource/" class="web-nav-link">Адкрыты зыходнік</a>
+            <a href="/be/pricing/" class="web-nav-link">Цэны</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Мова"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Мова"><optgroup label="Прапанаваныя"><option value="be" lang="be" selected="">Беларуская</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Усе мовы"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Пераключыць светлую / цёмную тэму" aria-label="Змяніць каляровую схему"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/be/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Паспрабаваць LetterLoom</span>
+                <span class="d-inline d-sm-none">Спампаваць</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Праграмы на аснове AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Суправаджальныя лісты, якія <span class="text-accent">сапраўды падыходзяць</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom аналізуе вакансію, параўноўвае яе з вашым рэзюмэ і стварае індывідуальны прафесійны суправаджальны ліст - лакальна на вашым ПК або праз ваш уласны API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Спампаваць бясплатна</span></a>
+
+                    <a href="/be/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Паглядзець цану - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Або спампуйце партатыўную версію (усталяванне не патрабуецца)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - паспрабуйце бясплатна - рэгістрацыя не патрабуецца</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/be/letterloom/#how-it-works" class="web-hero-shot" aria-label="Паглядзець дэма-відэа"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Узор суправаджальнага ліста<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Узор суправаджальнага ліста" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Паглядзець дэма</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom коратка"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Паспрабаваць бясплатна</strong>
+                    <span>2 хмарныя суправаджальныя лісты ў дзень уключаны</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 аднаразова</strong>
+                    <span>без падпіскі, без схаваных выдаткаў</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 ГБ VRAM дастаткова</strong>
+                    <span>або нават без GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Каля 80 моў</strong>
+                    <span>для інтэрфейсу – лісты на мове вакансіі</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Навігацыя па старонцы"><div class="web-container web-section-nav-inner"><a href="/be/letterloom/#features">Магчымасці</a>
+        <a href="/be/letterloom/#example">Прыклад</a>
+        <a href="/be/letterloom/#trial">Паспрабаваць бясплатна</a>
+        <a href="/be/letterloom/#how-it-works">Як гэта працуе</a>
+        <a href="/be/letterloom/#screenshots">Інсайты</a>
+        <a href="/be/letterloom/#compare">Лакальна супраць API</a>
+        <a href="/be/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/be/letterloom/#setup">Наладка</a>
+        <a href="/be/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Усё, што трэба для пераканаўчай заяўкі</h2>
+            <p>Больш ніякага капіявання. LetterLoom робіць супастаўленне і піша суправаджальны ліст.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Уставіць вакансію</h3>
+                <p>Устаўце URL або тэкст вакансіі - LetterLoom аўтаматычна здабывае патрабаванні.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Супаставіць рэзюмэ</h3>
+                <p>Рэзюмэ правяраецца на адпаведнасць вакансіі. Адсутныя навыкі вызначаюцца і могуць быць дададзены.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Запаўняе прабелы ў рэзюмэ</h3>
+                <p>Кароткія пытанні пра адсутныя навыкі дапаўняюць ваша рэзюмэ. Адказваць можна на любой мове.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Збірае вакансіі ў адным месцы</h3>
+                <p>Дадавайце некалькі спасылак на вакансіі адразу. Пішыце адзін ліст на вакансію або ўсе лісты з чаргі за адзін раз.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Імпартуе ваша рэзюмэ</h3>
+                <p>Загрузіце рэзюмэ з PDF, DOCX або TXT. AI надасць яму акуратную структуру.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Стварыць суправаджальны ліст</h3>
+                <p>На мове вакансіі, без штампаў, з самымі актуальнымі праектамі.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Лакальна або API</h3>
+                <p>Поўны кантроль: лакальныя мадэлі на вашым ПК або ваша ўласная сумяшчальная з OpenAI канечная кропка.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Прыклад</h2>
+        <p>Вы ўстаўляеце нямецкую вакансію бэкенд-распрацоўшчыка. LetterLoom адказвае:</p>
+        <pre class="web-code"><code>Частковая адпаведнасць. Адсутныя навыкі: Kubernetes.</code></pre>
+        <p>На старонцы Рэзюмэ вы адказваеце на адно кароткае пытанне («Два гады працы з Kubernetes у апошняга працадаўцы») і дадаеце адказ у рэзюмэ. Вярнуўшыся ў Вакансіі, вы націскаеце Стварыць суправаджальны ліст і атрымліваеце ліст на нямецкай, які называе пасаду, улічвае патрабаванні вакансіі і падпісаны вашым імем, эл. поштай і горадам.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Спачатку паспрабуйце, потым вырашайце</h2>
+                <p>Спампуйце LetterLoom і карыстайцеся ёй без ліцэнзіі колькі заўгодна доўга. Без ліцэнзіі кожны суправаджальны ліст паказваецца як
+                    <strong>часткова адрэдагаваная выява папярэдняга прагляду з вадзяным знакам</strong>.
+                    Акрамя таго, вы можаце ствараць
+                    <strong>2 суправаджальныя лісты ў дзень праз бясплатную хмару</strong>
+                    - ключ API і лакальная мадэль не патрэбныя. Такім чынам, вы можаце паглядзець, што можа LetterLoom, а потым вырашыць, ці хочаце вы адкрыць поўны тэкст за аднаразовыя EUR 39.</p>
+                <p>У праграме націсніце Бясплатная пробная версія побач з вакансіяй, каб стварыць ліст праз воблака.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Спампаваць зараз</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Партатыўная версія</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Як гэта працуе</h2>
+            <p>Ад вакансіі да гатовага суправаджальнага ліста - менш чым за хвіліну.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Паглядзець дэма-відэа" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Ваш браўзер не можа прайграць гэта відэа.
+        <a href="video/letterloom-en.mp4">Спампаваць відэа</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Кароткае відэа без гуку. Імёны і ўзорныя даныя выдуманыя, час чакання скарочаны.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Уставіць вакансію</h3>
+                <p>Устаўце URL або тэкст вакансіі. LetterLoom здабывае адпаведны змест.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Супаставіць рэзюмэ</h3>
+                <p>LetterLoom правярае, якія патрабаванні выконвае ваша рэзюмэ - а якія адсутнічаюць.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Атрымаць суправаджальны ліст</h3>
+                <p>На мове вакансіі, з вашымі наймацнейшымі праектамі - можна скапіяваць непасрэдна ў форму заяўкі.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Погляд у праграму</h2>
+            <p>Вось як выглядае працэс працы ў LetterLoom - ад вакансіі да гатовага суправаджальнага ліста.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Выгляд вакансіі з вакансіяй, фазамі 1 і 2 і згенераваным суправаджальным лістом" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Павялічыць</span></button>
+            <figcaption><strong>Вакансія і суправаджальны ліст</strong>
+                <span>Устаўце URL або тэкст вакансіі - LetterLoom вызначае фазы і стварае суправаджальны ліст.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Аналіз прабелаў у рэзюмэ з адсутнымі навыкамі і адкрытымі пытаннямі" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Павялічыць</span></button>
+            <figcaption><strong>Супастаўленне рэзюмэ з адкрытымі пытаннямі</strong>
+                <span>Адсутныя навыкі вызначаюцца і могуць быць дададзены за адзін крок.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Майстар наладкі з праверкай абсталявання і выбарам перадусталяваных варыянтаў" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Павялічыць</span></button>
+            <figcaption><strong>Майстар наладкі</strong>
+                <span>Праверка абсталявання, выбар перадусталяванага варыянту і загрузка мадэлі - у кіраваным працэсе.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Вакансія і суправаджальны ліст" _bl_2=""><div class="web-lightbox-bar"><strong>Вакансія і суправаджальны ліст</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Закрыць</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Выгляд вакансіі з вакансіяй, фазамі 1 і 2 і згенераваным суправаджальным лістом" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Папярэдні" title="Папярэдні"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Устаўце URL або тэкст вакансіі - LetterLoom вызначае фазы і стварае суправаджальны ліст.</span>
+        <button type="button" class="btn btn-light" aria-label="Далей" title="Далей"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Здымкі экрана з версіі 1.0 і паказваюць выдуманыя ўзорныя даныя.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Лакальны AI або ваш уласны API - вы вырашаеце</h2>
+            <p>LetterLoom падтрымлівае абодва шляхі. Абодва маюць моцныя і слабыя бакі - майстар наладкі дапаможа вам зрабіць правільны выбар.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Лакальны AI</h3>
+                    <p>Мадэлі працуюць непасрэдна на вашым ПК. Поўная прыватнасць.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Максімальная прыватнасць</strong>
+                            <span>Ваша рэзюмэ і вакансія ніколі не пакідаюць ваш камп'ютар. Ніякай перадачы даных трэцім асобам.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Без бягучых выдаткаў</strong>
+                            <span>Без платы за токены. Неабмежаванае выкарыстанне пасля куплі.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Працуе афлайн</strong>
+                            <span>Без інтэрнэту, без ключа API, без рэгістрацыі.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Патрабуецца пэўнае абсталяванне</strong>
+                            <span>Лакальныя мадэлі працуюць плаўна ўсяго з 8 ГБ VRAM і 16 ГБ RAM - таксама працуе без GPU, проста павольней.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Павольней</strong>
+                            <span>Суправаджальны ліст займае 1-5 хвілін у залежнасці ад абсталявання.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Ваш уласны API</h3>
+                    <p>Сумяшчальная з OpenAI канечная кропка. Выкарыстайце сваю.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Вельмі хутка</strong>
+                            <span>Суправаджальны ліст за секунды замест хвілін.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Абсталяванне не патрабуецца</strong>
+                            <span>Працуе на любым ПК з інтэрнэт-злучэннем.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Максімальна магчымая якасць</strong>
+                            <span>GPT-4, Claude або іншыя магутныя мадэлі.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Выдаткі на токены</strong>
+                            <span>У залежнасці ад правайдэра, ад цэнтаў да еўра за суправаджальны ліст.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Даныя перадаюцца правайдэру</strong>
+                            <span>Рэзюмэ і вакансія адпраўляюцца на канечную кропку API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Патрабуецца інтэрнэт + ключ API</strong>
+                            <span>Без злучэння няма генерацыі.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Наша рэкамендацыя:</strong>
+                Лакальны AI працуе ўсяго з
+                <strong>8 GB VRAM</strong>
+                (або нават без GPU, проста павольней) і
+                <strong>16 GB RAM</strong>.
+                Тыя, хто мае 32 ГБ RAM і 20 ГБ вольнага сховішча, могуць выкарыстоўваць большую Qwen3 30B і атрымліваць яшчэ лепшыя суправаджальныя лісты. Для максімальнай хуткасці без уласнага абсталявання падыходзіць канечная кропка API (напрыклад, OpenAI, OpenRouter, Azure OpenAI або лакальны Ollama). Майстар наладкі аўтаматычна вызначае ваша абсталяванне і прапануе правільны перадусталяваны варыянт.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Чаму не проста ChatGPT?</h2>
+            <p>Напісанне ўручную, выкарыстанне ChatGPT або LetterLoom - сумленнае параўнанне.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Уручную</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Час на суправаджальны ліст</td>
+                    <td>30-60 хвілін</td>
+                    <td>5-15 хвілін</td>
+                    <td class="web-vs-highlight">1–5 хв</td></tr>
+                <tr><td>Аўтаматычнае супастаўленне рэзюмэ</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Вызначэнне адсутных навыкаў</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Суправаджальныя лісты без штампаў</td>
+                    <td class="web-vs-mid">складана</td>
+                    <td class="web-vs-mid">розніцца</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Даныя застаюцца лакальна</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">не (сервер)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> неабавязкова</td></tr>
+                <tr><td>Выдаткі</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20/месяц</td>
+                    <td class="web-vs-highlight">EUR 39 аднаразова</td></tr>
+                <tr><td>Паспрабаваць перад</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Скласці запыт самастойна</td>
+                    <td class="web-vs-highlight">Бясплатны папярэдні прагляд, без абмежавання па часе</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT можа ствараць добрыя суправаджальныя лісты - калі вы пішаце правільныя запыты. LetterLoom выконвае ўвесь працэс: уставіць вакансію, супаставіць рэзюмэ, напісаць суправаджальны ліст. Цалкам лакальна, калі пажадана, без перадачы вашых даных на сервер.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Усталяванне і наладка</h2>
+            <p>Гатова да выкарыстання за некалькі хвілін. Працуе ўсяго з 8 ГБ VRAM (або без GPU). Майстар наладкі правядзе вас крок за крокам праз канфігурацыю - уключаючы праверку абсталявання і загрузку мадэлі.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Спампаваць і запусціць</h3>
+                <p>Запусціце ўсталёўшчык або партатыўную версію. Усё, што патрэбна праграме, ужо ўключана.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Запусціць майстар наладкі</h3>
+                <p>Майстар вызначае ваша абсталяванне (CPU, RAM, VRAM, сховішча) і прапануе правільны перадусталяваны варыянт.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Наладзіць мадэлі</h3>
+                <p>Лакальныя мадэлі загружаюцца аўтаматычна (10–20 ГБ); потым вы запускаеце рухавік на бакавой панэлі. Або ўказваеце ўласную канчатковую кропку API.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Пачаць</h3>
+                <p>Укажыце імя, эл. пошту і горад у раздзеле Налады → Асабістыя даныя для подпісу. Потым дадайце рэзюмэ і вакансію і стварыце суправаджальны ліст.</p></div></div>
+
+        <h3 class="web-setup-subhead">Чатыры варыянты наладкі</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Рэкамендавана для магутных ПК</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Лакальна - Qwen3 30B</h4>
+                <p>Лепшая лакальная якасць. Таксама працуе з 8 ГБ VRAM - павольней, але цалкам функцыянальна.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (неабавязкова)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB вольна</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Для абсталявання сярэдняга класа</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Лакальна - Qwen2.5 14B</h4>
+                <p>Хутчэй і менш патрабавальна. Добрая якасць для большасці заявак.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (неабавязкова)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB вольна</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Для RTX і сучасных відэакарт AMD</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Лакальна - Inkling 2 Mini (Strata)</h4>
+                <p>Працуе з асобнай праграмай Strata. Выкарыстоўвае відэакарту, астатняе працуе з RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX або сучасная відэакарта AMD, 4+ ГБ VRAM (рэкамендуецца 12 ГБ)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB вольна</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Для слабейшых ПК</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Ваш уласны API</h4>
+                <p>Выкарыстайце сваю: сумяшчальная з OpenAI канечная кропка. Лакальнае абсталяванне не патрабуецца.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Інтэрнэт-злучэнне</li>
+                    <li><i class="bi bi-key"></i> Ключ API</li>
+                    <li><i class="bi bi-speedometer2"></i> Максімальная хуткасць</li></ul>
+                <p class="web-setup-models">напр. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Сістэмныя патрабаванні</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Мінімум</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-бітная) або навейшая</li>
+                        <li><i class="bi bi-cpu"></i> 4 ядра CPU</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 ГБ вольнага месца на дыску</li>
+                        <li><i class="bi bi-cloud"></i> Інтэрнэт (для загрузкі і рэжыму API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Рэкамендавана</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-бітная)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ ядраў CPU</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 ГБ вольнага месца на дыску (для Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Без асобнай відэакарты лакальныя мадэлі таксама працуюць – проста павольней. Для максімальнай хуткасці канчатковая кропка API падыходзіць і для слабейшага абсталявання.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Каля 80 моў</strong>
+                    <span>Згенераваны суправаджальны ліст аўтаматычна выкарыстоўвае мову вакансіі - незалежна ад таго, якая мова інтэрфейсу ўсталявана.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Лакальнае сховішча</strong>
+                    <span>Усе даныя (рэзюмэ, суправаджальныя лісты, налады) захоўваюцца ў лакальнай базе даных SQLite на вашым ПК. Партатыўная версія захоўвае ўсё побач з файлам праграмы.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Пераключэнне ў любы час</strong>
+                    <span>Вы можаце пераключацца паміж лакальным і API без пераўсталёўкі праграмы.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Часта задаваныя пытанні</h2>
+            <p>Усё, што вы хочаце ведаць перад купляй.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Ці сапраўды LetterLoom бясплатны для спробы?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Так. Вы можаце спампаваць LetterLoom і карыстацца ёй без абмежавання па часе. Без ліцэнзіі суправаджальныя лісты паказваюцца як
+                    <strong>часткова адрэдагаваны папярэдні прагляд з вадзяным знакам</strong>, а капіяванне поўнага тэксту заблакіравана. Бясплатная хмара дазваляе ствараць 2 суправаджальныя лісты ў дзень без вашай уласнай мадэлі. Яна выкарыстоўвае бясплатныя размяшчаныя мадэлі, таму хуткасць і якасць могуць розніцца. З ліцэнзіяй за EUR 39 вы атрымліваеце поўны тэкст.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ці патрэбна мне магутная відэакарта?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Не. Лакальныя мадэлі працуюць плаўна з
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Таксама працуе цалкам без дыскрэтнай GPU - тады суправаджальны ліст займае крыху больш часу. Калі вы хочаце максімальную хуткасць, вы можаце падключыць свой уласны API (OpenAI, OpenRouter, Ollama ...) замест гэтага і зусім не патрабуеце лакальнай вылічальнай магутнасці.</div></details>
+
+            <details class="web-faq-item"><summary><span>Куды падаюць мае даныя (рэзюмэ, вакансія, суправаджальны ліст)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Пры лакальным выкарыстанні вашы даныя
+                    <strong>ніколі не пакідаюць ваш ПК</strong>. Рэзюмэ, вакансіі і суправаджальныя лісты захоўваюцца ў лакальнай базе даных SQLite на вашым цвёрдым дыску. Рэгістрацыя не патрэбна. Раз на дзень LetterLoom пытаецца ў сайта прадукту пра новую версію; даныя пра вас не перадаюцца, і гэтую праверку можна адключыць у Наладах. Калі вы карыстаецеся бясплатным воблакам або падключаеце ўласны API, рэзюмэ і вакансія адпраўляюцца гэтаму пастаўшчыку AI.</div></details>
+
+            <details class="web-faq-item"><summary><span>Якая розніца з ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom
+                    <strong>створаны спецыяльна для заявак</strong>: Ён аўтаматычна параўноўвае ваша рэзюмэ з вакансіяй, вызначае адсутныя кваліфікацыі, адфільтроўвае лішнія навыкі і фармулюе суправаджальны ліст згодна з фіксаванымі правіламі супраць штампаў. З ChatGPT вам трэба кожны раз самастойна арганізоўваць гэтыя крокі і пісаць запыт. LetterLoom робіць гэта ў адным працэсе - і па жаданні лакальна, без перадачы даных. Прамое параўнанне можна знайсці ў раздзеле вышэй.</div></details>
+
+            <details class="web-faq-item"><summary><span>Што рабіць, калі сайт з вакансіямі не ўдаецца прачытаць?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Некаторыя сайты з вакансіямі, напрыклад LinkedIn, блакуюць аўтаматычнае чытанне. LetterLoom паведаміць, калі гэта адбудзецца. Адкрыйце вакансію ў браўзеры, скапіюйце тэкст і скарыстайцеся кнопкай Уставіць вакансію.</div></details>
+
+            <details class="web-faq-item"><summary><span>На якіх мовах працуе LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Інтэрфейс карыстальніка даступны на
+                    <strong>каля 80 моў</strong>. Згенераваны суправаджальны ліст аўтаматычна выкарыстоўвае мову вакансіі - незалежна ад таго, якая мова інтэрфейсу ўсталявана.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ці магу я выкарыстоўваць ліцэнзію на некалькіх ПК?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Так. Ліцэнзія разлічана на аднаго карыстальніка, і вы можаце ўсталяваць LetterLoom на ўсе прылады, якімі распараджаецеся. Перадаваць ліцэнзійны ключ іншым нельга.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ці ёсць вяртанне грошай?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Купля апрацоўваецца праз Paddle (Merchant of Record). Прымяняюцца заканадаўчыя правілы адмовы - падрабязнасці можна знайсці ў нашай
+                    <a href="/be/legal/withdrawal/">палітыцы адмовы</a>. Для спажыўцоў дзейнічае 14-дзённае права на адмову. Паколькі вы можаце загадзя пратэсціраваць LetterLoom бясплатна, мы рэкамендуем скарыстацца пробным перыядам перад купляй.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ці атрымліваю я абнаўленні бясплатна?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Так. Абнаўленні ў межах бягучай асноўнай версіі (1.x)
+                    <strong>бясплатныя</strong>. Калі калі-небудзь з'явіцца новая асноўная версія, мы паведамім вам загадзя па электроннай пошце.</div></details></div>
+
+        <p class="web-faq-footer">Вашага пытання няма ў спісе?
+            <a href="/be/contact/">Форма сувязі</a>
+            - мы звычайна адказваем на працягу 1-2 рабочых дзён.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Аднаразова EUR 39. Без падпіскі.</h2>
+                <p>Тэсціруйце LetterLoom колькі заўгодна доўга і адкрыйце поўныя суправаджальныя лісты ў любы час аднаразовым плацяжом - уключаючы ўсе абнаўленні ў межах асноўнай версіі. Без штомесячных выдаткаў, без абавязацельстваў па кантракце.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/be/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Падрабязнасці цаны</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Гатовы паспрабаваць?</h2>
+            <p>Спампуйце LetterLoom і паспрабуйце бясплатна - без рэгістрацыі, без абмежавання па часе.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Спампаваць бясплатна</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Або спампуйце партатыўную версію (усталяванне не патрабуецца)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/be/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Практычныя інструменты AI для Windows і .NET. Сумленныя аднаразовыя цэны і адкрыты зыходнік пад MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Праграмы</h4>
+                <ul><li><a href="/be/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/be/letterloom/">LetterLoom</a></li><li><a href="/be/pricing/">Цэны</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/be/smartmediaorganizer/activate/">Актываваць ліцэнзію (SmartMediaOrganizer)</a></li><li><a href="/be/letterloom/activate/">Актываваць ліцэнзію (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Адкрыты зыходнік</h4>
+                <ul><li><a href="/be/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/be/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Прававая інфармацыя</h4>
+                <ul><li><a href="/be/legal/imprint/">Выхадныя даныя</a></li>
+                    <li><a href="/be/legal/privacy/">Прыватнасць</a></li>
+                    <li><a href="/be/legal/terms/">Умовы і палажэнні</a></li>
+                    <li><a href="/be/legal/withdrawal/">Права на адмову</a></li>
+                    <li><a href="/be/contact/">Форма сувязі</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Зроблена з .NET 11 і Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

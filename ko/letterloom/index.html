@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ko/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ko/" class="web-nav-link">홈</a><a href="/ko/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ko/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ko/opensource/" class="web-nav-link">오픈 소스</a>
+            <a href="/ko/pricing/" class="web-nav-link">가격</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="언어"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="언어"><optgroup label="추천"><option value="ko" lang="ko" selected="">한국어</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="모든 언어"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="라이트 / 다크 전환" aria-label="색 구성표 전환"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ko/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">LetterLoom 체험</span>
+                <span class="d-inline d-sm-none">다운로드</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> AI 기반 입사 지원</span>
+                <h1 class="web-hero-title" tabindex="-1">자기소개서, 이제 <span class="text-accent">딱 맞게</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom은 채용 공고를 분석하고 이력서와 비교하여 맞춤형 전문 자기소개서를 만듭니다. 내 PC에서 로컬로 또는 자체 API로 실행합니다.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>무료 다운로드</span></a>
+
+                    <a href="/ko/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>가격 보기 - 39유로</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            또는 포터블 버전 다운로드 (설치 불필요)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - 무료 체험 - 가입 불필요</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ko/letterloom/#how-it-works" class="web-hero-shot" aria-label="데모 영상 보기"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>자기소개서 예시<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="자기소개서 예시" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>데모 보기</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="한눈에 보는 LetterLoom"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>무료 체험</strong>
+                    <span>하루 클라우드 자기소개서 2건 포함</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39유로 1회 결제</strong>
+                    <span>구독 없음, 숨은 비용 없음</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>VRAM 8 GB면 충분</strong>
+                    <span>GPU가 없어도 가능</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>약 80개 언어</strong>
+                    <span>인터페이스용 – 편지는 채용 공고의 언어로</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="페이지 탐색"><div class="web-container web-section-nav-inner"><a href="/ko/letterloom/#features">기능</a>
+        <a href="/ko/letterloom/#example">예시</a>
+        <a href="/ko/letterloom/#trial">무료 체험</a>
+        <a href="/ko/letterloom/#how-it-works">사용 방법</a>
+        <a href="/ko/letterloom/#screenshots">둘러보기</a>
+        <a href="/ko/letterloom/#compare">로컬과 API 비교</a>
+        <a href="/ko/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ko/letterloom/#setup">초기 설정</a>
+        <a href="/ko/letterloom/#faq">FAQ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>설득력 있는 지원에 필요한 모든 것</h2>
+            <p>더 이상 복사해 붙이지 마세요. LetterLoom이 비교 분석하고 자기소개서를 작성합니다.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>채용 공고 입력</h3>
+                <p>URL이나 공고 텍스트를 붙여넣으면 LetterLoom이 요구 사항을 자동으로 추출합니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>이력서 비교</h3>
+                <p>이력서를 직무와 대조합니다. 부족한 역량을 찾아내어 추가할 수 있습니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>이력서의 빈 곳을 채웁니다</h3>
+                <p>부족한 역량에 대한 짧은 질문으로 이력서를 보완합니다. 어떤 언어로든 답할 수 있습니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>채용 공고를 한곳에 모읍니다</h3>
+                <p>여러 채용 공고 링크를 한 번에 추가하세요. 공고마다 편지를 한 통씩 쓰거나, 대기열의 모든 편지를 한 번에 작성할 수 있습니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>이력서를 가져옵니다</h3>
+                <p>PDF, DOCX 또는 TXT에서 이력서를 불러오세요. AI가 깔끔한 구조로 정리합니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>자기소개서 생성</h3>
+                <p>채용 공고의 언어로, 상투적인 표현 없이, 가장 관련 있는 프로젝트를 담아 작성합니다.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>로컬 또는 API</h3>
+                <p>완전한 제어: 내 PC의 로컬 모델 또는 자체 OpenAI 호환 엔드포인트.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>예시</h2>
+        <p>백엔드 개발자를 찾는 독일어 채용 공고를 붙여 넣으면 LetterLoom이 이렇게 답합니다:</p>
+        <pre class="web-code"><code>부분 일치. 부족한 역량: Kubernetes.</code></pre>
+        <p>이력서 페이지에서 짧은 질문 하나에 답하고("지난 직장에서 Kubernetes 2년") 이력서에 추가합니다. 채용 공고로 돌아가 자기소개서 만들기를 클릭하면, 직무를 언급하고 공고의 요구 사항을 다루며 이름, 이메일, 도시로 서명된 독일어 편지가 만들어집니다.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>먼저 써 보고 결정하세요</h2>
+                <p>LetterLoom을 다운로드하여 라이선스 없이 원하는 만큼 사용하세요. 라이선스가 없으면 모든 자기소개서가 다음 형태로 표시됩니다:
+                    <strong>워터마크가 있고 일부가 가려진 미리보기 이미지</strong>.
+                    또한 다음을 만들 수 있습니다:
+                    <strong>무료 클라우드를 통해 하루에 자기소개서 2건</strong>
+                    - API 키도 로컬 모델도 필요 없습니다. 이렇게 LetterLoom이 무엇을 할 수 있는지 확인한 뒤, 39유로 1회 결제로 전체 텍스트를 잠금 해제할지 결정할 수 있습니다.</p>
+                <p>앱에서 채용 공고 옆의 무료 체험을 클릭하면 클라우드로 편지를 만들 수 있습니다.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>지금 다운로드</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            포터블 버전</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>사용 방법</h2>
+            <p>채용 공고에서 완성된 자기소개서까지 - 1분 이내.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="데모 영상 보기" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        브라우저에서 이 동영상을 재생할 수 없습니다.
+        <a href="video/letterloom-en.mp4">동영상 다운로드</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    소리 없는 짧은 동영상입니다. 이름과 예시 데이터는 가상이며 대기 시간은 줄였습니다.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>채용 공고 입력</h3>
+                <p>URL이나 공고 텍스트를 붙여넣으세요. LetterLoom이 관련 내용을 추출합니다.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>이력서 비교</h3>
+                <p>LetterLoom이 이력서가 어떤 요구 사항을 충족하고 무엇이 부족한지 확인합니다.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>자기소개서 받기</h3>
+                <p>공고의 언어로, 가장 뛰어난 프로젝트를 담아 - 지원서 양식에 바로 복사할 수 있습니다.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>앱 살펴보기</h2>
+            <p>LetterLoom의 작업 흐름은 이렇습니다 - 채용 공고에서 완성된 자기소개서까지.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="채용 공고, 1단계와 2단계, 생성된 자기소개서가 있는 화면" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
+            <figcaption><strong>채용 공고와 자기소개서</strong>
+                <span>URL이나 공고 텍스트를 붙여넣으면 LetterLoom이 단계를 인식하고 자기소개서를 생성합니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="부족한 역량과 미해결 질문이 있는 이력서 격차 분석" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
+            <figcaption><strong>미해결 질문이 있는 이력서 비교</strong>
+                <span>부족한 역량을 찾아내어 한 번에 추가할 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="하드웨어 확인과 프리셋 선택이 있는 설정 마법사" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
+            <figcaption><strong>설정 마법사</strong>
+                <span>하드웨어 확인, 프리셋 선택, 모델 다운로드를 안내에 따라 진행합니다.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="채용 공고와 자기소개서" _bl_2=""><div class="web-lightbox-bar"><strong>채용 공고와 자기소개서</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>닫기</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="채용 공고, 1단계와 2단계, 생성된 자기소개서가 있는 화면" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="이전" title="이전"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">URL이나 공고 텍스트를 붙여넣으면 LetterLoom이 단계를 인식하고 자기소개서를 생성합니다.</span>
+        <button type="button" class="btn btn-light" aria-label="다음" title="다음"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            스크린샷은 버전 1.0의 화면이며 가상의 예시 데이터를 보여 줍니다.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>로컬 AI 또는 자체 API - 선택은 자유</h2>
+            <p>LetterLoom은 두 방식을 모두 지원합니다. 각각 장단점이 있으며, 설정 마법사가 알맞은 선택을 도와줍니다.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>로컬 AI</h3>
+                    <p>모델이 PC에서 직접 실행됩니다. 개인정보가 완전히 보호됩니다.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>최고 수준의 개인정보 보호</strong>
+                            <span>이력서와 채용 공고는 컴퓨터를 벗어나지 않습니다. 제3자에게 데이터가 전송되지 않습니다.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>지속 비용 없음</strong>
+                            <span>토큰 요금이 없습니다. 구매 후 무제한으로 사용할 수 있습니다.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>오프라인 작동</strong>
+                            <span>인터넷, API 키, 가입이 필요 없습니다.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>어느 정도의 하드웨어 필요</strong>
+                            <span>로컬 모델은 VRAM 8 GB와 RAM 16 GB만으로 원활하게 실행됩니다. GPU가 없어도 작동하며 속도만 느려집니다.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>상대적으로 느림</strong>
+                            <span>자기소개서 한 건에 하드웨어에 따라 1~5분이 걸립니다.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>자체 API</h3>
+                    <p>OpenAI 호환 엔드포인트. 직접 준비하세요.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>매우 빠름</strong>
+                            <span>자기소개서가 몇 분이 아닌 몇 초 만에 완성됩니다.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>하드웨어 불필요</strong>
+                            <span>인터넷에 연결된 모든 PC에서 실행됩니다.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>최고 수준의 품질</strong>
+                            <span>GPT-4, Claude 또는 기타 강력한 모델.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>토큰 비용</strong>
+                            <span>제공업체에 따라 자기소개서 한 건당 몇 센트에서 몇 유로.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>데이터가 제공업체로 전송됨</strong>
+                            <span>이력서와 공고가 API 엔드포인트로 전송됩니다.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>인터넷과 API 키 필요</strong>
+                            <span>연결이 없으면 생성할 수 없습니다.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>권장 사항:</strong>
+                로컬 AI는 다음 사양만으로 실행됩니다:
+                <strong>8 GB VRAM</strong>
+                (GPU 없이도 가능하며 속도만 느림) 그리고
+                <strong>16 GB RAM</strong>.
+                RAM 32 GB와 여유 저장 공간 20 GB가 있으면 더 큰 Qwen3 30B를 사용해 더 좋은 자기소개서를 받을 수 있습니다. 자체 하드웨어 없이 최고 속도를 원한다면 API 엔드포인트가 적합합니다(예: OpenAI, OpenRouter, Azure OpenAI 또는 로컬 Ollama). 설정 마법사가 하드웨어를 자동으로 감지해 알맞은 프리셋을 제안합니다.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>그냥 ChatGPT를 쓰면 안 되나요?</h2>
+            <p>직접 작성, ChatGPT, LetterLoom - 솔직한 비교.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>직접 작성</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>자기소개서 한 건당 시간</td>
+                    <td>30~60분</td>
+                    <td>5~15분</td>
+                    <td class="web-vs-highlight">1~5분</td></tr>
+                <tr><td>자동 이력서 비교</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>부족한 역량 감지</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>상투적 표현 없는 자기소개서</td>
+                    <td class="web-vs-mid">어려움</td>
+                    <td class="web-vs-mid">경우에 따라 다름</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>데이터가 로컬에 유지</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">아니요 (서버)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> 선택 가능</td></tr>
+                <tr><td>비용</td>
+                    <td>0유로</td>
+                    <td>월 0~20유로</td>
+                    <td class="web-vs-highlight">39유로 1회 결제</td></tr>
+                <tr><td>구매 전 체험</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">프롬프트 직접 작성</td>
+                    <td class="web-vs-highlight">기간 제한 없는 무료 미리보기</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            프롬프트를 제대로 작성하면 ChatGPT도 좋은 자기소개서를 만들 수 있습니다. LetterLoom은 공고 입력, 이력서 비교, 자기소개서 작성까지 전체 흐름을 처리합니다. 원하면 데이터가 서버를 거치지 않고 완전히 로컬로 처리됩니다.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>설치 및 설정</h2>
+            <p>몇 분이면 사용할 수 있습니다. VRAM 8 GB만으로(GPU 없이도) 실행됩니다. 설정 마법사가 하드웨어 확인과 모델 다운로드를 포함한 구성 과정을 단계별로 안내합니다.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>다운로드 후 시작</h3>
+                <p>설치 프로그램을 실행하거나 포터블 버전을 시작하세요. 앱에 필요한 모든 것이 포함되어 있습니다.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>설정 마법사 실행</h3>
+                <p>마법사가 하드웨어(CPU, RAM, VRAM, 저장 공간)를 감지해 알맞은 프리셋을 제안합니다.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>모델 구성</h3>
+                <p>로컬 모델은 자동으로 다운로드됩니다(10~20GB). 그런 다음 사이드바에서 엔진을 시작합니다. 또는 자체 API 엔드포인트를 입력합니다.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>시작하기</h3>
+                <p>서명에 쓸 이름, 이메일, 도시를 설정 → 개인 정보에 입력하세요. 그런 다음 이력서와 채용 공고를 추가하고 자기소개서를 만드세요.</p></div></div>
+
+        <h3 class="web-setup-subhead">네 가지 설정 옵션</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">고성능 PC에 권장</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>로컬 - Qwen3 30B</h4>
+                <p>최고의 로컬 품질. VRAM 8 GB에서도 실행되며, 느리지만 모든 기능이 작동합니다.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (선택 가능)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB 여유</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">중급 하드웨어용</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>로컬 - Qwen2.5 14B</h4>
+                <p>더 빠르고 부담이 적습니다. 대부분의 지원에 충분한 품질입니다.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (선택 가능)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB 여유</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX 및 최신 AMD 카드용</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>로컬 - Inkling 2 Mini (Strata)</h4>
+                <p>별도의 Strata 앱에서 실행됩니다. 그래픽 카드를 사용하고 나머지는 RAM에서 실행합니다.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX 또는 최신 AMD 카드, VRAM 4 GB 이상(12 GB 권장)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB 여유</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">저사양 PC용</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>자체 API</h4>
+                <p>직접 준비: OpenAI 호환 엔드포인트. 로컬 하드웨어가 필요 없습니다.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> 인터넷 연결</li>
+                    <li><i class="bi bi-key"></i> API 키</li>
+                    <li><i class="bi bi-speedometer2"></i> 최고 속도</li></ul>
+                <p class="web-setup-models">예: GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>시스템 요구 사항</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>최소 사양</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10(64비트) 이상</li>
+                        <li><i class="bi bi-cpu"></i> CPU 코어 4개</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 여유 디스크 공간 10 GB</li>
+                        <li><i class="bi bi-cloud"></i> 인터넷(다운로드 및 API 모드용)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>권장</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11(64비트)</li>
+                        <li><i class="bi bi-cpu"></i> CPU 코어 8개 이상</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 여유 디스크 공간 20 GB(Qwen3 30B용)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                전용 그래픽 카드가 없어도 로컬 모델은 작동합니다. 다만 느릴 뿐입니다. 최고 속도를 원하면 API 엔드포인트가 사양이 낮은 하드웨어에서도 작동합니다.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>약 80개 언어</strong>
+                    <span>생성되는 자기소개서는 설정한 UI 언어와 관계없이 채용 공고의 언어를 자동으로 사용합니다.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>로컬 저장</strong>
+                    <span>모든 데이터(이력서, 자기소개서, 설정)는 PC의 로컬 SQLite 데이터베이스에 저장됩니다. 포터블 버전은 모든 것을 프로그램 파일 옆에 보관합니다.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>언제든 전환</strong>
+                    <span>앱을 다시 설치하지 않고도 로컬과 API를 전환할 수 있습니다.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>자주 묻는 질문</h2>
+            <p>구매 전에 알고 싶은 모든 것.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>LetterLoom은 정말 무료로 체험할 수 있나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">예. LetterLoom을 다운로드하여 기간 제한 없이 사용할 수 있습니다. 라이선스가 없으면 자기소개서는 다음 형태로 표시됩니다:
+                    <strong>워터마크가 있고 일부가 가려진 미리보기</strong>이며, 전체 텍스트 복사는 잠겨 있습니다. 무료 클라우드를 사용하면 자체 모델 없이 하루에 자기소개서 2건을 만들 수 있습니다. 무료 호스팅 모델을 사용하므로 속도와 품질이 달라질 수 있습니다. 39유로 라이선스를 구매하면 전체 텍스트를 받을 수 있습니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>고성능 그래픽 카드가 필요한가요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">아니요. 로컬 모델은 다음 사양에서 원활하게 실행됩니다:
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. 전용 GPU가 전혀 없어도 작동하며, 이 경우 자기소개서 생성이 조금 더 걸립니다. 최고 속도를 원하면 자체 API(OpenAI, OpenRouter, Ollama ...)를 연결할 수 있으며, 그러면 로컬 연산 성능이 전혀 필요 없습니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>내 데이터(이력서, 채용 공고, 자기소개서)는 어디로 가나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">로컬에서 사용하면 데이터는
+                    <strong>PC를 절대 벗어나지 않습니다</strong>. 이력서, 채용 공고, 자기소개서는 하드 디스크의 로컬 SQLite 데이터베이스에 저장됩니다. 가입은 필요 없습니다. LetterLoom은 하루에 한 번 제품 웹사이트에 새 버전을 확인합니다. 사용자에 대한 데이터는 전송되지 않으며, 설정에서 끌 수 있습니다. 무료 클라우드를 사용하거나 자체 API를 연결하면 이력서와 채용 공고가 해당 AI 제공업체로 전송됩니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>ChatGPT와 무엇이 다른가요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom은
+                    <strong>입사 지원을 위해 특별히 만들어졌습니다</strong>: 이력서를 채용 공고와 자동으로 비교하고, 부족한 자격을 찾고, 중복 역량을 걸러 내고, 정해진 상투어 방지 규칙에 따라 자기소개서를 작성합니다. ChatGPT에서는 매번 이 단계를 직접 구성하고 프롬프트도 직접 작성해야 합니다. LetterLoom은 이를 하나의 흐름으로 처리하며, 원하면 데이터 전송 없이 로컬로 실행합니다. 직접 비교한 내용은 위 섹션에서 확인하세요.</div></details>
+
+            <details class="web-faq-item"><summary><span>채용 사이트를 읽을 수 없으면 어떻게 하나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LinkedIn 같은 일부 채용 사이트는 자동 읽기를 차단합니다. 이런 경우 LetterLoom이 알려 드립니다. 브라우저에서 공고를 열고 텍스트를 복사한 다음 채용 공고 붙여넣기를 사용하세요.</div></details>
+
+            <details class="web-faq-item"><summary><span>LetterLoom은 어떤 언어를 지원하나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">사용자 인터페이스는 다음 언어를 지원합니다:
+                    <strong>약 80개 언어</strong>. 생성되는 자기소개서는 설정한 UI 언어와 관계없이 채용 공고의 언어를 자동으로 사용합니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>라이선스를 여러 PC에서 사용할 수 있나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">네. 라이선스는 사용자 1명용이며, 관리하는 모든 기기에 LetterLoom을 설치할 수 있습니다. 라이선스 키를 다른 사람에게 넘길 수는 없습니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>환불이 되나요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">구매는 Paddle(Merchant of Record)을 통해 처리됩니다. 법정 청약 철회 규정이 적용되며, 자세한 내용은 다음에서 확인할 수 있습니다:
+                    <a href="/ko/legal/withdrawal/">청약 철회 안내</a>. 소비자에게는 14일의 청약 철회권이 적용됩니다. 구매 전에 LetterLoom을 무료로 체험할 수 있으므로, 먼저 체험해 보시기를 권장합니다.</div></details>
+
+            <details class="web-faq-item"><summary><span>업데이트는 무료인가요?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">예. 현재 메이저 버전(1.x) 내의 업데이트는
+                    <strong>무료</strong>입니다. 새 메이저 버전이 출시되는 경우에는 이메일로 미리 알려 드리겠습니다.</div></details></div>
+
+        <p class="web-faq-footer">찾는 질문이 없나요?
+            <a href="/ko/contact/">문의 양식</a>
+            - 보통 영업일 기준 1~2일 안에 답변드립니다.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39유로 1회 결제. 구독 없음.</h2>
+                <p>원하는 만큼 LetterLoom을 체험하고 1회 결제로 언제든 전체 자기소개서를 잠금 해제하세요. 메이저 버전 내의 모든 업데이트가 포함됩니다. 월 요금도 약정도 없습니다.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ko/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>가격 상세 정보</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>사용해 볼 준비가 되셨나요?</h2>
+            <p>LetterLoom을 다운로드하여 무료로 체험하세요 - 가입도 기간 제한도 없습니다.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>무료 다운로드</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        또는 포터블 버전 다운로드 (설치 불필요)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ko/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows와 .NET을 위한 실용적인 AI 도구. 합리적인 1회 결제 가격과 MIT 오픈 소스.</p></div>
+
+            <div class="web-footer-col"><h4>앱</h4>
+                <ul><li><a href="/ko/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ko/letterloom/">LetterLoom</a></li><li><a href="/ko/pricing/">가격</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ko/smartmediaorganizer/activate/">라이선스 활성화 (SmartMediaOrganizer)</a></li><li><a href="/ko/letterloom/activate/">라이선스 활성화 (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>오픈 소스</h4>
+                <ul><li><a href="/ko/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ko/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>법적 고지</h4>
+                <ul><li><a href="/ko/legal/imprint/">발행인 정보</a></li>
+                    <li><a href="/ko/legal/privacy/">개인정보 보호</a></li>
+                    <li><a href="/ko/legal/terms/">이용 약관</a></li>
+                    <li><a href="/ko/legal/withdrawal/">청약 철회권</a></li>
+                    <li><a href="/ko/contact/">문의 양식</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11과 Blazor WASM으로 제작</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

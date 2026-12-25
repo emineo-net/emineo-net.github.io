@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lv/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/lv/" class="web-nav-link">Sākums</a><a href="/lv/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/lv/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/lv/opensource/" class="web-nav-link">Atvērtais pirmkods</a>
+            <a href="/lv/pricing/" class="web-nav-link">Cenas</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Valoda"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Valoda"><optgroup label="Ieteiktās"><option value="lv" lang="lv" selected="">Latviešu</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Visas valodas"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Pārslēgt gaišo / tumšo" aria-label="Mainīt krāsu shēmu"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lv/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Izmēģināt LetterLoom</span>
+                <span class="d-inline d-sm-none">Lejupielādēt</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Darba pieteikumi ar MI atbalstu</span>
+                <h1 class="web-hero-title" tabindex="-1">Motivācijas vēstules, kas <span class="text-accent">patiešām der</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom analizē darba sludinājumu, salīdzina to ar jūsu CV un izveido individuālu, profesionālu motivācijas vēstuli - lokāli jūsu datorā vai ar jūsu API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Lejupielādēt bez maksas</span></a>
+
+                    <a href="/lv/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Skatīt cenu - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Vai lejupielādējiet portatīvo versiju (instalēšana nav nepieciešama)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - izmēģiniet bez maksas - nav jāreģistrējas</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/lv/letterloom/#how-it-works" class="web-hero-shot" aria-label="Skatīties demonstrācijas video"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Motivācijas vēstules paraugs<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Motivācijas vēstules paraugs" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Skatīties demonstrāciju</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom īsumā"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Izmēģināt bez maksas</strong>
+                    <span>Ietvertas 2 mākoņa motivācijas vēstules dienā</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 vienreiz</strong>
+                    <span>bez abonementa, bez slēptām izmaksām</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Pietiek ar 8 GB VRAM</strong>
+                    <span>vai pat bez GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Aptuveni 80 valodas</strong>
+                    <span>saskarnei – vēstules sludinājuma valodā</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Lapas navigācija"><div class="web-container web-section-nav-inner"><a href="/lv/letterloom/#features">Funkcijas</a>
+        <a href="/lv/letterloom/#example">Piemērs</a>
+        <a href="/lv/letterloom/#trial">Izmēģināt bez maksas</a>
+        <a href="/lv/letterloom/#how-it-works">Kā tas darbojas</a>
+        <a href="/lv/letterloom/#screenshots">Ieskats</a>
+        <a href="/lv/letterloom/#compare">Lokāli pret API</a>
+        <a href="/lv/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/lv/letterloom/#setup">Iestatīšana</a>
+        <a href="/lv/letterloom/#faq">BUJ</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Viss nepieciešamais pārliecinošam pieteikumam</h2>
+            <p>Vairs nekādas kopēšanas un ielīmēšanas. LetterLoom veic salīdzināšanu un uzraksta motivācijas vēstuli.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Ievietojiet sludinājumu</h3>
+                <p>Ielīmējiet URL vai sludinājuma tekstu - LetterLoom automātiski izgūst prasības.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Salīdziniet CV</h3>
+                <p>CV tiek pārbaudīts attiecībā pret vakanci. Trūkstošās prasmes tiek noteiktas, un tās var pievienot.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Aizpilda robus jūsu CV</h3>
+                <p>Īsi jautājumi par trūkstošajām prasmēm papildina jūsu CV. Atbildēt var jebkurā valodā.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Apkopo vakances vienuviet</h3>
+                <p>Pievienojiet vairākas vakanču saites uzreiz. Rakstiet vienu vēstuli katrai vakancei vai visas rindā esošās vēstules vienā piegājienā.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importē jūsu CV</h3>
+                <p>Ielādējiet CV no PDF, DOCX vai TXT. MI piešķir tam pārskatāmu struktūru.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Ģenerējiet motivācijas vēstuli</h3>
+                <p>Darba sludinājuma valodā, bez klišejām, ar atbilstošākajiem projektiem.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Lokāli vai API</h3>
+                <p>Pilnīga kontrole: lokālie modeļi jūsu datorā vai jūsu ar OpenAI saderīgais galapunkts.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Piemērs</h2>
+        <p>Jūs ielīmējat vācu darba sludinājumu backend izstrādātājam. LetterLoom atbild:</p>
+        <pre class="web-code"><code>Daļēja atbilstība. Trūkstošās prasmes: Kubernetes.</code></pre>
+        <p>Lapā CV jūs atbildat uz vienu īsu jautājumu (“Divi gadi darba ar Kubernetes pie pēdējā darba devēja”) un pievienojat atbildi savam CV. Atgriezies sadaļā Vakances, jūs noklikšķināt uz Izveidot motivācijas vēstuli un saņemat vēstuli vācu valodā, kurā nosaukts amats, ņemtas vērā sludinājuma prasības un kura parakstīta ar jūsu vārdu, e-pastu un pilsētu.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Vispirms izmēģiniet, tad izlemiet</h2>
+                <p>Lejupielādējiet LetterLoom un lietojiet to bez licences, cik ilgi vēlaties. Bez licences katra motivācijas vēstule tiek rādīta kā
+                    <strong>daļēji aizklāts priekšskatījuma attēls ar ūdenszīmi</strong>.
+                    Turklāt varat izveidot
+                    <strong>2 motivācijas vēstules dienā bezmaksas mākonī</strong>
+                    - nav vajadzīga ne API atslēga, ne lokāls modelis. Tā varat pārliecināties, ko LetterLoom spēj, un tad izlemt, vai vēlaties atbloķēt pilno tekstu par vienreizēju EUR 39 maksājumu.</p>
+                <p>Lietotnē noklikšķiniet uz Bezmaksas izmēģinājums blakus darba sludinājumam, lai izveidotu vēstuli mākonī.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Lejupielādēt tagad</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Portatīvā versija</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Kā tas darbojas</h2>
+            <p>No darba sludinājuma līdz gatavai motivācijas vēstulei - mazāk nekā minūtes laikā.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Skatīties demonstrācijas video" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Jūsu pārlūks nevar atskaņot šo video.
+        <a href="video/letterloom-en.mp4">Lejupielādēt video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Īss video bez skaņas. Vārdi un datu paraugi ir izdomāti, gaidīšanas laiki saīsināti.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Ievietojiet sludinājumu</h3>
+                <p>Ielīmējiet URL vai sludinājuma tekstu. LetterLoom izgūst būtisko saturu.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Salīdziniet CV</h3>
+                <p>LetterLoom pārbauda, kurām prasībām jūsu CV atbilst - un kurām ne.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Saņemiet motivācijas vēstuli</h3>
+                <p>Vakances valodā, ar jūsu spēcīgākajiem projektiem - uzreiz kopējama pieteikuma veidlapā.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ieskats lietotnē</h2>
+            <p>Šādi izskatās darba gaita LetterLoom - no darba sludinājuma līdz gatavai motivācijas vēstulei.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Vakances skats ar darba sludinājumu, 1. un 2. posmu un ģenerēto motivācijas vēstuli" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Sludinājums un motivācijas vēstule</strong>
+                <span>Ielīmējiet URL vai sludinājuma tekstu - LetterLoom nosaka posmus un ģenerē motivācijas vēstuli.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV trūkumu analīze ar trūkstošajām prasmēm un atklātajiem jautājumiem" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>CV salīdzināšana ar atklātajiem jautājumiem</strong>
+                <span>Trūkstošās prasmes tiek noteiktas, un tās var pievienot vienā solī.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Iestatīšanas vednis ar aparatūras pārbaudi un priekšiestatījuma izvēli" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Iestatīšanas vednis</strong>
+                <span>Aparatūras pārbaude, priekšiestatījuma izvēle un modeļa lejupielāde - soli pa solim.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Sludinājums un motivācijas vēstule" _bl_2=""><div class="web-lightbox-bar"><strong>Sludinājums un motivācijas vēstule</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Aizvērt</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Vakances skats ar darba sludinājumu, 1. un 2. posmu un ģenerēto motivācijas vēstuli" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Iepriekšējais" title="Iepriekšējais"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Ielīmējiet URL vai sludinājuma tekstu - LetterLoom nosaka posmus un ģenerē motivācijas vēstuli.</span>
+        <button type="button" class="btn btn-light" aria-label="Tālāk" title="Tālāk"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekrānuzņēmumi ir no versijas 1.0, un tajos redzami izdomāti datu paraugi.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Lokāls MI vai jūsu API - izlemjat jūs</h2>
+            <p>LetterLoom atbalsta abus ceļus. Abiem ir stiprās un vājās puses - iestatīšanas vednis palīdz izvēlēties pareizi.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Lokāls MI</h3>
+                    <p>Modeļi darbojas tieši jūsu datorā. Pilnīgs privātums.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Maksimāls privātums</strong>
+                            <span>Jūsu CV un darba sludinājums nekad neatstāj jūsu datoru. Dati netiek nodoti trešajām personām.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nav pastāvīgu izmaksu</strong>
+                            <span>Nav maksas par tokeniem. Neierobežota lietošana pēc iegādes.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Darbojas bezsaistē</strong>
+                            <span>Nav vajadzīgs internets, API atslēga vai reģistrēšanās.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Nepieciešama zināma aparatūra</strong>
+                            <span>Lokālie modeļi darbojas raiti jau ar 8 GB VRAM un 16 GB RAM - tie strādā arī bez GPU, tikai lēnāk.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Lēnāk</strong>
+                            <span>Viena motivācijas vēstule atkarībā no aparatūras aizņem 1-5 minūtes.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Jūsu API</h3>
+                    <p>Ar OpenAI saderīgs galapunkts. Izmantojiet savu.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ļoti ātri</strong>
+                            <span>Motivācijas vēstule sekundēs, nevis minūtēs.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nav vajadzīga īpaša aparatūra</strong>
+                            <span>Darbojas jebkurā datorā ar interneta savienojumu.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Augstākā iespējamā kvalitāte</strong>
+                            <span>GPT-4, Claude vai citi spēcīgi modeļi.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Tokenu izmaksas</strong>
+                            <span>Atkarībā no pakalpojumu sniedzēja no centiem līdz eiro par motivācijas vēstuli.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Dati nonāk pie pakalpojumu sniedzēja</strong>
+                            <span>CV un sludinājums tiek sūtīti uz API galapunktu.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Nepieciešams internets un API atslēga</strong>
+                            <span>Bez savienojuma nav ģenerēšanas.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Mūsu ieteikums:</strong>
+                Lokālajam MI pietiek ar
+                <strong>8 GB VRAM</strong>
+                (vai pat bez GPU, tikai lēnāk) un
+                <strong>16 GB RAM</strong>.
+                Kam ir 32 GB RAM un 20 GB brīvas vietas, var izmantot lielāko Qwen3 30B un iegūt vēl labākas motivācijas vēstules. Maksimālam ātrumam bez savas aparatūras der API galapunkts (piemēram, OpenAI, OpenRouter, Azure OpenAI vai lokāls Ollama). Iestatīšanas vednis automātiski nosaka jūsu aparatūru un iesaka piemēroto priekšiestatījumu.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kāpēc ne vienkārši ChatGPT?</h2>
+            <p>Rakstīt pašrocīgi, izmantot ChatGPT vai LetterLoom - godīgs salīdzinājums.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Pašrocīgi</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Laiks vienai motivācijas vēstulei</td>
+                    <td>30-60 min</td>
+                    <td>5-15 min</td>
+                    <td class="web-vs-highlight">1–5 min</td></tr>
+                <tr><td>Automātiska CV salīdzināšana</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Trūkstošo prasmju noteikšana</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Motivācijas vēstules bez klišejām</td>
+                    <td class="web-vs-mid">grūti</td>
+                    <td class="web-vs-mid">atšķirīgi</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Dati paliek lokāli</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">nē (serveris)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> neobligāti</td></tr>
+                <tr><td>Izmaksas</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20 mēnesī</td>
+                    <td class="web-vs-highlight">EUR 39 vienreiz</td></tr>
+                <tr><td>Izmēģinājums pirms</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Uzvedne jāveido pašam</td>
+                    <td class="web-vs-highlight">Bezmaksas priekšskatījums bez laika ierobežojuma</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT var radīt labas motivācijas vēstules - ja uzrakstāt pareizas uzvednes. LetterLoom veic visu darba gaitu: ievietojiet sludinājumu, salīdziniet CV, uzrakstiet motivācijas vēstuli. Ja vēlaties, pilnībā lokāli, un jūsu dati nekad nenonāk serverī.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalēšana un iestatīšana</h2>
+            <p>Gatavs lietošanai dažās minūtēs. Pietiek ar 8 GB VRAM (vai darbojas bez GPU). Iestatīšanas vednis soli pa solim palīdz veikt konfigurāciju - arī aparatūras pārbaudi un modeļa lejupielādi.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Lejupielādējiet un palaidiet</h3>
+                <p>Palaidiet instalētāju vai pārnēsājamo versiju. Viss, kas lietotnei vajadzīgs, ir iekļauts.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Palaidiet iestatīšanas vedni</h3>
+                <p>Vednis nosaka jūsu aparatūru (CPU, RAM, VRAM, vietu diskā) un iesaka piemēroto priekšiestatījumu.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Konfigurējiet modeļus</h3>
+                <p>Lokālie modeļi tiek lejupielādēti automātiski (10–20 GB); pēc tam sānjoslā palaižat dzinēju. Vai arī ievadāt savu API galapunktu.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Sāciet darbu</h3>
+                <p>Parakstam ievadiet savu vārdu, e-pastu un pilsētu sadaļā Iestatījumi → Personas dati. Pēc tam pievienojiet CV un darba sludinājumu un izveidojiet motivācijas vēstuli.</p></div></div>
+
+        <h3 class="web-setup-subhead">Četri iestatīšanas varianti</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Ieteicams jaudīgiem datoriem</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Lokāli - Qwen3 30B</h4>
+                <p>Labākā lokālā kvalitāte. Darbojas arī ar 8 GB VRAM - lēnāk, bet pilnvērtīgi.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (neobligāti)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB brīvi</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vidējas klases aparatūrai</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokāli - Qwen2.5 14B</h4>
+                <p>Ātrāks un mazāk prasīgs. Laba kvalitāte vairumam pieteikumu.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (neobligāti)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB brīvi</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX un jaunākām AMD kartēm</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Lokāli - Inkling 2 Mini (Strata)</h4>
+                <p>Darbojas ar atsevišķo Strata lietotni. Izmanto grafikas karti, pārējais darbojas no RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX vai jaunāka AMD karte, 4+ GB VRAM (ieteicams 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB brīvi</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vājākiem datoriem</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Jūsu API</h4>
+                <p>Izmantojiet savu: ar OpenAI saderīgs galapunkts. Lokāla aparatūra nav vajadzīga.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Interneta savienojums</li>
+                    <li><i class="bi bi-key"></i> API atslēga</li>
+                    <li><i class="bi bi-speedometer2"></i> Maksimāls ātrums</li></ul>
+                <p class="web-setup-models">piem. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Sistēmas prasības</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimālās</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bitu) vai jaunāka</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU kodoli</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB brīvas vietas diskā</li>
+                        <li><i class="bi bi-cloud"></i> Internets (lejupielādei un API režīmam)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Ieteicams</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bitu)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU kodoli</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB brīvas vietas diskā (Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Bez atsevišķas grafiskās kartes lokālie modeļi arī darbojas – tikai lēnāk. Maksimālam ātrumam API galapunkts darbojas arī uz vājākas aparatūras.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Aptuveni 80 valodas</strong>
+                    <span>Ģenerētajā motivācijas vēstulē automātiski tiek izmantota darba sludinājuma valoda - neatkarīgi no iestatītās saskarnes valodas.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Lokāla glabāšana</strong>
+                    <span>Visi dati (CV, motivācijas vēstules, iestatījumi) tiek glabāti lokālā SQLite datubāzē jūsu datorā. Pārnēsājamā versija visu glabā blakus programmas failam.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Pārslēdzieties jebkurā laikā</strong>
+                    <span>Starp lokālo režīmu un API var pārslēgties, nepārinstalējot lietotni.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Bieži uzdotie jautājumi</h2>
+            <p>Viss, ko vēlaties zināt pirms iegādes.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Vai LetterLoom tiešām var izmēģināt bez maksas?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jā. Varat lejupielādēt LetterLoom un lietot to bez laika ierobežojuma. Bez licences motivācijas vēstules tiek rādītas kā
+                    <strong>daļēji aizklāts priekšskatījums ar ūdenszīmi</strong>, un pilnā teksta kopēšana ir bloķēta. Bezmaksas mākonī bez sava modeļa var izveidot 2 motivācijas vēstules dienā. Tajā tiek izmantoti bezmaksas mitināti modeļi, tāpēc ātrums un kvalitāte var atšķirties. Ar licenci par EUR 39 saņemat pilno tekstu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vai man vajag jaudīgu grafikas karti?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Nē. Lokālie modeļi darbojas raiti ar
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Tie strādā arī pilnīgi bez atsevišķa GPU - tad motivācijas vēstule aizņem nedaudz ilgāk. Ja vēlaties maksimālu ātrumu, varat pieslēgt savu API (OpenAI, OpenRouter, Ollama ...), un lokāla skaitļošanas jauda nav vajadzīga vispār.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kur nonāk mani dati (CV, darba sludinājums, motivācijas vēstule)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Lietojot lokāli, jūsu dati
+                    <strong>nekad neatstāj jūsu datoru</strong>. CV, darba sludinājumi un motivācijas vēstules tiek glabātas lokālā SQLite datubāzē jūsu cietajā diskā. Reģistrācija nav vajadzīga. Reizi dienā LetterLoom jautā produkta tīmekļa vietnei par jaunu versiju; dati par jums netiek sūtīti, un to var izslēgt sadaļā Iestatījumi. Ja izmantojat bezmaksas mākoni vai pievienojat savu API, CV un darba sludinājums tiek nosūtīti šim MI pakalpojumu sniedzējam.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ar ko tas atšķiras no ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom ir
+                    <strong>īpaši veidots darba pieteikumiem</strong>: tas automātiski salīdzina jūsu CV ar darba sludinājumu, nosaka trūkstošās kvalifikācijas, atfiltrē liekās prasmes un formulē motivācijas vēstuli pēc stingriem noteikumiem pret klišejām. Ar ChatGPT šie soļi katru reizi jāorganizē pašam un uzvedne jāraksta pašam. LetterLoom to paveic vienā darba gaitā - un pēc izvēles lokāli, bez datu nosūtīšanas. Tiešu salīdzinājumu skatiet iepriekšējā sadaļā.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ko darīt, ja darba vietni nevar nolasīt?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Dažas darba vietnes, piemēram, LinkedIn, bloķē automātisku nolasīšanu. LetterLoom paziņo, kad tā notiek. Atveriet sludinājumu pārlūkā, nokopējiet tekstu un izmantojiet Ielīmēt darba sludinājumu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kādās valodās darbojas LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Lietotāja saskarne ir pieejama šādās valodās:
+                    <strong>aptuveni 80 valodas</strong>. Ģenerētajā motivācijas vēstulē automātiski tiek izmantota darba sludinājuma valoda - neatkarīgi no iestatītās saskarnes valodas.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vai licenci var izmantot vairākos datoros?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jā. Licence ir paredzēta vienam lietotājam, un LetterLoom varat instalēt visās ierīcēs, kas ir jūsu rīcībā. Licences atslēgu nedrīkst nodot citiem.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vai ir iespējama naudas atmaksa?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Pirkumu apstrādā Paddle (Merchant of Record). Ir spēkā likumā noteiktās atteikuma tiesības - sīkāk skatiet šeit:
+                    <a href="/lv/legal/withdrawal/">atteikuma tiesību noteikumi</a>. Patērētājiem ir 14 dienu atteikuma tiesības. Tā kā LetterLoom iepriekš var izmēģināt bez maksas, pirms iegādes iesakām izmantot izmēģinājumu.</div></details>
+
+            <details class="web-faq-item"><summary><span>Vai atjauninājumi ir bezmaksas?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Jā. Atjauninājumi pašreizējās galvenās versijas (1.x) ietvaros ir
+                    <strong>bezmaksas</strong>. Ja kādreiz iznāks jauna galvenā versija, mēs jūs iepriekš informēsim pa e-pastu.</div></details></div>
+
+        <p class="web-faq-footer">Jūsu jautājuma nav sarakstā?
+            <a href="/lv/contact/">Kontaktforma</a>
+            - parasti atbildam 1-2 darba dienu laikā.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Vienreizējs maksājums EUR 39. Bez abonementa.</h2>
+                <p>Izmēģiniet LetterLoom, cik ilgi vēlaties, un jebkurā laikā atbloķējiet pilnās motivācijas vēstules ar vienreizēju maksājumu - tajā ietverti visi galvenās versijas atjauninājumi. Nav ikmēneša maksas, nav līguma saistību.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/lv/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Sīkāk par cenu</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Vai esat gatavs izmēģināt?</h2>
+            <p>Lejupielādējiet LetterLoom un izmēģiniet bez maksas - bez reģistrēšanās, bez laika ierobežojuma.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Lejupielādēt bez maksas</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Vai lejupielādējiet portatīvo versiju (instalēšana nav nepieciešama)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lv/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktiski MI rīki operētājsistēmai Windows un .NET. Godīgas vienreizējas cenas un atvērtais pirmkods ar MIT licenci.</p></div>
+
+            <div class="web-footer-col"><h4>Lietotnes</h4>
+                <ul><li><a href="/lv/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/lv/letterloom/">LetterLoom</a></li><li><a href="/lv/pricing/">Cenas</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lv/smartmediaorganizer/activate/">Aktivizēt licenci (SmartMediaOrganizer)</a></li><li><a href="/lv/letterloom/activate/">Aktivizēt licenci (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Atvērtais pirmkods</h4>
+                <ul><li><a href="/lv/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lv/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Juridiskā informācija</h4>
+                <ul><li><a href="/lv/legal/imprint/">Izdevēja informācija</a></li>
+                    <li><a href="/lv/legal/privacy/">Privātums</a></li>
+                    <li><a href="/lv/legal/terms/">Noteikumi un nosacījumi</a></li>
+                    <li><a href="/lv/legal/withdrawal/">Atteikuma tiesības</a></li>
+                    <li><a href="/lv/contact/">Kontaktforma</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Veidots ar .NET 11 un Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

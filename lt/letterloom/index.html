@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lt/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/lt/" class="web-nav-link">Pradžia</a><a href="/lt/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/lt/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/lt/opensource/" class="web-nav-link">Atvirasis kodas</a>
+            <a href="/lt/pricing/" class="web-nav-link">Kainos</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Kalba"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Kalba"><optgroup label="Siūlomos"><option value="lt" lang="lt" selected="">Lietuvių</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Visos kalbos"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Perjungti šviesią / tamsią temą" aria-label="Keisti spalvų schemą"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lt/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Išbandyti LetterLoom</span>
+                <span class="d-inline d-sm-none">Atsisiųsti</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> DI paremtos darbo paraiškos</span>
+                <h1 class="web-hero-title" tabindex="-1">Motyvaciniai laiškai, kurie <span class="text-accent">tikrai tinka</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom išanalizuoja darbo skelbimą, palygina jį su jūsų CV ir sukuria individualų, profesionalų motyvacinį laišką – vietoje jūsų kompiuteryje arba per jūsų API.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Atsisiųsti nemokamai</span></a>
+
+                    <a href="/lt/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Žiūrėti kainą – EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Arba atsisiųskite nešiojamąją versiją (diegti nereikia)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 – išbandykite nemokamai – registruotis nereikia</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/lt/letterloom/#how-it-works" class="web-hero-shot" aria-label="Žiūrėti demonstracinį vaizdo įrašą"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Motyvacinio laiško pavyzdys<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Motyvacinio laiško pavyzdys" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Žiūrėti demonstraciją</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom trumpai"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Išbandyti nemokamai</strong>
+                    <span>Įtraukti 2 debesies motyvaciniai laiškai per dieną</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 vieną kartą</strong>
+                    <span>jokios prenumeratos, jokių paslėptų mokesčių</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>Pakanka 8 GB VRAM</strong>
+                    <span>arba net be GPU</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Maždaug 80 kalbų</strong>
+                    <span>sąsajai – laiškai skelbimo kalba</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Puslapio naršymas"><div class="web-container web-section-nav-inner"><a href="/lt/letterloom/#features">Funkcijos</a>
+        <a href="/lt/letterloom/#example">Pavyzdys</a>
+        <a href="/lt/letterloom/#trial">Išbandyti nemokamai</a>
+        <a href="/lt/letterloom/#how-it-works">Kaip tai veikia</a>
+        <a href="/lt/letterloom/#screenshots">Įžvalgos</a>
+        <a href="/lt/letterloom/#compare">Vietoje ar per API</a>
+        <a href="/lt/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/lt/letterloom/#setup">Sąranka</a>
+        <a href="/lt/letterloom/#faq">DUK</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Viskas, ko reikia įtikinamai paraiškai</h2>
+            <p>Nebereikia kopijuoti. LetterLoom atlieka palyginimą ir parašo motyvacinį laišką.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Įterpkite darbo skelbimą</h3>
+                <p>Įklijuokite URL arba skelbimo tekstą – LetterLoom automatiškai išgauna reikalavimus.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Palyginkite CV</h3>
+                <p>CV patikrinamas pagal darbo vietą. Nustatomi trūkstami įgūdžiai, kuriuos galima pridėti.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Užpildo spragas jūsų CV</h3>
+                <p>Trumpi klausimai apie trūkstamus įgūdžius papildo jūsų CV. Atsakyti galite bet kuria kalba.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Surenka darbo vietas į vieną vietą</h3>
+                <p>Pridėkite kelias darbo skelbimų nuorodas iš karto. Rašykite po vieną laišką kiekvienai vietai arba visus eilės laiškus vienu kartu.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Importuoja jūsų CV</h3>
+                <p>Įkelkite CV iš PDF, DOCX arba TXT failo. DI suteikia jam tvarkingą struktūrą.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Sugeneruokite motyvacinį laišką</h3>
+                <p>Darbo skelbimo kalba, be klišių, su aktualiausiais projektais.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Vietoje arba per API</h3>
+                <p>Visiška kontrolė: vietiniai modeliai jūsų kompiuteryje arba jūsų su OpenAI suderinamas galinis taškas.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Pavyzdys</h2>
+        <p>Įklijuojate vokišką darbo skelbimą backend programuotojui. LetterLoom atsako:</p>
+        <pre class="web-code"><code>Dalinis atitikimas. Trūkstami įgūdžiai: Kubernetes.</code></pre>
+        <p>Puslapyje CV atsakote į vieną trumpą klausimą („Dveji metai darbo su Kubernetes pas paskutinį darbdavį“) ir pridedate atsakymą prie CV. Grįžę į Laisvos vietos spustelite Sukurti motyvacinį laišką ir gaunate vokišką laišką, kuriame nurodyta pareigybė, atsižvelgta į skelbimo reikalavimus ir kuris pasirašytas jūsų vardu, el. paštu ir miestu.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Pirma išbandykite, tada spręskite</h2>
+                <p>Atsisiųskite LetterLoom ir naudokite be licencijos tiek, kiek norite. Be licencijos kiekvienas motyvacinis laiškas rodomas kaip
+                    <strong>iš dalies užtamsintas peržiūros vaizdas su vandens ženklu</strong>.
+                    Be to, galite sukurti
+                    <strong>2 motyvacinius laiškus per dieną nemokamame debesyje</strong>
+                    - nereikia nei API rakto, nei vietinio modelio. Taip galite įvertinti, ką LetterLoom gali, ir tada nuspręsti, ar norite už vienkartinį EUR 39 mokestį atrakinti visą tekstą.</p>
+                <p>Programoje spustelėkite Nemokamas bandymas šalia darbo skelbimo, kad sukurtumėte laišką per debesį.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Atsisiųsti dabar</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Nešiojamoji versija</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Kaip tai veikia</h2>
+            <p>Nuo darbo skelbimo iki parengto motyvacinio laiško – greičiau nei per minutę.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Žiūrėti demonstracinį vaizdo įrašą" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Jūsų naršyklė negali leisti šio vaizdo įrašo.
+        <a href="video/letterloom-en.mp4">Atsisiųsti vaizdo įrašą</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Trumpas vaizdo įrašas be garso. Vardai ir duomenys išgalvoti, laukimo laikas sutrumpintas.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Įterpkite darbo skelbimą</h3>
+                <p>Įklijuokite URL arba skelbimo tekstą. LetterLoom išgauna aktualų turinį.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Palyginkite CV</h3>
+                <p>LetterLoom patikrina, kuriuos reikalavimus jūsų CV atitinka, o kurių trūksta.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Gaukite motyvacinį laišką</h3>
+                <p>Darbo skelbimo kalba, su stipriausiais jūsų projektais – galima iš karto nukopijuoti į paraiškos formą.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Žvilgsnis į programą</h2>
+            <p>Taip atrodo darbo eiga programoje LetterLoom – nuo darbo skelbimo iki parengto motyvacinio laiško.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Laisvos vietos rodinys su darbo skelbimu, 1 ir 2 etapais bei sugeneruotu motyvaciniu laišku" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Padidinti vaizdą</span></button>
+            <figcaption><strong>Darbo skelbimas ir motyvacinis laiškas</strong>
+                <span>Įklijuokite URL arba skelbimo tekstą – LetterLoom atpažįsta etapus ir sugeneruoja motyvacinį laišką.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="CV spragų analizė su trūkstamais įgūdžiais ir atvirais klausimais" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Padidinti vaizdą</span></button>
+            <figcaption><strong>CV palyginimas su atvirais klausimais</strong>
+                <span>Nustatomi trūkstami įgūdžiai, kuriuos galima pridėti vienu veiksmu.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Sąrankos vedlys su įrangos patikra ir išankstinės konfigūracijos pasirinkimu" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Padidinti vaizdą</span></button>
+            <figcaption><strong>Sąrankos vedlys</strong>
+                <span>Įrangos patikra, konfigūracijos pasirinkimas ir modelio atsisiuntimas – žingsnis po žingsnio.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Darbo skelbimas ir motyvacinis laiškas" _bl_2=""><div class="web-lightbox-bar"><strong>Darbo skelbimas ir motyvacinis laiškas</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Užverti</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Laisvos vietos rodinys su darbo skelbimu, 1 ir 2 etapais bei sugeneruotu motyvaciniu laišku" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Ankstesnis" title="Ankstesnis"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Įklijuokite URL arba skelbimo tekstą – LetterLoom atpažįsta etapus ir sugeneruoja motyvacinį laišką.</span>
+        <button type="button" class="btn btn-light" aria-label="Toliau" title="Toliau"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekrano kopijos yra iš 1.0 versijos, jose rodomi išgalvoti duomenys.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Vietinis DI arba savo API – sprendžiate jūs</h2>
+            <p>LetterLoom palaiko abu būdus. Abu turi stiprybių ir silpnybių – sąrankos vedlys padeda tinkamai pasirinkti.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Vietinis DI</h3>
+                    <p>Modeliai veikia tiesiai jūsų kompiuteryje. Visiškas privatumas.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Didžiausias privatumas</strong>
+                            <span>Jūsų CV ir darbo skelbimas niekada nepalieka kompiuterio. Duomenys neperduodami trečiosioms šalims.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Jokių nuolatinių išlaidų</strong>
+                            <span>Jokių mokesčių už žetonus. Įsigiję naudokite neribotai.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Veikia be interneto</strong>
+                            <span>Nereikia nei interneto, nei API rakto, nei registracijos.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Reikia šiek tiek įrangos</strong>
+                            <span>Vietiniams modeliams sklandžiai veikti pakanka 8 GB VRAM ir 16 GB RAM – veikia ir be GPU, tik lėčiau.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Lėčiau</strong>
+                            <span>Motyvacinis laiškas, priklausomai nuo įrangos, parengiamas per 1–5 minutes.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Savo API</h3>
+                    <p>Su OpenAI suderinamas galinis taškas. Naudokite savo.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Labai greita</strong>
+                            <span>Motyvacinis laiškas per kelias sekundes, o ne minutes.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Nereikia įrangos</strong>
+                            <span>Veikia bet kuriame kompiuteryje su interneto ryšiu.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Aukščiausia įmanoma kokybė</strong>
+                            <span>GPT-4, Claude ar kiti stiprūs modeliai.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Išlaidos žetonams</strong>
+                            <span>Priklausomai nuo teikėjo, nuo kelių centų iki kelių eurų už motyvacinį laišką.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Duomenys siunčiami teikėjui</strong>
+                            <span>CV ir skelbimas siunčiami į API galinį tašką.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Reikia interneto ir API rakto</strong>
+                            <span>Be ryšio nieko nesugeneruosite.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Mūsų rekomendacija:</strong>
+                Vietinis DI veikia turint vos
+                <strong>8 GB VRAM</strong>
+                (arba net be GPU, tik lėčiau) ir
+                <strong>16 GB RAM</strong>.
+                Turintieji 32 GB RAM ir 20 GB laisvos vietos gali naudoti didesnį Qwen3 30B ir gauti dar geresnius motyvacinius laiškus. Didžiausiam greičiui be savos įrangos tinka API galinis taškas (pvz., OpenAI, OpenRouter, Azure OpenAI ar vietinė Ollama). Sąrankos vedlys automatiškai aptinka jūsų įrangą ir pasiūlo tinkamą konfigūraciją.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Kodėl ne tiesiog ChatGPT?</h2>
+            <p>Rašymas ranka, ChatGPT ar LetterLoom – sąžiningas palyginimas.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Rankiniu būdu</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Laikas vienam motyvaciniam laiškui</td>
+                    <td>30–60 min.</td>
+                    <td>5–15 min.</td>
+                    <td class="web-vs-highlight">1–5 min.</td></tr>
+                <tr><td>Automatinis CV palyginimas</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Trūkstamų įgūdžių aptikimas</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Motyvaciniai laiškai be klišių</td>
+                    <td class="web-vs-mid">sunku</td>
+                    <td class="web-vs-mid">įvairiai</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Duomenys lieka vietoje</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">ne (serveris)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> pasirinktinai</td></tr>
+                <tr><td>Išlaidos</td>
+                    <td>EUR0</td>
+                    <td>EUR0–20 per mėn.</td>
+                    <td class="web-vs-highlight">EUR 39 vieną kartą</td></tr>
+                <tr><td>Išbandyti prieš perkant</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Užklausą kuriate patys</td>
+                    <td class="web-vs-highlight">Nemokama peržiūra be laiko limito</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT gali parašyti gerus motyvacinius laiškus, jei sukursite tinkamas užklausas. LetterLoom pasirūpina visa darbo eiga: įterpti skelbimą, palyginti CV, parašyti motyvacinį laišką. Norint viskas vyksta vietoje, ir jūsų duomenys niekada nepasiekia serverio.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Diegimas ir sąranka</h2>
+            <p>Paruošta naudoti per kelias minutes. Pakanka 8 GB VRAM (arba veikia be GPU). Sąrankos vedlys žingsnis po žingsnio padeda viską sukonfigūruoti, įskaitant įrangos patikrą ir modelio atsisiuntimą.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Atsisiųskite ir paleiskite</h3>
+                <p>Paleiskite diegimo programą arba nešiojamąją versiją. Viskas, ko reikia programai, yra įtraukta.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Paleiskite sąrankos vedlį</h3>
+                <p>Vedlys aptinka jūsų įrangą (procesorių, RAM, VRAM, diską) ir pasiūlo tinkamą konfigūraciją.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Sukonfigūruokite modelius</h3>
+                <p>Vietiniai modeliai atsisiunčiami automatiškai (10–20 GB); tada šoninėje juostoje paleidžiate variklį. Arba įvedate savo API galinį tašką.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Pradėkite</h3>
+                <p>Parašui įveskite savo vardą, el. paštą ir miestą skiltyje Nustatymai → Asmens duomenys. Tada pridėkite CV ir darbo skelbimą ir sukurkite motyvacinį laišką.</p></div></div>
+
+        <h3 class="web-setup-subhead">Keturi sąrankos variantai</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Rekomenduojama galingiems kompiuteriams</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Vietinis – Qwen3 30B</h4>
+                <p>Geriausia vietinė kokybė. Veikia ir su 8 GB VRAM – lėčiau, bet visavertiškai.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (pasirinktinai)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB laisva</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Vidutinio pajėgumo įrangai</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Vietinis – Qwen2.5 14B</h4>
+                <p>Greitesnis ir mažiau reiklus. Gera kokybė daugumai paraiškų.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (pasirinktinai)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB laisva</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">RTX ir naujesnėms AMD plokštėms</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Vietinis – Inkling 2 Mini (Strata)</h4>
+                <p>Veikia su atskira Strata programa. Naudoja vaizdo plokštę, o likusi dalis veikia iš RAM.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX arba naujesnė AMD plokštė, 4+ GB VRAM (rekomenduojama 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB laisva</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">Silpnesniems kompiuteriams</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Savo API</h4>
+                <p>Naudokite savo: su OpenAI suderinamas galinis taškas. Vietinės įrangos nereikia.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Interneto ryšys</li>
+                    <li><i class="bi bi-key"></i> API raktas</li>
+                    <li><i class="bi bi-speedometer2"></i> Didžiausias greitis</li></ul>
+                <p class="web-setup-models">pvz. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Sistemos reikalavimai</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimalūs</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bitų) arba naujesnė</li>
+                        <li><i class="bi bi-cpu"></i> 4 procesoriaus branduoliai</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB laisvos vietos diske</li>
+                        <li><i class="bi bi-cloud"></i> Internetas (atsisiuntimui ir API režimui)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Rekomenduojama</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bitų)</li>
+                        <li><i class="bi bi-cpu"></i> 8 ar daugiau procesoriaus branduolių</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB laisvos vietos diske (modeliui Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Be atskiros vaizdo plokštės vietiniai modeliai irgi veikia – tik lėčiau. Didžiausiam greičiui API galinis taškas veikia ir silpnesnėje įrangoje.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Maždaug 80 kalbų</strong>
+                    <span>Sugeneruotame motyvaciniame laiške automatiškai naudojama darbo skelbimo kalba, nesvarbu, kokia nustatyta sąsajos kalba.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Vietinis saugojimas</strong>
+                    <span>Visi duomenys (CV, motyvaciniai laiškai, nustatymai) saugomi vietinėje SQLite duomenų bazėje jūsų kompiuteryje. Nešiojamoji versija viską laiko šalia programos failo.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Perjunkite bet kada</strong>
+                    <span>Galite persijungti tarp vietinio režimo ir API neperdiegdami programos.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Dažnai užduodami klausimai</h2>
+            <p>Viskas, ką norite žinoti prieš pirkdami.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Ar LetterLoom tikrai galima išbandyti nemokamai?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Taip. Galite atsisiųsti LetterLoom ir naudoti be laiko limito. Be licencijos motyvaciniai laiškai rodomi kaip
+                    <strong>iš dalies užtamsinta peržiūra su vandens ženklu</strong>, o viso teksto kopijavimas užrakintas. Nemokamame debesyje galite sukurti 2 motyvacinius laiškus per dieną be savo modelio. Jame naudojami nemokami priglobti modeliai, todėl greitis ir kokybė gali skirtis. Su licencija už EUR 39 gaunate visą tekstą.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ar reikia galingos vaizdo plokštės?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Ne. Vietiniai modeliai sklandžiai veikia turint
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Jie veikia ir visai be atskiro GPU – tada motyvacinis laiškas parengiamas kiek ilgiau. Jei norite didžiausio greičio, galite prijungti savo API (OpenAI, OpenRouter, Ollama ...) ir jums visai nereikės vietinės skaičiavimo galios.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kur keliauja mano duomenys (CV, darbo skelbimas, motyvacinis laiškas)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Naudojant vietoje, jūsų duomenys
+                    <strong>niekada nepalieka jūsų kompiuterio</strong>. CV, darbo skelbimai ir motyvaciniai laiškai saugomi vietinėje SQLite duomenų bazėje jūsų standžiajame diske. Registruotis nereikia. Kartą per dieną LetterLoom klausia produkto svetainės apie naują versiją; jokie duomenys apie jus nesiunčiami, o tai galite išjungti Nustatymuose. Jei naudojate nemokamą debesį arba prijungiate savo API, CV ir darbo skelbimas siunčiami tam DI teikėjui.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kuo tai skiriasi nuo ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom yra
+                    <strong>sukurta specialiai darbo paraiškoms</strong>: ji automatiškai palygina jūsų CV su darbo skelbimu, nustato trūkstamas kvalifikacijas, atfiltruoja perteklinius įgūdžius ir suformuluoja motyvacinį laišką pagal griežtas taisykles, neleidžiančias klišių. Naudodami ChatGPT šiuos žingsnius kaskart turite organizuoti patys ir patys rašyti užklausą. LetterLoom tai atlieka viena darbo eiga ir, jei norite, vietoje, neperduodama duomenų. Tiesioginį palyginimą rasite skyriuje aukščiau.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ką daryti, jei darbo skelbimų svetainės nepavyksta perskaityti?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Kai kurios darbo skelbimų svetainės, pavyzdžiui, LinkedIn, blokuoja automatinį skaitymą. LetterLoom praneša, kai taip nutinka. Atidarykite skelbimą naršyklėje, nukopijuokite tekstą ir naudokite Įklijuoti darbo skelbimą.</div></details>
+
+            <details class="web-faq-item"><summary><span>Kokiomis kalbomis veikia LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Naudotojo sąsaja pateikiama šiomis kalbomis:
+                    <strong>maždaug 80 kalbų</strong>. Sugeneruotame motyvaciniame laiške automatiškai naudojama darbo skelbimo kalba, nesvarbu, kokia nustatyta sąsajos kalba.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ar galiu naudoti licenciją keliuose kompiuteriuose?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Taip. Licencija skirta vienam naudotojui, ir LetterLoom galite įdiegti visuose savo valdomuose įrenginiuose. Licencijos rakto negalite perduoti kitiems.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ar grąžinami pinigai?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Pirkimas apdorojamas per Paddle (Merchant of Record). Taikomos įstatymuose nustatytos sutarties atsisakymo taisyklės – išsamią informaciją rasite čia:
+                    <a href="/lt/legal/withdrawal/">sutarties atsisakymo taisyklės</a>. Vartotojams taikoma 14 dienų teisė atsisakyti sutarties. Kadangi prieš tai galite nemokamai išbandyti LetterLoom, prieš perkant rekomenduojame pasinaudoti bandomąja galimybe.</div></details>
+
+            <details class="web-faq-item"><summary><span>Ar naujinimai nemokami?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Taip. Dabartinės pagrindinės versijos (1.x) naujinimų kaina:
+                    <strong>nemokama</strong>. Jei kada nors pasirodytų nauja pagrindinė versija, iš anksto pranešime el. paštu.</div></details></div>
+
+        <p class="web-faq-footer">Neradote savo klausimo?
+            <a href="/lt/contact/">Kontaktų forma</a>
+            - paprastai atsakome per 1–2 darbo dienas.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Vienkartinis EUR 39 mokėjimas. Jokios prenumeratos.</h2>
+                <p>Išbandykite LetterLoom tiek, kiek norite, ir bet kada atrakinkite visus motyvacinius laiškus vienkartiniu mokėjimu, į kurį įeina visi pagrindinės versijos naujinimai. Jokių mėnesinių išlaidų, jokių sutartinių įsipareigojimų.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/lt/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Kainos informacija</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Pasiruošę išbandyti?</h2>
+            <p>Atsisiųskite LetterLoom ir išbandykite nemokamai – be registracijos ir be laiko limito.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Atsisiųsti nemokamai</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Arba atsisiųskite nešiojamąją versiją (diegti nereikia)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lt/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Praktiški DI įrankiai Windows ir .NET. Sąžiningos vienkartinės kainos ir atvirasis kodas pagal MIT licenciją.</p></div>
+
+            <div class="web-footer-col"><h4>Programos</h4>
+                <ul><li><a href="/lt/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/lt/letterloom/">LetterLoom</a></li><li><a href="/lt/pricing/">Kainos</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lt/smartmediaorganizer/activate/">Aktyvinti licenciją (SmartMediaOrganizer)</a></li><li><a href="/lt/letterloom/activate/">Aktyvinti licenciją (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Atvirasis kodas</h4>
+                <ul><li><a href="/lt/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lt/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Teisinė informacija</h4>
+                <ul><li><a href="/lt/legal/imprint/">Leidėjo duomenys</a></li>
+                    <li><a href="/lt/legal/privacy/">Privatumas</a></li>
+                    <li><a href="/lt/legal/terms/">Sąlygos ir nuostatos</a></li>
+                    <li><a href="/lt/legal/withdrawal/">Teisė atsisakyti sutarties</a></li>
+                    <li><a href="/lt/contact/">Kontaktų forma</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Sukurta su .NET 11 ir Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

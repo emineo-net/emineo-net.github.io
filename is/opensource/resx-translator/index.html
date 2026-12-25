@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Hagnýt gervigreindarverkfæri fyrir Windows og .NET</title>
-    <meta name="description" content="Skjáborðsforrit fyrir dagleg verkefni og opin verkfæri fyrir .NET-forritara. Staðbundin gervigreind þar sem það er hægt, eigið API ef þú kýst það - og sanngjarnt verð án áskrifta."/>
+    <title>NetAI.ResxTranslator - NetAi</title>
+    <meta name="description" content="MSBuild-verkliður sem býr til tungumálaskrár sem vantar og þýðir aðeins eyðurnar með hvaða mállíkani sem er sem er samhæft OpenAI - staðgenglar haldast óbreyttir og þýðingar sem eru til eru aldrei snertar."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -105,8 +105,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/is/opensource/resx-translator/"/>
-    <meta property="og:title" content="NetAi - Hagnýt gervigreindarverkfæri fyrir Windows og .NET"/>
-    <meta property="og:description" content="Skjáborðsforrit fyrir dagleg verkefni og opin verkfæri fyrir .NET-forritara. Staðbundin gervigreind þar sem það er hægt, eigið API ef þú kýst það - og sanngjarnt verð án áskrifta."/>
+    <meta property="og:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta property="og:description" content="MSBuild-verkliður sem býr til tungumálaskrár sem vantar og þýðir aðeins eyðurnar með hvaða mállíkani sem er sem er samhæft OpenAI - staðgenglar haldast óbreyttir og þýðingar sem eru til eru aldrei snertar."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +114,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="is"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Hagnýt gervigreindarverkfæri fyrir Windows og .NET"/>
-    <meta name="twitter:description" content="Skjáborðsforrit fyrir dagleg verkefni og opin verkfæri fyrir .NET-forritara. Staðbundin gervigreind þar sem það er hægt, eigið API ef þú kýst það - og sanngjarnt verð án áskrifta."/>
+    <meta name="twitter:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta name="twitter:description" content="MSBuild-verkliður sem býr til tungumálaskrár sem vantar og þýðir aðeins eyðurnar með hvaða mállíkani sem er sem er samhæft OpenAI - staðgenglar haldast óbreyttir og þýðingar sem eru til eru aldrei snertar."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,92 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/is/" class="web-nav-link">Forsíða</a><a href="/is/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/is/letterloom/" class="web-nav-link">LetterLoom</a><a href="/is/opensource/" class="web-nav-link active" aria-current="page">Opinn hugbúnaður</a>
+            <a href="/is/pricing/" class="web-nav-link">Verð</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Tungumál"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Tungumál"><optgroup label="Tillögur"><option value="is" lang="is" selected="">Íslenska</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Öll tungumál"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Skipta milli ljóss og dökks" aria-label="Skipta um litaþema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/is/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Prófa SmartMediaOrganizer</span>
+                <span class="d-inline d-sm-none">Sækja</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-hero web-hero-compact"><div class="web-container web-narrow"><a href="/is/opensource/" class="web-back-link"><i class="bi bi-arrow-left"></i> Opinn hugbúnaður</a>
+        <div class="web-feature-icon mt-3"><i class="bi bi-translate"></i></div>
+        <h1 class="web-page-title" tabindex="-1">NetAI.ResxTranslator</h1>
+        <p class="web-lead">Fyllir í þýðingar sem vantar í .resx-skrárnar í hvert sinn sem þú smíðar.</p>
+
+        <div class="web-product-tags mb-4"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div>
+
+        <div class="web-hero-actions"><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-primary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>Skoða á GitHub</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></section>
+
+<section class="web-section"><div class="web-container web-narrow web-prose"><h2>Vandamálið</h2>
+        <p>Þú bætir nýjum streng við Resources.resx og þar með eru Resources.de.resx og Resources.fr.resx orðnar úreltar. Enginn tekur eftir því fyrr en notandi sér enskan texta á miðjum þýskum skjá. Að þýða handvirkt eða afrita strengi í spjallglugga er seinlegt og gleymist auðveldlega.</p>
+
+        <h2>Hvað gerir það</h2>
+        <ul class="web-check-list"><li><strong>Býr til</strong> tungumálaskrá (.resx fyrir eitt tungumál) fyrir hvert tungumál á listanum þínum ef hana vantar.</li>
+            <li><strong>Fyllir aðeins í eyður:</strong> tómar færslur eða færslur sem vantar. Þýðingar sem eru til eru aldrei sendar og aldrei yfirskrifaðar.</li>
+            <li><strong>Heldur staðgenglum óbreyttum:</strong> þýðingu þar sem {0}, {name} eða %s víkur frá frumtextanum er fleygt og reynt er aftur við næstu smíði.</li>
+            <li><strong>Þýðir í samhengi:</strong> lýsingin á verkefninu þínu og athugasemd hverrar færslu eru sendar til líkansins.</li>
+            <li><strong>Virkar með hvaða endapunkti sem er samhæfður OpenAI:</strong> staðbundnum þjóni (Ollama, LM Studio, llama.cpp) eða hýstu API.</li></ul>
+
+        <h2>Dæmi</h2>
+        <p>Hlutlausa skráin Resources.resx inniheldur Save og Total: {0} og í stillingunum er þýska skráð sem markmál. Þú keyrir dotnet build:</p>
+        <pre class="web-code"><code>[AI-Translator] File 'Resources.de.resx' recognized as language 'de'. 2 gaps found. Requesting API translation...
+[AI-Translator] 'Resources.de.resx': 2 translation(s) written.</code></pre>
+        <p>Resources.de.resx er nú til og inniheldur til dæmis Speichern og Gesamt: {0}. Nýja skráin er felld inn í sömu smíði.</p>
+
+        <h2>Flýtiræsing</h2>
+        <ol class="web-numbered"><li>Bættu pakkanum við verkefnið sem á .resx-skrárnar:
+                <pre class="web-code"><code>dotnet add package NetAI.ResxTranslator.Tasks</code></pre></li>
+            <li>Smíðaðu einu sinni. Þá verða til aitranssettings.json og JSON-skema hennar í verkefnamöppunni.
+                <pre class="web-code"><code>dotnet build</code></pre></li>
+            <li>Stilltu tungumálin og endapunktinn í aitranssettings.json, til dæmis fyrir staðbundinn Ollama-þjón:
+                <pre class="web-code"><code>"translator":      { "defaultLanguage": "en", "supportedLanguages": ["de", "fr"] },
+"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b" }</code></pre></li>
+            <li>Gakktu úr skugga um að líkansþjónninn sé í gangi og smíðaðu svo aftur.</li></ol>
+
+        <h2>Persónuvernd og takmarkanir</h2>
+        <ul><li>Frumtextar og athugasemdir færslna sem vantar eru sendar til uppsetta endapunktsins. Með staðbundnum þjóni fer ekkert úr tölvunni þinni.</li>
+            <li>Ef þýðingar vantar og ekki næst í endapunktinn mistekst smíðin. Til að sleppa þessu í einni smíði skaltu stilla MSBuild-eiginleikann ResxTranslatorEnabled á false.</li>
+            <li>Vélþýðingar geta verið rangar. Yfirfarðu breytingarnar áður en þú vistar þær í útgáfustýringu.</li></ul>
+
+        <p class="web-pricing-note mt-4"><i class="bi bi-file-earmark-text"></i>
+            Ítarleg skjölun og tilvísun í stillingar eru í README á GitHub.</p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/is/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Hagnýt gervigreindarverkfæri fyrir Windows og .NET. Sanngjarnt verð sem er greitt einu sinni og opinn hugbúnaður undir MIT-leyfi.</p></div>
+
+            <div class="web-footer-col"><h4>Forrit</h4>
+                <ul><li><a href="/is/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/is/letterloom/">LetterLoom</a></li><li><a href="/is/pricing/">Verð</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/is/smartmediaorganizer/activate/">Virkja leyfi (SmartMediaOrganizer)</a></li><li><a href="/is/letterloom/activate/">Virkja leyfi (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Opinn hugbúnaður</h4>
+                <ul><li><a href="/is/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/is/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Lagalegt</h4>
+                <ul><li><a href="/is/legal/imprint/">Útgefandaupplýsingar</a></li>
+                    <li><a href="/is/legal/privacy/">Persónuvernd</a></li>
+                    <li><a href="/is/legal/terms/">Skilmálar</a></li>
+                    <li><a href="/is/legal/withdrawal/">Réttur til að falla frá samningi</a></li>
+                    <li><a href="/is/contact/">Tengiliðaeyðublað</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Gert með .NET 11 og Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

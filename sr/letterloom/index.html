@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sr/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/sr/" class="web-nav-link">Почетна</a><a href="/sr/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sr/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/sr/opensource/" class="web-nav-link">Отворен код</a>
+            <a href="/sr/pricing/" class="web-nav-link">Цене</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Језик"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Језик"><optgroup label="Предложено"><option value="sr" lang="sr" selected="">Српски</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Сви језици"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Светла / тамна тема" aria-label="Промени шему боја"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/sr/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Испробај LetterLoom</span>
+                <span class="d-inline d-sm-none">Преузми</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> Пријаве уз помоћ AI</span>
+                <h1 class="web-hero-title" tabindex="-1">Пропратна писма која <span class="text-accent">заиста одговарају</span>.
+                </h1>
+                <p class="web-hero-subtitle">LetterLoom анализира оглас, упоређује га са вашим CV-јем и прави индивидуално, професионално пропратно писмо - локално на вашем рачунару или преко вашег API-ја.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Преузми бесплатно</span></a>
+
+                    <a href="/sr/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Погледај цену - EUR 39</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Или преузмите преносиву верзију (није потребна инсталација)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>Windows 10/11 - испробајте бесплатно - без регистрације</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/sr/letterloom/#how-it-works" class="web-hero-shot" aria-label="Погледај демо видео"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>Пример пропратног писма<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="Пример пропратног писма" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Погледај демо</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom укратко"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>Испробај бесплатно</strong>
+                    <span>Укључена 2 пропратна писма преко облака дневно</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>EUR 39 једнократно</strong>
+                    <span>без претплате, без скривених трошкова</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 GB VRAM је довољно</strong>
+                    <span>или чак без GPU-а</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>Око 80 језика</strong>
+                    <span>за интерфејс – писма на језику огласа</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="Навигација по страници"><div class="web-container web-section-nav-inner"><a href="/sr/letterloom/#features">Функције</a>
+        <a href="/sr/letterloom/#example">Пример</a>
+        <a href="/sr/letterloom/#trial">Испробај бесплатно</a>
+        <a href="/sr/letterloom/#how-it-works">Како функционише</a>
+        <a href="/sr/letterloom/#screenshots">Увиди</a>
+        <a href="/sr/letterloom/#compare">Локално или API</a>
+        <a href="/sr/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/sr/letterloom/#setup">Подешавање</a>
+        <a href="/sr/letterloom/#faq">Честа питања</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Све што вам треба за уверљиву пријаву</h2>
+            <p>Нема више копирања и лепљења. LetterLoom упоређује податке и пише пропратно писмо.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>Уметните оглас</h3>
+                <p>Налепите URL или текст огласа - LetterLoom аутоматски издваја захтеве.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>Упоредите CV</h3>
+                <p>CV се проверава у односу на радно место. Недостајуће вештине се откривају и могу се додати.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>Попуњава празнине у CV-ју</h3>
+                <p>Кратка питања о недостајућим вештинама допуњују ваш CV. Можете одговорити на било ком језику.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>Сакупља послове на једном месту</h3>
+                <p>Додајте више линкова ка огласима одједном. Пишите једно писмо по огласу или сва писма из реда одједном.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>Увози ваш CV</h3>
+                <p>Учитајте CV из PDF, DOCX или TXT датотеке. AI му даје уредну структуру.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>Генеришите пропратно писмо</h3>
+                <p>На језику огласа, без клишеа, са најрелевантнијим пројектима.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>Локално или API</h3>
+                <p>Потпуна контрола: локални модели на вашем рачунару или ваша приступна тачка компатибилна са OpenAI.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Пример</h2>
+        <p>Налепите немачки оглас за бекенд програмера. LetterLoom одговара:</p>
+        <pre class="web-code"><code>Делимично поклапање. Недостајуће вештине: Kubernetes.</code></pre>
+        <p>На страници CV одговарате на једно кратко питање („Две године Kubernetes-а код мог последњег послодавца“) и додајете одговор у CV. Назад у Радна места кликнете Направи пропратно писмо и добијете писмо на немачком које наводи позицију, преузима захтеве из огласа и потписано је вашим именом, е-поштом и градом.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>Прво испробајте, па одлучите</h2>
+                <p>Преузмите LetterLoom и користите га без лиценце колико год желите. Без лиценце свако пропратно писмо приказује се као
+                    <strong>делимично прикривена слика за преглед са воденим жигом</strong>.
+                    Поред тога, можете направити
+                    <strong>2 пропратна писма дневно преко бесплатног облака</strong>
+                    - без API кључа и без локалног модела. Тако можете видети шта LetterLoom може, а затим одлучити да ли желите да откључате цео текст за једнократних EUR 39.</p>
+                <p>У апликацији кликните Бесплатна проба поред огласа да бисте направили писмо преко облака.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>Преузми сада</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Преносива верзија</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Како функционише</h2>
+            <p>Од огласа до готовог пропратног писма - за мање од минута.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="Погледај демо видео" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        Ваш прегледач не може да репродукује овај видео.
+        <a href="video/letterloom-en.mp4">Преузми видео</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Кратак видео без звука. Имена и пробни подаци су измишљени, времена чекања су скраћена.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>Уметните оглас</h3>
+                <p>Налепите URL или текст огласа. LetterLoom издваја релевантан садржај.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>Упоредите CV</h3>
+                <p>LetterLoom проверава које захтеве ваш CV испуњава - а који недостају.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>Добијте пропратно писмо</h3>
+                <p>На језику радног места, са вашим најјачим пројектима - можете га директно копирати у образац за пријаву.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Поглед у апликацију</h2>
+            <p>Овако изгледа ток рада у LetterLoom - од огласа до готовог пропратног писма.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="Приказ радног места са огласом, фазама 1 и 2 и генерисаним пропратним писмом" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Увећај</span></button>
+            <figcaption><strong>Оглас и пропратно писмо</strong>
+                <span>Налепите URL или текст огласа - LetterLoom препознаје фазе и генерише пропратно писмо.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="Анализа недостатака у CV-ју са недостајућим вештинама и отвореним питањима" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Увећај</span></button>
+            <figcaption><strong>Упоређивање CV-ја са отвореним питањима</strong>
+                <span>Недостајуће вештине се откривају и могу се додати у једном кораку.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="Чаробњак за подешавање са провером хардвера и избором унапред задатих поставки" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Увећај</span></button>
+            <figcaption><strong>Чаробњак за подешавање</strong>
+                <span>Провера хардвера, избор поставки и преузимање модела - у вођеном поступку.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Оглас и пропратно писмо" _bl_2=""><div class="web-lightbox-bar"><strong>Оглас и пропратно писмо</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Затвори</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="Приказ радног места са огласом, фазама 1 и 2 и генерисаним пропратним писмом" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Претходно" title="Претходно"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Налепите URL или текст огласа - LetterLoom препознаје фазе и генерише пропратно писмо.</span>
+        <button type="button" class="btn btn-light" aria-label="Даље" title="Даље"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Снимци екрана су из верзије 1.0 и приказују измишљене пробне податке.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Локални AI или ваш API - ви одлучујете</h2>
+            <p>LetterLoom подржава оба пута. Оба имају предности и мане - чаробњак за подешавање помаже вам да правилно изаберете.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>Локални AI</h3>
+                    <p>Модели раде директно на вашем рачунару. Потпуна приватност.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Максимална приватност</strong>
+                            <span>Ваш CV и оглас никада не напуштају ваш рачунар. Нема преноса података трећим лицима.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Без сталних трошкова</strong>
+                            <span>Без накнада за токене. Неограничено коришћење после куповине.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Ради без интернета</strong>
+                            <span>Нису потребни интернет, API кључ ни регистрација.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Потребан је одређени хардвер</strong>
+                            <span>Локални модели раде без проблема са само 8 GB VRAM и 16 GB RAM - раде и без GPU-а, само спорије.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Спорије</strong>
+                            <span>Пропратно писмо траје 1-5 минута, зависно од хардвера.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>Ваш API</h3>
+                    <p>Приступна тачка компатибилна са OpenAI. Донесите своју.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Веома брзо</strong>
+                            <span>Пропратно писмо за неколико секунди уместо минута.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Није потребан посебан хардвер</strong>
+                            <span>Ради на сваком рачунару са интернет везом.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>Највиши могући квалитет</strong>
+                            <span>GPT-4, Claude или други јаки модели.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Трошкови токена</strong>
+                            <span>Зависно од добављача, од неколико центи до неколико евра по пропратном писму.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Подаци иду добављачу</strong>
+                            <span>CV и оглас шаљу се на API приступну тачку.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>Потребни интернет и API кључ</strong>
+                            <span>Без везе нема генерисања.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>Наша препорука:</strong>
+                Локални AI ради са само
+                <strong>8 GB VRAM</strong>
+                (или чак без GPU-а, само спорије) и
+                <strong>16 GB RAM</strong>.
+                Они са 32 GB RAM и 20 GB слободног простора могу користити већи Qwen3 30B и добити још боља пропратна писма. За максималну брзину без сопственог хардвера погодна је API приступна тачка (нпр. OpenAI, OpenRouter, Azure OpenAI или локални Ollama). Чаробњак за подешавање аутоматски открива ваш хардвер и предлаже одговарајуће поставке.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Зашто не једноставно ChatGPT?</h2>
+            <p>Ручно писање, ChatGPT или LetterLoom - поштено поређење.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>Ручно</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>Време по пропратном писму</td>
+                    <td>30-60 мин</td>
+                    <td>5-15 мин</td>
+                    <td class="web-vs-highlight">1–5 мин</td></tr>
+                <tr><td>Аутоматско упоређивање CV-ја</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Откривање недостајућих вештина</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Пропратна писма без клишеа</td>
+                    <td class="web-vs-mid">тешко</td>
+                    <td class="web-vs-mid">различито</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>Подаци остају локално</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">не (сервер)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> опционо</td></tr>
+                <tr><td>Трошкови</td>
+                    <td>EUR0</td>
+                    <td>EUR0-20 месечно</td>
+                    <td class="web-vs-highlight">EUR 39 једнократно</td></tr>
+                <tr><td>Проба пре куповине</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">Сами састављате промпт</td>
+                    <td class="web-vs-highlight">Бесплатан преглед без временског ограничења</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            ChatGPT може да напише добра пропратна писма - ако напишете праве промптове. LetterLoom преузима цео ток рада: уметање огласа, упоређивање CV-ја, писање пропратног писма. По жељи потпуно локално, без слања ваших података на сервер.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Инсталација и подешавање</h2>
+            <p>Спремно за коришћење за неколико минута. Ради са само 8 GB VRAM (или без GPU-а). Чаробњак за подешавање води вас корак по корак кроз конфигурацију - укључујући проверу хардвера и преузимање модела.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>Преузмите и покрените</h3>
+                <p>Покрените инсталациони програм или преносиву верзију. Све што је апликацији потребно је укључено.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>Покрените чаробњак за подешавање</h3>
+                <p>Чаробњак открива ваш хардвер (CPU, RAM, VRAM, простор на диску) и предлаже одговарајуће поставке.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>Конфигуришите моделе</h3>
+                <p>Локални модели се преузимају аутоматски (10–20 GB); затим покрећете мотор у бочној траци. Или уносите сопствену API крајњу тачку.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>Почните</h3>
+                <p>Унесите име, е-пошту и град у Поставке → Лични подаци за потпис. Затим додајте CV и оглас и направите пропратно писмо.</p></div></div>
+
+        <h3 class="web-setup-subhead">Четири варијанте подешавања</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Препоручено за јаке рачунаре</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>Локално - Qwen3 30B</h4>
+                <p>Најбољи локални квалитет. Ради и са 8 GB VRAM - спорије, али потпуно функционално.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (опционо)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB слободно</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">За хардвер средње класе</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Локално - Qwen2.5 14B</h4>
+                <p>Брже и мање захтевно. Добар квалитет за већину пријава.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (опционо)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB слободно</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">За RTX и новије AMD картице</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>Локално - Inkling 2 Mini (Strata)</h4>
+                <p>Ради уз посебну апликацију Strata. Користи графичку картицу, а остатак ради из RAM меморије.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX или новија AMD картица, 4+ GB VRAM (препоручено 12 GB)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB слободно</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">За слабије рачунаре</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>Ваш API</h4>
+                <p>Донесите своју: приступна тачка компатибилна са OpenAI. Није потребан локални хардвер.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Интернет веза</li>
+                    <li><i class="bi bi-key"></i> API кључ</li>
+                    <li><i class="bi bi-speedometer2"></i> Максимална брзина</li></ul>
+                <p class="web-setup-models">нпр. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>Системски захтеви</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Минимум</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 10 (64-битни) или новији</li>
+                        <li><i class="bi bi-cpu"></i> 4 CPU језгра</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 GB слободног простора на диску</li>
+                        <li><i class="bi bi-cloud"></i> Интернет (за преузимање и API режим)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>Препоручено</h4>
+                    <ul><li><i class="bi bi-windows"></i> Windows 11 (64-битни)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ CPU језгара</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 GB слободног простора на диску (за Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                Без засебне графичке картице локални модели такође раде – само спорије. За максималну брзину, API крајња тачка ради и на слабијем хардверу.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>Око 80 језика</strong>
+                    <span>Генерисано пропратно писмо аутоматски користи језик огласа - без обзира на то који је језик интерфејса подешен.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>Локално складиштење</strong>
+                    <span>Сви подаци (CV, пропратна писма, поставке) чувају се у локалној SQLite бази података на вашем рачунару. Преносива верзија чува све поред датотеке програма.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>Пребацивање у сваком тренутку</strong>
+                    <span>Можете прелазити између локалног режима и API-ја без поновне инсталације апликације.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>Честа питања</h2>
+            <p>Све што желите да знате пре куповине.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>Да ли LetterLoom заиста може бесплатно да се испроба?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Да. Можете преузети LetterLoom и користити га без временског ограничења. Без лиценце пропратна писма се приказују као
+                    <strong>делимично прикривен преглед са воденим жигом</strong>, а копирање целог текста је закључано. Бесплатни облак омогућава да без сопственог модела направите 2 пропратна писма дневно. Користи бесплатне моделе на серверу, па брзина и квалитет могу да варирају. Уз лиценцу за EUR 39 добијате цео текст.</div></details>
+
+            <details class="web-faq-item"><summary><span>Да ли ми треба јака графичка картица?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Не. Локални модели раде без проблема са
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. Раде и сасвим без посебне графичке картице - тада прављење пропратног писма траје нешто дуже. Ако желите максималну брзину, уместо тога можете повезати свој API (OpenAI, OpenRouter, Ollama ...) и уопште вам не треба локална рачунарска снага.</div></details>
+
+            <details class="web-faq-item"><summary><span>Где иду моји подаци (CV, оглас, пропратно писмо)?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Код локалне употребе ваши подаци
+                    <strong>никада не напуштају ваш рачунар</strong>. CV, огласи за посао и пропратна писма чувају се у локалној SQLite бази података на вашем чврстом диску. Регистрација није потребна. Једном дневно LetterLoom пита веб-сајт производа да ли постоји нова верзија; не шаљу се подаци о вама, а ово можете искључити у Поставкама. Ако користите бесплатни облак или повежете сопствени API, CV и оглас се шаљу том AI добављачу.</div></details>
+
+            <details class="web-faq-item"><summary><span>Која је разлика у односу на ChatGPT?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom је
+                    <strong>направљен посебно за пријаве за посао</strong>: аутоматски упоређује ваш CV са огласом, открива квалификације које недостају, филтрира сувишне вештине и саставља пропратно писмо по утврђеним правилима против клишеа. Уз ChatGPT те кораке сваки пут морате сами да организујете и сами напишете промпт. LetterLoom то ради у једном току рада - и по жељи локално, без преноса података. Директно поређење наћи ћете у одељку изнад.</div></details>
+
+            <details class="web-faq-item"><summary><span>Шта ако се сајт за послове не може прочитати?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Неки сајтови за послове, на пример LinkedIn, блокирају аутоматско читање. LetterLoom вам јавља када се то догоди. Отворите оглас у прегледачу, копирајте текст и користите Налепи оглас.</div></details>
+
+            <details class="web-faq-item"><summary><span>На којим језицима ради LetterLoom?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Кориснички интерфејс је доступан на следећим језицима:
+                    <strong>око 80 језика</strong>. Генерисано пропратно писмо аутоматски користи језик огласа - без обзира на то који је језик интерфејса подешен.</div></details>
+
+            <details class="web-faq-item"><summary><span>Могу ли користити лиценцу на више рачунара?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Да. Лиценца важи за једног корисника и LetterLoom можете инсталирати на све уређаје под вашом контролом. Кључ лиценце не смете давати другима.</div></details>
+
+            <details class="web-faq-item"><summary><span>Да ли постоји повраћај новца?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Куповина се обрађује преко компаније Paddle (Merchant of Record). Важе законска правила о одустанку од уговора - детаље садржи наша
+                    <a href="/sr/legal/withdrawal/">политика одустанка</a>. За потрошаче важи право на одустанак у року од 14 дана. Пошто LetterLoom можете претходно бесплатно испробати, препоручујемо да пре куповине искористите пробу.</div></details>
+
+            <details class="web-faq-item"><summary><span>Да ли добијам ажурирања бесплатно?</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">Да. Ажурирања у оквиру тренутне главне верзије (1.x) добијате
+                    <strong>бесплатно</strong>. Ако се икада појави нова главна верзија, унапред ћемо вас обавестити имејлом.</div></details></div>
+
+        <p class="web-faq-footer">Вашег питања нема на листи?
+            <a href="/sr/contact/">Контакт форма</a>
+            - обично одговарамо у року од 1-2 радна дана.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>Једнократно EUR 39. Без претплате.</h2>
+                <p>Испробавајте LetterLoom колико год желите и у сваком тренутку откључајте цела пропратна писма једнократном уплатом - укључујући сва ажурирања у оквиру главне верзије. Без месечних трошкова и без уговорне обавезе.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/sr/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>Детаљи о цени</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Спремни да испробате?</h2>
+            <p>Преузмите LetterLoom и испробајте га бесплатно - без регистрације и без временског ограничења.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>Преузми бесплатно</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        Или преузмите преносиву верзију (није потребна инсталација)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sr/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Практични AI алати за Windows и .NET. Поштене једнократне цене и отворен код под MIT лиценцом.</p></div>
+
+            <div class="web-footer-col"><h4>Апликације</h4>
+                <ul><li><a href="/sr/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/sr/letterloom/">LetterLoom</a></li><li><a href="/sr/pricing/">Цене</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/sr/smartmediaorganizer/activate/">Активирај лиценцу (SmartMediaOrganizer)</a></li><li><a href="/sr/letterloom/activate/">Активирај лиценцу (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Отворен код</h4>
+                <ul><li><a href="/sr/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/sr/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Правне информације</h4>
+                <ul><li><a href="/sr/legal/imprint/">Импресум</a></li>
+                    <li><a href="/sr/legal/privacy/">Приватност</a></li>
+                    <li><a href="/sr/legal/terms/">Општи услови</a></li>
+                    <li><a href="/sr/legal/withdrawal/">Право на одустанак</a></li>
+                    <li><a href="/sr/contact/">Контакт форма</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>Направљено помоћу .NET 11 и Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

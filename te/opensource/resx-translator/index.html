@@ -4,17 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>NetAi - Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు</title>
-    <meta name="description" content="రోజువారీ పనుల కోసం డెస్క్‌టాప్ యాప్‌లు, .NET డెవలపర్‌ల కోసం ఓపెన్ సోర్స్ సాధనాలు. వీలైన చోట స్థానిక AI, మీకు నచ్చిన చోట మీ సొంత API - సబ్‌స్క్రిప్షన్‌లు లేని న్యాయమైన ధరలు."/>
+    <title>NetAI.ResxTranslator - NetAi</title>
+    <meta name="description" content="లేని భాషా ఫైల్‌లను సృష్టించి, ఏదైనా OpenAI-అనుకూల LLMతో ఖాళీలను మాత్రమే అనువదించే MSBuild టాస్క్ - ప్లేస్‌హోల్డర్‌లు అలాగే ఉంటాయి, ఇప్పటికే ఉన్న అనువాదాలు ఎప్పుడూ మార్చబడవు."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -105,8 +105,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="NetAi"/>
     <meta property="og:url" content="https://emineo-net.com/te/opensource/resx-translator/"/>
-    <meta property="og:title" content="NetAi - Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు"/>
-    <meta property="og:description" content="రోజువారీ పనుల కోసం డెస్క్‌టాప్ యాప్‌లు, .NET డెవలపర్‌ల కోసం ఓపెన్ సోర్స్ సాధనాలు. వీలైన చోట స్థానిక AI, మీకు నచ్చిన చోట మీ సొంత API - సబ్‌స్క్రిప్షన్‌లు లేని న్యాయమైన ధరలు."/>
+    <meta property="og:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta property="og:description" content="లేని భాషా ఫైల్‌లను సృష్టించి, ఏదైనా OpenAI-అనుకూల LLMతో ఖాళీలను మాత్రమే అనువదించే MSBuild టాస్క్ - ప్లేస్‌హోల్డర్‌లు అలాగే ఉంటాయి, ఇప్పటికే ఉన్న అనువాదాలు ఎప్పుడూ మార్చబడవు."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -114,8 +114,8 @@
     <meta property="og:image:alt" content="SmartMediaOrganizer search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="te"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="NetAi - Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు"/>
-    <meta name="twitter:description" content="రోజువారీ పనుల కోసం డెస్క్‌టాప్ యాప్‌లు, .NET డెవలపర్‌ల కోసం ఓపెన్ సోర్స్ సాధనాలు. వీలైన చోట స్థానిక AI, మీకు నచ్చిన చోట మీ సొంత API - సబ్‌స్క్రిప్షన్‌లు లేని న్యాయమైన ధరలు."/>
+    <meta name="twitter:title" content="NetAI.ResxTranslator - NetAi"/>
+    <meta name="twitter:description" content="లేని భాషా ఫైల్‌లను సృష్టించి, ఏదైనా OpenAI-అనుకూల LLMతో ఖాళీలను మాత్రమే అనువదించే MSBuild టాస్క్ - ప్లేస్‌హోల్డర్‌లు అలాగే ఉంటాయి, ఇప్పటికే ఉన్న అనువాదాలు ఎప్పుడూ మార్చబడవు."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,92 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/te/" class="web-nav-link">హోమ్</a><a href="/te/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/te/letterloom/" class="web-nav-link">LetterLoom</a><a href="/te/opensource/" class="web-nav-link active" aria-current="page">ఓపెన్ సోర్స్</a>
+            <a href="/te/pricing/" class="web-nav-link">ధరలు</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="భాష"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="భాష"><optgroup label="సూచించినవి"><option value="te" lang="te" selected="">తెలుగు</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="అన్ని భాషలు"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="లైట్ / డార్క్ మార్చండి" aria-label="రంగుల థీమ్‌ను మార్చండి"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/te/smartmediaorganizer/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">SmartMediaOrganizerను ప్రయత్నించండి</span>
+                <span class="d-inline d-sm-none">డౌన్‌లోడ్ చేయండి</span></a></div></div></header>
+    <main class="web-main">
+
+<section class="web-hero web-hero-compact"><div class="web-container web-narrow"><a href="/te/opensource/" class="web-back-link"><i class="bi bi-arrow-left"></i> ఓపెన్ సోర్స్</a>
+        <div class="web-feature-icon mt-3"><i class="bi bi-translate"></i></div>
+        <h1 class="web-page-title" tabindex="-1">NetAI.ResxTranslator</h1>
+        <p class="web-lead">మీరు బిల్డ్ చేసిన ప్రతిసారీ మీ .resx ఫైల్‌లలో లేని అనువాదాలను నింపుతుంది.</p>
+
+        <div class="web-product-tags mb-4"><span>NuGet</span><span>MSBuild</span><span>MIT</span></div>
+
+        <div class="web-hero-actions"><a href="https://github.com/emineo-net/NetAI.ResxTranslator" class="btn btn-primary btn-icon" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHubలో చూడండి</span></a><a href="https://www.nuget.org/packages/NetAI.ResxTranslator.Tasks" class="btn btn-outline-secondary btn-icon" target="_blank" rel="noopener"><i class="bi bi-box-seam"></i><span>NuGet</span></a></div></div></section>
+
+<section class="web-section"><div class="web-container web-narrow web-prose"><h2>సమస్య</h2>
+        <p>మీరు Resources.resxలో కొత్త స్ట్రింగ్‌ను జోడిస్తారు, అప్పటి నుండి Resources.de.resx, Resources.fr.resx పాతబడిపోతాయి. జర్మన్ స్క్రీన్ మధ్యలో ఒక యూజర్‌కు ఇంగ్లీష్ టెక్స్ట్ కనిపించే వరకు ఎవరూ గమనించరు. చేత్తో అనువదించడం లేదా స్ట్రింగ్‌లను చాట్ విండోలోకి కాపీ చేయడం నెమ్మదైన పని, సులభంగా మరచిపోయే పని.</p>
+
+        <h2>ఇది ఏమి చేస్తుంది</h2>
+        <ul class="web-check-list"><li><strong>సృష్టిస్తుంది:</strong> మీరు పేర్కొన్న ప్రతి భాషకు శాటిలైట్ ఫైల్ (ఒక భాషకు చెందిన .resx), అది లేకపోతే.</li>
+            <li><strong>ఖాళీలను మాత్రమే నింపుతుంది:</strong> ఖాళీగా ఉన్న లేదా లేని ఎంట్రీలు. ఇప్పటికే ఉన్న అనువాదాలు ఎప్పుడూ పంపబడవు, ఎప్పుడూ ఓవర్‌రైట్ చేయబడవు.</li>
+            <li><strong>ప్లేస్‌హోల్డర్‌లను అలాగే ఉంచుతుంది:</strong> {0}, {name} లేదా %s మూలానికి భిన్నంగా ఉన్న అనువాదం వదిలివేయబడి, తదుపరి బిల్డ్‌లో మళ్లీ ప్రయత్నించబడుతుంది.</li>
+            <li><strong>సందర్భానుసారంగా అనువదిస్తుంది:</strong> మీ ప్రాజెక్ట్ వివరణ, ప్రతి ఎంట్రీ వ్యాఖ్య మోడల్‌కు పంపబడతాయి.</li>
+            <li><strong>ఏదైనా OpenAI-అనుకూల ఎండ్‌పాయింట్‌తో పనిచేస్తుంది:</strong> స్థానిక సర్వర్ (Ollama, LM Studio, llama.cpp) లేదా హోస్ట్ చేసిన API.</li></ul>
+
+        <h2>ఉదాహరణ</h2>
+        <p>మీ న్యూట్రల్ Resources.resxలో Save మరియు Total: {0} ఉన్నాయి, మీ సెట్టింగ్‌లలో జర్మన్ లక్ష్య భాషగా ఉంది. మీరు dotnet build రన్ చేస్తారు:</p>
+        <pre class="web-code"><code>[AI-Translator] File 'Resources.de.resx' recognized as language 'de'. 2 gaps found. Requesting API translation...
+[AI-Translator] 'Resources.de.resx': 2 translation(s) written.</code></pre>
+        <p>ఇప్పుడు Resources.de.resx ఉంది, అందులో ఉదాహరణకు Speichern మరియు Gesamt: {0} ఉన్నాయి. కొత్త ఫైల్ అదే బిల్డ్‌లో ఎంబెడ్ చేయబడుతుంది.</p>
+
+        <h2>త్వరిత ప్రారంభం</h2>
+        <ol class="web-numbered"><li>.resx ఫైల్‌లు ఉన్న ప్రాజెక్ట్‌కు ప్యాకేజీని జోడించండి:
+                <pre class="web-code"><code>dotnet add package NetAI.ResxTranslator.Tasks</code></pre></li>
+            <li>ఒకసారి బిల్డ్ చేయండి. ఇది ప్రాజెక్ట్ ఫోల్డర్‌లో aitranssettings.json, దాని JSON స్కీమాను సృష్టిస్తుంది.
+                <pre class="web-code"><code>dotnet build</code></pre></li>
+            <li>aitranssettings.jsonలో మీ భాషలు, ఎండ్‌పాయింట్‌ను సెట్ చేయండి, ఉదాహరణకు స్థానిక Ollama సర్వర్ కోసం:
+                <pre class="web-code"><code>"translator":      { "defaultLanguage": "en", "supportedLanguages": ["de", "fr"] },
+"aiConfiguration": { "baseUrl": "http://localhost:11434/", "model": "qwen2.5:14b" }</code></pre></li>
+            <li>మోడల్ సర్వర్ రన్ అవుతోందని నిర్ధారించుకుని, మళ్లీ బిల్డ్ చేయండి.</li></ol>
+
+        <h2>గోప్యత మరియు పరిమితులు</h2>
+        <ul><li>లేని ఎంట్రీల మూల టెక్స్ట్‌లు, వ్యాఖ్యలు కాన్ఫిగర్ చేసిన ఎండ్‌పాయింట్‌కు పంపబడతాయి. స్థానిక సర్వర్‌తో ఏదీ మీ కంప్యూటర్‌ను దాటి వెళ్లదు.</li>
+            <li>అనువాదాలు లేకపోయి, ఎండ్‌పాయింట్‌ను చేరుకోలేకపోతే బిల్డ్ విఫలమవుతుంది. ఒక బిల్డ్‌కు దీన్ని దాటవేయడానికి, MSBuild ప్రాపర్టీ ResxTranslatorEnabledను falseకి సెట్ చేయండి.</li>
+            <li>యంత్ర అనువాదాలు తప్పుగా ఉండవచ్చు. కమిట్ చేసే ముందు మార్పులను సమీక్షించండి.</li></ul>
+
+        <p class="web-pricing-note mt-4"><i class="bi bi-file-earmark-text"></i>
+            పూర్తి డాక్యుమెంటేషన్, కాన్ఫిగరేషన్ రిఫరెన్స్ GitHubలోని READMEలో ఉన్నాయి.</p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/te/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>Windows మరియు .NET కోసం ఆచరణాత్మక AI సాధనాలు. న్యాయమైన ఒక్కసారి ధరలు, MIT కింద ఓపెన్ సోర్స్.</p></div>
+
+            <div class="web-footer-col"><h4>యాప్‌లు</h4>
+                <ul><li><a href="/te/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/te/letterloom/">LetterLoom</a></li><li><a href="/te/pricing/">ధరలు</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/te/smartmediaorganizer/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (SmartMediaOrganizer)</a></li><li><a href="/te/letterloom/activate/">లైసెన్స్‌ను యాక్టివేట్ చేయండి (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>ఓపెన్ సోర్స్</h4>
+                <ul><li><a href="/te/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/te/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>చట్టపరమైన సమాచారం</h4>
+                <ul><li><a href="/te/legal/imprint/">ప్రచురణకర్త వివరాలు</a></li>
+                    <li><a href="/te/legal/privacy/">గోప్యత</a></li>
+                    <li><a href="/te/legal/terms/">నిబంధనలు మరియు షరతులు</a></li>
+                    <li><a href="/te/legal/withdrawal/">ఉపసంహరణ హక్కు</a></li>
+                    <li><a href="/te/contact/">సంప్రదింపు ఫారమ్</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>.NET 11 మరియు Blazor WASMతో రూపొందించబడింది</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">

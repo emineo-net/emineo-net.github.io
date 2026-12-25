@@ -10,11 +10,11 @@
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
          engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional script (de, zh-hant), so no route
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
          may ever start with a two-letter segment. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
             if (!match) return;
             window.letterLoomUrlCulture = match[1];
             var path = location.pathname.slice(match[0].length) || '/';
@@ -180,17 +180,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.2g8jtnobae.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=" />
+    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.2g8jtnobae.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.2g8jtnobae.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
-    "./_framework/dotnet.js": "sha256-guohvzzaGFBhaFi0DO+UoQsjvSH8V5sp1OP/vuWENvk=",
+    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -200,11 +200,475 @@
 </head>
 <body>
 <div id="app">
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ar/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>NetAi</span></a>
+
+        <nav class="web-nav"><a href="/ar/" class="web-nav-link">الرئيسية</a><a href="/ar/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ar/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ar/opensource/" class="web-nav-link">مفتوح المصدر</a>
+            <a href="/ar/pricing/" class="web-nav-link">التسعير</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="اللغة"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="اللغة"><optgroup label="مقترحة"><option value="ar" lang="ar" selected="">العربية</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="جميع اللغات"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل مخطط الألوان"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ar/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">جرب LetterLoom</span>
+                <span class="d-inline d-sm-none">تنزيل</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-stars"></i> تطبيقات مدعومة بالذكاء الاصطناعي</span>
+                <h1 class="web-hero-title" tabindex="-1">خطابات تغطية <span class="text-accent">تناسب حقاً</span>.
+                </h1>
+                <p class="web-hero-subtitle">يقوم LetterLoom بتحليل إعلان الوظيفة، ومقارنته بسيرتك الذاتية، وإنشاء خطاب تغطية فردي واحترافي - محلياً على جهاز الكمبيوتر الخاص بك أو عبر واجهة برمجة التطبيقات الخاصة بك.</p>
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>تنزيل مجاني</span></a>
+
+                    <a href="/ar/letterloom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>عرض السعر - 39 يورو</span></a></div><div style="margin-top: .75rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            أو قم بتنزيل النسخة المحمولة (لا يتطلب التثبيت)</a></div><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                    <span>ويندوز 10/11 - جربه مجاناً - لا يتطلب التسجيل</span></div></div>
+
+
+            <div class="web-hero-visual"><a href="/ar/letterloom/#how-it-works" class="web-hero-shot" aria-label="مشاهدة فيديو العرض التوضيحي"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
+                        <span>نموذج خطاب تغطية<br><small>img/hero-letter.webp</small></span></div>
+                    <img src="img/hero-letter.webp" alt="نموذج خطاب تغطية" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>مشاهدة العرض التوضيحي</span></span></a></div></div></div></section>
+
+
+
+
+
+<section class="web-stats-bar" aria-label="LetterLoom بنظرة سريعة"><div class="web-container"><div class="web-stats-grid"><div class="web-stat"><i class="bi bi-gift"></i>
+                <div><strong>جرب مجاناً</strong>
+                    <span>2 خطابات تغطية سحابية يومياً متضمنة</span></div></div>
+            <div class="web-stat"><i class="bi bi-tag"></i>
+                <div><strong>39 يورو لمرة واحدة</strong>
+                    <span>بدون اشتراك، بدون تكاليف خفية</span></div></div>
+            <div class="web-stat"><i class="bi bi-gpu-card"></i>
+                <div><strong>8 جيجابايت ذاكرة فيديو كافية</strong>
+                    <span>أو حتى بدون وحدة معالجة رسومات</span></div></div>
+            <div class="web-stat"><i class="bi bi-translate"></i>
+                <div><strong>حوالي 80 لغة</strong>
+                    <span>للواجهة – والخطابات بلغة إعلان الوظيفة</span></div></div></div></div></section>
+
+
+
+
+
+<nav class="web-section-nav" aria-label="تنقل الصفحات"><div class="web-container web-section-nav-inner"><a href="/ar/letterloom/#features">الميزات</a>
+        <a href="/ar/letterloom/#example">مثال</a>
+        <a href="/ar/letterloom/#trial">جرب مجاناً</a>
+        <a href="/ar/letterloom/#how-it-works">كيف يعمل</a>
+        <a href="/ar/letterloom/#screenshots">رؤى</a>
+        <a href="/ar/letterloom/#compare">محلي مقابل API</a>
+        <a href="/ar/letterloom/#vs-chatgpt">vs. ChatGPT</a>
+        <a href="/ar/letterloom/#setup">الإعدادات</a>
+        <a href="/ar/letterloom/#faq">الأسئلة الشائعة</a></div></nav>
+
+
+
+
+
+<section id="features" class="web-section"><div class="web-container"><div class="web-section-head"><h2>كل ما تحتاجه لتطبيق مقنع</h2>
+            <p>لا مزيد من النسخ واللصق. يقوم LetterLoom بالمطابقة وكتابة خطاب التغطية.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-briefcase"></i></div>
+                <h3>إدراج إعلان الوظيفة</h3>
+                <p>الصق رابطاً أو نص الإعلان - يستخرج LetterLoom المتطلبات تلقائياً.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-person-vcard"></i></div>
+                <h3>مطابقة السيرة الذاتية</h3>
+                <p>يتم فحص السيرة الذاتية مقابل الوظيفة. يتم تحديد المهارات المفقودة ويمكن إضافتها.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-patch-plus"></i></div>
+                <h3>يسدّ الثغرات في سيرتك الذاتية</h3>
+                <p>أسئلة قصيرة عن المهارات المفقودة تُكمل سيرتك الذاتية. يمكنك الإجابة بأي لغة.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-list-check"></i></div>
+                <h3>يجمع الوظائف في مكان واحد</h3>
+                <p>أضف عدة روابط وظائف دفعة واحدة. اكتب خطاباً لكل وظيفة أو جميع الخطابات في قائمة الانتظار دفعة واحدة.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+                <h3>يستورد سيرتك الذاتية</h3>
+                <p>حمّل سيرتك الذاتية من PDF أو DOCX أو TXT. يمنحها الذكاء الاصطناعي بنية مرتبة.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div>
+                <h3>إنشاء خطاب تغطية</h3>
+                <p>بلغة إعلان الوظيفة، بدون كليشات، مع أكثر المشاريع ذات الصلة.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
+                <h3>محلي أو API</h3>
+                <p>تحكم كامل: نماذج محلية على جهاز الكمبيوتر الخاص بك أو نقطة نهاية OpenAI الخاصة بك.</p></div></div></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>مثال</h2>
+        <p>تلصق إعلان وظيفة ألمانياً لمطوّر خلفية (Backend). يجيب LetterLoom:</p>
+        <pre class="web-code"><code>تطابق جزئي. المهارات المفقودة: Kubernetes.</code></pre>
+        <p>في صفحة السيرة الذاتية تجيب عن سؤال قصير واحد («سنتان من العمل على Kubernetes لدى صاحب عملي الأخير») وتضيفه إلى سيرتك الذاتية. وبالعودة إلى الوظائف الشاغرة تنقر إنشاء خطاب تغطية فتحصل على خطاب بالألمانية يذكر المنصب ويتناول متطلبات الإعلان وموقّع باسمك وبريدك الإلكتروني ومدينتك.</p></div></section>
+
+<section id="trial" class="web-section web-section-trial"><div class="web-container"><div class="web-trial-card"><div class="web-trial-icon"><i class="bi bi-gift"></i></div>
+            <div class="web-trial-body"><h2>جرب أولاً، ثم قرر</h2>
+                <p>قم بتنزيل LetterLoom واستخدمه بدون رخصة طالما شئت. بدون رخصة، يتم عرض كل خطاب تغطية كـ
+                    <strong>صورة معاينة محذوفة جزئياً مع علامة مائية</strong>.
+                    بالإضافة إلى ذلك، يمكنك إنشاء
+                    <strong>2 خطابات تغطية يومياً عبر السحابة المجانية</strong>
+                    - لا مفتاح API، لا نموذج محلي مطلوب. بهذه الطريقة يمكنك رؤية ما يمكن أن يفعله LetterLoom ثم تقرر ما إذا كنت تريد فتح النص الكامل مقابل 39 يورو لمرة واحدة.</p>
+                <p>في التطبيق، انقر تجربة مجانية بجوار إعلان الوظيفة لإنشاء خطاب عبر السحابة.</p></div>
+            <div class="web-trial-cta"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                    <span>تنزيل الآن</span></a><div style="margin-top: .5rem; text-align: center;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            النسخة المحمولة</a></div></div></div></div></section>
+
+
+
+
+<section id="how-it-works" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>كيف يعمل</h2>
+            <p>من إعلان الوظيفة إلى خطاب التغطية النهائي - في أقل من دقيقة.</p></div>
+
+        
+        <div class="web-video-wrap"><video class="web-video" aria-label="مشاهدة فيديو العرض التوضيحي" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        لا يستطيع متصفحك تشغيل هذا الفيديو.
+        <a href="video/letterloom-en.mp4">تنزيل الفيديو</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    فيديو قصير بدون صوت. الأسماء وبيانات العينات وهمية، وأوقات الانتظار مختصرة.</p>
+
+        
+        <div class="web-steps"><div class="web-step"><div class="web-step-num">1</div>
+                <h3>إدراج إعلان الوظيفة</h3>
+                <p>الصق رابطاً أو نص الإعلان. يستخرج LetterLoom المحتوى ذو الصلة.</p></div>
+            <div class="web-step"><div class="web-step-num">2</div>
+                <h3>مطابقة السيرة الذاتية</h3>
+                <p>يتحقق LetterLoom من المتطلبات التي تلبيها سيرتك الذاتية - وأيها مفقود.</p></div>
+            <div class="web-step"><div class="web-step-num">3</div>
+                <h3>الحصول على خطاب التغطية</h3>
+                <p>بلغة الوظيفة، مع أقوى مشاريعك - قابل للنسخ مباشرة في نموذج التقديم.</p></div></div></div></section>
+
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>نظرة داخل التطبيق</h2>
+            <p>هذا ما يبدو عليه سير العمل في LetterLoom - من إعلان الوظيفة إلى خطاب التغطية النهائي.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="عرض الوظيفة الشاغرة مع إعلان الوظيفة، المرحلتين 1 و 2، وخطاب التغطية المنشأ" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>إعلان الوظيفة وخطاب التغطية</strong>
+                <span>الصق رابطاً أو نص الإعلان - يكتشف LetterLoom المراحل وينشئ خطاب التغطية.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="تحليل فجوات السيرة الذاتية مع المهارات المفقودة والأسئلة المفتوحة" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>مطابقة السيرة الذاتية مع الأسئلة المفتوحة</strong>
+                <span>يتم تحديد المهارات المفقودة ويمكن إضافتها في خطوة واحدة.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="معالج الإعداد مع فحص الأجهزة واختيار الإعدادات المسبقة" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> تكبير</span></button>
+            <figcaption><strong>معالج الإعداد</strong>
+                <span>فحص الأجهزة، اختيار الإعدادات المسبقة، وتنزيل النموذج - في عملية موجهة.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="إعلان الوظيفة وخطاب التغطية" _bl_2=""><div class="web-lightbox-bar"><strong>إعلان الوظيفة وخطاب التغطية</strong>
+        <span>1 / 3</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>إغلاق</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="عرض الوظيفة الشاغرة مع إعلان الوظيفة، المرحلتين 1 و 2، وخطاب التغطية المنشأ" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="السابق" title="السابق"><i class="bi bi-chevron-right"></i></button>
+        <span class="web-lightbox-text">الصق رابطاً أو نص الإعلان - يكتشف LetterLoom المراحل وينشئ خطاب التغطية.</span>
+        <button type="button" class="btn btn-light" aria-label="التالي" title="التالي"><i class="bi bi-chevron-left"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            لقطات الشاشة من الإصدار 1.0 وتعرض بيانات عينات وهمية.</p></div></section>
+
+
+
+
+
+<section id="compare" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>ذكاء اصطناعي محلي أو API الخاص بك - أنت تقرر</h2>
+            <p>يدعم LetterLoom كلا المسارين. كلاهما له نقاط قوة وضعف - يساعدك معالج الإعداد على اتخاذ الخيار الصحيح.</p></div>
+
+        <div class="web-compare"><div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon local"><i class="bi bi-cpu-fill"></i></div>
+                    <h3>ذكاء اصطناعي محلي</h3>
+                    <p>تعمل النماذج مباشرة على جهاز الكمبيوتر الخاص بك. خصوصية كاملة.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>أقصى قدر من الخصوصية</strong>
+                            <span>لا تغادر سيرتك الذاتية وإعلان الوظيفة جهاز الكمبيوتر الخاص بك أبداً. لا نقل للبيانات إلى أطراف ثالثة.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>لا تكاليف مستمرة</strong>
+                            <span>لا رسوم للرموز. استخدام غير محدود بعد الشراء.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>يعمل بدون إنترنت</strong>
+                            <span>لا إنترنت، لا مفتاح API، لا تسجيل مطلوب.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>مطلوب بعض الأجهزة</strong>
+                            <span>تعمل النماذج المحلية بسلاسة مع 8 جيجابايت ذاكرة فيديو و 16 جيجابايت ذاكرة وصول عشوائي فقط - كما تعمل بدون وحدة معالجة رسومات، ولكن بشكل أبطأ.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>أبطأ</strong>
+                            <span>يستغرق خطاب التغطية 1-5 دقائق اعتماداً على الأجهزة.</span></div></div></div></div>
+
+            
+            <div class="web-compare-card"><div class="web-compare-head"><div class="web-compare-icon api"><i class="bi bi-cloud-fill"></i></div>
+                    <h3>واجهة برمجة التطبيقات الخاصة بك</h3>
+                    <p>نقطة نهاية متوافقة مع OpenAI. احضر خاصتك.</p></div>
+                <div class="web-compare-list"><div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>سريع جداً</strong>
+                            <span>خطاب تغطية في ثوانٍ بدلاً من دقائق.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>لا تتطلب أجهزة</strong>
+                            <span>يعمل على أي جهاز كمبيوتر متصل بالإنترنت.</span></div></div>
+                    <div class="web-compare-pro"><i class="bi bi-check-circle-fill"></i>
+                        <div><strong>أعلى جودة ممكنة</strong>
+                            <span>GPT-4، Claude، أو نماذج قوية أخرى.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>تكاليف الرموز</strong>
+                            <span>اعتماداً على المزود، من سنتات إلى يورو لكل خطاب تغطية.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>تذهب البيانات إلى المزود</strong>
+                            <span>يتم إرسال السيرة الذاتية والإعلان إلى نقطة نهاية API.</span></div></div>
+                    <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
+                        <div><strong>مطلوب إنترنت + مفتاح API</strong>
+                            <span>لا اتصال، لا إنشاء.</span></div></div></div></div></div>
+
+        <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
+            <p><strong>توصيتنا:</strong>
+                يعمل الذكاء الاصطناعي المحلي مع
+                <strong>8 GB VRAM</strong>
+                (أو حتى بدون وحدة معالجة رسومات، فقط أبطأ) و
+                <strong>16 GB RAM</strong>.
+                أولئك الذين لديهم 32 جيجابايت ذاكرة وصول عشوائي و 20 جيجابايت مساحة تخزين مجانية يمكنهم استخدام Qwen3 30B الأكبر والحصول على خطابات تغطية أفضل. لأقصى سرعة بدون أجهزتك الخاصة، نقطة نهاية API مناسبة (مثلاً OpenAI، OpenRouter، Azure OpenAI، أو Ollama محلي). يكتشف معالج الإعداد أجهزتك تلقائياً ويقترح الإعداد المسبق المناسب.</p></div></div></section>
+
+
+
+
+
+<section id="vs-chatgpt" class="web-section"><div class="web-container"><div class="web-section-head"><h2>لماذا لا تستخدم ChatGPT فقط؟</h2>
+            <p>الكتابة يدوياً، استخدام ChatGPT، أو LetterLoom - مقارنة صادقة.</p></div>
+
+        <div class="web-vs-table-wrap"><table class="web-vs-table"><thead><tr><th></th>
+                    <th>يدوي</th>
+                    <th>ChatGPT</th>
+                    <th class="web-vs-highlight"><i class="bi bi-stars"></i> LetterLoom
+                    </th></tr></thead>
+                <tbody><tr><td>الوقت لكل خطاب تغطية</td>
+                    <td>30-60 دقيقة</td>
+                    <td>5-15 دقيقة</td>
+                    <td class="web-vs-highlight">1–5 دقائق</td></tr>
+                <tr><td>مطابقة تلقائية للسيرة الذاتية</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>الكشف عن المهارات المفقودة</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-bad">-</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>خطابات تغطية بدون كليشات</td>
+                    <td class="web-vs-mid">صعب</td>
+                    <td class="web-vs-mid">يختلف</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i></td></tr>
+                <tr><td>تبقى البيانات محلية</td>
+                    <td class="web-vs-good"><i class="bi bi-check-lg"></i></td>
+                    <td class="web-vs-bad">لا (خادم)</td>
+                    <td class="web-vs-highlight"><i class="bi bi-check-lg"></i> اختياري</td></tr>
+                <tr><td>التكاليف</td>
+                    <td>0 يورو</td>
+                    <td>0-20 يورو/شهر</td>
+                    <td class="web-vs-highlight">39 يورو لمرة واحدة</td></tr>
+                <tr><td>جرب قبل</td>
+                    <td>-</td>
+                    <td class="web-vs-mid">بناء الموجه بنفسك</td>
+                    <td class="web-vs-highlight">معاينة مجانية، لا حد زمني</td></tr></tbody></table></div>
+
+        <p class="web-vs-note"><i class="bi bi-info-circle"></i>
+            يمكن لـ ChatGPT تقديم خطابات تغطية جيدة - إذا كتبت الموجهات الصحيحة. يتعامل LetterLoom مع سير العمل بالكامل: إدراج الإعلان، مطابقة السيرة الذاتية، كتابة خطاب التغطية. محلي بالكامل إذا رغبت، دون أن تلمس بياناتك خوادةً أبداً.</p></div></section>
+
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>التثبيت والإعداد</h2>
+            <p>جاهز للاستخدام في بضع دقائق. يعمل مع 8 جيجابايت ذاكرة فيديو فقط (أو بدون وحدة معالجة رسومات). يرشدك معالج الإعداد خطوة بخطوة خلال التكوين - بما في ذلك فحص الأجهزة وتنزيل النموذج.</p></div>
+
+        <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
+                <h3>تنزيل وبدء</h3>
+                <p>شغّل برنامج التثبيت أو النسخة المحمولة. كل ما يحتاجه التطبيق مضمَّن.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">2</div>
+                <h3>تشغيل معالج الإعداد</h3>
+                <p>يكتشف المعالج أجهزتك (المعالج، ذاكرة الوصول العشوائي، ذاكرة الفيديو، التخزين) ويقترح الإعداد المسبق المناسب.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">3</div>
+                <h3>تكوين النماذج</h3>
+                <p>تُنزَّل النماذج المحلية تلقائياً (10–20 غيغابايت)؛ ثم تشغّل المحرك من الشريط الجانبي. أو تُدخل نقطة نهاية API خاصة بك.</p></div>
+            <div class="web-setup-step"><div class="web-setup-num">4</div>
+                <h3>ابدأ</h3>
+                <p>أدخل اسمك وبريدك الإلكتروني ومدينتك من الإعدادات → البيانات الشخصية للتوقيع. ثم أضف سيرتك الذاتية وإعلان وظيفة وأنشئ خطاب التغطية.</p></div></div>
+
+        <h3 class="web-setup-subhead">أنواع الإعداد الأربعة</h3>
+
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">موصى به لأجهزة الكمبيوتر القوية</div>
+                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
+                <h4>محلي - Qwen3 30B</h4>
+                <p>أفضل جودة محلية. يعمل أيضاً مع 8 جيجابايت ذاكرة فيديو - أبطأ، ولكنه يعمل بكامل طاقته.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختياري)</li>
+                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 20+ GB متاح</li></ul>
+                <p class="web-setup-models">
+                    Qwen3-30B-A3B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">للأجهزة متوسطة المدى</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>محلي - Qwen2.5 14B</h4>
+                <p>أسرع وأقل تطلباً. جودة جيدة لمعظم التطبيقات.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (اختياري)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 10+ GB متاح</li></ul>
+                <p class="web-setup-models">
+                    Qwen2.5-14B-Instruct
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">لبطاقات RTX و AMD الحديثة</div>
+                <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
+                <h4>محلي - Inkling 2 Mini (Strata)</h4>
+                <p>يعمل مع تطبيق Strata المنفصل. يستخدم بطاقة الرسومات، الباقي يعمل من ذاكرة الوصول العشوائي.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-gpu-card"></i> NVIDIA RTX أو بطاقة AMD حديثة، 4+ جيجابايت ذاكرة فيديو (12 جيجابايت موصى به)</li>
+                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 12+ GB متاح</li></ul>
+                <p class="web-setup-models">
+                    Inkling-2-Mini-SQ-10
+                </p></div>
+
+            
+            <div class="web-setup-card"><div class="web-setup-badge light">للأجهزة الأضعف</div>
+                <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
+                <h4>واجهة برمجة التطبيقات الخاصة بك</h4>
+                <p>احضر خاصتك: نقطة نهاية متوافقة مع OpenAI. لا تتطلب أجهزة محلية.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> اتصال بالإنترنت</li>
+                    <li><i class="bi bi-key"></i> مفتاح API</li>
+                    <li><i class="bi bi-speedometer2"></i> أقصى سرعة</li></ul>
+                <p class="web-setup-models">مثلاً GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                </p></div></div>
+
+        
+        <div class="web-sysreq"><div class="web-sysreq-head"><i class="bi bi-pc-display"></i>
+                <h3>متطلبات النظام</h3></div>
+            <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>الحد الأدنى</h4>
+                    <ul><li><i class="bi bi-windows"></i> ويندوز 10 (64 بت) أو أحدث</li>
+                        <li><i class="bi bi-cpu"></i> 4 أنوية معالجة</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 10 جيجابايت مساحة قرص مجانية</li>
+                        <li><i class="bi bi-cloud"></i> إنترنت (للتنزيل ووضع API)</li></ul></div>
+                <div class="web-sysreq-col recommended"><h4>موصى به</h4>
+                    <ul><li><i class="bi bi-windows"></i> ويندوز 11 (64 بت)</li>
+                        <li><i class="bi bi-cpu"></i> 8+ أنوية معالجة</li>
+                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-hdd"></i> 20 جيجابايت مساحة قرص مجانية (لـ Qwen3 30B)</li></ul></div></div>
+            <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
+                تعمل النماذج المحلية أيضاً بدون بطاقة رسومات مستقلة، لكن ببطء أكبر. وللحصول على أعلى سرعة، تعمل نقطة نهاية API حتى على الأجهزة الأضعف.</p></div>
+
+        <div class="web-setup-info"><div class="web-setup-info-item"><i class="bi bi-translate"></i>
+                <div><strong>حوالي 80 لغة</strong>
+                    <span>يستخدم خطاب التغطية المنشأ تلقائياً لغة إعلان الوظيفة - بغض النظر عن لغة واجهة المستخدم المضبوطة.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-shield-lock"></i>
+                <div><strong>التخزين المحلي</strong>
+                    <span>تُحفظ جميع البيانات (السيرة الذاتية، خطابات التغطية، الإعدادات) في قاعدة بيانات SQLite محلية على حاسوبك. تحفظ النسخة المحمولة كل شيء بجوار ملف البرنامج.</span></div></div>
+            <div class="web-setup-info-item"><i class="bi bi-arrow-repeat"></i>
+                <div><strong>تبديل في أي وقت</strong>
+                    <span>يمكنك التبديل بين المحلي و API دون إعادة تثبيت التطبيق.</span></div></div></div></div></section>
+
+
+
+
+
+<section id="faq" class="web-section"><div class="web-container web-narrow"><div class="web-section-head"><h2>الأسئلة الشائعة</h2>
+            <p>كل ما تريد معرفته قبل الشراء.</p></div>
+
+        <div class="web-faq"><details class="web-faq-item"><summary><span>هل LetterLoom مجاني حقاً للتجربة؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">نعم. يمكنك تنزيل LetterLoom واستخدامه بدون حد زمني. بدون رخصة، يتم عرض خطابات التغطية كـ
+                    <strong>معاينة محذوفة جزئياً مع علامة مائية</strong>، ونسخ النص الكامل مقفل. تتيح لك السحابة المجانية إنشاء خطابين تغطية يومياً بدون نموذجك الخاص. تستخدم نماذج مستضافة مجانية، لذا قد تختلف السرعة والجودة. مع رخصة مقابل 39 يورو، تحصل على النص الكامل.</div></details>
+
+            <details class="web-faq-item"><summary><span>هل أحتاج إلى بطاقة رسومات قوية؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">لا. تعمل النماذج المحلية بسلاسة مع
+                    <strong>8 GB VRAM and 16 GB RAM</strong>. كما يعمل بالكامل بدون وحدة معالجة رسومات مخصصة - حينها يستغرق خطاب التغطية وقتاً أطول قليلاً. إذا كنت تريد أقصى سرعة، يمكنك توصيل API الخاص بك (OpenAI، OpenRouter، Ollama ...) بدلاً من ذلك ولا تحتاج إلى أي قوة حاسوبية محلية على الإطلاق.</div></details>
+
+            <details class="web-faq-item"><summary><span>أين تذهب بياناتي (السيرة الذاتية، إعلان الوظيفة، خطاب التغطية)؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">مع الاستخدام المحلي، بياناتك
+                    <strong>لا تغادر جهاز الكمبيوتر الخاص بك أبداً</strong>. تُحفظ السيرة الذاتية وإعلانات الوظائف وخطابات التغطية في قاعدة بيانات SQLite محلية على قرصك الصلب. لا حاجة إلى التسجيل. مرة يومياً يسأل LetterLoom موقع المنتج عن إصدار جديد؛ لا تُرسل أي بيانات عنك، ويمكنك إيقاف ذلك في الإعدادات. إذا استخدمت السحابة المجانية أو ربطت API خاصاً بك، تُرسل السيرة الذاتية وإعلان الوظيفة إلى مزوّد الذكاء الاصطناعي ذاك.</div></details>
+
+            <details class="web-faq-item"><summary><span>ما الفرق عن ChatGPT؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">LetterLoom هو
+                    <strong>مبني خصيصاً للتقديم على الوظائف</strong>: يقارن تلقائياً سيرتك الذاتية مع إعلان الوظيفة، ويحدد المؤهلات المفقودة، ويصفي المهارات الزائدة، ويصوغ خطاب التغطية وفقاً لقواعد ثابتة مضادة للكليشات. مع ChatGPT، عليك تنسيق هذه الخطوات بنفسك في كل مرة وكتابة الموجه بنفسك. يقوم LetterLoom بذلك في سير عمل واحد - واختيارياً محلياً، بدون نقل بيانات. يمكن العثور على مقارنة مباشرة في القسم أعلاه.</div></details>
+
+            <details class="web-faq-item"><summary><span>ماذا لو تعذّرت قراءة موقع وظائف؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">بعض مواقع الوظائف، مثل LinkedIn، تحظر القراءة التلقائية. يخبرك LetterLoom عند حدوث ذلك. افتح الإعلان في متصفحك وانسخ النص واستخدم لصق إعلان الوظيفة.</div></details>
+
+            <details class="web-faq-item"><summary><span>في أي لغات يعمل LetterLoom؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">واجهة المستخدم متاحة في
+                    <strong>حوالي 80 لغة</strong>. يستخدم خطاب التغطية المنشأ تلقائياً لغة إعلان الوظيفة - بغض النظر عن لغة واجهة المستخدم المضبوطة.</div></details>
+
+            <details class="web-faq-item"><summary><span>هل يمكنني استخدام الرخصة على أجهزة كمبيوتر متعددة؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">نعم. الترخيص لمستخدم واحد، ويمكنك تثبيت LetterLoom على جميع الأجهزة التي تتحكم بها. لا يجوز لك إعطاء مفتاح الترخيص لآخرين.</div></details>
+
+            <details class="web-faq-item"><summary><span>هل هناك استرداد؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">تتم معالجة الشراء عبر Paddle (تاجر السجل). تنطبق قواعد الانسحاب القانونية - يمكن العثور على التفاصيل في
+                    <a href="/ar/legal/withdrawal/">سياسة الانسحاب</a>. للمستهلكين، ينطبق حق الانسحاب لمدة 14 يوماً. نظراً لأنه يمكنك اختبار LetterLoom مجاناً مسبقاً، نوصي باستخدام التجربة قبل الشراء.</div></details>
+
+            <details class="web-faq-item"><summary><span>هل أحصل على التحديثات مجاناً؟</span>
+                    <i class="bi bi-chevron-down"></i></summary>
+                <div class="web-faq-body">نعم. التحديثات ضمن الإصدار الرئيسي الحالي (1.x) هي
+                    <strong>مجانية</strong>. في حال ظهور إصدار رئيسي جديد، سنبلغك مسبقاً عبر البريد الإلكتروني.</div></details></div>
+
+        <p class="web-faq-footer">سؤالك غير مدرج؟
+            <a href="/ar/contact/">نموذج الاتصال</a>
+            - عادةً نرد خلال 1-2 يوم عمل.</p></div></section>
+
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-pricing-teaser"><div class="web-pricing-teaser-left"><h2>39 يورو لمرة واحدة. بدون اشتراك.</h2>
+                <p>اختبر LetterLoom طالما شئت وافتح خطابات التغطية الكاملة في أي وقت بدفعة لمرة واحدة - بما في ذلك جميع التحديثات ضمن الإصدار الرئيسي. لا تكاليف شهرية، لا التزام تعاقدي.</p></div>
+            <div class="web-pricing-teaser-right"><a href="/ar/letterloom/pricing/" class="btn btn-primary btn-icon"><i class="bi bi-tag"></i>
+                    <span>تفاصيل السعر</span></a></div></div></div></section>
+
+
+
+
+<section class="web-section"><div class="web-container"><div class="web-cta"><h2>مستعد للتجربة؟</h2>
+            <p>قم بتنزيل LetterLoom وجربه مجاناً - لا تسجيل، لا حد زمني.</p>
+
+            <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                <span>تنزيل مجاني</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                        أو قم بتنزيل النسخة المحمولة (لا يتطلب التثبيت)</a></div></div></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ar/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>NetAi</span></a>
+                <p>أدوات ذكاء اصطناعي عملية لـ Windows و .NET. أسعار عادلة لمرة واحدة ومفتوحة المصدر تحت رخصة MIT.</p></div>
+
+            <div class="web-footer-col"><h4>التطبيقات</h4>
+                <ul><li><a href="/ar/smartmediaorganizer/">SmartMediaOrganizer</a></li><li><a href="/ar/letterloom/">LetterLoom</a></li><li><a href="/ar/pricing/">التسعير</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ar/smartmediaorganizer/activate/">تفعيل الرخصة (SmartMediaOrganizer)</a></li><li><a href="/ar/letterloom/activate/">تفعيل الرخصة (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>مفتوح المصدر</h4>
+                <ul><li><a href="/ar/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ar/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>قانوني</h4>
+                <ul><li><a href="/ar/legal/imprint/">البصمة القانونية</a></li>
+                    <li><a href="/ar/legal/privacy/">الخصوصية</a></li>
+                    <li><a href="/ar/legal/terms/">الشروط والأحكام</a></li>
+                    <li><a href="/ar/legal/withdrawal/">حق الانسحاب</a></li>
+                    <li><a href="/ar/contact/">نموذج الاتصال</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+            <span>-</span>
+            <span>صنع بـ .NET 11 و Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
 </div>
 
 <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
