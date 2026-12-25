@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Haupt-Site https://emineo-net.github.io/ (User-Site, läuft unter der Root "/").
+# Haupt-Site https://emineo-net.com/ (User-Site, läuft unter der Root "/").
 # Baut NetAi.LetterLoom.Web und legt die statischen Dateien in den Branch gh-pages.
-# In den Repo-Einstellungen: Pages -> Source "Deploy from a branch" -> gh-pages / (root).
+# In den Repo-Einstellungen: Pages -> Source "Deploy from a branch" -> gh-pages / (root),
+# Custom domain "emineo-net.com", Enforce HTTPS. Die alte Adresse emineo-net.github.io leitet GitHub dorthin um.
 
 on:
   push:
@@ -59,6 +60,11 @@ jobs:
 
     - name: Add .nojekyll
       run: touch release/wwwroot/.nojekyll
+
+    - name: Add CNAME (custom domain)
+      # Der Deploy-Schritt leert gh-pages (clean: true). Ohne diese Datei würde jeder Push die in den
+      # Pages-Einstellungen eingetragene Domain wieder entfernen.
+      run: echo "emineo-net.com" > release/wwwroot/CNAME
 
     - name: Copy index.html to 404.html for SPA routing
       run: cp release/wwwroot/index.html release/wwwroot/404.html

@@ -21,7 +21,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SITE = "https://emineo-net.github.io"
+SITE = "https://emineo-net.com"
 DEFAULT = "en"
 RTL = {"ar", "he", "fa", "ur"}
 # og:locale needs language_TERRITORY; everything else falls back to the language code.

@@ -20,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SITE = "https://emineo-net.github.io"
+SITE = "https://emineo-net.com"
 TEXT = {
     "de": {"blog": "Blog", "home": "Startseite", "imprint": "Impressum", "privacy": "Datenschutz", "faq": "Häufige Fragen",
            "empty": "Hier erscheinen bald die ersten Artikel.", "name": "Deutsch"},
