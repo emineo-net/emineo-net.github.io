@@ -18,7 +18,7 @@
 
     // Alle Sprachfassungen einer Seite zählen zusammen: /de/letterloom/ und /letterloom
     function path() {
-        return location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{4})?(?=\/|$)/i, '').replace(/\/+$/, '') || '/';
+        return location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?(?=\/|$)/i, '').replace(/\/+$/, '') || '/';
     }
 
     // Nur die Kampagne, keine anderen Parameter (z. B. Bestellnummern)

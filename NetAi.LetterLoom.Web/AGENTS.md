@@ -7,6 +7,13 @@ eigene Domain nichts bricht. Installer (*.exe) werden nicht mit deployt, sondern
 (`wwwroot/downloads/downloads.json` mit absoluten URLs). GitHub Pages kennt keine `_headers`/`_redirects`
 (Cloudflare); Unterseiten liefert `.github/scripts/static-pages.py` als echte Dateien aus.
 
+**SEO:** `static-pages.py` schreibt jede Route in jeder Sprache (`/de/letterloom/`) mit dem Titel aus `<PageTitle>` und der
+Beschreibung aus `DESCRIPTIONS` im Skript; danach füllt `.github/scripts/prerender.py` (Playwright) jede Seite mit dem von
+Blazor gerenderten Inhalt. Neue Seite: Eintrag in `DESCRIPTIONS` (resx-Schlüssel, möglichst ein sichtbarer Satz der Seite),
+`<PageTitle>` nur mit Text und `@Loc["..."]`. Seiten aus RclShared kommen über `SHARED_PAGES` dazu. Inhalt, der vom Besucher
+abhängt (gespeicherte Daten, Query-Parameter), erst in `OnAfterRender` setzen oder die Route in `SKIP` von `prerender.py`
+eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
+
 ## Regeln
 
 - **Alles in `wwwroot` und jede Konfiguration ist öffentlich.** Keine Secrets, nur öffentliche Werte wie den

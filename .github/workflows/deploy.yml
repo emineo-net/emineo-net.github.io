@@ -74,6 +74,25 @@ jobs:
       # Must run after the base-tag and 404.html steps: it rewrites index.html for the English start page.
       run: python3 .github/scripts/static-pages.py release/wwwroot NetAi.LetterLoom.Web/Components ../Shared/RclShared/Localization
 
+    - name: Setup Python
+      # Own Python: pip may not install into the runner's system Python (externally managed environment).
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+
+    - name: Install Playwright with Chromium
+      continue-on-error: true
+      run: |
+        python3 -m pip install --quiet playwright
+        python3 -m playwright install --with-deps chromium
+
+    - name: Put the rendered content into every page (search engines, link previews, no loading spinner)
+      # Must run after static-pages.py (it fills the pages written there) and before blog.py.
+      # Pages that fail keep the loading spinner and still work; a failure of the whole step does not stop the deploy.
+      continue-on-error: true
+      timeout-minutes: 20
+      run: python3 .github/scripts/prerender.py release/wwwroot
+
     - name: Write the blog (blog/*.md, blog/faq.json)
       # Must run after static-pages.py: it adds the blog addresses to sitemap.xml.
       run: python3 .github/scripts/blog.py blog release/wwwroot

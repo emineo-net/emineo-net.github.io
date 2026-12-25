@@ -6,9 +6,10 @@ the language is only chosen in the browser, so search engines index nothing but 
 Result (published wwwroot):
   index.html, letterloom/index.html, ...        English, at the root
   de/index.html, de/letterloom/index.html, ...  one folder per language from AppLocales.SupportedLanguages
-Every page gets its own canonical address, hreflang links to all languages, <html lang/dir> and translated title and
-description from the resx files. The pages themselves stay the Blazor app: the script at the top of index.html takes
-the language from the address and removes the prefix before Blazor starts.
+Every page gets its own canonical address, hreflang links to all languages, <html lang/dir>, the title of its
+<PageTitle> and the description from DESCRIPTIONS, both translated with the resx files. The pages themselves stay the
+Blazor app: the script at the top of index.html takes the language from the address and removes the prefix before
+Blazor starts. prerender.py then puts the rendered content of each page into its file.
 
 Usage: python3 static-pages.py <published wwwroot> <Components folder> <RclShared/Localization folder>
 """
@@ -25,18 +26,44 @@ RTL = {"ar", "he", "fa", "ur"}
 OG_LOCALES = {"en": "en_US", "de": "de_DE", "it": "it_IT", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU",
               "ar": "ar_AR", "zh-Hant": "zh_TW", "pt": "pt_PT", "nl": "nl_NL", "pl": "pl_PL", "ja": "ja_JP"}
 
-# Title (format, resx key) and description (resx key) per page; the keys are the English texts of the pages.
-HOME = ("NetAi - {}", "Practical AI tools for Windows and .NET",
-        "Desktop apps for everyday tasks and open-source tools for .NET developers. Local AI where possible, "
-        "your own API where you prefer - and fair prices without subscriptions.")
-PAGES = {
-    "/": HOME,
-    "/smartmediaorganizer": ("SmartMediaOrganizer - {}", "find any photo or video",
-                             "Find any photo or video by who is in it, when and where it was taken, and what it shows."),
-    "/letterloom": ("LetterLoom - {}", "cover letters that really fit",
-                    "LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional "
-                    "cover letter - locally on your PC or via your own API."),
+# A language prefix in an address: two letters with an optional region (pt-br) or script (zh-hant).
+# Same pattern as the script at the top of index.html and in js/visits.js.
+LANG_PREFIX = r"[a-zA-Z]{2}(?:-[a-zA-Z]{2}|-[a-zA-Z]{4})?"
+
+# The title comes from the page's <PageTitle> in its .razor file. The description is set here, as resx keys (the
+# English texts, joined with a space) - preferably sentences that are visible on the page and already translated.
+# Texts without a resx entry stay as they are (the legal pages are English only).
+HOME_DESCRIPTION = ("Desktop apps for everyday tasks and open-source tools for .NET developers. Local AI where "
+                    "possible, your own API where you prefer - and fair prices without subscriptions.",)
+DESCRIPTIONS = {
+    "/": HOME_DESCRIPTION,
+    "/smartmediaorganizer": ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",),
+    "/smartmediaorganizer/pricing": ("One-time EUR 39. No subscription.",
+                                     "Unlock SmartMediaOrganizer forever - including all updates within version 1.x."),
+    "/letterloom": ("LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional "
+                    "cover letter - locally on your PC or via your own API.",),
+    "/letterloom/about": ("LetterLoom is a Windows application that creates cover letters that really match the job ad - "
+                          "without cliches, without copy-paste, without monthly costs.",),
+    "/letterloom/pricing": ("One-time EUR 39. No subscription.",
+                            "Unlock LetterLoom forever - including all updates within version 1.x."),
+    "/pricing": ("One-time purchases, no subscriptions. Every app can be tried for free first.",),
+    "/contact": ("Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days.",),
+    "/opensource": ("Build tools under the MIT license. Free to use, free to change, available on NuGet and GitHub.",),
+    "/opensource/resx-translator": ("An MSBuild task that creates missing language files and translates only the gaps "
+                                    "with any OpenAI-compatible LLM - placeholders stay intact, existing translations "
+                                    "are never touched.",),
+    "/opensource/test-generator": ("Analyses your code with the C# compiler, gives the model a fixed test skeleton and "
+                                   "keeps only tests that build - from your build (NuGet) or from the netai command line.",),
+    "/legal/imprint": ("Imprint of NetAi, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
+    "/legal/privacy": ("How NetAi handles personal data on this website and in LetterLoom and SmartMediaOrganizer.",),
+    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and SmartMediaOrganizer by NetAi.",),
+    "/legal/withdrawal": ("Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer.",),
 }
+# Pages whose content exists only in English: every language version names the English page as canonical and gets no
+# hreflang links, so search engines do not see the same text as many duplicate pages.
+ENGLISH_ONLY = ("/legal/",)
+# Pages from RclShared that the site shows (App.razor routes the whole assembly; the auth and user pages are not used).
+SHARED_PAGES = ("Components/Contact/Contact.razor",)
 # Pages reached only after a purchase or from the apps: served, but kept out of search results and the sitemap.
 # /purchase/... and every activation guide (/activate, /letterloom/activate, /smartmediaorganizer/activate).
 def noindex(route: str) -> bool:
@@ -52,18 +79,35 @@ def languages(localization: Path) -> list[str]:
     return [DEFAULT] + [c for c in codes if c != DEFAULT]
 
 
-def routes(components: Path) -> list[str]:
-    found = set()
-    for razor in components.rglob("*.razor"):
-        found.update(re.findall(r'@page\s+"(/[^"]*)"', razor.read_text(encoding="utf-8-sig")))
+def routes(components: Path, shared: Path) -> dict[str, str]:
+    """Every route with the source of its .razor file."""
+    found = {}
+    for razor in [*components.rglob("*.razor"), *(shared / page for page in SHARED_PAGES)]:
+        source = razor.read_text(encoding="utf-8-sig")
+        for route in re.findall(r'@page\s+"(/[^"]*)"', source):
+            found[route] = source
     # Routes with parameters cannot be files; /not-found stays a real 404.
-    result = sorted(r for r in found if "{" not in r and r != "/not-found")
+    result = {r: found[r] for r in sorted(found) if "{" not in r and r != "/not-found"}
     if "/" not in result or len(result) < 2:
         sys.exit("::error::No @page routes found in " + str(components))
-    bad = [r for r in result if re.fullmatch(r"/[a-zA-Z]{2}(-[a-zA-Z]{4})?(/.*)?", r)]
+    bad = [r for r in result if re.fullmatch("/" + LANG_PREFIX + "(/.*)?", r)]
     if bad:
         sys.exit("::error::Routes must not start with a two-letter segment (read as a language): " + ", ".join(bad))
     return result
+
+
+def page_title(source: str, t) -> str | None:
+    """The text of the first <PageTitle>, with @Loc["..."] translated; None if it contains other Razor code."""
+    match = re.search(r"<PageTitle>(.*?)</PageTitle>", source, re.S)
+    if not match:
+        return None
+    title = re.sub(r'@Loc\["((?:[^"\\]|\\.)*)"\]', lambda m: t(m.group(1).replace('\\"', '"')), match.group(1))
+    title = " ".join(html.unescape(title).split())
+    return None if "@" in title or not title else title
+
+
+def english_only(route: str) -> bool:
+    return route.startswith(ENGLISH_ONLY)
 
 
 def texts(localization: Path, lang: str) -> dict[str, str]:
@@ -90,16 +134,22 @@ def set_attr(page: str, pattern: str, value: str) -> str:
 def main() -> None:
     www, components, localization = (Path(a) for a in sys.argv[1:4])
     template = (www / "index.html").read_text(encoding="utf-8")
-    langs, all_routes = languages(localization), routes(components)
+    langs, all_routes = languages(localization), routes(components, localization.parent)
     resx = {lang: texts(localization, lang) for lang in langs}
     sitemap = []
 
+    missing = [r for r in all_routes if r not in DESCRIPTIONS and not noindex(r)]
+    if missing:
+        print("::warning::No description in static-pages.py for " + ", ".join(missing) + " - the start page's is used")
+
     for lang in langs:
         t = lambda key: resx[lang].get(key) or key
-        for route in all_routes:
-            title_format, title_key, description_key = PAGES.get(route, HOME)
-            title, description = title_format.format(t(title_key)), t(description_key)
+        home_title = page_title(all_routes["/"], t)
+        for route, source in all_routes.items():
+            title = page_title(source, t) or home_title
+            description = " ".join(t(key) for key in DESCRIPTIONS.get(route, HOME_DESCRIPTION))
             url = SITE + address(lang, route)
+            canonical = SITE + address(DEFAULT, route) if english_only(route) else url
             page = template
             page = re.sub(r'<html lang="[^"]*"[^>]*>',
                           f'<html lang="{lang}" dir="{"rtl" if lang.split("-")[0] in RTL else "ltr"}">', page, count=1)
@@ -109,11 +159,13 @@ def main() -> None:
             page = set_attr(page, r'(<meta property="og:description" content=")[^"]*', description)
             page = set_attr(page, r'(<meta name="twitter:title" content=")[^"]*', title)
             page = set_attr(page, r'(<meta name="twitter:description" content=")[^"]*', description)
-            page = set_attr(page, r'(<meta property="og:url" content=")[^"]*', url)
+            page = set_attr(page, r'(<meta property="og:url" content=")[^"]*', canonical)
             page = set_attr(page, r'(<meta property="og:locale" content=")[^"]*', OG_LOCALES.get(lang, lang.replace("-", "_")))
-            page = set_attr(page, r'(<link rel="canonical" href=")[^"]*', url)
-            extra = [f'<link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
-            extra.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
+            page = set_attr(page, r'(<link rel="canonical" href=")[^"]*', canonical)
+            extra = []
+            if not english_only(route):
+                extra = [f'<link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
+                extra.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
             if noindex(route):
                 extra.append('<meta name="robots" content="noindex"/>')
             page = re.sub(r'(<link rel="canonical" href="[^"]*"/>)',
@@ -122,7 +174,7 @@ def main() -> None:
             target = www / address(lang, route).strip("/") / "index.html" if address(lang, route) != "/" else www / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(page, encoding="utf-8")
-            if not noindex(route):
+            if not noindex(route) and url == canonical:
                 sitemap.append((route, lang, url))
         print(f"{lang}: {len(all_routes)} pages")
 
@@ -130,8 +182,9 @@ def main() -> None:
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for route, lang, url in sitemap:
         lines.append(f"  <url><loc>{url}</loc>")
-        lines += [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
-        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
+        if not english_only(route):
+            lines += [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
         lines.append("  </url>")
     lines.append("</urlset>")
     (www / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
