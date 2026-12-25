@@ -1,4 +1,17 @@
-﻿- screenshots erstellen und einfügen
+﻿In Ordnung, dann ist alles stimmig: Code, Release-Tools und Website liegen fertig und nicht committet in den drei Repos. In Supabase ist noch nichts geändert.
+
+Geh dabei nach LICENSEMAIL-SETUP.md. Diese drei Punkte sind am wichtigsten:
+
+Bevor du anfängst: Die DNS-Einträge bei Beget so früh wie möglich ändern. Scaleway braucht bis zu 48 Stunden, bis es die Domain als geprüft anerkennt.
+Beim Umstellen: Zuerst das SQL ausführen und die Secrets setzen, dann deployen. Sonst antworten beide Functions mit 500.
+Die Website erst nach dem Testkauf pushen. Sie verspricht jetzt „usually within a few minutes“.
+
+Sag einfach Bescheid, wenn deployt ist. Dann prüfe ich die Versionen der Functions, die Tabellenspalten und nach dem Testkauf sent_at und send_error.
+
+
+//**************************
+
+- screenshots erstellen und einfügen
 - Video erstellen (siehe video.odt) erstellen und einfügen
 - paddle checkout
 - cloudflare hosten --- nein wir bleiben auf github
