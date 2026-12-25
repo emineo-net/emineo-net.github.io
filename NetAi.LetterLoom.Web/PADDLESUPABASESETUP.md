@@ -1,8 +1,15 @@
-﻿
+﻿# VERALTET (Stand 2026-12-25)
 
-VID_20151203_155949.mp4
+Diese Anleitung beschreibt die erste Einrichtung und gilt nicht mehr:
 
+- Der Code von `paddle-webhook` liegt jetzt im Repo SmartMediaOrganizer unter `supabase/functions/paddle-webhook`, neben
+  `smo-paddle-webhook`. Beide teilen `supabase/functions/_shared/license-webhook.ts` und verschicken den Schlüssel per
+  E-Mail. Schritt 4 unten (Code im Dashboard einfügen) gilt nicht mehr: Veröffentlicht wird nur noch per CLI.
+- Die Tabelle beschreibt `supabase/licenses.sql` im selben Repo (mit `sent_at`, `send_claimed_at`, `send_error`).
+- Die aktuelle Schritt-für-Schritt-Anleitung steht im LetterLoom-ReleaseTool, Tab Lizenz.
+- Die Function gibt den Schlüssel nicht mehr in der Antwort an Paddle zurück, und sie antwortet auf OPTIONS nicht mehr mit 200.
 
+Der Rest unten bleibt nur als Verlauf stehen.
 
 # ============================================================================
 #  LETTERLOOM V2 — NEUES GITHUB REPO + NEUES SUPABASE PROJEKT + WEBHOOK

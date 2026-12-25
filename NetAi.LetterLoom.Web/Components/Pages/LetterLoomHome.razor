@@ -35,16 +35,17 @@
                     </a>
                 </div>
 
-                <!-- Portable-Download -->
-                <div style="margin-top: .75rem;">
-                    <a href="@PortableUrl"
-                       class="text-decoration-none small @(IsPortableReady ? "" : "disabled")"
-                       aria-disabled="@(IsPortableReady ? null : "true")"
-                       tabindex="@(IsPortableReady ? 0 : -1)">
-                        <i class="bi bi-box-seam"></i>
-                        @Loc["Or download the portable version (no installation required)"]
-                    </a>
-                </div>
+                <!-- Portable-Download: nur mit Datei im Manifest. Ein "deaktivierter" Link mit href="#" führte wegen
+                     <base href="/"> auf die Startseite, wie bei SmartMediaOrganizer daher gar nicht anzeigen. -->
+                @if (IsPortableReady)
+                {
+                    <div style="margin-top: .75rem;">
+                        <a href="@PortableUrl" class="text-decoration-none small">
+                            <i class="bi bi-box-seam"></i>
+                            @Loc["Or download the portable version (no installation required)"]
+                        </a>
+                    </div>
+                }
 
                 <div class="web-hero-note">
                     <i class="bi bi-shield-check"></i>
@@ -107,8 +108,8 @@
             <div class="web-stat">
                 <i class="bi bi-translate"></i>
                 <div>
-                    <strong>@Loc["4 languages"]</strong>
-                    <span>@Loc["Cover letters in the job's language"]</span>
+                    <strong>@Loc["About 80 languages"]</strong>
+                    <span>@Loc["for the interface - letters in the language of the job ad"]</span>
                 </div>
             </div>
         </div>
@@ -122,6 +123,7 @@
 <nav class="web-section-nav" aria-label="@Loc["Page navigation"]">
     <div class="web-container web-section-nav-inner">
         <a href="letterloom#features">@Loc["Features"]</a>
+        <a href="letterloom#example">@Loc["Example"]</a>
         <a href="letterloom#trial">@Loc["Try for free"]</a>
         <a href="letterloom#how-it-works">@Loc["How it works"]</a>
         <a href="letterloom#screenshots">@Loc["Insights"]</a>
@@ -160,6 +162,27 @@
             </div>
             <div class="web-feature">
                 <div class="web-feature-icon">
+                    <i class="bi bi-patch-plus"></i>
+                </div>
+                <h3>@Loc["Closes gaps in your CV"]</h3>
+                <p>@Loc["Short questions about missing skills extend your CV. You can answer in any language."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon">
+                    <i class="bi bi-list-check"></i>
+                </div>
+                <h3>@Loc["Collects jobs in one place"]</h3>
+                <p>@Loc["Add several job links at once. Write one letter per job or all letters in the queue in one go."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon">
+                    <i class="bi bi-file-earmark-arrow-up"></i>
+                </div>
+                <h3>@Loc["Imports your CV"]</h3>
+                <p>@Loc["Load your CV from PDF, DOCX or TXT. The AI brings it into a clean structure."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon">
                     <i class="bi bi-envelope-paper"></i>
                 </div>
                 <h3>@Loc["Generate cover letter"]</h3>
@@ -179,6 +202,15 @@
 <!-- ============================================================ -->
 <!-- WIE DER TEST FUNKTIONIERT                                      -->
 <!-- ============================================================ -->
+<section id="example" class="web-section web-section-alt">
+    <div class="web-container web-narrow web-prose">
+        <h2>@Loc["Example"]</h2>
+        <p>@Loc["You paste a German job ad for a backend developer. LetterLoom answers:"]</p>
+        <pre class="web-code"><code>@Loc["Partial match. Missing skills: Kubernetes."]</code></pre>
+        <p>@Loc["On the CV page you answer one short question ('Two years of Kubernetes at my last employer') and add it to your CV. Back on Vacancies you click Create cover letter and get a German letter that names the role, picks up the requirements from the ad and is signed with your name, email and city."]</p>
+    </div>
+</section>
+
 <section id="trial" class="web-section web-section-trial">
     <div class="web-container">
         <div class="web-trial-card">
@@ -194,6 +226,7 @@
                     <strong>@Loc["2 cover letters per day via the free cloud"]</strong>
                     @Loc["- no API key, no local model needed. This way you can see what LetterLoom can do and then decide whether you want to unlock the full text for a one-time EUR 39."]
                 </p>
+                <p>@Loc["In the app, click Free trial next to a job ad to create a letter through the cloud."]</p>
             </div>
             <div class="web-trial-cta">
                 <a href="@SetupUrl"
@@ -203,15 +236,15 @@
                     <i class="bi bi-download"></i>
                     <span>@Loc["Download now"]</span>
                 </a>
-                <div style="margin-top: .5rem; text-align: center;">
-                    <a href="@PortableUrl"
-                       class="text-decoration-none small @(IsPortableReady ? "" : "disabled")"
-                       aria-disabled="@(IsPortableReady ? null : "true")"
-                       tabindex="@(IsPortableReady ? 0 : -1)">
-                        <i class="bi bi-box-seam"></i>
-                        @Loc["Portable version"]
-                    </a>
-                </div>
+                @if (IsPortableReady)
+                {
+                    <div style="margin-top: .5rem; text-align: center;">
+                        <a href="@PortableUrl" class="text-decoration-none small">
+                            <i class="bi bi-box-seam"></i>
+                            @Loc["Portable version"]
+                        </a>
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -433,7 +466,7 @@
                     <td>@Loc["Time per cover letter"]</td>
                     <td>@Loc["30-60 min"]</td>
                     <td>@Loc["5-15 min"]</td>
-                    <td class="web-vs-highlight">@Loc["1-3 min"]</td>
+                    <td class="web-vs-highlight">@Loc["1-5 min"]</td>
                 </tr>
                 <tr>
                     <td>@Loc["Automatic CV matching"]</td>
@@ -509,7 +542,7 @@
             <div class="web-setup-step">
                 <div class="web-setup-num">1</div>
                 <h3>@Loc["Download and start"]</h3>
-                <p>@Loc["Run the Windows installer. LetterLoom requires .NET 11 (installed automatically if needed)."]</p>
+                <p>@Loc["Run the installer or start the portable version. Everything the app needs is included."]</p>
             </div>
             <div class="web-setup-step">
                 <div class="web-setup-num">2</div>
@@ -519,12 +552,12 @@
             <div class="web-setup-step">
                 <div class="web-setup-num">3</div>
                 <h3>@Loc["Configure models"]</h3>
-                <p>@Loc["Local models are downloaded automatically - or you provide your API endpoint."]</p>
+                <p>@Loc["Local models are downloaded automatically (10-20 GB); then you start the engine in the sidebar. Or you enter your own API endpoint."]</p>
             </div>
             <div class="web-setup-step">
                 <div class="web-setup-num">4</div>
                 <h3>@Loc["Get started"]</h3>
-                <p>@Loc["Insert CV, insert job ad, generate cover letter. Done."]</p>
+                <p>@Loc["Enter your name, email and city under Settings → Personal data for the signature. Then add your CV and a job ad and create the cover letter."]</p>
             </div>
         </div>
 
@@ -656,7 +689,7 @@
             </div>
             <p class="web-sysreq-note">
                 <i class="bi bi-info-circle"></i>
-                @Loc[".NET 11 is installed automatically if needed. Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware."]
+                @Loc["Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware."]
             </p>
         </div>
 
@@ -664,15 +697,15 @@
             <div class="web-setup-info-item">
                 <i class="bi bi-translate"></i>
                 <div>
-                    <strong>@Loc["4 languages"]</strong>
-                    <span>@Loc["English, German, Italian, Russian, Arabic and Chinese (Traditional)"]. @Loc["The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]</span>
+                    <strong>@Loc["About 80 languages"]</strong>
+                    <span>@Loc["The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]</span>
                 </div>
             </div>
             <div class="web-setup-info-item">
                 <i class="bi bi-shield-lock"></i>
                 <div>
                     <strong>@Loc["Local storage"]</strong>
-                    <span>@Loc["All data (CV, cover letters, settings) is stored in a local SQLite database on your PC."]</span>
+                    <span>@Loc["All data (CV, cover letters, settings) is stored in a local SQLite database on your PC. The portable version keeps everything next to the program file."]</span>
                 </div>
             </div>
             <div class="web-setup-info-item">
@@ -727,7 +760,7 @@
                 </summary>
                 <div class="web-faq-body">
                     @Loc["With local use, your data"]
-                    <strong>@Loc["never leaves your PC"]</strong>@Loc[". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration and no telemetry. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider."]
+                    <strong>@Loc["never leaves your PC"]</strong>@Loc[". CV, job ads, and cover letters are stored in a local SQLite database on your hard drive. There is no registration. Once a day LetterLoom asks the product website for a new version; no data about you is sent, and you can turn this off in Settings. If you use the free cloud or connect your own API, the CV and the job ad are sent to that AI provider."]
                 </div>
             </details>
 
@@ -744,12 +777,22 @@
 
             <details class="web-faq-item">
                 <summary>
+                    <span>@Loc["What if a job site cannot be read?"]</span>
+                    <i class="bi bi-chevron-down"></i>
+                </summary>
+                <div class="web-faq-body">
+                    @Loc["Some job sites, for example LinkedIn, block automatic reading. LetterLoom tells you when that happens. Open the ad in your browser, copy the text and use Paste job ad."]
+                </div>
+            </details>
+
+            <details class="web-faq-item">
+                <summary>
                     <span>@Loc["In which languages does LetterLoom work?"]</span>
                     <i class="bi bi-chevron-down"></i>
                 </summary>
                 <div class="web-faq-body">
                     @Loc["The user interface is available in"]
-                    <strong>@Loc["English, German, Italian, Russian, Arabic and Chinese (Traditional)"]</strong>@Loc[". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]
+                    <strong>@Loc["around 80 languages"]</strong>@Loc[". The generated cover letter automatically uses the language of the job ad - regardless of which UI language is set."]
                 </div>
             </details>
 
@@ -759,10 +802,7 @@
                     <i class="bi bi-chevron-down"></i>
                 </summary>
                 <div class="web-faq-body">
-                    @Loc["A license is valid for"]
-                    <strong>@Loc["one computer"]</strong>@Loc[". If you want to install LetterLoom on a new PC, write to us via"]
-                    <a href="contact">@Loc["Contact form"]</a>
-                    @Loc["- we'll help with the transfer."]
+                    @Loc["Yes. A license is for one user, and you may install LetterLoom on all devices under your control. You may not pass the license key on to others."]
                 </div>
             </details>
 
@@ -837,16 +877,16 @@
                 <span>@Loc["Download for free"]</span>
             </a>
 
-            <!-- Portable-Download -->
-            <div style="margin-top: 1rem;">
-                <a href="@PortableUrl"
-                   class="text-decoration-none small @(IsPortableReady ? "" : "disabled")"
-                   aria-disabled="@(IsPortableReady ? null : "true")"
-                   tabindex="@(IsPortableReady ? 0 : -1)">
-                    <i class="bi bi-box-seam"></i>
-                    @Loc["Or download the portable version (no installation required)"]
-                </a>
-            </div>
+            <!-- Portable-Download, nur mit Datei im Manifest (siehe oben) -->
+            @if (IsPortableReady)
+            {
+                <div style="margin-top: 1rem;">
+                    <a href="@PortableUrl" class="text-decoration-none small">
+                        <i class="bi bi-box-seam"></i>
+                        @Loc["Or download the portable version (no installation required)"]
+                    </a>
+                </div>
+            }
         </div>
     </div>
 </section>

@@ -82,6 +82,7 @@
         <a href="smartmediaorganizer#example">@Loc["Example"]</a>
         <a href="smartmediaorganizer#screenshots">@Loc["Insights"]</a>
         <a href="smartmediaorganizer#features">@Loc["Features"]</a>
+        <a href="smartmediaorganizer#organize">@Loc["Clean up"]</a>
         <a href="smartmediaorganizer#setup">@Loc["Quick start"]</a>
         <a href="smartmediaorganizer#versions">@Loc["Try for free"]</a>
         <a href="smartmediaorganizer#privacy">@Loc["Privacy"]</a>
@@ -135,7 +136,7 @@
 <!-- ============================================================ -->
 <!-- FEATURES                                                       -->
 <!-- ============================================================ -->
-<section id="features" class="web-section">
+<section id="features" class="web-section web-section-alt">
     <div class="web-container">
         <div class="web-section-head">
             <h2>@Loc["What it does"]</h2>
@@ -160,12 +161,57 @@
             <div class="web-feature">
                 <div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
                 <h3>@Loc["Sorts your videos"]</h3>
-                <p>@Loc["Episodes, movies, short videos, documentaries and your own recordings are kept apart."]</p>
+                <p>@Loc["Episodes, movies, short videos, documentaries, VR 180/360 and your own recordings are kept apart."]</p>
             </div>
             <div class="web-feature">
                 <div class="web-feature-icon"><i class="bi bi-film"></i></div>
                 <h3>@Loc["Recognizes series and movies"]</h3>
                 <p>@Loc["Adds the title, season and episode. This works best with an AI model."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>@Loc["Reads text in photos"]</h3>
+                <p>@Loc["Search receipts, signs, tickets and screenshots by the text on them. The app also suggests albums for loyalty cards, tickets and receipts. This needs an optional download of about 48 MB."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>@Loc["Shows your photos on a world map"]</h3>
+                <p>@Loc["Download the map once (about 190 MB) and use it without internet. Set the place of photos without GPS by hand and see what was taken nearby."]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- AUFRÄUMEN UND ZEIGEN                                           -->
+<!-- ============================================================ -->
+<section id="organize" class="web-section">
+    <div class="web-container">
+        <div class="web-section-head">
+            <h2>@Loc["Clean up and show your best shots"]</h2>
+            <p>@Loc["Ratings, tags and albums are kept in the app's own library. Your files stay as they are."]</p>
+        </div>
+
+        <div class="web-features">
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>@Loc["Finds duplicates"]</h3>
+                <p>@Loc["The app finds duplicates and suggests which file to keep. It deletes nothing without your confirmation."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>@Loc["Stars, hearts and tags"]</h3>
+                <p>@Loc["Rate your photos and videos and build albums by hand or by rules."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>@Loc["Slideshow and playlists"]</h3>
+                <p>@Loc["Play a full-screen slideshow with music, or create playlists for your video player."]</p>
+            </div>
+            <div class="web-feature">
+                <div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>@Loc["Copy a selection"]</h3>
+                <p>@Loc["Copy selected photos to a folder, for example for a digital picture frame."]</p>
             </div>
         </div>
     </div>
@@ -184,12 +230,13 @@
             <li>@Loc["When the analysis is done, open the People tab and name a few faces."]</li>
             <li>@Loc["Press Ctrl+K and search."]</li>
         </ol>
-        <p>@Loc["Optional: choose an AI model in Setup. The app then understands more complex searches and recognizes more videos. Search works without it."]</p>
+        <p>@Loc["Optional: open AI and models and choose an AI model. The app then understands longer searches and recognizes more videos. Search works without it."]</p>
+        <p>@Loc["If you close the window during an analysis, the app keeps working in the notification area next to the Windows clock."]</p>
 
         @if (_manifest?.OfflinePackUrl is { } offlinePackUrl)
         {
             <p>
-                @Loc["No internet on that PC? Unpack the offline package next to the setup file before you run it."]
+                @Loc["No internet on that PC? Unpack the offline package and put its offline folder next to the setup file before you run it. The setup then offers to copy the AI components."]
                 <a href="@offlinePackUrl">@Loc["Download offline package"]</a>
             </p>
         }
@@ -239,14 +286,16 @@
     <div class="web-container web-narrow web-prose">
         <h2>@Loc["Privacy and limitations"]</h2>
         <ul>
-            <li><strong>@Loc["You stay in control of your files."]</strong> @Loc["The app never moves, renames or edits them. It deletes only files you mark and confirm, and puts them in the recycle bin first."]</li>
-            <li><strong>@Loc["Local by default."]</strong> @Loc["Face recognition, content search and place names run on your PC."]</li>
+            <li><strong>@Loc["Your files are never changed."]</strong> @Loc["Names, stars and tags are kept in the app's own library. The app deletes only files that you marked and confirmed, and moves them to the recycle bin. If a drive has none, it asks again first."]</li>
+            <li><strong>@Loc["Local by default."]</strong> @Loc["Face recognition, content search, place names and text in photos run on your PC. The text of recognized IDs and bank cards is not stored, and account and card numbers are blacked out. You can switch text reading off in the settings."]</li>
             <li><strong>@Loc["Online AI model, only if you set one up:"]</strong> @Loc["The provider receives your search text and, to recognize files, details such as file and folder names, captions and the beginning of subtitles. New videos are sent automatically after each scan; you can turn this off in Settings. Still frames are sent only if you turn that on."]</li>
             <li><strong>@Loc["Web search, only with your own Brave Search or Tavily key:"]</strong> @Loc["The service receives search terms built from titles, names of performers, captions and keywords."]</li>
             <li><strong>@Loc["Names of people:"]</strong> @Loc["Your list of private people is not sent to online services. A name can still be sent if you type it in a search with an online model, or if it appears in a file name, folder name or caption. For people marked as public, the app may look up the birth date on Wikidata."]</li>
-            <li><strong>@Loc["Hardware:"]</strong> @Loc["A local AI model needs at least 16 GB of memory and 10-20 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. Setup checks your PC and shows what fits."]</li>
+            <li><strong>@Loc["Updates:"]</strong> @Loc["Once a day, the app asks the product website for the latest version. It sends no data about you or your library and installs nothing without your consent. You can turn this off in Settings."]</li>
+            <li><strong>@Loc["Backups:"]</strong> @Loc["The app copies its library once a day and keeps the last 3 copies. To go back, choose a copy under Settings → Library backups and restart the app."]</li>
+            <li><strong>@Loc["Hardware:"]</strong> @Loc["A local AI model needs at least 16 GB of memory and 10 GB of free disk space. Some also need a suitable graphics card and the separate Strata app. The page AI and models checks your PC and shows what fits."]</li>
             <li><strong>@Loc["Recognition makes mistakes."]</strong> @Loc["You can correct names, titles and video types by hand."]</li>
-            <li><strong>@Loc["Interface languages:"]</strong> @Loc["English, German, Italian, Russian, Arabic and Chinese (Traditional)"]</li>
+            <li><strong>@Loc["Interface languages:"]</strong> @Loc["around 80 languages"]</li>
         </ul>
         <p><a href="legal/privacy">@Loc["Privacy"]</a></p>
     </div>

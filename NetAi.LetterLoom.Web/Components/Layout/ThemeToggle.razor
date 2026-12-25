@@ -13,7 +13,14 @@
 
     private async Task ToggleAsync()
     {
-        await JS.InvokeVoidAsync("letterLoom.toggleTheme");
+        try
+        {
+            await JS.InvokeVoidAsync("letterLoom.toggleTheme");
+        }
+        catch (JSException)
+        {
+            // web-interop.js nicht geladen - das Farbschema bleibt, wie es ist.
+        }
     }
 
 }

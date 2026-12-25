@@ -57,12 +57,26 @@
     {
         _index = index;
         StateHasChanged(); // richtiges Bild, bevor der Dialog sichtbar wird
-        await JS.InvokeVoidAsync("letterLoom.openDialog", _dialog);
+        try
+        {
+            await JS.InvokeVoidAsync("letterLoom.openDialog", _dialog);
+        }
+        catch (JSException)
+        {
+            // web-interop.js nicht geladen - ohne Vollansicht bleibt das Bild in der Liste.
+        }
     }
 
     private async Task CloseAsync()
     {
-        await JS.InvokeVoidAsync("letterLoom.closeDialog", _dialog);
+        try
+        {
+            await JS.InvokeVoidAsync("letterLoom.closeDialog", _dialog);
+        }
+        catch (JSException)
+        {
+            // Wie oben; Esc schließt den Dialog trotzdem (Browser).
+        }
     }
 
     private void Move(int step)

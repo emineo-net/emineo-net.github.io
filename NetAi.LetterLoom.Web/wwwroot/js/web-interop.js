@@ -111,7 +111,11 @@ window.letterLoom.toggleTheme = function () {
    Die Konfiguration kommt aus Blazor (wwwroot/appsettings.json) -
    keine hartkodierten Seller-ID / Token / Price-ID mehr in JS.
 
-   Aufruf aus C#:
+   Paddle.js wird erst beim ersten Klick auf "Kaufen" geladen, nicht in
+   index.html: so erhält Paddle nur bei einem Kaufversuch eine Anfrage,
+   und der Start der Seite wartet nicht auf cdn.paddle.com.
+
+   Aufruf aus C# (liefert ein Promise<boolean>):
      letterLoom.openCheckout({
          sellerId:    12345,
          clientToken: "live_...",
@@ -122,57 +126,123 @@ window.letterLoom.toggleTheme = function () {
      })
    ================================================================ */
 
-window.letterLoom.openCheckout = function (config) {
-    const messages = config?.messages ?? {};
+// Eigener Gültigkeitsbereich: nur letterLoom.openCheckout ist öffentlich.
+(function () {
+    const paddleScriptUrl = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+    const paddleLoadTimeoutMs = 15000;
+    let paddleScript = null;
+    let checkoutBusy = false;
 
-    if (typeof Paddle === 'undefined') {
-        alert(messages.loadFailed);
-        return false;
-    }
-
-    if (!config || !config.clientToken || !config.priceId) {
-        console.error('[LetterLoom] Paddle config incomplete:', config);
-        alert(messages.notAvailable);
-        return false;
-    }
-
-    try {
-        // Paddle v2 (Paddle Billing): Initialize mit Client-Token
-        if (typeof Paddle.Initialize === 'function') {
-            // Die Umgebung gehört nicht in Initialize. Ohne diesen Aufruf ist immer "production" aktiv.
-            if (config.environment !== 'production') {
-                Paddle.Environment.set('sandbox');
+    /**
+     * Lädt Paddle.js einmal nach. true, sobald window.Paddle da ist; false bei Fehler oder nach
+     * paddleLoadTimeoutMs. Nach einem Fehler wird das Skript-Element entfernt, damit der nächste
+     * Klick es erneut versucht; ein noch ladendes Skript wird nicht doppelt eingefügt.
+     */
+    function loadPaddle() {
+        return new Promise(function (resolve) {
+            if (typeof Paddle !== 'undefined') {
+                resolve(true);
+                return;
             }
-            Paddle.Initialize({ token: config.clientToken });
-        } else if (typeof Paddle.Setup === 'function') {
-            // Fallback für ältere Paddle.js-Versionen (Classic)
-            Paddle.Setup({
-                seller: config.sellerId,
-                token: config.clientToken
-            });
-        } else {
-            console.error('[LetterLoom] Paddle.js API nicht erkannt.');
-            alert(messages.openFailed);
+
+            if (!paddleScript) {
+                const created = document.createElement('script');
+                created.src = paddleScriptUrl;
+                created.async = true;
+                const discard = function () {
+                    created.remove();
+                    if (paddleScript === created) paddleScript = null;
+                };
+                created.addEventListener('error', discard);
+                created.addEventListener('load', function () {
+                    if (typeof Paddle === 'undefined') discard();
+                });
+                paddleScript = created;
+                document.head.appendChild(created);
+            }
+
+            const script = paddleScript;
+            const finish = function (ok) {
+                clearTimeout(timer);
+                script.removeEventListener('load', onLoad);
+                script.removeEventListener('error', onError);
+                resolve(ok);
+            };
+            const onLoad = function () { finish(typeof Paddle !== 'undefined'); };
+            const onError = function () { finish(false); };
+            const timer = setTimeout(function () { finish(false); }, paddleLoadTimeoutMs);
+            script.addEventListener('load', onLoad);
+            script.addEventListener('error', onError);
+        });
+    }
+
+    window.letterLoom.openCheckout = async function (config) {
+        // Während Paddle.js lädt, öffnet ein zweiter Klick keinen zweiten Checkout.
+        if (checkoutBusy) return false;
+
+        checkoutBusy = true;
+        try {
+            return await openCheckoutCore(config);
+        } finally {
+            checkoutBusy = false;
+        }
+    };
+
+    async function openCheckoutCore(config) {
+        const messages = config?.messages ?? {};
+
+        if (!config || !config.clientToken || !config.priceId) {
+            console.error('[LetterLoom] Paddle config incomplete:', config);
+            alert(messages.notAvailable);
             return false;
         }
 
-        Paddle.Checkout.open({
-            items: [{ priceId: config.priceId, quantity: 1 }],
-            settings: {
-                // Relativ zu <base href>, damit es auch unter einem Unterpfad
-                // (GitHub Pages: /letterloom/) funktioniert.
-                successUrl: new URL('purchase/success', document.baseURI).href +
-                    '?product=' + encodeURIComponent(config.product || '')
-            }
-        });
+        if (!await loadPaddle()) {
+            alert(messages.loadFailed);
+            return false;
+        }
 
-        return true;
-    } catch (e) {
-        console.error('[LetterLoom] Paddle checkout failed:', e);
-        alert(messages.openFailed);
-        return false;
+        try {
+            // Paddle v2 (Paddle Billing): Initialize mit Client-Token
+            if (typeof Paddle.Initialize === 'function') {
+                // Nur einmal pro Seite erlaubt; spätere Käufe nutzen die bestehende Initialisierung.
+                if (!Paddle.Initialized) {
+                    // Die Umgebung gehört nicht in Initialize. Ohne diesen Aufruf ist immer "production" aktiv.
+                    if (config.environment !== 'production') {
+                        Paddle.Environment.set('sandbox');
+                    }
+                    Paddle.Initialize({ token: config.clientToken });
+                }
+            } else if (typeof Paddle.Setup === 'function') {
+                // Fallback für ältere Paddle.js-Versionen (Classic)
+                Paddle.Setup({
+                    seller: config.sellerId,
+                    token: config.clientToken
+                });
+            } else {
+                console.error('[LetterLoom] Paddle.js API nicht erkannt.');
+                alert(messages.openFailed);
+                return false;
+            }
+
+            Paddle.Checkout.open({
+                items: [{ priceId: config.priceId, quantity: 1 }],
+                settings: {
+                    // Relativ zu <base href>, damit es auch unter einem Unterpfad
+                    // (GitHub Pages: /letterloom/) funktioniert.
+                    successUrl: new URL('purchase/success', document.baseURI).href +
+                        '?product=' + encodeURIComponent(config.product || '')
+                }
+            });
+
+            return true;
+        } catch (e) {
+            console.error('[LetterLoom] Paddle checkout failed:', e);
+            alert(messages.openFailed);
+            return false;
+        }
     }
-};
+})();
 
 /* ================================================================
    RTL / Culture

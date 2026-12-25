@@ -150,10 +150,11 @@
 
     private static readonly LocaleDefinition[] SupportedLanguages = AppLocales.SupportedLanguages.Select(LocaleCatalog.Get).ToArray();
 
+    // static readonly statt const: Mit einer Konstante meldet der Release-Build CS0162 (unerreichbarer Code).
 #if DEBUG
-    private const bool IsDebugBuild = true;
+    private static readonly bool IsDebugBuild = true;
 #else
-    private const bool IsDebugBuild = false;
+    private static readonly bool IsDebugBuild = false;
 #endif
 
     private bool _switching;

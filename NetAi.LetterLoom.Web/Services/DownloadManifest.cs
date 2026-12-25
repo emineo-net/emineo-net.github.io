@@ -53,7 +53,9 @@ public class DownloadService
         }
         catch
         {
-            manifest = new DownloadManifest("0.0.0", "", "");
+            // Nicht cachen: Nach einem kurzen Netzausfall versucht es der nächste Seitenaufruf erneut,
+            // statt die Download-Knöpfe bis zum Neuladen der Seite deaktiviert zu lassen.
+            return new DownloadManifest("0.0.0", "", "");
         }
 
         _cached[file] = manifest;

@@ -6,7 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
-    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,9 +17,6 @@
     <ProjectReference Include="..\..\Shared\RclShared\RclShared.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
-  </ItemGroup>
 
   <!-- "Last updated" der Rechtstexte: Datum des letzten Commits der jeweiligen .razor-Datei, beim Build als
        LegalDates.g.cs erzeugt. Im CI braucht das den vollen Verlauf (deploy.yml: fetch-depth 0), sonst hätten alle

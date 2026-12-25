@@ -12,10 +12,7 @@ the language from the address and removes the prefix before Blazor starts.
 
 Usage: python3 static-pages.py <published wwwroot> <Components folder> <RclShared/Localization folder>
 """
-import base64
-import hashlib
 import html
-import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -41,7 +38,9 @@ PAGES = {
                     "cover letter - locally on your PC or via your own API."),
 }
 # Pages reached only after a purchase or from the apps: served, but kept out of search results and the sitemap.
-NOINDEX = ("/activate", "/purchase")
+# /purchase/... and every activation guide (/activate, /letterloom/activate, /smartmediaorganizer/activate).
+def noindex(route: str) -> bool:
+    return route.startswith("/purchase") or route.rsplit("/", 1)[-1] == "activate"
 
 
 def languages(localization: Path) -> list[str]:
@@ -88,23 +87,6 @@ def set_attr(page: str, pattern: str, value: str) -> str:
     return new
 
 
-def update_service_worker_hash(www: Path) -> None:
-    """The PWA service worker loads index.html with the hash from service-worker-assets.js (subresource integrity).
-    index.html was rewritten above, so its entry must get the new hash, or installing the offline cache fails."""
-    manifest = www / "service-worker-assets.js"
-    if not manifest.exists():
-        return
-    source = manifest.read_text(encoding="utf-8")
-    start = source.index("{")
-    data = json.loads(source[start:source.rindex("}") + 1])
-    digest = "sha256-" + base64.b64encode(hashlib.sha256((www / "index.html").read_bytes()).digest()).decode()
-    entries = [a for a in data["assets"] if a["url"] == "index.html"]
-    for asset in entries:
-        asset["hash"] = digest
-    manifest.write_text(source[:start] + json.dumps(data, indent=2) + ";\n", encoding="utf-8")
-    print(f"service-worker-assets.js: index.html {'updated' if entries else 'not listed'}")
-
-
 def main() -> None:
     www, components, localization = (Path(a) for a in sys.argv[1:4])
     template = (www / "index.html").read_text(encoding="utf-8")
@@ -132,7 +114,7 @@ def main() -> None:
             page = set_attr(page, r'(<link rel="canonical" href=")[^"]*', url)
             extra = [f'<link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
             extra.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
-            if route.startswith(NOINDEX):
+            if noindex(route):
                 extra.append('<meta name="robots" content="noindex"/>')
             page = re.sub(r'(<link rel="canonical" href="[^"]*"/>)',
                           lambda m: m.group(1) + "".join("\n    " + e for e in extra), page, count=1)
@@ -140,7 +122,7 @@ def main() -> None:
             target = www / address(lang, route).strip("/") / "index.html" if address(lang, route) != "/" else www / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(page, encoding="utf-8")
-            if not route.startswith(NOINDEX):
+            if not noindex(route):
                 sitemap.append((route, lang, url))
         print(f"{lang}: {len(all_routes)} pages")
 
@@ -153,7 +135,6 @@ def main() -> None:
         lines.append("  </url>")
     lines.append("</urlset>")
     (www / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    update_service_worker_hash(www)
     (www / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"sitemap.xml: {len(sitemap)} addresses")
 

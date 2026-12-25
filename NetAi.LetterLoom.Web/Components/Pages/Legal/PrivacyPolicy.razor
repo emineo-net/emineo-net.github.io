@@ -2,7 +2,8 @@
 
 <PageTitle>Privacy Policy</PageTitle>
 
-@* ENTWURF: Abschnitte zu SmartMediaOrganizer und zur kostenlosen LetterLoom-Cloud und zur Besucherstatistik vor Veröffentlichung rechtlich prüfen. *@
+@* ENTWURF: Abschnitte zu SmartMediaOrganizer und zur kostenlosen LetterLoom-Cloud, zur Besucherstatistik und zum Lizenzversand (Supabase, Scaleway) vor Veröffentlichung rechtlich prüfen. *@
+@* Abschnitt 5 „License key by email“ muss zu supabase/functions/_shared/license-webhook.ts im Repo SmartMediaOrganizer passen. *@
 
 <div class="row justify-content-center">
     <div class="col-12 col-lg-9 col-xl-8">
@@ -152,10 +153,16 @@
         </section>
 
         <section>
-            <h2 class="h4 mb-3">5. Payment Processing via Paddle</h2>
+            <h2 class="h4 mb-3">5. Purchase and License Delivery</h2>
+            <h3 class="h6">Payment processing via Paddle</h3>
             <p>
                 Purchases of LetterLoom and SmartMediaOrganizer are processed by <strong>Paddle.com Market Ltd</strong> (“Paddle”) as
                 Merchant of Record. Paddle is the legal seller of the product for consumer-law purposes.
+            </p>
+            <p>
+                The checkout is provided by Paddle’s script (Paddle.js). This website loads it from Paddle’s servers only
+                when you click a “Buy” button; before that, no data is sent to Paddle. From that moment on, Paddle receives
+                your IP address and browser details, and the checkout window is provided by Paddle.
             </p>
             <p>
                 When you make a purchase, Paddle collects and processes payment data (name, email, billing address,
@@ -163,9 +170,30 @@
                 details. We may receive limited transaction metadata (e.g. license status, country, order reference)
                 to provide support and manage licenses.
             </p>
-            <p class="mb-0">
+            <p>
                 Paddle’s privacy practices are governed by Paddle’s own policies:
                 <a href="https://www.paddle.com/legal/privacy" class="link-primary" target="_blank" rel="noopener noreferrer">paddle.com/legal/privacy</a>.
+            </p>
+            <h3 class="h6">License key by email</h3>
+            <p>
+                After a purchase, Paddle notifies our server function of the order. The function runs on
+                <strong>Supabase</strong> (Supabase, Inc., USA; servers in the EU, Ireland). It creates your license key and
+                stores it together with Paddle’s order number and customer number, so that we can send the key again if
+                you need it.
+            </p>
+            <p>
+                To send the key, the function retrieves the email address you entered at checkout from Paddle and passes
+                it, together with the license key, the product name and the order number, to
+                <strong>Scaleway</strong> (Scaleway SAS, France), which delivers the email from licenses@emineo-net.com.
+                Your email address is not stored in our database. Scaleway processes the data only in France. It deletes
+                the content of the email once it has been delivered and keeps sending records (sender and recipient
+                address, subject, time and delivery status) for as long as our sending domain is active. Details:
+                <a href="https://www.scaleway.com/en/privacy-policy/" class="link-primary" target="_blank" rel="noopener noreferrer">scaleway.com/en/privacy-policy</a>.
+            </p>
+            <p class="mb-0">
+                Supabase and Scaleway process this data on our behalf under data processing agreements. For transfers
+                to Supabase, Inc. in the USA, the EU standard contractual clauses apply. The legal basis is
+                Art. 6(1)(b) GDPR: we need the data to deliver the license you bought.
             </p>
         </section>
 
@@ -210,7 +238,30 @@
         </section>
 
         <section>
-            <h2 class="h4 mb-3">8. Legal Bases</h2>
+            <h2 class="h4 mb-3">8. Hosting and Contact Form</h2>
+            <h3 class="h6">Hosting</h3>
+            <p>
+                This website is hosted on GitHub Pages (GitHub, Inc., USA). As with any web request, GitHub receives your IP
+                address, the page address, the time of the request and your browser details, and uses them to deliver the
+                website and protect it from abuse. The installers are also downloaded from GitHub. The legal basis is
+                Art. 6(1)(f) GDPR; our legitimate interest is to provide the website. Details:
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="link-primary" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.
+            </p>
+            <h3 class="h6">Contact form</h3>
+            <p class="mb-0">
+                If you send a message with the contact form, your name, email address, subject and message are transmitted
+                to <strong>Formspree</strong> (Formspree, Inc., USA), which forwards them to us by email. Formspree also
+                receives your IP address and browser details. The data is processed in the USA. We use it only to answer
+                your request and delete the message once your request is settled, unless statutory retention obligations
+                apply. The legal basis is Art. 6(1)(b) GDPR if your message concerns a purchase or a license, otherwise
+                Art. 6(1)(f) GDPR; our legitimate interest is to answer your request. You can also write to the email
+                address in section 1 instead. Details:
+                <a href="https://formspree.io/legal/privacy-policy" class="link-primary" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="h4 mb-3">9. Legal Bases</h2>
             <dl class="row">
                 <dt class="col-sm-4">Provision of the software</dt>
                 <dd class="col-sm-8">Art. 6(1)(b) GDPR (contract performance)</dd>
@@ -218,34 +269,43 @@
                 <dt class="col-sm-4">Payment and tax compliance (via Paddle)</dt>
                 <dd class="col-sm-8">Art. 6(1)(b) and (c) GDPR</dd>
 
+                <dt class="col-sm-4">License issuance and delivery by email</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) GDPR (contract performance, see section 5)</dd>
+
                 <dt class="col-sm-4">Website statistics</dt>
                 <dd class="col-sm-8">Art. 6(1)(f) GDPR (legitimate interest, see section 7)</dd>
 
-                <dt class="col-sm-4">Support communication</dt>
-                <dd class="col-sm-8">Art. 6(1)(b) or (f) GDPR (legitimate interest)</dd>
+                <dt class="col-sm-4">Website hosting</dt>
+                <dd class="col-sm-8">Art. 6(1)(f) GDPR (legitimate interest, see section 8)</dd>
+
+                <dt class="col-sm-4">Support communication and contact form</dt>
+                <dd class="col-sm-8">Art. 6(1)(b) or (f) GDPR (legitimate interest, see section 8)</dd>
             </dl>
         </section>
 
         <section>
-            <h2 class="h4 mb-3">9. Recipients</h2>
+            <h2 class="h4 mb-3">10. Recipients</h2>
             <p class="mb-0">
-                The only external recipient involved in a purchase is <strong>Paddle</strong> (payment processing).
+                In a purchase, data is processed by <strong>Paddle</strong> (payment processing), <strong>Supabase</strong>
+                (license issuance) and <strong>Scaleway</strong> (sending the license key by email), see section 5.
                 If you use the free cloud, an external LLM API or another online function, data is transmitted to the
-                recipients named in section 4 at your direction. Website statistics are processed by GoatCounter (section 7). We do not share your content with anyone else.
+                recipients named in section 4 at your direction. Website statistics are processed by GoatCounter (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
             </p>
         </section>
 
         <section>
-            <h2 class="h4 mb-3">10. Retention</h2>
+            <h2 class="h4 mb-3">11. Retention</h2>
             <p class="mb-0">
                 Application data on your device remains until you delete it or uninstall the application.
                 Payment-related records held by Paddle are retained by Paddle in accordance with statutory
-                retention obligations.
+                retention obligations. We keep license records (license key, Paddle order and customer number) for as long
+                as you may need the key again; you can ask us to delete them at any time. Scaleway’s retention is
+                described in section 5.
             </p>
         </section>
 
         <section>
-            <h2 class="h4 mb-3">11. Your Rights</h2>
+            <h2 class="h4 mb-3">12. Your Rights</h2>
             <p>You have the rights under the GDPR, including:</p>
             <ul>
                 <li>Access (Art. 15 GDPR)</li>
@@ -275,7 +335,7 @@
         </section>
 
         <section>
-            <h2 class="h4 mb-3">12. Accessibility (BFSG)</h2>
+            <h2 class="h4 mb-3">13. Accessibility (BFSG)</h2>
             <p class="mb-0">
                 The German Accessibility Strengthening Act (BFSG) applies to consumer-facing software.
                 We are working to align the application with the applicable accessibility requirements.
@@ -284,7 +344,7 @@
         </section>
 
         <section>
-            <h2 class="h4 mb-3">13. Changes</h2>
+            <h2 class="h4 mb-3">14. Changes</h2>
             <p class="mb-0">
                 We may update this Privacy Policy to reflect changes in the application or legal requirements.
                 The current version is always available at this page.

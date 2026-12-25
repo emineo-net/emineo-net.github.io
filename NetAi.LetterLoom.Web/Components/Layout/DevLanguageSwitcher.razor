@@ -52,19 +52,27 @@
         return title;
     }
 
+    // static readonly statt const: Mit einer Konstante meldet der Release-Build CS0162 (unerreichbarer Code).
 #if DEBUG
-    private const bool IsDebugBuild = true;
+    private static readonly bool IsDebugBuild = true;
 #else
-    private const bool IsDebugBuild = false;
+    private static readonly bool IsDebugBuild = false;
 #endif
 
     private async Task SetAsync(LocaleDefinition locale)
     {
         if (IsActive(locale)) return;
 
-        // Persistieren + Richtung setzen (JS macht beides), dann Reload.
-        await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
-        await JS.InvokeVoidAsync("letterLoom.reload");
+        try
+        {
+            // Persistieren + Richtung setzen (JS macht beides), dann Reload.
+            await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
+            await JS.InvokeVoidAsync("letterLoom.reload");
+        }
+        catch (JSException)
+        {
+            // web-interop.js nicht geladen - die Sprache bleibt, wie sie ist.
+        }
     }
 
 }

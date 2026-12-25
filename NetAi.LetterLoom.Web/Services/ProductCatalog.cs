@@ -22,7 +22,7 @@ public static class ProductCatalog
         [
             "Fit check and missing skills before you write",
             "Gap questions extend your CV",
-            "Local AI, free beta cloud or your own API",
+            "Local AI, free cloud trial or your own API",
             "Free to try, full text for EUR 39 one-time"
         ],
         Tags = ["Windows", ".NET 11", "AI"],
