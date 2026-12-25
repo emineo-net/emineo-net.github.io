@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "QZnsaEng",
+  "version": "cEfkRdt5",
   "assets": [
     {
       "hash": "sha256-WeOKCkI7IdJHs2kCqsKgLfiWX4/sNPbaRUspOLefkCY=",
@@ -166,8 +166,8 @@ self.assetsManifest = {
       "url": "_framework/Microsoft.JSInterop.sdbqk87tbu.wasm"
     },
     {
-      "hash": "sha256-ohOUQzjR4amf/IfX8udEYdDQ2XXhvJnXDkiS/euQV6Y=",
-      "url": "_framework/NetAi.LetterLoom.Web.q5h608vt2o.wasm"
+      "hash": "sha256-OrkjzFcexi3O9TQCIDQOrMeL2rFutk28kNGcobHAYIM=",
+      "url": "_framework/NetAi.LetterLoom.Web.u2290t4ghc.wasm"
     },
     {
       "hash": "sha256-Vvuj3/ILsLUysu5GspDSDLA83LnfhIz9uZoTvfh6WRU=",
@@ -358,8 +358,8 @@ self.assetsManifest = {
       "url": "_framework/dotnet.runtime.er77secmon.js"
     },
     {
-      "hash": "sha256-+CmDWS3NNfZ6q4KVnC9pUhqz31jej7kUK7bc4cXqgtw=",
-      "url": "_framework/dotnet.sbtee0dsjz.js"
+      "hash": "sha256-/MDmgCVML2NxPhzzbaeU9SeEJLJPREmUgy9OyWKtYRE=",
+      "url": "_framework/dotnet.s4x9hggnlt.js"
     },
     {
       "hash": "sha256-2hGutOEAhqwvCIYl03wfbq9lrlUzJ5TKfaUuV73n34k=",
@@ -710,7 +710,7 @@ self.assetsManifest = {
       "url": "img/screenshots/vacancy.webp"
     },
     {
-      "hash": "sha256-N1bG1E3g18xtJYwuPLmV3yqHC64agN90f+dXeqVHOe4=",
+      "hash": "sha256-Uju4NviZMh/rAyICoPONcrJwxjAQvXH5bPFmYGB0N3k=",
       "url": "index.html"
     },
     {
