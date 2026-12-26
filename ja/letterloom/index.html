@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/ja/letterloom/"/>
     <meta property="og:title" content="LetterLoom - 本当に合ったカバーレター"/>
     <meta property="og:description" content="LetterLoom は求人情報を分析して職務経歴書と比較し、あなた専用のプロらしいカバーレターを作成します - お使いの PC 上で、または独自の API 経由で。"/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ja/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/ja/" class="web-nav-link">ホーム</a><a href="/ja/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ja/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ja/opensource/" class="web-nav-link">オープンソース</a>
             <a href="/ja/pricing/" class="web-nav-link">料金</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>39 ユーロの買い切り</strong>
                     <span>サブスクリプションも隠れた費用もなし</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>VRAM 8 GB で十分</strong>
-                    <span>GPU なしでも動作</span></div></div>
+                <div><strong>RAM 8 GB で十分</strong>
+                    <span>グラフィックカード不要</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>約 80 言語</strong>
                     <span>画面表示 – 手紙は求人情報の言語で</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>インターネット、API キー、登録は不要です。</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>ある程度のハードウェアが必要</strong>
-                            <span>ローカルモデルは VRAM 8 GB と RAM 16 GB で快適に動作します - GPU がなくても、速度は落ちますが動作します。</span></div></div>
+                            <span>ローカルモデルは RAM 8 GB の PC ならどれでも動作します - グラフィックカードがあればさらに高速です。</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>速度は遅め</strong>
                             <span>カバーレター 1 通にかかる時間は、ハードウェアによって 1～5 分です。</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>おすすめ:</strong>
                 ローカル AI に必要なのはわずか
-                <strong>8 GB VRAM</strong>
-                (GPU がなくても低速で動作します) と
-                <strong>16 GB RAM</strong>.
-                RAM 32 GB と空き容量 20 GB があれば、より大きな Qwen3 30B を使って、さらに質の高いカバーレターを作成できます。独自のハードウェアなしで最高の速度を求める場合は、API エンドポイントが適しています (OpenAI、OpenRouter、Azure OpenAI、ローカルの Ollama など)。セットアップウィザードがハードウェアを自動的に検出し、最適な構成を提案します。</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                グラフィックカードの有無は問いません。
+                NVIDIA RTX または AMD Radeon RX 7000/9000 のカードがあれば、LetterLoom は Strata エンジンでより大きな Inkling 2 Mini を使い、さらに質の高いカバーレターを作成します。独自のハードウェアなしで最高の速度を求める場合は、API エンドポイントが適しています (OpenAI、OpenRouter、Mistral、ローカルの Ollama など)。セットアップウィザードがハードウェアを自動的に検出し、最適な構成を提案します。</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>インストールとセットアップ</h2>
-            <p>数分で使い始められます。VRAM 8 GB で動作します (GPU なしでも可)。ハードウェアチェックやモデルのダウンロードを含め、セットアップウィザードが順を追って案内します。</p></div>
+            <p>数分で使い始められます。RAM 8 GB で動作し、グラフィックカードの有無は問いません。ハードウェアチェックやモデルのダウンロードを含め、セットアップウィザードが順を追って案内します。</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>ダウンロードして起動</h3>
@@ -489,38 +488,14 @@
                 <p>ウィザードがハードウェア (CPU、RAM、VRAM、ストレージ) を検出し、最適な構成を提案します。</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>モデルを設定</h3>
-                <p>ローカルモデルは自動でダウンロードされます（10～20 GB）。その後、サイドバーでエンジンを起動します。または独自の API エンドポイントを入力します。</p></div>
+                <p>ローカルモデルは自動でダウンロードされます（3～11 GB）。その後、サイドバーでエンジンを起動します。または独自の API エンドポイントを入力します。</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>使い始める</h3>
                 <p>署名用に、設定 → 個人情報 で名前、メール、市区町村を入力します。次に職務経歴書と求人情報を追加して、カバーレターを作成します。</p></div></div>
 
-        <h3 class="web-setup-subhead">4 つのセットアップ構成</h3>
+        <h3 class="web-setup-subhead">3 つのセットアップ構成</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">高性能な PC におすすめ</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>ローカル - Qwen3 30B</h4>
-                <p>ローカルで最高の品質。VRAM 8 GB でも動作します - 低速ですが、すべての機能が使えます。</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (任意)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB 空き</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">中程度の性能の PC 向け</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>ローカル - Qwen2.5 14B</h4>
-                <p>高速で負荷が軽め。ほとんどの応募に十分な品質です。</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (任意)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB 空き</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">RTX と最近の AMD カード向け</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">RTX と最近の AMD カード向け</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>ローカル - Inkling 2 Mini (Strata)</h4>
                 <p>別アプリの Strata で動作します。グラフィックカードを使用し、残りは RAM で処理します。</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">どの PC にも対応</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>ローカル - Qwen3.5 4B</h4>
+                <p>llama-server でどの PC でも動作します。グラフィックカードがあればそれを使い、なければプロセッサーで動作します。</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (任意)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB 空き</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">性能が低い PC 向け</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>独自の API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> インターネット接続</li>
                     <li><i class="bi bi-key"></i> API キー</li>
                     <li><i class="bi bi-speedometer2"></i> 最高の速度</li></ul>
-                <p class="web-setup-models">例: GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">例: OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>最小要件</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64 ビット) 以降</li>
                         <li><i class="bi bi-cpu"></i> CPU 4 コア</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 空きディスク容量 10 GB</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 空きディスク容量 5 GB</li>
                         <li><i class="bi bi-cloud"></i> インターネット (ダウンロードと API モード用)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>おすすめ</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64 ビット)</li>
                         <li><i class="bi bi-cpu"></i> CPU 8 コア以上</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 空きディスク容量 20 GB (Qwen3 30B の場合)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX または最近の AMD カード、VRAM 4 GB 以上 (12 GB 推奨)</li>
+                        <li><i class="bi bi-hdd"></i> 空きディスク容量 12 GB (Inkling 2 Mini の場合)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 専用グラフィックカードがなくてもローカルモデルは動きます。ただし遅くなります。最速を求めるなら、API エンドポイントは性能の低いハードウェアでも使えます。</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>高性能なグラフィックカードは必要ですか？</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">いいえ。ローカルモデルは次の環境で快適に動作します:
-                    <strong>8 GB VRAM and 16 GB RAM</strong>。専用 GPU がまったくなくても動作しますが、カバーレターの作成に少し時間がかかります。最高の速度を求める場合は、代わりに独自の API (OpenAI、OpenRouter、Ollama など) に接続すれば、ローカルの処理能力は一切必要ありません。</div></details>
+                <div class="web-faq-body">いいえ。ローカルモデル Qwen3.5 4B は次の環境があればどの PC でも動作します:
+                    <strong>8 GB RAM</strong>。グラフィックカードがあれば高速になり、NVIDIA RTX または AMD Radeon RX 7000/9000 のカードでは LetterLoom がより大きな Inkling 2 Mini を使います。最高の速度を求める場合は、代わりに独自の API (OpenAI、OpenRouter、Ollama など) に接続すれば、ローカルの処理能力は一切必要ありません。</div></details>
 
             <details class="web-faq-item"><summary><span>データ (職務経歴書、求人情報、カバーレター) はどこに保存されますか？</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>無料でダウンロード</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         または、ポータブル版をダウンロード (インストール不要)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ja/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Windows と .NET 向けの実用的な AI ツール。良心的な買い切り価格と、MIT ライセンスのオープンソース。</p></div>
 
             <div class="web-footer-col"><h4>アプリ</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/ja/legal/withdrawal/">撤回権</a></li>
                     <li><a href="/ja/contact/">お問い合わせフォーム</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>.NET 11 と Blazor WASM で開発</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

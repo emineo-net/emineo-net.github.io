@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/hu/letterloom/"/>
     <meta property="og:title" content="LetterLoom - motivációs levelek, amelyek valóban illenek"/>
     <meta property="og:description" content="A LetterLoom elemzi az álláshirdetést, összeveti az önéletrajzával, és egyéni, professzionális motivációs levelet készít - helyben a számítógépén vagy a saját API-ján keresztül."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/hu/" class="web-nav-link">Kezdőlap</a><a href="/hu/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/hu/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/hu/opensource/" class="web-nav-link">Nyílt forráskód</a>
             <a href="/hu/pricing/" class="web-nav-link">Árak</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>Egyszeri 39 EUR</strong>
                     <span>nincs előfizetés, nincsenek rejtett költségek</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>8 GB VRAM elegendő</strong>
-                    <span>vagy akár GPU nélkül is</span></div></div>
+                <div><strong>8 GB RAM elegendő</strong>
+                    <span>videokártya nem szükséges</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Mintegy 80 nyelv</strong>
                     <span>a felülethez – levelek a hirdetés nyelvén</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Nem kell internet, API-kulcs vagy regisztráció.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Némi hardver szükséges</strong>
-                            <span>A helyi modellek már 8 GB VRAM és 16 GB RAM mellett is gördülékenyen futnak - GPU nélkül is működik, csak lassabban.</span></div></div>
+                            <span>A helyi modell minden 8 GB RAM-mal rendelkező PC-n fut - videokártyával gyorsabb.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Lassabb</strong>
                             <span>Egy motivációs levél elkészítése hardvertől függően 1-5 percet vesz igénybe.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Javaslatunk:</strong>
                 A helyi AI futtatásához ennyi is elég:
-                <strong>8 GB VRAM</strong>
-                (vagy akár GPU nélkül is, csak lassabban) és
-                <strong>16 GB RAM</strong>.
-                Akinek 32 GB RAM és 20 GB szabad tárhely áll rendelkezésére, a nagyobb Qwen3 30B modellt is használhatja, és még jobb motivációs leveleket kap. Ha saját hardver nélkül szeretne maximális sebességet, egy API-végpont a megfelelő választás (pl. OpenAI, OpenRouter, Azure OpenAI vagy helyi Ollama). A beállítási varázsló automatikusan felismeri a hardvert, és javasolja a megfelelő változatot.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                videokártyával vagy anélkül.
+                NVIDIA RTX vagy AMD Radeon RX 7000/9000 videokártyával a LetterLoom a nagyobb Inkling 2 Mini modellt használja a Strata motorral, és még jobb motivációs leveleket ír. Ha saját hardver nélkül szeretne maximális sebességet, egy API-végpont a megfelelő választás (pl. OpenAI, OpenRouter, Mistral vagy helyi Ollama). A beállítási varázsló automatikusan felismeri a hardvert, és javasolja a megfelelő változatot.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Telepítés és beállítás</h2>
-            <p>Néhány perc alatt használatra kész. Már 8 GB VRAM mellett (vagy GPU nélkül) is fut. A beállítási varázsló lépésről lépésre végigvezeti a konfiguráción - a hardverellenőrzést és a modell letöltését is beleértve.</p></div>
+            <p>Néhány perc alatt használatra kész. Már 8 GB RAM mellett is fut, videokártyával vagy anélkül. A beállítási varázsló lépésről lépésre végigvezeti a konfiguráción - a hardverellenőrzést és a modell letöltését is beleértve.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Letöltés és indítás</h3>
@@ -489,38 +488,14 @@
                 <p>A varázsló felismeri a hardvert (CPU, RAM, VRAM, tárhely), és javasolja a megfelelő változatot.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Modellek beállítása</h3>
-                <p>A helyi modellek automatikusan letöltődnek (10–20 GB); ezután az oldalsávon elindítja a motort. Vagy megadja a saját API-végpontját.</p></div>
+                <p>A helyi modellek automatikusan letöltődnek (3–11 GB); ezután az oldalsávon elindítja a motort. Vagy megadja a saját API-végpontját.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Kezdés</h3>
                 <p>Az aláíráshoz adja meg nevét, e-mail-címét és városát a Beállítások → Személyes adatok helyen. Ezután adja hozzá az önéletrajzát és egy álláshirdetést, és hozza létre a motivációs levelet.</p></div></div>
 
-        <h3 class="web-setup-subhead">A négy beállítási változat</h3>
+        <h3 class="web-setup-subhead">A három beállítási változat</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Erős számítógépekhez ajánlott</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Helyi - Qwen3 30B</h4>
-                <p>A legjobb helyi minőség. 8 GB VRAM mellett is fut - lassabban, de teljes értékűen.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (választható)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB szabad</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Középkategóriás hardverhez</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Helyi - Qwen2.5 14B</h4>
-                <p>Gyorsabb és kisebb igényű. A legtöbb pályázathoz jó minőség.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (választható)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB szabad</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">RTX- és újabb AMD-kártyákhoz</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">RTX- és újabb AMD-kártyákhoz</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Helyi - Inkling 2 Mini (Strata)</h4>
                 <p>A különálló Strata alkalmazással fut. A videokártyát használja, a többi a RAM-ból fut.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">Minden PC-re</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Helyi - Qwen3.5 4B</h4>
+                <p>Minden számítógépen fut, amelyen van llama-server: a videokártyán, ha van, egyébként a processzoron.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (választható)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB szabad</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">Gyengébb számítógépekhez</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Saját API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetkapcsolat</li>
                     <li><i class="bi bi-key"></i> API-kulcs</li>
                     <li><i class="bi bi-speedometer2"></i> Maximális sebesség</li></ul>
-                <p class="web-setup-models">pl. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">pl. OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64 bites) vagy újabb</li>
                         <li><i class="bi bi-cpu"></i> 4 CPU-mag</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB szabad lemezterület</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB szabad lemezterület</li>
                         <li><i class="bi bi-cloud"></i> Internet (a letöltéshez és az API-módhoz)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Ajánlott</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64 bites)</li>
                         <li><i class="bi bi-cpu"></i> 8+ CPU-mag</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB szabad lemezterület (a Qwen3 30B modellhez)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX vagy újabb AMD-kártya, 4+ GB VRAM (12 GB ajánlott)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB szabad lemezterület (az Inkling 2 Mini modellhez)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Külön GPU nélkül is futnak a helyi modellek – csak lassabban. A legnagyobb sebességhez egy API-végpont gyengébb hardveren is működik.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Szükségem van erős videokártyára?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Nem. A helyi modellek gördülékeny futásához ennyi elég:
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Dedikált GPU nélkül is működik - ilyenkor egy motivációs levél kicsit tovább tart. Ha maximális sebességet szeretne, helyette csatlakoztathatja saját API-ját (OpenAI, OpenRouter, Ollama ...), és egyáltalán nincs szüksége helyi számítási teljesítményre.</div></details>
+                <div class="web-faq-body">Nem. A helyi Qwen3.5 4B modell minden olyan PC-n fut, amelyben van
+                    <strong>8 GB RAM</strong>. Egy videokártya gyorsabbá teszi; NVIDIA RTX vagy AMD Radeon RX 7000/9000 videokártyával a LetterLoom a nagyobb Inkling 2 Mini modellt használja. Ha maximális sebességet szeretne, helyette csatlakoztathatja saját API-ját (OpenAI, OpenRouter, Ollama ...), és egyáltalán nincs szüksége helyi számítási teljesítményre.</div></details>
 
             <details class="web-faq-item"><summary><span>Hová kerülnek az adataim (önéletrajz, álláshirdetés, motivációs levél)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Ingyenes letöltés</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Vagy töltse le a hordozható verziót (telepítés nélkül)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Praktikus AI-eszközök Windowshoz és .NET-hez. Tisztességes egyszeri árak és nyílt forráskód MIT-licenccel.</p></div>
 
             <div class="web-footer-col"><h4>Alkalmazások</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/hu/legal/withdrawal/">Elállási jog</a></li>
                     <li><a href="/hu/contact/">Kapcsolatfelvételi űrlap</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>.NET 11 és Blazor WASM használatával készült</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/ru/letterloom/"/>
     <meta property="og:title" content="LetterLoom - сопроводительные письма, которые действительно подходят"/>
     <meta property="og:description" content="LetterLoom анализирует вакансию, сравнивает ее с вашим резюме и создает индивидуальное профессиональное сопроводительное письмо — локально на вашем ПК или через ваш собственный API."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ru/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/ru/" class="web-nav-link">Главная</a><a href="/ru/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/ru/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/ru/opensource/" class="web-nav-link">Открытый исходный код</a>
             <a href="/ru/pricing/" class="web-nav-link">Цены</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>39 евро единоразово</strong>
                     <span>без подписки, без скрытых платежей</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>8 ГБ видеопамяти достаточно</strong>
-                    <span>или даже без GPU</span></div></div>
+                <div><strong>Достаточно 8 ГБ RAM</strong>
+                    <span>видеокарта не нужна</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Около 80 языков</strong>
                     <span>для интерфейса – письма на языке вакансии</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Не требуется интернет, ключ API или регистрация.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Требуется некоторое оборудование</strong>
-                            <span>Локальные модели работают плавно всего с 8 ГБ видеопамяти и 16 ГБ ОЗУ - также работает без GPU, просто медленнее.</span></div></div>
+                            <span>Локальная модель работает на любом ПК с 8 ГБ RAM — с видеокартой быстрее.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Медленнее</strong>
                             <span>Создание сопроводительного письма занимает 1-5 минут в зависимости от оборудования.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Наша рекомендация:</strong>
                 Локальный ИИ работает всего с
-                <strong>8 GB VRAM</strong>
-                (или даже без GPU, просто медленнее) и
-                <strong>16 GB RAM</strong>.
-                Те, у кого 32 ГБ ОЗУ и 20 ГБ свободного места, могут использовать более крупную Qwen3 30B и получать еще лучшие сопроводительные письма. Для максимальной скорости без собственного оборудования подходит конечная точка API (например, OpenAI, OpenRouter, Azure OpenAI или локальный Ollama). Мастер настройки автоматически определяет ваше оборудование и предлагает подходящий preset.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                с видеокартой или без неё.
+                С видеокартой NVIDIA RTX или AMD Radeon RX 7000/9000 LetterLoom использует более крупную Inkling 2 Mini с движком Strata и пишет еще лучшие сопроводительные письма. Для максимальной скорости без собственного оборудования подходит конечная точка API (например, OpenAI, OpenRouter, Mistral или локальный Ollama). Мастер настройки автоматически определяет ваше оборудование и предлагает подходящий preset.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Установка и настройка</h2>
-            <p>Готово к использованию за несколько минут. Работает всего с 8 ГБ видеопамяти (или без GPU). Мастер настройки пошагово проводит вас через конфигурацию - включая проверку оборудования и загрузку модели.</p></div>
+            <p>Готово к использованию за несколько минут. Работает всего с 8 ГБ RAM, с видеокартой или без неё. Мастер настройки пошагово проводит вас через конфигурацию - включая проверку оборудования и загрузку модели.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Скачать и запустить</h3>
@@ -489,38 +488,14 @@
                 <p>Мастер определяет ваше оборудование (ЦП, ОЗУ, видеопамять, хранилище) и предлагает подходящий preset.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Настроить модели</h3>
-                <p>Локальные модели загружаются автоматически (10–20 ГБ); затем вы запускаете движок на боковой панели. Или указываете собственную конечную точку API.</p></div>
+                <p>Локальные модели загружаются автоматически (3–11 ГБ); затем вы запускаете движок на боковой панели. Или указываете собственную конечную точку API.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Начать</h3>
                 <p>Укажите имя, адрес эл. почты и город в разделе Настройки → Личные данные для подписи. Затем добавьте резюме и вакансию и создайте сопроводительное письмо.</p></div></div>
 
-        <h3 class="web-setup-subhead">Четыре варианта настройки</h3>
+        <h3 class="web-setup-subhead">Три варианта настройки</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Рекомендуется для мощных ПК</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Локально - Qwen3 30B</h4>
-                <p>Лучшее локальное качество. Также работает с 8 ГБ видеопамяти - медленнее, но полностью функционально.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (необязательно)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB свободно</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Для оборудования среднего уровня</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Локально - Qwen2.5 14B</h4>
-                <p>Быстрее и менее требовательно. Хорошее качество для большинства приложений.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (необязательно)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB свободно</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Для карт RTX и недавних AMD</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Для карт RTX и недавних AMD</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Локально - Inkling 2 Mini (Strata)</h4>
                 <p>Работает с отдельным приложением Strata. Использует видеокарту, остальное работает из ОЗУ.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">Для любого ПК</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Локально - Qwen3.5 4B</h4>
+                <p>Работает на любом ПК с llama-server: на видеокарте, если она есть, иначе на процессоре.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (необязательно)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB свободно</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">Для слабых ПК</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Ваш собственный API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Подключение к интернету</li>
                     <li><i class="bi bi-key"></i> Ключ API</li>
                     <li><i class="bi bi-speedometer2"></i> Максимальная скорость</li></ul>
-                <p class="web-setup-models">например GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">например OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Минимальные</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64-бит) или новее</li>
                         <li><i class="bi bi-cpu"></i> 4 ядра ЦП</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 ГБ свободного места на диске</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 ГБ свободного места на диске</li>
                         <li><i class="bi bi-cloud"></i> Интернет (для загрузки и режима API)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Рекомендуется</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64-бит)</li>
                         <li><i class="bi bi-cpu"></i> 8+ ядер ЦП</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 ГБ свободного места на диске (для Qwen3 30B)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX или недавняя карта AMD, 4+ ГБ видеопамяти (рекомендуется 12 ГБ)</li>
+                        <li><i class="bi bi-hdd"></i> 12 ГБ свободного места на диске (для Inkling 2 Mini)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Без отдельной видеокарты локальные модели тоже работают – просто медленнее. Для максимальной скорости конечная точка API подходит и для слабого оборудования.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Нужна ли мне мощная видеокарта?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Нет. Локальные модели работают плавно с
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Оно также работает полностью без выделенного GPU - тогда создание сопроводительного письма занимает немного больше времени. Если вам нужна максимальная скорость, вы можете подключить свой собственный API (OpenAI, OpenRouter, Ollama ...) и вообще не нуждаться в локальной вычислительной мощности.</div></details>
+                <div class="web-faq-body">Нет. Локальная модель Qwen3.5 4B работает на любом ПК с
+                    <strong>8 GB RAM</strong>. С видеокартой она работает быстрее; с видеокартой NVIDIA RTX или AMD Radeon RX 7000/9000 LetterLoom использует более крупную Inkling 2 Mini. Если вам нужна максимальная скорость, можно вместо этого подключить собственный API (OpenAI, OpenRouter, Ollama ...) — тогда локальная вычислительная мощность вообще не нужна.</div></details>
 
             <details class="web-faq-item"><summary><span>Куда попадают мои данные (резюме, вакансия, сопроводительное письмо)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Скачать бесплатно</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Или скачайте портативную версию (установка не требуется)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ru/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Практичные инструменты ИИ для Windows и .NET. Честные единоразовые цены и открытый исходный код под лицензией MIT.</p></div>
 
             <div class="web-footer-col"><h4>Приложения</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/ru/legal/withdrawal/">Право на отказ</a></li>
                     <li><a href="/ru/contact/">Форма обратной связи</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Создано с .NET 11 и Blazor WASM</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

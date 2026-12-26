@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/letterloom/"/>
     <meta property="og:title" content="LetterLoom - cover letters that really fit"/>
     <meta property="og:description" content="LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional cover letter - locally on your PC or via your own API."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/" class="web-nav-link">Home</a><a href="/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/opensource/" class="web-nav-link">Open source</a>
             <a href="/pricing/" class="web-nav-link">Pricing</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>EUR 39 one-time</strong>
                     <span>no subscription, no hidden costs</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>8 GB VRAM is enough</strong>
-                    <span>or even without a GPU</span></div></div>
+                <div><strong>8 GB RAM is enough</strong>
+                    <span>no graphics card needed</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>About 80 languages</strong>
                     <span>for the interface - letters in the language of the job ad</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>No internet, no API key, no sign-up required.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Some hardware required</strong>
-                            <span>The local models run smoothly with just 8 GB VRAM and 16 GB RAM - it also works without a GPU, just slower.</span></div></div>
+                            <span>The local model runs on any PC with 8 GB RAM - with a graphics card it is faster.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Slower</strong>
                             <span>A cover letter takes 1-5 minutes depending on hardware.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Our recommendation:</strong>
                 Local AI runs with just
-                <strong>8 GB VRAM</strong>
-                (or even without a GPU, just slower) and
-                <strong>16 GB RAM</strong>.
-                Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                with or without a graphics card.
+                With an NVIDIA RTX or AMD Radeon RX 7000/9000 card, LetterLoom uses the larger Inkling 2 Mini with the Strata engine and writes even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Mistral, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installation and setup</h2>
-            <p>Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download.</p></div>
+            <p>Ready to use in a few minutes. Runs with just 8 GB RAM, with or without a graphics card. The setup wizard guides you step by step through the configuration - including hardware check and model download.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Download and start</h3>
@@ -489,38 +488,14 @@
                 <p>The wizard detects your hardware (CPU, RAM, VRAM, storage) and suggests the right preset.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Configure models</h3>
-                <p>Local models are downloaded automatically (10-20 GB); then you start the engine in the sidebar. Or you enter your own API endpoint.</p></div>
+                <p>Local models are downloaded automatically (3-11 GB); then you start the engine in the sidebar. Or you enter your own API endpoint.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Get started</h3>
                 <p>Enter your name, email and city under Settings → Personal data for the signature. Then add your CV and a job ad and create the cover letter.</p></div></div>
 
-        <h3 class="web-setup-subhead">The four setup variants</h3>
+        <h3 class="web-setup-subhead">The three setup variants</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Recommended for strong PCs</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Local - Qwen3 30B</h4>
-                <p>Best local quality. Also runs with 8 GB VRAM - slower, but fully functional.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB free</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">For mid-range hardware</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Local - Qwen2.5 14B</h4>
-                <p>Faster and less demanding. Good quality for most applications.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (optional)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB free</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">For RTX and recent AMD cards</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">For RTX and recent AMD cards</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Local - Inkling 2 Mini (Strata)</h4>
                 <p>Runs with the separate Strata app. Uses the graphics card, the rest runs from RAM.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">For every PC</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Local - Qwen3.5 4B</h4>
+                <p>Runs on every PC with llama-server: on the graphics card if it has one, otherwise on the processor.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (optional)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB free</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">For weaker PCs</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Your own API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internet connection</li>
                     <li><i class="bi bi-key"></i> API key</li>
                     <li><i class="bi bi-speedometer2"></i> Maximum speed</li></ul>
-                <p class="web-setup-models">e.g. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">e.g. OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bit) or newer</li>
                         <li><i class="bi bi-cpu"></i> 4 CPU cores</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB free disk space</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB free disk space</li>
                         <li><i class="bi bi-cloud"></i> Internet (for download and API mode)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Recommended</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bit)</li>
                         <li><i class="bi bi-cpu"></i> 8+ CPU cores</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB free disk space (for Qwen3 30B)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB free disk space (for Inkling 2 Mini)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Without a dedicated GPU, the local models run too - just slower. For maximum speed, an API endpoint also works on weaker hardware.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Do I need a strong graphics card?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">No. The local models run smoothly with
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. It also works entirely without a dedicated GPU - then a cover letter takes a bit longer. If you want maximum speed, you can connect your own API (OpenAI, OpenRouter, Ollama ...) instead and don't need any local computing power at all.</div></details>
+                <div class="web-faq-body">No. The local model Qwen3.5 4B runs on any PC with
+                    <strong>8 GB RAM</strong>. A graphics card makes it faster; with an NVIDIA RTX or AMD Radeon RX 7000/9000 card, LetterLoom uses the larger Inkling 2 Mini. If you want maximum speed, you can connect your own API (OpenAI, OpenRouter, Ollama ...) instead and don't need any local computing power at all.</div></details>
 
             <details class="web-faq-item"><summary><span>Where does my data go (CV, job ad, cover letter)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Download for free</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Or download the portable version (no installation required)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Practical AI tools for Windows and .NET. Fair one-time prices and open source under MIT.</p></div>
 
             <div class="web-footer-col"><h4>Apps</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/legal/withdrawal/">Right of withdrawal</a></li>
                     <li><a href="/contact/">Contact form</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Made with .NET 11 and Blazor WASM</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

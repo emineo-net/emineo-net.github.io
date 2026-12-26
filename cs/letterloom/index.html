@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/cs/letterloom/"/>
     <meta property="og:title" content="LetterLoom - motivační dopisy, které opravdu sedí"/>
     <meta property="og:description" content="LetterLoom analyzuje inzerát, porovná jej s vaším životopisem a vytvoří individuální, profesionální motivační dopis - lokálně na vašem počítači nebo přes vlastní API."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/cs/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/cs/" class="web-nav-link">Domů</a><a href="/cs/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/cs/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/cs/opensource/" class="web-nav-link">Open source</a>
             <a href="/cs/pricing/" class="web-nav-link">Ceny</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>39 EUR jednorázově</strong>
                     <span>bez předplatného, bez skrytých nákladů</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>Stačí 8 GB VRAM</strong>
-                    <span>nebo dokonce i bez GPU</span></div></div>
+                <div><strong>Stačí 8 GB RAM</strong>
+                    <span>grafická karta není nutná</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Asi 80 jazyků</strong>
                     <span>pro rozhraní – dopisy v jazyce inzerátu</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Bez internetu, bez klíče API, bez registrace.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Vyžaduje určitý hardware</strong>
-                            <span>Lokální modely běží plynule už s 8 GB VRAM a 16 GB RAM - fungují i bez GPU, jen pomaleji.</span></div></div>
+                            <span>Lokální model běží na každém PC s 8 GB RAM - s grafickou kartou je rychlejší.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Pomalejší</strong>
                             <span>Motivační dopis trvá podle hardwaru 1-5 minut.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Naše doporučení:</strong>
                 Lokální AI běží už s
-                <strong>8 GB VRAM</strong>
-                (nebo i bez GPU, jen pomaleji) a
-                <strong>16 GB RAM</strong>.
-                Kdo má 32 GB RAM a 20 GB volného místa, může používat větší model Qwen3 30B a získat ještě lepší motivační dopisy. Pro maximální rychlost bez vlastního hardwaru se hodí koncový bod API (např. OpenAI, OpenRouter, Azure OpenAI nebo lokální Ollama). Průvodce nastavením automaticky rozpozná váš hardware a navrhne vhodnou předvolbu.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                s grafickou kartou i bez ní.
+                S grafickou kartou NVIDIA RTX nebo AMD Radeon RX 7000/9000 používá LetterLoom větší model Inkling 2 Mini s enginem Strata a píše ještě lepší motivační dopisy. Pro maximální rychlost bez vlastního hardwaru se hodí koncový bod API (např. OpenAI, OpenRouter, Mistral nebo lokální Ollama). Průvodce nastavením automaticky rozpozná váš hardware a navrhne vhodnou předvolbu.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Instalace a nastavení</h2>
-            <p>Připraveno k použití za pár minut. Běží už s 8 GB VRAM (nebo bez GPU). Průvodce nastavením vás krok za krokem provede konfigurací - včetně kontroly hardwaru a stažení modelu.</p></div>
+            <p>Připraveno k použití za pár minut. Běží už s 8 GB RAM, s grafickou kartou i bez ní. Průvodce nastavením vás krok za krokem provede konfigurací - včetně kontroly hardwaru a stažení modelu.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Stáhněte a spusťte</h3>
@@ -489,38 +488,14 @@
                 <p>Průvodce rozpozná váš hardware (CPU, RAM, VRAM, úložiště) a navrhne vhodnou předvolbu.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Nakonfigurujte modely</h3>
-                <p>Místní modely se stáhnou automaticky (10–20 GB); potom spustíte engine na postranním panelu. Nebo zadáte vlastní koncový bod API.</p></div>
+                <p>Místní modely se stáhnou automaticky (3–11 GB); potom spustíte engine na postranním panelu. Nebo zadáte vlastní koncový bod API.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Začněte</h3>
                 <p>Zadejte jméno, e-mail a město v Nastavení → Osobní údaje pro podpis. Potom přidejte životopis a inzerát a vytvořte motivační dopis.</p></div></div>
 
-        <h3 class="web-setup-subhead">Čtyři varianty nastavení</h3>
+        <h3 class="web-setup-subhead">Tři varianty nastavení</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Doporučeno pro výkonné počítače</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Lokálně - Qwen3 30B</h4>
-                <p>Nejlepší lokální kvalita. Běží i s 8 GB VRAM - pomaleji, ale plně funkčně.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (volitelně)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB volné</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Pro středně výkonný hardware</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Lokálně - Qwen2.5 14B</h4>
-                <p>Rychlejší a méně náročný. Dobrá kvalita pro většinu žádostí.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (volitelně)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB volné</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Pro karty RTX a novější karty AMD</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Pro karty RTX a novější karty AMD</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Lokálně - Inkling 2 Mini (Strata)</h4>
                 <p>Běží se samostatnou aplikací Strata. Využívá grafickou kartu, zbytek běží z RAM.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">Pro každé PC</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokálně - Qwen3.5 4B</h4>
+                <p>Běží na každém počítači s llama-server: na grafické kartě, pokud ji má, jinak na procesoru.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (volitelně)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB volné</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">Pro slabší počítače</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Vlastní API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Připojení k internetu</li>
                     <li><i class="bi bi-key"></i> Klíč API</li>
                     <li><i class="bi bi-speedometer2"></i> Maximální rychlost</li></ul>
-                <p class="web-setup-models">např. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">např. OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimum</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64bitový) nebo novější</li>
                         <li><i class="bi bi-cpu"></i> 4 jádra CPU</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB volného místa na disku</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB volného místa na disku</li>
                         <li><i class="bi bi-cloud"></i> Internet (pro stahování a režim API)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Doporučeno</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64bitový)</li>
                         <li><i class="bi bi-cpu"></i> 8+ jader CPU</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB volného místa na disku (pro Qwen3 30B)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX nebo novější karta AMD, 4+ GB VRAM (doporučeno 12 GB)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB volného místa na disku (pro Inkling 2 Mini)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Bez samostatné grafické karty místní modely také fungují – jen pomaleji. Pro maximální rychlost funguje koncový bod API i na slabším hardwaru.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Potřebuji výkonnou grafickou kartu?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Ne. Lokální modely běží plynule s
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Funguje to i zcela bez samostatné grafické karty - motivační dopis pak trvá o něco déle. Pokud chcete maximální rychlost, můžete místo toho připojit vlastní API (OpenAI, OpenRouter, Ollama ...) a nepotřebujete žádný místní výpočetní výkon.</div></details>
+                <div class="web-faq-body">Ne. Lokální model Qwen3.5 4B běží na každém PC s
+                    <strong>8 GB RAM</strong>. Grafická karta ho zrychlí; s grafickou kartou NVIDIA RTX nebo AMD Radeon RX 7000/9000 používá LetterLoom větší model Inkling 2 Mini. Pokud chcete maximální rychlost, můžete místo toho připojit vlastní API (OpenAI, OpenRouter, Ollama ...) a nepotřebujete žádný místní výpočetní výkon.</div></details>
 
             <details class="web-faq-item"><summary><span>Kam putují moje data (životopis, inzerát, motivační dopis)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Stáhnout zdarma</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Nebo si stáhněte přenosnou verzi (bez instalace)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/cs/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Praktické nástroje AI pro Windows a .NET. Férové jednorázové ceny a open source pod licencí MIT.</p></div>
 
             <div class="web-footer-col"><h4>Aplikace</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/cs/legal/withdrawal/">Právo na odstoupení od smlouvy</a></li>
                     <li><a href="/cs/contact/">Kontaktní formulář</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Vytvořeno v .NET 11 a Blazor WASM</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/et/letterloom/"/>
     <meta property="og:title" content="LetterLoom - kaaskirjad, mis päriselt sobivad"/>
     <meta property="og:description" content="LetterLoom analüüsib töökuulutust, võrdleb seda teie CV-ga ja koostab isikupärase professionaalse kaaskirja - kohalikult teie arvutis või teie enda API kaudu."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/et/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/et/" class="web-nav-link">Avaleht</a><a href="/et/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/et/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/et/opensource/" class="web-nav-link">Avatud lähtekood</a>
             <a href="/et/pricing/" class="web-nav-link">Hinnad</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>39 € ühekordselt</strong>
                     <span>tellimuse ja varjatud kuludeta</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>Piisab 8 GB VRAM-ist</strong>
-                    <span>või isegi ilma GPU-ta</span></div></div>
+                <div><strong>Piisab 8 GB RAM-ist</strong>
+                    <span>graafikakaarti pole vaja</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Umbes 80 keelt</strong>
                     <span>liidese jaoks – kirjad kuulutuse keeles</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Internetti, API-võtit ega registreerumist pole vaja.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Vajab veidi riistvara</strong>
-                            <span>Kohalikud mudelid töötavad sujuvalt juba 8 GB VRAM-i ja 16 GB RAM-iga - need töötavad ka ilma GPU-ta, lihtsalt aeglasemalt.</span></div></div>
+                            <span>Kohalik mudel töötab igas arvutis, kus on 8 GB RAM-i - graafikakaardiga on see kiirem.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Aeglasem</strong>
                             <span>Ühe kaaskirja koostamine võtab olenevalt riistvarast 1-5 minutit.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Meie soovitus:</strong>
                 Kohaliku AI jaoks on vaja ainult
-                <strong>8 GB VRAM</strong>
-                (või saab ka ilma GPU-ta, lihtsalt aeglasemalt) ja
-                <strong>16 GB RAM</strong>.
-                Kellel on 32 GB RAM-i ja 20 GB vaba salvestusruumi, saab kasutada suuremat mudelit Qwen3 30B ja saada veelgi paremaid kaaskirju. Kui soovite maksimaalset kiirust ilma oma riistvarata, sobib API lõpp-punkt (nt OpenAI, OpenRouter, Azure OpenAI või kohalik Ollama). Seadistusviisard tuvastab teie riistvara automaatselt ja soovitab õiget eelseadistust.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                graafikakaardiga või ilma.
+                NVIDIA RTX või AMD Radeon RX 7000/9000 graafikakaardiga kasutab LetterLoom suuremat mudelit Inkling 2 Mini koos Strata mootoriga ja kirjutab veelgi paremaid kaaskirju. Kui soovite maksimaalset kiirust ilma oma riistvarata, sobib API lõpp-punkt (nt OpenAI, OpenRouter, Mistral või kohalik Ollama). Seadistusviisard tuvastab teie riistvara automaatselt ja soovitab õiget eelseadistust.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Paigaldamine ja seadistamine</h2>
-            <p>Mõne minutiga kasutusvalmis. Piisab 8 GB VRAM-ist (või saab ka ilma GPU-ta). Seadistusviisard juhendab teid samm-sammult - sealhulgas riistvara kontrollimisel ja mudeli allalaadimisel.</p></div>
+            <p>Mõne minutiga kasutusvalmis. Piisab 8 GB RAM-ist, graafikakaardiga või ilma. Seadistusviisard juhendab teid samm-sammult - sealhulgas riistvara kontrollimisel ja mudeli allalaadimisel.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Allalaadimine ja käivitamine</h3>
@@ -489,38 +488,14 @@
                 <p>Viisard tuvastab teie riistvara (CPU, RAM, VRAM, salvestusruum) ja soovitab õiget eelseadistust.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Mudelite seadistamine</h3>
-                <p>Kohalikud mudelid laaditakse alla automaatselt (10–20 GB); seejärel käivitate külgribal mootori. Või sisestate oma API lõpp-punkti.</p></div>
+                <p>Kohalikud mudelid laaditakse alla automaatselt (3–11 GB); seejärel käivitate külgribal mootori. Või sisestate oma API lõpp-punkti.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Alustamine</h3>
                 <p>Sisestage allkirja jaoks oma nimi, e-post ja linn jaotises Sätted → Isikuandmed. Seejärel lisage CV ja töökuulutus ning koostage kaaskiri.</p></div></div>
 
-        <h3 class="web-setup-subhead">Neli seadistusvarianti</h3>
+        <h3 class="web-setup-subhead">Kolm seadistusvarianti</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Soovitatav võimsatele arvutitele</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Kohalik - Qwen3 30B</h4>
-                <p>Parim kohalik kvaliteet. Töötab ka 8 GB VRAM-iga - aeglasemalt, kuid täisfunktsionaalselt.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valikuline)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB vaba</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Keskklassi riistvarale</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Kohalik - Qwen2.5 14B</h4>
-                <p>Kiirem ja vähem nõudlik. Hea kvaliteet enamikuks kandideerimisteks.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valikuline)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB vaba</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">RTX-i ja uuematele AMD kaartidele</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">RTX-i ja uuematele AMD kaartidele</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Kohalik - Inkling 2 Mini (Strata)</h4>
                 <p>Töötab eraldi Strata rakendusega. Kasutab graafikakaarti, ülejäänu töötab RAM-ist.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">Igale arvutile</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Kohalik - Qwen3.5 4B</h4>
+                <p>Töötab igas arvutis, kus on llama-server: graafikakaardil, kui see on olemas, muidu protsessoril.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (valikuline)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB vaba</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">Nõrgematele arvutitele</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Oma API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetiühendus</li>
                     <li><i class="bi bi-key"></i> API-võti</li>
                     <li><i class="bi bi-speedometer2"></i> Maksimaalne kiirus</li></ul>
-                <p class="web-setup-models">nt GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">nt OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Miinimum</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bitine) või uuem</li>
                         <li><i class="bi bi-cpu"></i> 4 CPU tuuma</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB vaba kettaruumi</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB vaba kettaruumi</li>
                         <li><i class="bi bi-cloud"></i> Internet (allalaadimiseks ja API-režiimi jaoks)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Soovitatav</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bitine)</li>
                         <li><i class="bi bi-cpu"></i> 8+ CPU tuuma</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB vaba kettaruumi (Qwen3 30B jaoks)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX või uuem AMD kaart, 4+ GB VRAM-i (soovitatavalt 12 GB)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB vaba kettaruumi (Inkling 2 Mini jaoks)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Ilma eraldi graafikakaardita töötavad kohalikud mudelid samuti – lihtsalt aeglasemalt. Suurima kiiruse jaoks töötab API lõpp-punkt ka nõrgemal riistvaral.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Kas mul on vaja võimsat graafikakaarti?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Ei. Kohalike mudelite sujuvaks tööks on vaja ainult
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Need töötavad ka täiesti ilma eraldi GPU-ta - siis võtab kaaskirja koostamine veidi kauem. Kui soovite maksimaalset kiirust, saate selle asemel ühendada oma API (OpenAI, OpenRouter, Ollama ...) ega vaja üldse kohalikku arvutusvõimsust.</div></details>
+                <div class="web-faq-body">Ei. Kohalik mudel Qwen3.5 4B töötab igas arvutis, kus on
+                    <strong>8 GB RAM</strong>. Graafikakaart teeb selle kiiremaks; NVIDIA RTX või AMD Radeon RX 7000/9000 graafikakaardiga kasutab LetterLoom suuremat mudelit Inkling 2 Mini. Kui soovite maksimaalset kiirust, saate selle asemel ühendada oma API (OpenAI, OpenRouter, Ollama ...) ega vaja üldse kohalikku arvutusvõimsust.</div></details>
 
             <details class="web-faq-item"><summary><span>Kuhu minu andmed lähevad (CV, töökuulutus, kaaskiri)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Laadi tasuta alla</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Või laadige alla kaasaskantav versioon (paigaldada pole vaja)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/et/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Praktilised AI-tööriistad Windowsile ja .NET-ile. Õiglased ühekordsed hinnad ja avatud lähtekood MIT-litsentsi all.</p></div>
 
             <div class="web-footer-col"><h4>Rakendused</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/et/legal/withdrawal/">Taganemisõigus</a></li>
                     <li><a href="/et/contact/">Kontaktivorm</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Loodud .NET 11 ja Blazor WASM-iga</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/sl/letterloom/"/>
     <meta property="og:title" content="LetterLoom - spremna pisma, ki res ustrezajo"/>
     <meta property="og:description" content="LetterLoom analizira oglas za delo, ga primerja z vašim življenjepisom in ustvari individualno, profesionalno spremno pismo – lokalno na vašem računalniku ali prek vašega API."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sl/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/sl/" class="web-nav-link">Domov</a><a href="/sl/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sl/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/sl/opensource/" class="web-nav-link">Odprta koda</a>
             <a href="/sl/pricing/" class="web-nav-link">Cenik</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>Enkratnih 39 EUR</strong>
                     <span>brez naročnine, brez skritih stroškov</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>Zadošča 8 GB VRAM-a</strong>
-                    <span>ali celo brez GPE</span></div></div>
+                <div><strong>8 GB RAM-a je dovolj</strong>
+                    <span>grafična kartica ni potrebna</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Približno 80 jezikov</strong>
                     <span>za vmesnik – pisma v jeziku oglasa</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Brez interneta, ključa API in registracije.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Potrebne je nekaj strojne opreme</strong>
-                            <span>Lokalni modeli gladko tečejo že z 8 GB VRAM-a in 16 GB RAM-a – deluje tudi brez GPE, le počasneje.</span></div></div>
+                            <span>Lokalni model deluje na vsakem računalniku z 8 GB RAM-a – z grafično kartico je hitrejši.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Počasneje</strong>
                             <span>Spremno pismo glede na strojno opremo traja 1–5 minut.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Naše priporočilo:</strong>
                 Lokalna UI deluje že z
-                <strong>8 GB VRAM</strong>
-                (ali celo brez GPE, le počasneje) in
-                <strong>16 GB RAM</strong>.
-                Kdor ima 32 GB RAM-a in 20 GB prostega prostora, lahko uporabi večji Qwen3 30B in dobi še boljša spremna pisma. Za največjo hitrost brez lastne strojne opreme je primerna končna točka API (npr. OpenAI, OpenRouter, Azure OpenAI ali lokalna Ollama). Čarovnik za pripravo samodejno zazna vašo strojno opremo in predlaga pravo prednastavitev.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                z grafično kartico ali brez nje.
+                Z grafično kartico NVIDIA RTX ali AMD Radeon RX 7000/9000 LetterLoom uporabi večji Inkling 2 Mini s pogonom Strata in napiše še boljša spremna pisma. Za največjo hitrost brez lastne strojne opreme je primerna končna točka API (npr. OpenAI, OpenRouter, Mistral ali lokalna Ollama). Čarovnik za pripravo samodejno zazna vašo strojno opremo in predlaga pravo prednastavitev.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Namestitev in priprava</h2>
-            <p>Pripravljeno za uporabo v nekaj minutah. Deluje že z 8 GB VRAM-a (ali brez GPE). Čarovnik za pripravo vas po korakih vodi skozi konfiguracijo – vključno s preverjanjem strojne opreme in prenosom modela.</p></div>
+            <p>Pripravljeno za uporabo v nekaj minutah. Deluje že z 8 GB RAM-a, z grafično kartico ali brez nje. Čarovnik za pripravo vas po korakih vodi skozi konfiguracijo – vključno s preverjanjem strojne opreme in prenosom modela.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Prenesite in zaženite</h3>
@@ -489,38 +488,14 @@
                 <p>Čarovnik zazna vašo strojno opremo (CPE, RAM, VRAM, prostor) in predlaga pravo prednastavitev.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Nastavite modele</h3>
-                <p>Lokalni modeli se prenesejo samodejno (10–20 GB); nato zaženete pogon v stranski vrstici. Ali pa vnesete svojo končno točko API.</p></div>
+                <p>Lokalni modeli se prenesejo samodejno (3–11 GB); nato zaženete pogon v stranski vrstici. Ali pa vnesete svojo končno točko API.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Začnite</h3>
                 <p>Ime, e-pošto in kraj za podpis vnesite v Nastavitve → Osebni podatki. Nato dodajte življenjepis in oglas ter ustvarite spremno pismo.</p></div></div>
 
-        <h3 class="web-setup-subhead">Štiri različice priprave</h3>
+        <h3 class="web-setup-subhead">Tri različice priprave</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Priporočeno za zmogljive računalnike</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Lokalno – Qwen3 30B</h4>
-                <p>Najboljša lokalna kakovost. Deluje tudi z 8 GB VRAM-a – počasneje, a v celoti.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (neobvezno)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB prosto</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Za srednje zmogljivo strojno opremo</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Lokalno – Qwen2.5 14B</h4>
-                <p>Hitrejši in manj zahteven. Dobra kakovost za večino prijav.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (neobvezno)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB prosto</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">Za kartice RTX in novejše AMD</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Za kartice RTX in novejše AMD</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Lokalno – Inkling 2 Mini (Strata)</h4>
                 <p>Teče z ločeno aplikacijo Strata. Uporablja grafično kartico, preostanek teče iz RAM-a.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">Za vsak računalnik</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokalno – Qwen3.5 4B</h4>
+                <p>Deluje na vsakem računalniku z llama-server: na grafični kartici, če jo ima, sicer na procesorju.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (neobvezno)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB prosto</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">Za šibkejše računalnike</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Vaš API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetna povezava</li>
                     <li><i class="bi bi-key"></i> Ključ API</li>
                     <li><i class="bi bi-speedometer2"></i> Največja hitrost</li></ul>
-                <p class="web-setup-models">npr. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">npr. OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Najmanj</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bitni) ali novejši</li>
                         <li><i class="bi bi-cpu"></i> 4 jedra CPE</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB prostega prostora na disku</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB prostega prostora na disku</li>
                         <li><i class="bi bi-cloud"></i> Internet (za prenos in način API)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Priporočeno</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bitni)</li>
                         <li><i class="bi bi-cpu"></i> 8+ jeder CPE</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB prostega prostora na disku (za Qwen3 30B)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX ali novejša kartica AMD, 4+ GB VRAM-a (priporočenih 12 GB)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB prostega prostora na disku (za Inkling 2 Mini)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Brez namenske grafične kartice lokalni modeli tudi delujejo – le počasneje. Za največjo hitrost končna točka API deluje tudi na šibkejši strojni opremi.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Ali potrebujem zmogljivo grafično kartico?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Ne. Lokalni modeli gladko tečejo z
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Delujejo tudi povsem brez namenske GPE – spremno pismo takrat traja nekoliko dlje. Če želite največjo hitrost, lahko namesto tega povežete svoj API (OpenAI, OpenRouter, Ollama ...) in ne potrebujete nobene lokalne računske moči.</div></details>
+                <div class="web-faq-body">Ne. Lokalni model Qwen3.5 4B deluje na vsakem računalniku z
+                    <strong>8 GB RAM</strong>. Grafična kartica ga pospeši; z grafično kartico NVIDIA RTX ali AMD Radeon RX 7000/9000 LetterLoom uporabi večji Inkling 2 Mini. Če želite največjo hitrost, lahko namesto tega povežete svoj API (OpenAI, OpenRouter, Ollama ...) in sploh ne potrebujete lokalne računske moči.</div></details>
 
             <details class="web-faq-item"><summary><span>Kam gredo moji podatki (življenjepis, oglas, spremno pismo)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Prenesi brezplačno</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Ali pa prenesite prenosno različico (namestitev ni potrebna)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sl/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Praktična orodja z UI za Windows in .NET. Poštene enkratne cene in odprta koda pod licenco MIT.</p></div>
 
             <div class="web-footer-col"><h4>Aplikacije</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/sl/legal/withdrawal/">Pravica do odstopa od pogodbe</a></li>
                     <li><a href="/sl/contact/">Kontaktni obrazec</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Narejeno z .NET 11 in Blazor WASM</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

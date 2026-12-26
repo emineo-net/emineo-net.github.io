@@ -103,7 +103,7 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/letterloom/"/>
     <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/letterloom/"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="NetAi"/>
+    <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/sv/letterloom/"/>
     <meta property="og:title" content="LetterLoom - personliga brev som verkligen passar"/>
     <meta property="og:description" content="LetterLoom analyserar jobbannonsen, jämför den med ditt CV och skapar ett individuellt, professionellt personligt brev - lokalt på din dator eller via ditt eget API."/>
@@ -180,19 +180,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.ln65frxde4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=" />
+    <link href="_framework/dotnet.po4fn1htin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.ln65frxde4.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.po4fn1htin.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
-    "./_framework/dotnet.ln65frxde4.js": "sha256-8btrNfogXJhB3YtJLy3t1ipkbDwXCaUZ2uhwuQUaeY4=",
+    "./_framework/dotnet.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.po4fn1htin.js": "sha256-eTCe6P7OKtk6Ip2/mmdph710kr7ObN5nZ9oeE78uFrw=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -201,7 +201,7 @@
 <body>
 <div id="app">
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
-            <span>NetAi</span></a>
+            <span>Emineo</span></a>
 
         <nav class="web-nav"><a href="/sv/" class="web-nav-link">Start</a><a href="/sv/smartmediaorganizer/" class="web-nav-link">SmartMediaOrganizer</a><a href="/sv/letterloom/" class="web-nav-link active" aria-current="page">LetterLoom</a><a href="/sv/opensource/" class="web-nav-link">Öppen källkod</a>
             <a href="/sv/pricing/" class="web-nav-link">Priser</a></nav>
@@ -250,8 +250,8 @@
                 <div><strong>EUR 39 engångsköp</strong>
                     <span>ingen prenumeration, inga dolda kostnader</span></div></div>
             <div class="web-stat"><i class="bi bi-gpu-card"></i>
-                <div><strong>8 GB VRAM räcker</strong>
-                    <span>eller till och med utan grafikkort</span></div></div>
+                <div><strong>8 GB RAM räcker</strong>
+                    <span>inget grafikkort behövs</span></div></div>
             <div class="web-stat"><i class="bi bi-translate"></i>
                 <div><strong>Cirka 80 språk</strong>
                     <span>för gränssnittet – brev på jobbannonsens språk</span></div></div></div></div></section>
@@ -394,7 +394,7 @@
                             <span>Inget internet, ingen API-nyckel och ingen registrering krävs.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Kräver viss maskinvara</strong>
-                            <span>De lokala modellerna körs smidigt med bara 8 GB VRAM och 16 GB RAM - det fungerar även utan grafikkort, bara långsammare.</span></div></div>
+                            <span>Den lokala modellen körs på alla datorer med 8 GB RAM - med grafikkort går det snabbare.</span></div></div>
                     <div class="web-compare-con"><i class="bi bi-exclamation-triangle-fill"></i>
                         <div><strong>Långsammare</strong>
                             <span>Ett personligt brev tar 1-5 minuter beroende på maskinvaran.</span></div></div></div></div>
@@ -425,10 +425,9 @@
         <div class="web-compare-tip"><i class="bi bi-lightbulb"></i>
             <p><strong>Vår rekommendation:</strong>
                 Lokal AI klarar sig med bara
-                <strong>8 GB VRAM</strong>
-                (eller till och med utan grafikkort, bara långsammare) och
-                <strong>16 GB RAM</strong>.
-                Har du 32 GB RAM och 20 GB ledigt lagringsutrymme kan du använda den större Qwen3 30B och få ännu bättre personliga brev. För maximal hastighet utan egen maskinvara passar en API-slutpunkt (t.ex. OpenAI, OpenRouter, Azure OpenAI eller en lokal Ollama). Konfigurationsguiden identifierar din maskinvara automatiskt och föreslår rätt förinställning.</p></div></div></section>
+                <strong>8 GB RAM</strong>,
+                med eller utan grafikkort.
+                Med ett NVIDIA RTX- eller AMD Radeon RX 7000/9000-kort använder LetterLoom den större Inkling 2 Mini med Strata-motorn och skriver ännu bättre personliga brev. För maximal hastighet utan egen maskinvara passar en API-slutpunkt (t.ex. OpenAI, OpenRouter, Mistral eller en lokal Ollama). Konfigurationsguiden identifierar din maskinvara automatiskt och föreslår rätt förinställning.</p></div></div></section>
 
 
 
@@ -479,7 +478,7 @@
 
 
 <section id="setup" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Installation och konfiguration</h2>
-            <p>Klart att använda på några minuter. Körs med bara 8 GB VRAM (eller utan grafikkort). Konfigurationsguiden leder dig steg för steg - inklusive maskinvarukontroll och nedladdning av modell.</p></div>
+            <p>Klart att använda på några minuter. Körs med bara 8 GB RAM, med eller utan grafikkort. Konfigurationsguiden leder dig steg för steg - inklusive maskinvarukontroll och nedladdning av modell.</p></div>
 
         <div class="web-setup-steps"><div class="web-setup-step"><div class="web-setup-num">1</div>
                 <h3>Ladda ner och starta</h3>
@@ -489,38 +488,14 @@
                 <p>Guiden identifierar din maskinvara (CPU, RAM, VRAM, lagring) och föreslår rätt förinställning.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">3</div>
                 <h3>Konfigurera modellerna</h3>
-                <p>Lokala modeller laddas ned automatiskt (10–20 GB); sedan startar du motorn i sidofältet. Eller så anger du din egen API-slutpunkt.</p></div>
+                <p>Lokala modeller laddas ned automatiskt (3–11 GB); sedan startar du motorn i sidofältet. Eller så anger du din egen API-slutpunkt.</p></div>
             <div class="web-setup-step"><div class="web-setup-num">4</div>
                 <h3>Kom igång</h3>
                 <p>Ange ditt namn, din e-post och din ort under Inställningar → Personuppgifter för underskriften. Lägg sedan till ditt CV och en jobbannons och skapa det personliga brevet.</p></div></div>
 
-        <h3 class="web-setup-subhead">De fyra konfigurationsvarianterna</h3>
+        <h3 class="web-setup-subhead">De tre konfigurationsvarianterna</h3>
 
-        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">Rekommenderas för kraftfulla datorer</div>
-                <div class="web-setup-icon"><i class="bi bi-stars"></i></div>
-                <h4>Lokal - Qwen3 30B</h4>
-                <p>Bästa lokala kvaliteten. Körs även med 8 GB VRAM - långsammare, men fullt funktionsduglig.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfritt)</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB ledigt</li></ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">För maskinvara i mellanklassen</div>
-                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-                <h4>Lokal - Qwen2.5 14B</h4>
-                <p>Snabbare och mindre krävande. Bra kvalitet för de flesta ansökningar.</p>
-                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 8+ GB VRAM (valfritt)</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB ledigt</li></ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p></div>
-
-            
-            <div class="web-setup-card"><div class="web-setup-badge light">För RTX-kort och nyare AMD-kort</div>
+        <div class="web-setup-grid"><div class="web-setup-card recommended"><div class="web-setup-badge">För RTX-kort och nyare AMD-kort</div>
                 <div class="web-setup-icon"><i class="bi bi-layers-fill"></i></div>
                 <h4>Lokal - Inkling 2 Mini (Strata)</h4>
                 <p>Körs med den separata appen Strata. Använder grafikkortet, resten körs från RAM.</p>
@@ -532,6 +507,18 @@
                 </p></div>
 
             
+            <div class="web-setup-card"><div class="web-setup-badge light">För alla datorer</div>
+                <div class="web-setup-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Lokal - Qwen3.5 4B</h4>
+                <p>Körs på alla datorer med llama-server: på grafikkortet om det finns ett, annars på processorn.</p>
+                <ul class="web-setup-specs"><li><i class="bi bi-memory"></i> 4+ GB VRAM (valfritt)</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB ledigt</li></ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
+                </p></div>
+
+            
             <div class="web-setup-card"><div class="web-setup-badge light">För svagare datorer</div>
                 <div class="web-setup-icon"><i class="bi bi-cloud-fill"></i></div>
                 <h4>Eget API</h4>
@@ -539,7 +526,7 @@
                 <ul class="web-setup-specs"><li><i class="bi bi-wifi"></i> Internetanslutning</li>
                     <li><i class="bi bi-key"></i> API-nyckel</li>
                     <li><i class="bi bi-speedometer2"></i> Maximal hastighet</li></ul>
-                <p class="web-setup-models">t.ex. GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                <p class="web-setup-models">t.ex. OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p></div></div>
 
         
@@ -548,15 +535,15 @@
             <div class="web-sysreq-grid"><div class="web-sysreq-col"><h4>Minimikrav</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 10 (64-bitars) eller senare</li>
                         <li><i class="bi bi-cpu"></i> 4 CPU-kärnor</li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
-                        <li><i class="bi bi-hdd"></i> 10 GB ledigt diskutrymme</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
+                        <li><i class="bi bi-hdd"></i> 5 GB ledigt diskutrymme</li>
                         <li><i class="bi bi-cloud"></i> Internet (för nedladdning och API-läge)</li></ul></div>
                 <div class="web-sysreq-col recommended"><h4>Rekommenderas</h4>
                     <ul><li><i class="bi bi-windows"></i> Windows 11 (64-bitars)</li>
                         <li><i class="bi bi-cpu"></i> 8+ CPU-kärnor</li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
-                        <li><i class="bi bi-hdd"></i> 20 GB ledigt diskutrymme (för Qwen3 30B)</li></ul></div></div>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> NVIDIA RTX eller nyare AMD-kort, 4+ GB VRAM (12 GB rekommenderas)</li>
+                        <li><i class="bi bi-hdd"></i> 12 GB ledigt diskutrymme (för Inkling 2 Mini)</li></ul></div></div>
             <p class="web-sysreq-note"><i class="bi bi-info-circle"></i>
                 Utan ett separat grafikkort fungerar de lokala modellerna också – bara långsammare. För maximal hastighet fungerar en API-slutpunkt även på svagare hårdvara.</p></div>
 
@@ -584,8 +571,8 @@
 
             <details class="web-faq-item"><summary><span>Behöver jag ett kraftfullt grafikkort?</span>
                     <i class="bi bi-chevron-down"></i></summary>
-                <div class="web-faq-body">Nej. De lokala modellerna körs smidigt med
-                    <strong>8 GB VRAM and 16 GB RAM</strong>. Det fungerar också helt utan separat grafikkort - då tar ett personligt brev lite längre tid. Vill du ha maximal hastighet kan du i stället ansluta ett eget API (OpenAI, OpenRouter, Ollama ...) och behöver då ingen lokal beräkningskraft alls.</div></details>
+                <div class="web-faq-body">Nej. Den lokala modellen Qwen3.5 4B körs på alla datorer med
+                    <strong>8 GB RAM</strong>. Ett grafikkort gör den snabbare; med ett NVIDIA RTX- eller AMD Radeon RX 7000/9000-kort använder LetterLoom den större Inkling 2 Mini. Vill du ha maximal hastighet kan du i stället ansluta ditt eget API (OpenAI, OpenRouter, Ollama ...) och behöver då ingen lokal datorkraft alls.</div></details>
 
             <details class="web-faq-item"><summary><span>Vart tar mina data vägen (CV, jobbannons, personligt brev)?</span>
                     <i class="bi bi-chevron-down"></i></summary>
@@ -643,7 +630,7 @@
                 <span>Ladda ner gratis</span></a><div style="margin-top: 1rem;"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/letterloom-v1.0.3/LetterLoom-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
                         Eller ladda ner den portabla versionen (ingen installation krävs)</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
-                    <span>NetAi</span></a>
+                    <span>Emineo</span></a>
                 <p>Praktiska AI-verktyg för Windows och .NET. Schysta engångspriser och öppen källkod under MIT.</p></div>
 
             <div class="web-footer-col"><h4>Appar</h4>
@@ -660,7 +647,7 @@
                     <li><a href="/sv/legal/withdrawal/">Ångerrätt</a></li>
                     <li><a href="/sv/contact/">Kontaktformulär</a></li></ul></div></div>
 
-        <div class="web-footer-bottom"><span>© 2026 NetAi</span>
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
             <span>-</span>
             <span>Gjort med .NET 11 och Blazor WASM</span></div></div></footer></div>
 
@@ -677,7 +664,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- NetAi/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 
