@@ -54,9 +54,9 @@ DESCRIPTIONS = {
                                     "are never touched.",),
     "/opensource/test-generator": ("Analyses your code with the C# compiler, gives the model a fixed test skeleton and "
                                    "keeps only tests that build - from your build (NuGet) or from the netai command line.",),
-    "/legal/imprint": ("Imprint of NetAi, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
-    "/legal/privacy": ("How NetAi handles personal data on this website and in LetterLoom and SmartMediaOrganizer.",),
-    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and SmartMediaOrganizer by NetAi.",),
+    "/legal/imprint": ("Imprint of Emineo, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
+    "/legal/privacy": ("How Emineo handles personal data on this website and in LetterLoom and SmartMediaOrganizer.",),
+    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and SmartMediaOrganizer by Emineo.",),
     "/legal/withdrawal": ("Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer.",),
 }
 # Pages whose content exists only in English: every language version names the English page as canonical and gets no

@@ -176,7 +176,7 @@ def page(lang: str, path: str, title: str, description: str, body: str, alternat
     prefix = SITE_LANGS.get(lang, "")
     extra = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE + p}">\n' for l, p in (alternates or {}).items())
     if feed:
-        extra += f'<link rel="alternate" type="application/rss+xml" title="NetAi {t(lang, "blog")}" href="/blog/{lang}/feed.xml">\n'
+        extra += f'<link rel="alternate" type="application/rss+xml" title="Emineo {t(lang, "blog")}" href="/blog/{lang}/feed.xml">\n'
     if data:
         # "<" must not end the script element
         extra += '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
@@ -185,12 +185,12 @@ def page(lang: str, path: str, title: str, description: str, body: str, alternat
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} - NetAi</title>
+<title>{e(title)} - Emineo</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <meta property="og:type" content="{"article" if data else "website"}">
-<meta property="og:site_name" content="NetAi">
+<meta property="og:site_name" content="Emineo">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
@@ -199,7 +199,7 @@ def page(lang: str, path: str, title: str, description: str, body: str, alternat
 {extra}<style>{CSS}</style>
 </head>
 <body>
-<header><a href="{prefix}/"><strong>NetAi</strong></a><a href="/blog/{lang}/">{t(lang, "blog")}</a>
+<header><a href="{prefix}/"><strong>Emineo</strong></a><a href="/blog/{lang}/">{t(lang, "blog")}</a>
 <a href="{prefix}/smartmediaorganizer/">SmartMediaOrganizer</a><a href="{prefix}/letterloom/">LetterLoom</a></header>
 <main>
 <h1>{html.escape(title)}</h1>
@@ -246,7 +246,7 @@ def rss(lang: str, articles: list[dict]) -> str:
         return (f'<item><title>{html.escape(a["title"])}</title><link>{SITE + a["path"]}</link><guid>{SITE + a["path"]}</guid>'
                 f'<pubDate>{email.utils.format_datetime(date)}</pubDate><description>{html.escape(a["description"])}</description></item>\n')
 
-    return (f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel>\n<title>NetAi {t(lang, "blog")}</title>'
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel>\n<title>Emineo {t(lang, "blog")}</title>'
             f'<link>{SITE}/blog/{lang}/</link><description>SmartMediaOrganizer, LetterLoom</description><language>{lang}</language>\n'
             + "".join(item(a) for a in articles[:MAX_FEED]) + "</channel></rss>\n")
 
@@ -268,7 +268,7 @@ def main() -> None:
         same = {b["lang"]: b["path"] for b in articles if b["lang"] == a["lang"] and b is a or a.get("key") and b.get("key") == a["key"]}
         data = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"], "description": a["description"],
                 "datePublished": a["date"], "inLanguage": a["lang"], "mainEntityOfPage": SITE + a["path"],
-                "author": {"@type": "Organization", "name": "NetAi", "url": SITE + "/"}}
+                "author": {"@type": "Organization", "name": "Emineo", "url": SITE + "/"}}
         write(a["path"], page(a["lang"], a["path"], a["title"], a["description"],
                               f'<p class="meta">{show_date(a["lang"], a["date"])}</p>\n' + markdown(a["body"]), same if len(same) > 1 else None, data, feed=True))
 

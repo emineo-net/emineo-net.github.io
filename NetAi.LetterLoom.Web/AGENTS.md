@@ -1,6 +1,6 @@
 # NetAi.LetterLoom.Web (Blazor WebAssembly, statisch)
 
-Rein clientseitige Website ohne eigenes Backend: die NetAi-Portfolio-Seite unter https://emineo-net.com/.
+Rein clientseitige Website ohne eigenes Backend: die Emineo-Portfolio-Seite unter https://emineo-net.com/.
 Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
 Links immer relativ zur Base schreiben (`contact`, nicht `/contact`), damit ein späterer Unterpfad oder eine
 eigene Domain nichts bricht. Installer (*.exe) werden nicht mit deployt, sondern über GitHub Releases verlinkt
