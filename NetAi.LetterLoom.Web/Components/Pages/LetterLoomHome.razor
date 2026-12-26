@@ -101,8 +101,8 @@
             <div class="web-stat">
                 <i class="bi bi-gpu-card"></i>
                 <div>
-                    <strong>@Loc["8 GB VRAM is enough"]</strong>
-                    <span>@Loc["or even without a GPU"]</span>
+                    <strong>@Loc["8 GB RAM is enough"]</strong>
+                    <span>@Loc["no graphics card needed"]</span>
                 </div>
             </div>
             <div class="web-stat">
@@ -353,7 +353,7 @@
                         <i class="bi bi-exclamation-triangle-fill"></i>
                         <div>
                             <strong>@Loc["Some hardware required"]</strong>
-                            <span>@Loc["The local models run smoothly with just 8 GB VRAM and 16 GB RAM - it also works without a GPU, just slower."]</span>
+                            <span>@Loc["The local model runs on any PC with 8 GB RAM - with a graphics card it is faster."]</span>
                         </div>
                     </div>
                     <div class="web-compare-con">
@@ -427,10 +427,9 @@
             <p>
                 <strong>@Loc["Our recommendation:"]</strong>
                 @Loc["Local AI runs with just"]
-                <strong>8 GB VRAM</strong>
-                @Loc["(or even without a GPU, just slower) and"]
-                <strong>16 GB RAM</strong>.
-                @Loc["Those with 32 GB RAM and 20 GB free storage can use the larger Qwen3 30B and get even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Azure OpenAI, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset."]
+                <strong>8 GB RAM</strong>,
+                @Loc["with or without a graphics card."]
+                @Loc["With an NVIDIA RTX or AMD Radeon RX 7000/9000 card, LetterLoom uses the larger Inkling 2 Mini with the Strata engine and writes even better cover letters. For maximum speed without your own hardware, an API endpoint is suitable (e.g. OpenAI, OpenRouter, Mistral, or a local Ollama). The setup wizard automatically detects your hardware and suggests the right preset."]
             </p>
         </div>
     </div>
@@ -534,7 +533,7 @@
         <div class="web-section-head">
             <h2>@Loc["Installation and setup"]</h2>
             <p>
-                @Loc["Ready to use in a few minutes. Runs with just 8 GB VRAM (or without GPU). The setup wizard guides you step by step through the configuration - including hardware check and model download."]
+                @Loc["Ready to use in a few minutes. Runs with just 8 GB RAM, with or without a graphics card. The setup wizard guides you step by step through the configuration - including hardware check and model download."]
             </p>
         </div>
 
@@ -552,7 +551,7 @@
             <div class="web-setup-step">
                 <div class="web-setup-num">3</div>
                 <h3>@Loc["Configure models"]</h3>
-                <p>@Loc["Local models are downloaded automatically (10-20 GB); then you start the engine in the sidebar. Or you enter your own API endpoint."]</p>
+                <p>@Loc["Local models are downloaded automatically (3-11 GB); then you start the engine in the sidebar. Or you enter your own API endpoint."]</p>
             </div>
             <div class="web-setup-step">
                 <div class="web-setup-num">4</div>
@@ -561,48 +560,12 @@
             </div>
         </div>
 
-        <h3 class="web-setup-subhead">@Loc["The four setup variants"]</h3>
+        <h3 class="web-setup-subhead">@Loc["The three setup variants"]</h3>
 
         <div class="web-setup-grid">
-            <!-- Local Large -->
-            <div class="web-setup-card recommended">
-                <div class="web-setup-badge">@Loc["Recommended for strong PCs"]</div>
-                <div class="web-setup-icon">
-                    <i class="bi bi-stars"></i>
-                </div>
-                <h4>@Loc["Local - Qwen3 30B"]</h4>
-                <p>@Loc["Best local quality. Also runs with 8 GB VRAM - slower, but fully functional."]</p>
-                <ul class="web-setup-specs">
-                    <li><i class="bi bi-memory"></i> 8+ GB VRAM (@Loc["optional"])</li>
-                    <li><i class="bi bi-cpu"></i> 32+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 20+ GB @Loc["free"]</li>
-                </ul>
-                <p class="web-setup-models">
-                    Qwen3-30B-A3B-Instruct
-                </p>
-            </div>
-
-            <!-- Local Small -->
-            <div class="web-setup-card">
-                <div class="web-setup-badge light">@Loc["For mid-range hardware"]</div>
-                <div class="web-setup-icon">
-                    <i class="bi bi-lightning-charge-fill"></i>
-                </div>
-                <h4>@Loc["Local - Qwen2.5 14B"]</h4>
-                <p>@Loc["Faster and less demanding. Good quality for most applications."]</p>
-                <ul class="web-setup-specs">
-                    <li><i class="bi bi-memory"></i> 8+ GB VRAM (@Loc["optional"])</li>
-                    <li><i class="bi bi-cpu"></i> 16+ GB RAM</li>
-                    <li><i class="bi bi-hdd"></i> 10+ GB @Loc["free"]</li>
-                </ul>
-                <p class="web-setup-models">
-                    Qwen2.5-14B-Instruct
-                </p>
-            </div>
-
             <!-- Local Strata -->
-            <div class="web-setup-card">
-                <div class="web-setup-badge light">
+            <div class="web-setup-card recommended">
+                <div class="web-setup-badge">
                     @(IsStrataReleased ? Loc["For RTX and recent AMD cards"] : Loc["Coming with the next update"])
                 </div>
                 <div class="web-setup-icon">
@@ -617,6 +580,24 @@
                 </ul>
                 <p class="web-setup-models">
                     Inkling-2-Mini-SQ-10
+                </p>
+            </div>
+
+            <!-- Local llama-server -->
+            <div class="web-setup-card">
+                <div class="web-setup-badge light">@Loc["For every PC"]</div>
+                <div class="web-setup-icon">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <h4>@Loc["Local - Qwen3.5 4B"]</h4>
+                <p>@Loc["Runs on every PC with llama-server: on the graphics card if it has one, otherwise on the processor."]</p>
+                <ul class="web-setup-specs">
+                    <li><i class="bi bi-memory"></i> 4+ GB VRAM (@Loc["optional"])</li>
+                    <li><i class="bi bi-cpu"></i> 8+ GB RAM</li>
+                    <li><i class="bi bi-hdd"></i> 5+ GB @Loc["free"]</li>
+                </ul>
+                <p class="web-setup-models">
+                    Qwen3.5-4B
                 </p>
             </div>
 
@@ -640,7 +621,7 @@
                     </li>
                 </ul>
                 <p class="web-setup-models">
-                    @Loc["e.g."] GPT-4o, OpenRouter, Azure OpenAI, Ollama
+                    @Loc["e.g."] OpenAI, OpenRouter, Mistral, Groq, DeepSeek, Ollama, LM Studio
                 </p>
             </div>
         </div>
@@ -661,9 +642,9 @@
                         <li>
                             <i class="bi bi-cpu"></i> @Loc["4 CPU cores"]
                         </li>
-                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-memory"></i> 8 GB RAM</li>
                         <li>
-                            <i class="bi bi-hdd"></i> @Loc["10 GB free disk space"]
+                            <i class="bi bi-hdd"></i> @Loc["5 GB free disk space"]
                         </li>
                         <li>
                             <i class="bi bi-cloud"></i> @Loc["Internet (for download and API mode)"]
@@ -679,10 +660,10 @@
                         <li>
                             <i class="bi bi-cpu"></i> @Loc["8+ CPU cores"]
                         </li>
-                        <li><i class="bi bi-memory"></i> 32 GB RAM</li>
-                        <li><i class="bi bi-gpu-card"></i> 8+ GB VRAM (NVIDIA / AMD / Intel Arc)</li>
+                        <li><i class="bi bi-memory"></i> 16 GB RAM</li>
+                        <li><i class="bi bi-gpu-card"></i> @Loc["NVIDIA RTX or recent AMD card, 4+ GB VRAM (12 GB recommended)"]</li>
                         <li>
-                            <i class="bi bi-hdd"></i> @Loc["20 GB free disk space (for Qwen3 30B)"]
+                            <i class="bi bi-hdd"></i> @Loc["12 GB free disk space (for Inkling 2 Mini)"]
                         </li>
                     </ul>
                 </div>
@@ -748,8 +729,8 @@
                     <i class="bi bi-chevron-down"></i>
                 </summary>
                 <div class="web-faq-body">
-                    @Loc["No. The local models run smoothly with"]
-                    <strong>8 GB VRAM and 16 GB RAM</strong>@Loc[". It also works entirely without a dedicated GPU - then a cover letter takes a bit longer. If you want maximum speed, you can connect your own API (OpenAI, OpenRouter, Ollama ...) instead and don't need any local computing power at all."]
+                    @Loc["No. The local model Qwen3.5 4B runs on any PC with"]
+                    <strong>8 GB RAM</strong>@Loc[". A graphics card makes it faster; with an NVIDIA RTX or AMD Radeon RX 7000/9000 card, LetterLoom uses the larger Inkling 2 Mini. If you want maximum speed, you can connect your own API (OpenAI, OpenRouter, Ollama ...) instead and don't need any local computing power at all."]
                 </div>
             </details>
 
