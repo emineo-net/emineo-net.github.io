@@ -37,9 +37,11 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
 - **Kein Service Worker:** Die Seite ist keine PWA (kein Manifest, kein Offline-Cache, keine Registrierung).
   `wwwroot/service-worker.js` meldet nur Service Worker ab, die Browser früher registriert haben, und löscht deren Cache.
   Datei nicht löschen und keinen `fetch`-Handler hinzufügen.
-- **Besucherzähler:** `wwwroot/js/visits.js` (GoatCounter, ohne Cookies) zählt Blazor-Seiten und Blog. Die Kennung steht nur dort;
-  mit `REPLACE_ME` ist der Zähler aus. MediaLoomPromo (Repo MediaLoom) liest die Kennung aus der Zeile `var site = '...'`.
-  Was gesendet wird, muss zum Abschnitt „Website Statistics“ in `PrivacyPolicy.razor` passen.
+- **Besucherzähler:** `wwwroot/js/visits.js` zählt Blazor-Seiten und Blog selbst, ohne Drittanbieter und ohne Cookies, über die
+  Supabase-Function `site-visits` (Repo MediaLoom, `supabase/functions/site-visits`, Tabelle `supabase/site_visits.sql`). Gespeichert
+  werden nur Tageswerte je Seite, Herkunfts-Host und Kampagne. Die Adresse steht nur in `visits.js`; leer ist der Zähler aus.
+  MediaLoomPromo liest sie aus der Zeile `var endpoint = '...'`. Was gesendet und gespeichert wird, muss zum Abschnitt
+  „Website Statistics“ in `PrivacyPolicy.razor` passen.
 - **Blog:** `/blog/...` sind fertige HTML-Seiten, die `.github/scripts/blog.py` beim Deploy aus `blog/` (Repo-Wurzel) erzeugt.
   Blazor kennt diese Routen nicht: Links dorthin brauchen `target="_top"`. Beim lokalen Start gibt es den Blog nicht.
 - **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
