@@ -104,17 +104,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.0mzdydcsa3.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-iGuVjBySRGhVWB/yp4kTAeY2KxW9aF1yr7ZW92fQWX8=" />
+    <link href="_framework/dotnet.7qrbnms0yc.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-4U9owBS8Mcys3SJE5+6Imeqtf5vDb2o5KmKk084XVHk=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.0mzdydcsa3.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.7qrbnms0yc.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.0mzdydcsa3.js": "sha256-iGuVjBySRGhVWB/yp4kTAeY2KxW9aF1yr7ZW92fQWX8=",
-    "./_framework/dotnet.js": "sha256-iGuVjBySRGhVWB/yp4kTAeY2KxW9aF1yr7ZW92fQWX8=",
+    "./_framework/dotnet.7qrbnms0yc.js": "sha256-4U9owBS8Mcys3SJE5+6Imeqtf5vDb2o5KmKk084XVHk=",
+    "./_framework/dotnet.js": "sha256-4U9owBS8Mcys3SJE5+6Imeqtf5vDb2o5KmKk084XVHk=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -307,24 +307,26 @@
 
         <section><h2 class="h4 mb-3">7. Website Statistics</h2>
             <p>
-                On this website we count page views with <strong>GoatCounter</strong> (goatcounter.com, operated from Ireland)
-                to see which pages and links are used. No cookies are set and nothing is stored on your device for this.
-                The applications themselves are not affected.
+                On this website we count page views ourselves, without an analytics service, to see which pages and links
+                are used. No cookies are set and nothing is stored on your device for this. The applications themselves are
+                not affected.
             </p>
             <p>
-                When you open a page, your browser sends GoatCounter the page address, the page you came from and, if you
-                followed one of our own links, the name of that campaign. As with any web request, GoatCounter also receives
-                your IP address and browser details. According to GoatCounter, the IP address is kept only in memory for up to
-                8 hours to recognize repeated visits and is never stored. What is stored are totals per page, for example the
-                number of visits, countries, languages, browsers and operating systems. We cannot identify you from them.
+                When you open a page, your browser sends our server function the page address and, for the first page of a
+                visit, the domain of the website you came from (for example www.google.com, without the rest of the address)
+                and, if you followed one of our own links, the name and source of that campaign. The function adds one to a
+                daily total for this combination. Only these daily totals are stored. We do not store your IP address, browser
+                details or any identifier, so we cannot recognize repeated visits or identify you.
             </p>
             <p>
-                The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to learn which pages are useful. You can
-                object at any time: if your browser sends “Do Not Track” or “Global Privacy Control”, your visits are not counted.
+                The function runs on <strong>Supabase</strong> (Supabase, Inc., USA; servers in the EU, Ireland), which
+                processes the data on our behalf under a data processing agreement; the EU standard contractual clauses apply.
+                As with any web request, Supabase receives your IP address and browser details and may keep them in its
+                technical logs for a short time to operate and protect the service.
             </p>
             <p class="mb-0">
-                Details:
-                <a href="https://www.goatcounter.com/help/privacy" class="link-primary" target="_blank" rel="noopener noreferrer">goatcounter.com/help/privacy</a>.
+                The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to learn which pages are useful. You can
+                object at any time: if your browser sends “Do Not Track” or “Global Privacy Control”, your visits are not counted.
             </p></section>
 
         <section><h2 class="h4 mb-3">8. Hosting and Contact Form</h2>
@@ -372,7 +374,7 @@
                 In a purchase, data is processed by <strong>Paddle</strong> (payment processing), <strong>Supabase</strong>
                 (license issuance) and <strong>Scaleway</strong> (sending the license key by email), see section 5.
                 If you use the free cloud, an external LLM API or another online function, data is transmitted to the
-                recipients named in section 4 at your direction. Website statistics are processed by GoatCounter (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
+                recipients named in section 4 at your direction. Website statistics are counted by our server function on Supabase (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
             </p></section>
 
         <section><h2 class="h4 mb-3">11. Retention</h2>
@@ -460,7 +462,7 @@
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 
-<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
 <script src="_framework/blazor.webassembly.js"></script>

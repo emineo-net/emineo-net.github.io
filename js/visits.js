@@ -1,14 +1,14 @@
-// Besucherzähler über GoatCounter, für die Blazor-Seiten (index.html) und den Blog (.github/scripts/blog.py).
-// Eigenes Skript statt count.js: lädt keinen fremden Code und sendet nur Seite, Herkunft und Kampagne, siehe
-// Datenschutzseite, Abschnitt "Website Statistics". Änderungen hier dort nachziehen.
+// Eigener Besucherzähler für die Blazor-Seiten (index.html) und den Blog (.github/scripts/blog.py), ohne Drittanbieter.
+// Zählt über die Supabase-Function site-visits (Repo MediaLoom, supabase/functions/site-visits) und sendet nur Seite,
+// Host der Herkunft und Kampagne. Keine Cookies, nichts im Browser gespeichert. Siehe Datenschutzseite, Abschnitt
+// "Website Statistics"; Änderungen hier dort und in der Function nachziehen.
 (function () {
     'use strict';
 
-    // Kennung aus <Kennung>.goatcounter.com. Solange hier REPLACE_ME steht, wird nichts gezählt.
-    // MediaLoomPromo liest die Kennung aus dieser Zeile.
-    var site = 'REPLACE_ME';
+    // Adresse der Function. Leer = Zähler aus. MediaLoomPromo liest die Adresse aus dieser Zeile.
+    var endpoint = 'https://lvfvnmbigfzpgxsvqlzn.supabase.co/functions/v1/site-visits';
 
-    if (site === 'REPLACE_ME' || !navigator.sendBeacon || navigator.webdriver || window !== window.parent ||
+    if (!endpoint || !navigator.sendBeacon || navigator.webdriver || window !== window.parent ||
         /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
 
     // Widerspruch per Browser-Einstellung, in der Datenschutzerklärung zugesagt
@@ -18,22 +18,14 @@
 
     // Alle Sprachfassungen einer Seite zählen zusammen: /de/letterloom/ und /letterloom
     function path() {
-        return location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?(?=\/|$)/i, '').replace(/\/+$/, '') || '/';
+        return location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?(?=\/|$)/i, '').replace(/\/+$/, '').toLowerCase() || '/';
     }
 
-    // Nur die Kampagne, keine anderen Parameter (z. B. Bestellnummern)
-    function campaign() {
-        var all = new URLSearchParams(location.search), own = new URLSearchParams();
-        ['utm_source', 'utm_campaign'].forEach(function (name) {
-            if (all.get(name)) own.set(name, all.get(name));
-        });
-        return own.toString();
-    }
-
+    // Nur Host einer fremden Seite, kein Pfad (der kann Suchbegriffe oder Kennungen enthalten)
     function referrer() {
         try {
             var from = new URL(document.referrer);
-            return from.hostname === location.hostname ? '' : from.origin + from.pathname;
+            return from.hostname === location.hostname ? '' : from.hostname;
         } catch (e) {
             return '';
         }
@@ -43,14 +35,17 @@
         var page = path();
         if (page === last) return;
 
-        var data = new URLSearchParams({ p: page, rnd: Math.random().toString(36).slice(2, 7) });
+        var data = new URLSearchParams({ p: page });
         if (last === null) {
-            // Herkunft und Kampagne gehören nur zur ersten Seite des Besuchs
+            // Herkunft und Kampagne gehören nur zur ersten Seite des Besuchs. Nur die Kampagne, keine anderen
+            // Parameter (z. B. Bestellnummern)
+            var query = new URLSearchParams(location.search);
             if (referrer()) data.set('r', referrer());
-            if (campaign()) data.set('q', '?' + campaign());
+            if (query.get('utm_campaign')) data.set('c', query.get('utm_campaign'));
+            if (query.get('utm_source')) data.set('s', query.get('utm_source'));
         }
         last = page;
-        navigator.sendBeacon('https://' + site + '.goatcounter.com/count?' + data);
+        navigator.sendBeacon(endpoint, data);
     }
 
     function start() {
