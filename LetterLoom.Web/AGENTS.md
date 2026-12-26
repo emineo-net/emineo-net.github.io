@@ -41,7 +41,7 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
   Supabase-Function `site-visits` (Repo MediaLoom, `supabase/functions/site-visits`, Tabelle `supabase/site_visits.sql`). Gespeichert
   werden nur Tageswerte je Seite, Herkunfts-Host und Kampagne. Die Adresse steht nur in `visits.js`; leer ist der Zähler aus.
   MediaLoomPromo liest sie aus der Zeile `var endpoint = '...'`. Was gesendet und gespeichert wird, muss zum Abschnitt
-  „Website Statistics“ in `PrivacyPolicy.razor` passen.
+  „Website Statistics“ in `PrivacyPolicy.razor` passen. Beschreibung, Einrichtung und Auswertung: `CounterReadme.md`.
 - **Blog:** `/blog/...` sind fertige HTML-Seiten, die `.github/scripts/blog.py` beim Deploy aus `blog/` (Repo-Wurzel) erzeugt.
   Blazor kennt diese Routen nicht: Links dorthin brauchen `target="_top"`. Beim lokalen Start gibt es den Blog nicht.
 - **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
