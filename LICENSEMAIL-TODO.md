@@ -1,7 +1,7 @@
 # Lizenzschlüssel per E-Mail: offene Punkte
 
 Stand 2026-12-25. Der Code für beide Apps ist fertig, aber nicht committet und nicht deployt. Die genauen Schritte mit
-Werten und Befehlen stehen im Repo SmartMediaOrganizer in `supabase/LICENSEMAIL-SETUP.md` und in beiden Release-Tools
+Werten und Befehlen stehen im Repo MediaLoom in `supabase/LICENSEMAIL-SETUP.md` und in beiden Release-Tools
 (Tab Lizenz).
 
 ## 1. Einrichten (einmalig, gilt für beide Apps)
@@ -24,12 +24,12 @@ Werten und Befehlen stehen im Repo SmartMediaOrganizer in `supabase/LICENSEMAIL-
       `send_claimed_at` und `send_error`.
 - [ ] Secrets setzen: `SMO_PADDLE_API_KEY`, `PADDLE_API_KEY`, `MAIL_API_KEY`, `MAIL_PROJECT_ID`, `MAIL_REPLY_TO`.
 - [ ] Prüfen, dass `PADDLE_ENVIRONMENT` (LetterLoom) genau `sandbox` oder `production` enthält.
-- [ ] Beide Functions per CLI aus dem Repo SmartMediaOrganizer veröffentlichen: `smo-paddle-webhook` und `paddle-webhook`.
+- [ ] Beide Functions per CLI aus dem Repo MediaLoom veröffentlichen: `smo-paddle-webhook` und `paddle-webhook`.
 - [ ] Prüfen: Beide antworten ohne Signatur mit 401. Eine 500 heißt, dass ein Secret fehlt.
 
 ## 3. Von Hand testen (Sandbox)
 
-- [ ] Testkauf SmartMediaOrganizer:
+- [ ] Testkauf MediaLoom:
   - Die Mail kommt von licenses@emineo-net.com, der Betreff beginnt mit „[Sandbox]“.
   - Der Schlüssel lässt sich in der App aktivieren.
   - In `smo_licenses` ist `sent_at` gesetzt.
@@ -41,26 +41,26 @@ Werten und Befehlen stehen im Repo SmartMediaOrganizer in `supabase/LICENSEMAIL-
 
 ## 4. Commits
 
-- [ ] SmartMediaOrganizer:
+- [ ] MediaLoom:
   - `supabase/functions/_shared/license-webhook.ts` (neu)
   - `supabase/functions/paddle-webhook/index.ts` (neu)
   - `supabase/functions/smo-paddle-webhook/index.ts`
   - `supabase/config.toml`, `supabase/smo_licenses.sql`, `supabase/licenses.sql` (neu)
   - `supabase/LICENSEMAIL-SETUP.md` (neu)
-  - `SmartMediaOrganizer.ReleaseTool/ViewModels/LicenseGuide.cs`, `AGENTS.md`
-- [ ] NetAi.Vacancy: `NetAi.LetterLoom.ReleaseTool/ViewModels/LicenseGuide.cs`, `AGENTS.md`
+  - `MediaLoom.ReleaseTool/ViewModels/LicenseGuide.cs`, `AGENTS.md`
+- [ ] NetAi.Vacancy: `LetterLoom.ReleaseTool/ViewModels/LicenseGuide.cs`, `AGENTS.md`
 - [ ] Website (emineo-net.github.io), erst nach Abschnitt 3 pushen: Ein Push veröffentlicht die Seite, und die
       Danke-Seite verspricht jetzt „usually within a few minutes“.
-  - `NetAi.LetterLoom.Web/Components/Pages/PurchaseSuccess.razor`
-  - `NetAi.LetterLoom.Web/Components/Pages/Legal/PrivacyPolicy.razor`
-  - `NetAi.LetterLoom.Web/AGENTS.md`, `NetAi.LetterLoom.Web/PADDLESUPABASESETUP.md`
+  - `LetterLoom.Web/Components/Pages/PurchaseSuccess.razor`
+  - `LetterLoom.Web/Components/Pages/Legal/PrivacyPolicy.razor`
+  - `LetterLoom.Web/AGENTS.md`, `LetterLoom.Web/PADDLESUPABASESETUP.md`
   - In diesen Dateien stehen auch noch nicht committete Änderungen aus der Release-Review-Session.
 - [ ] Diese Datei nicht ins Website-Repo committen: Es ist öffentlich.
 
 ## 5. Live schalten (später, beide Apps zusammen)
 
 - [ ] Live-Paddle-API-Key mit `customer.read` anlegen und in `SMO_PADDLE_API_KEY` und `PADDLE_API_KEY` eintragen.
-- [ ] Den Rest wie bisher nach den Release-Tools erledigen: SmartMediaOrganizer Schritt 11, LetterLoom Schritt 10.
+- [ ] Den Rest wie bisher nach den Release-Tools erledigen: MediaLoom Schritt 11, LetterLoom Schritt 10.
       Die Secrets `MAIL_*` bleiben gleich.
 - [ ] Echten Kauf je App machen: Die Mail kommt ohne „[Sandbox]“. Danach den Betrag in Paddle erstatten.
 
@@ -71,7 +71,7 @@ Werten und Befehlen stehen im Repo SmartMediaOrganizer in `supabase/LICENSEMAIL-
 - [ ] Den resx-Key „We will send your license key to the email address you entered at checkout.“ aus den 76 Dateien in
       `Shared/RclShared/Localization` entfernen. Er wird nicht mehr verwendet. Erst angehen, wenn dort keine andere
       Arbeit mehr offen ist.
-- [ ] Danke-Seite angleichen: Nur LetterLoom zeigt die Liste „What happens next?“, SmartMediaOrganizer nicht. Diese
+- [ ] Danke-Seite angleichen: Nur LetterLoom zeigt die Liste „What happens next?“, MediaLoom nicht. Diese
       Abweichung war schon vorher da.
-- [ ] `NetAi.LetterLoom.Web/PADDLESUPABASESETUP.md` ganz löschen? Die Datei ist als veraltet markiert, die aktuelle
+- [ ] `LetterLoom.Web/PADDLESUPABASESETUP.md` ganz löschen? Die Datei ist als veraltet markiert, die aktuelle
       Anleitung steht im Release-Tool.

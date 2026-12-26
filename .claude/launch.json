@@ -4,7 +4,7 @@
     {
       "name": "website",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "NetAi.LetterLoom.Web", "--launch-profile", "http"],
+      "runtimeArgs": ["run", "--project", "LetterLoom.Web", "--launch-profile", "http"],
       "port": 5093
     }
   ]

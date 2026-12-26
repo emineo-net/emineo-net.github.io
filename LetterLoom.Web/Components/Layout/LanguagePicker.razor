@@ -1,0 +1,121 @@
+@using System.Globalization
+@using LocalizationCatalog
+@using LetterLoom.Web.Models
+@inject IJSRuntime JS
+@inject BrowserLanguages BrowserLanguages
+
+@* Sprachauswahl für alle Besucher. Natives <select>, weil es bei ~70 Sprachen
+   Tastatur-Suche (Anfangsbuchstaben tippen), Screenreader und den mobilen
+   Picker gratis mitbringt. Ab GroupingThreshold Sprachen stehen oben die
+   Vorschläge (aktuelle Sprache, Browsersprachen, Englisch), darunter der Rest.
+   Bei nur einer Sprache wird nichts gerendert. *@
+@if (AllLanguages.Length > 1)
+{
+    <label class="web-lang-picker" title="@Loc["Language"]">
+        <i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="@Loc["Language"]" @onchange="OnChangedAsync">
+            @if (_suggested.Count == 0)
+            {
+                @foreach (var locale in AllLanguages)
+                {
+                    @RenderOption(locale)
+                }
+            }
+            else
+            {
+                <optgroup label="@Loc["Suggested"]">
+                    @foreach (var locale in _suggested)
+                    {
+                        @RenderOption(locale)
+                    }
+                </optgroup>
+                <optgroup label="@Loc["All languages"]">
+                    @foreach (var locale in AllLanguages.Where(l => !_suggested.Any(s => s.Code == l.Code)))
+                    {
+                        @RenderOption(locale)
+                    }
+                </optgroup>
+            }
+        </select>
+    </label>
+}
+
+@code {
+
+    // Unterhalb dieser Anzahl bringt eine Vorschlagsgruppe nichts - flache Liste.
+    private const int GroupingThreshold = 10;
+
+    // Höchstens so viele Vorschläge, damit die Gruppe kurz bleibt.
+    private const int MaxSuggestions = 4;
+
+    // Sortiert nach Eigenname - so findet jeder seine Sprache in seiner Schrift.
+    private static readonly LocaleDefinition[] AllLanguages = AppLocales.SupportedLanguages
+        .Select(LocaleCatalog.Get)
+        .OrderBy(l => l.NativeName, StringComparer.Create(CultureInfo.InvariantCulture, CompareOptions.IgnoreCase))
+        .ToArray();
+
+    // CurrentUICulture ist durch Program.cs bereits gesetzt.
+    private readonly string _current = AppLocales.Match(CultureInfo.CurrentUICulture.Name) ?? "en";
+
+    private List<LocaleDefinition> _suggested = [];
+
+    protected override void OnInitialized()
+    {
+        _suggested = AllLanguages.Length >= GroupingThreshold ? BuildSuggestions() : [];
+    }
+
+    /// <summary>
+    ///     Aktuelle Sprache, dann die unterstützten Browsersprachen in deren
+    ///     Reihenfolge, zuletzt Englisch als universeller Ausweg - ohne Dubletten.
+    /// </summary>
+    private List<LocaleDefinition> BuildSuggestions()
+    {
+        var codes = new List<string> { _current };
+
+        foreach (var browserCode in BrowserLanguages.Codes)
+        {
+            if (AppLocales.Match(browserCode) is { } hit)
+            {
+                codes.Add(hit);
+            }
+        }
+
+        if (AppLocales.Match("en") is { } english)
+        {
+            codes.Add(english);
+        }
+
+        return codes
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(MaxSuggestions)
+            .Select(LocaleCatalog.Get)
+            .ToList();
+    }
+
+    private RenderFragment RenderOption(LocaleDefinition locale) =>
+        @<option value="@locale.Code" lang="@locale.Code" selected="@(locale.Code == _current)">@locale.NativeName</option>;
+
+    private async Task OnChangedAsync(ChangeEventArgs e)
+    {
+        var code = e.Value?.ToString();
+        if (string.IsNullOrEmpty(code) || code == _current)
+        {
+            return;
+        }
+
+        var locale = LocaleCatalog.Get(code);
+
+        // Persistieren + Richtung setzen (JS macht beides), dann Reload,
+        // damit Program.cs die Kultur vor dem ersten Render setzt.
+        try
+        {
+            await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
+            await JS.InvokeVoidAsync("letterLoom.reload");
+        }
+        catch (JSException)
+        {
+            // web-interop.js nicht geladen - Auswahl bleibt ohne Wirkung.
+        }
+    }
+
+}

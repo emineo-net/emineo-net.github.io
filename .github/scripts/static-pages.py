@@ -37,9 +37,9 @@ HOME_DESCRIPTION = ("Desktop apps for everyday tasks and open-source tools for .
                     "possible, your own API where you prefer - and fair prices without subscriptions.",)
 DESCRIPTIONS = {
     "/": HOME_DESCRIPTION,
-    "/smartmediaorganizer": ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",),
-    "/smartmediaorganizer/pricing": ("One-time EUR 39. No subscription.",
-                                     "Unlock SmartMediaOrganizer forever - including all updates within version 1.x."),
+    "/medialoom": ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",),
+    "/medialoom/pricing": ("One-time EUR 39. No subscription.",
+                                     "Unlock MediaLoom forever - including all updates within version 1.x."),
     "/letterloom": ("LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional "
                     "cover letter - locally on your PC or via your own API.",),
     "/letterloom/about": ("LetterLoom is a Windows application that creates cover letters that really match the job ad - "
@@ -55,9 +55,9 @@ DESCRIPTIONS = {
     "/opensource/test-generator": ("Analyses your code with the C# compiler, gives the model a fixed test skeleton and "
                                    "keeps only tests that build - from your build (NuGet) or from the netai command line.",),
     "/legal/imprint": ("Imprint of Emineo, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
-    "/legal/privacy": ("How Emineo handles personal data on this website and in LetterLoom and SmartMediaOrganizer.",),
-    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and SmartMediaOrganizer by Emineo.",),
-    "/legal/withdrawal": ("Right of withdrawal and refunds for purchases of LetterLoom and SmartMediaOrganizer.",),
+    "/legal/privacy": ("How Emineo handles personal data on this website and in LetterLoom and MediaLoom.",),
+    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and MediaLoom by Emineo.",),
+    "/legal/withdrawal": ("Right of withdrawal and refunds for purchases of LetterLoom and MediaLoom.",),
 }
 # Pages whose content exists only in English: every language version names the English page as canonical and gets no
 # hreflang links, so search engines do not see the same text as many duplicate pages.
@@ -65,7 +65,7 @@ ENGLISH_ONLY = ("/legal/",)
 # Pages from RclShared that the site shows (App.razor routes the whole assembly; the auth and user pages are not used).
 SHARED_PAGES = ("Components/Contact/Contact.razor",)
 # Pages reached only after a purchase or from the apps: served, but kept out of search results and the sitemap.
-# /purchase/... and every activation guide (/activate, /letterloom/activate, /smartmediaorganizer/activate).
+# /purchase/... and every activation guide (/activate, /letterloom/activate, /medialoom/activate).
 def noindex(route: str) -> bool:
     return route.startswith("/purchase") or route.rsplit("/", 1)[-1] == "activate"
 

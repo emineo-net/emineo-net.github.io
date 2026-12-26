@@ -1,0 +1,60 @@
+# LetterLoom.Web (Blazor WebAssembly, statisch)
+
+Rein clientseitige Website ohne eigenes Backend: die Emineo-Portfolio-Seite unter https://emineo-net.com/.
+Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
+Links immer relativ zur Base schreiben (`contact`, nicht `/contact`), damit ein späterer Unterpfad oder eine
+eigene Domain nichts bricht. Installer (*.exe) werden nicht mit deployt, sondern über GitHub Releases verlinkt
+(`wwwroot/downloads/downloads.json` mit absoluten URLs). GitHub Pages kennt keine `_headers`/`_redirects`
+(Cloudflare); Unterseiten liefert `.github/scripts/static-pages.py` als echte Dateien aus.
+
+**SEO:** `static-pages.py` schreibt jede Route in jeder Sprache (`/de/letterloom/`) mit dem Titel aus `<PageTitle>` und der
+Beschreibung aus `DESCRIPTIONS` im Skript; danach füllt `.github/scripts/prerender.py` (Playwright) jede Seite mit dem von
+Blazor gerenderten Inhalt. Neue Seite: Eintrag in `DESCRIPTIONS` (resx-Schlüssel, möglichst ein sichtbarer Satz der Seite),
+`<PageTitle>` nur mit Text und `@Loc["..."]`. Seiten aus RclShared kommen über `SHARED_PAGES` dazu. Inhalt, der vom Besucher
+abhängt (gespeicherte Daten, Query-Parameter), erst in `OnAfterRender` setzen oder die Route in `SKIP` von `prerender.py`
+eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
+
+## Regeln
+
+- **Alles in `wwwroot` und jede Konfiguration ist öffentlich.** Keine Secrets, nur öffentliche Werte wie den
+  Paddle Client-Token. Serverlogik (Paddle-Webhooks, Lizenzausstellung, Mailversand) liegt in Supabase, Code im Repo
+  MediaLoom unter `supabase/` (siehe Regel „Lizenzen“).
+- **DI** in `Program.cs`: `HttpClient` scoped mit BaseAddress der Site. Services in `Services/`, Settings-Records
+  in `Model/` (Namespace `LetterLoom.Web.Models`).
+- **Externe Dienste:** Kontaktformular über Formspree (`HttpContactFormService`, implementiert
+  `RclShared.Services.IContactFormService`). Checkout über Paddle.js und `wwwroot/js/web-interop.js`
+  (`PaddleCheckoutService`). Paddle.js lädt `letterLoom.openCheckout` erst beim ersten Kaufklick nach; kein
+  `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start).
+- **Kultur** wird vor `RunAsync` bestimmt: gespeicherte Wahl aus dem `LanguagePicker` im Header
+  (`letterLoom.getStoredCulture`), sonst die erste per `AppLocales.Match` unterstützte Browsersprache
+  (`letterLoom.getBrowserLanguages`), sonst `AppLocales.DefaultCulture`. Erkannte Sprachen werden nicht gespeichert
+  (`applyCulture` statt `setCulture`). Neue Sprachen nur in `AppLocales.SupportedLanguages` eintragen; abweichende
+  Browser-Codes (`no`, `fil`, `zh-TW` …) über `AppLocales.Aliases`. Neue JS-Funktionen gehören in den
+  `letterLoom`-Namespace in `web-interop.js`.
+- **Rechtstexte** (`Components/Pages/Legal`) liegen nur hier; die Desktop-Apps verlinken auf `/legal/...`
+  (`RclShared/LegalLinks.cs`). Routen deshalb nicht umbenennen.
+- **Texte:** `Loc[...]` aus `RclShared` (Repo `Shared`, muss als Nachbarordner ausgecheckt sein). Keine eigene resx in diesem Projekt.
+- **Kein Service Worker:** Die Seite ist keine PWA (kein Manifest, kein Offline-Cache, keine Registrierung).
+  `wwwroot/service-worker.js` meldet nur Service Worker ab, die Browser früher registriert haben, und löscht deren Cache.
+  Datei nicht löschen und keinen `fetch`-Handler hinzufügen.
+- **Besucherzähler:** `wwwroot/js/visits.js` (GoatCounter, ohne Cookies) zählt Blazor-Seiten und Blog. Die Kennung steht nur dort;
+  mit `REPLACE_ME` ist der Zähler aus. MediaLoomPromo (Repo MediaLoom) liest die Kennung aus der Zeile `var site = '...'`.
+  Was gesendet wird, muss zum Abschnitt „Website Statistics“ in `PrivacyPolicy.razor` passen.
+- **Blog:** `/blog/...` sind fertige HTML-Seiten, die `.github/scripts/blog.py` beim Deploy aus `blog/` (Repo-Wurzel) erzeugt.
+  Blazor kennt diese Routen nicht: Links dorthin brauchen `target="_top"`. Beim lokalen Start gibt es den Blog nicht.
+- **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
+  `letterloom-v<Version>` in `emineo-net/emineo-net.github.io`. Bei neuer `<Version>` in `LetterLoom.csproj`:
+  Release mit Tag `letterloom-v<Version>` anlegen, beide Installer hochladen, URLs und `version` hier anpassen.
+  MediaLoom nutzt `wwwroot/downloads/medialoom.json` (Tag `smartmediaorganizer-v<Version>`,
+  optional Feld `offlinePack`). Solange `setup` leer ist, bleibt der Download-Button deaktiviert.
+- **Checkout:** PriceId je Produkt in `Paddle:PriceIds`, Schlüssel ist `Product.Slug`.
+- **Paddle-Werte:** `wwwroot/appsettings.json`. Werte mit `REPLACE_ME` sind Platzhalter (TODO); solange ClientToken oder
+  PriceId einer ist, bleibt der Kaufknopf deaktiviert. Sandbox wird in `web-interop.js` über `Paddle.Environment.set` gewählt.
+- **Nach dem Kauf:** `purchase/success?product=<Slug>`, Anleitung unter `<PageUrl>/activate`.
+- **Lizenzen:** Beide Functions liegen im Repo MediaLoom unter `supabase/functions/` und teilen
+  `_shared/license-webhook.ts`: `smo-paddle-webhook` (Tabelle `smo_licenses`) und `paddle-webhook` für LetterLoom (Tabelle
+  `licenses`). Anleitung je App im Release-Tool, Tab Lizenz. Nach dem Kauf schickt die Function den Schlüssel per E-Mail über
+  Scaleway (Absender `licenses@emineo-net.com`, englisch); scheitert das, wiederholt Paddle, zuletzt Versand von Hand. Texte
+  daher „meist innerhalb weniger Minuten“, nie „sofort“ und nie Paddle als Absender. Was dabei mit Daten passiert, steht in
+  `PrivacyPolicy.razor`, Abschnitt 5, und muss zum Code passen. Kauf- und Aktivierungstexte sind für beide Apps gleich;
+  Schlüssel beginnen mit `llv1.`, in der App unter "License" in der Seitenleiste.

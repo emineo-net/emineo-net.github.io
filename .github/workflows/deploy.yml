@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Haupt-Site https://emineo-net.com/ (User-Site, läuft unter der Root "/").
-# Baut NetAi.LetterLoom.Web und legt die statischen Dateien in den Branch gh-pages.
+# Baut LetterLoom.Web und legt die statischen Dateien in den Branch gh-pages.
 # In den Repo-Einstellungen: Pages -> Source "Deploy from a branch" -> gh-pages / (root),
 # Custom domain "emineo-net.com", Enforce HTTPS. Die alte Adresse emineo-net.github.io leitet GitHub dorthin um.
 
@@ -25,7 +25,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         # Voller Verlauf: Der Build liest das Datum "Last updated" der Rechtstexte aus dem letzten Commit jeder Seite
-        # (GenerateLegalDates in NetAi.LetterLoom.Web.csproj). Mit Tiefe 1 hätten alle Seiten das Datum des Pushs.
+        # (GenerateLegalDates in LetterLoom.Web.csproj). Mit Tiefe 1 hätten alle Seiten das Datum des Pushs.
         fetch-depth: 0
       # Bewusst ohne LFS: Die Installer (*.exe, > 100 MB) gehören nicht in gh-pages,
       # siehe Schritt "Remove installers" unten.
@@ -39,9 +39,9 @@ jobs:
       with:
         dotnet-version: '11.0.x'
 
-    - name: Publish NetAi.LetterLoom.Web
+    - name: Publish LetterLoom.Web
       # ResxTranslator (MSBuild-Task in RclShared) im CI aus - kein LLM-Endpunkt verfügbar.
-      run: dotnet publish NetAi.LetterLoom.Web/NetAi.LetterLoom.Web.csproj -c Release -o release -p:ResxTranslatorEnabled=false
+      run: dotnet publish LetterLoom.Web/LetterLoom.Web.csproj -c Release -o release -p:ResxTranslatorEnabled=false
 
     - name: Ensure base-tag in index.html is '/'
       run: |
@@ -72,7 +72,7 @@ jobs:
     - name: Write a real page for every route and language, sitemap.xml and robots.txt
       # Status 200 instead of 404, own link previews, /de/... addresses with hreflang for search engines.
       # Must run after the base-tag and 404.html steps: it rewrites index.html for the English start page.
-      run: python3 .github/scripts/static-pages.py release/wwwroot NetAi.LetterLoom.Web/Components ../Shared/RclShared/Localization
+      run: python3 .github/scripts/static-pages.py release/wwwroot LetterLoom.Web/Components ../Shared/RclShared/Localization
 
     - name: Setup Python
       # Own Python: pip may not install into the runner's system Python (externally managed environment).

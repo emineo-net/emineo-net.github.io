@@ -1,6 +1,6 @@
 """Writes the blog as finished HTML pages (no Blazor, no JavaScript) and adds them to sitemap.xml.
 
-Source (written by SmartMediaPromo, tab "Blog", or by hand):
+Source (written by MediaLoomPromo, tab "Blog", or by hand):
   blog/<lang>/<slug>.md     article with front matter: title, description, date (YYYY-MM-DD), optional product and key
                             (articles with the same key are translations of each other)
   blog/faq.json             [{"product", "language", "question", "answer"}, ...]
@@ -200,7 +200,7 @@ def page(lang: str, path: str, title: str, description: str, body: str, alternat
 </head>
 <body>
 <header><a href="{prefix}/"><strong>Emineo</strong></a><a href="/blog/{lang}/">{t(lang, "blog")}</a>
-<a href="{prefix}/smartmediaorganizer/">SmartMediaOrganizer</a><a href="{prefix}/letterloom/">LetterLoom</a></header>
+<a href="{prefix}/medialoom/">MediaLoom</a><a href="{prefix}/letterloom/">LetterLoom</a></header>
 <main>
 <h1>{html.escape(title)}</h1>
 {body}
@@ -247,7 +247,7 @@ def rss(lang: str, articles: list[dict]) -> str:
                 f'<pubDate>{email.utils.format_datetime(date)}</pubDate><description>{html.escape(a["description"])}</description></item>\n')
 
     return (f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel>\n<title>Emineo {t(lang, "blog")}</title>'
-            f'<link>{SITE}/blog/{lang}/</link><description>SmartMediaOrganizer, LetterLoom</description><language>{lang}</language>\n'
+            f'<link>{SITE}/blog/{lang}/</link><description>MediaLoom, LetterLoom</description><language>{lang}</language>\n'
             + "".join(item(a) for a in articles[:MAX_FEED]) + "</channel></rss>\n")
 
 
@@ -282,11 +282,11 @@ def main() -> None:
             groups = "".join(f"<h2>{html.escape(p)}</h2>" + "".join(
                 f"<h3>{html.escape(q['question'])}</h3>\n{markdown(q['answer'])}" for q in questions if q["product"] == p)
                 for p in dict.fromkeys(q["product"] for q in questions))
-            write(path, page(lang, path, t(lang, "faq"), f"{t(lang, 'faq')}: SmartMediaOrganizer, LetterLoom", groups))
+            write(path, page(lang, path, t(lang, "faq"), f"{t(lang, 'faq')}: MediaLoom, LetterLoom", groups))
             body = f'<p><a href="{path}">{t(lang, "faq")}</a></p>' + body
         if own:
             body += f'<p class="meta"><a href="/blog/{lang}/feed.xml">RSS</a></p>'
-        write(f"/blog/{lang}/", page(lang, f"/blog/{lang}/", t(lang, "blog"), "SmartMediaOrganizer, LetterLoom", body, feed=bool(own)))
+        write(f"/blog/{lang}/", page(lang, f"/blog/{lang}/", t(lang, "blog"), "MediaLoom, LetterLoom", body, feed=bool(own)))
         if own:
             (www / "blog" / lang / "feed.xml").write_text(rss(lang, own), encoding="utf-8")
 
@@ -295,7 +295,7 @@ def main() -> None:
         body = f"<p>{links}</p>" + listing(articles)
     else:
         body = f'<p>{t("en", "empty")}</p>'
-    write("/blog/", page("en", "/blog/", "Blog", "Articles about SmartMediaOrganizer and LetterLoom", body))
+    write("/blog/", page("en", "/blog/", "Blog", "Articles about MediaLoom and LetterLoom", body))
 
     if (source / "images").is_dir():
         shutil.copytree(source / "images", www / "blog" / "images", dirs_exist_ok=True)
