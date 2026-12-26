@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="hu" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>MediaLoom - bármely fotó vagy videó megtalálása</title>
+    <meta name="description" content="Találjon meg bármely fotót vagy videót az alapján, hogy ki szerepel rajta, mikor és hol készült, és mit ábrázol."/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/medialoom/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/medialoom/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/medialoom/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/medialoom/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/medialoom/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/medialoom/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/medialoom/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/medialoom/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/medialoom/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/medialoom/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/medialoom/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/medialoom/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/medialoom/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/medialoom/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/medialoom/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/medialoom/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/medialoom/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/medialoom/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/medialoom/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/medialoom/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/medialoom/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/medialoom/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/medialoom/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/medialoom/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/medialoom/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/medialoom/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/medialoom/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/medialoom/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/medialoom/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/medialoom/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/medialoom/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/medialoom/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/medialoom/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/medialoom/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/medialoom/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/medialoom/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/medialoom/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/medialoom/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/medialoom/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/medialoom/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/medialoom/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/medialoom/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/medialoom/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/medialoom/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/medialoom/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/medialoom/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/medialoom/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/medialoom/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/medialoom/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/medialoom/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/medialoom/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/medialoom/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/medialoom/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/medialoom/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/medialoom/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/medialoom/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/medialoom/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/medialoom/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/medialoom/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/medialoom/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/medialoom/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/medialoom/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/medialoom/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/medialoom/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/medialoom/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/medialoom/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/medialoom/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/medialoom/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/medialoom/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/medialoom/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/medialoom/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Emineo"/>
+    <meta property="og:url" content="https://emineo-net.com/hu/medialoom/"/>
+    <meta property="og:title" content="MediaLoom - bármely fotó vagy videó megtalálása"/>
+    <meta property="og:description" content="Találjon meg bármely fotót vagy videót az alapján, hogy ki szerepel rajta, mikor és hol készült, és mit ábrázol."/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="hu"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MediaLoom - bármely fotó vagy videó megtalálása"/>
+    <meta name="twitter:description" content="Találjon meg bármely fotót vagy videót az alapján, hogy ki szerepel rajta, mikor és hol készült, és mit ábrázol."/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.exw93baz5q.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.exw93baz5q.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.exw93baz5q.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>Emineo</span></a>
+
+        <nav class="web-nav"><a href="/hu/" class="web-nav-link">Kezdőlap</a><a href="/hu/medialoom/" class="web-nav-link active" aria-current="page">MediaLoom</a><a href="/hu/letterloom/" class="web-nav-link">LetterLoom</a><a href="/hu/opensource/" class="web-nav-link">Nyílt forráskód</a>
+            <a href="/hu/pricing/" class="web-nav-link">Árak</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Nyelv"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Nyelv"><optgroup label="Javasolt"><option value="hu" lang="hu" selected="">Magyar</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Minden nyelv"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Váltás világos és sötét között" aria-label="Színséma váltása"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/hu/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">MediaLoom kipróbálása</span>
+                <span class="d-inline d-sm-none">Letöltés</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
+                <h1 class="web-hero-title" tabindex="-1">Találja meg fotóit és videóit <span class="text-accent">úgy, ahogyan emlékszik rájuk</span>.
+                </h1>
+                <p class="web-hero-subtitle">Találjon meg bármely fotót vagy videót az alapján, hogy ki szerepel rajta, mikor és hol készült, és mit ábrázol.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ingyenes letöltés</span></a>
+                    <a href="/hu/medialoom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ár megtekintése - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Vagy töltse le a hordozható verziót (telepítés nélkül)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Elemzés a számítógépén - felhőfiók és előfizetés nélkül</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (1809-es verzió) vagy újabb - semmi sem törlődik az Ön megerősítése nélkül</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/hu/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Bemutató videó megtekintése"><img src="video/medialoom-en.webp" alt="Bemutató videó megtekintése" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Bemutató megtekintése</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Oldalnavigáció"><div class="web-container web-section-nav-inner"><a href="/hu/medialoom/#video">Videó</a>
+        <a href="/hu/medialoom/#example">Példa</a>
+        <a href="/hu/medialoom/#screenshots">Betekintés</a>
+        <a href="/hu/medialoom/#features">Funkciók</a>
+        <a href="/hu/medialoom/#organize">Rendrakás</a>
+        <a href="/hu/medialoom/#setup">Gyors kezdés</a>
+        <a href="/hu/medialoom/#versions">Ingyenes kipróbálás</a>
+        <a href="/hu/medialoom/#privacy">Adatvédelem</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>A MediaLoom 20 másodpercben</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Bemutató videó megtekintése" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        A böngészője nem tudja lejátszani ezt a videót.
+        <a href="video/medialoom-en.mp4">Videó letöltése</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Rövid videó hang nélkül. A nevek és mintaadatok kitaláltak, a várakozási idők rövidítettek.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Példa</h2>
+        <p>Nyomja meg a Ctrl+K billentyűket, és írja be:</p>
+        <pre class="web-code"><code>Sabine a nyaraláson</code></pre>
+        <p>Ha már elnevezte Sabine arcát, az alkalmazás megmutatja, mit értett meg: a személyt, a nyári hónapokat és a tartalmat. Alatta felsorolja a megfelelő fotókat és videókat. Ha semmi sem illik igazán, ezt jelzi, és a legközelebbi találatokat kínálja fel.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pillantás az alkalmazásba</h2>
+            <p>Valódi keresési találatok az ingyenes verzióból, beállított AI-modell nélkül.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Keresési oldal júliusi strandfotókkal" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Keresés arra, ami a képen látható</strong>
+                <span>Az alkalmazás felismeri a strandot a fotón, és kiolvassa a dátumot. Senkinek nem kellett címkéket megadnia.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Személyek lap hasonló arcok csoportjaival" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Egy arcot elég egyszer elnevezni</strong>
+                <span>Az alkalmazás csoportosítja a hasonló arcokat. Nevezzen el egy csoportot, és lássa az összes hozzá tartozó fotót.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Keresési oldal Mia és Ben decemberi fotóival" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Keresés személyekre és időre</strong>
+                <span>Két név és egy hónap elég. Az alkalmazás megtalálja azokat a fotókat, amelyeken mindkét személy látható.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Videók oldal egy sorozat nyolc epizódjával" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Minden epizód egy pillantásra</strong>
+                <span>Az alkalmazás a fájlnévből megállapítja, hogy ezek epizódok. Szűrjön típus szerint, hogy csak a sorozatait lássa.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Táblázat az epizódok fájlnevével, címével, időtartamával és típusával" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Fájlnév és cím egymás mellett</strong>
+                <span>A címeket itt kézzel adták meg. AI-modellel az alkalmazás javasolni tudja őket.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Keresési oldal téli fotókkal és egy videóval" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Nagyítás</span></button>
+            <figcaption><strong>Fotók és videók egyetlen keresésben</strong>
+                <span>A 'Hó és fák' keresés megtalálja a téli fotókat és egy sorozat hozzá illő epizódját.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Keresés arra, ami a képen látható" _bl_2=""><div class="web-lightbox-bar"><strong>Keresés arra, ami a képen látható</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Bezárás</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Keresési oldal júliusi strandfotókkal" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Előző" title="Előző"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Az alkalmazás felismeri a strandot a fotón, és kiolvassa a dátumot. Senkinek nem kellett címkéket megadnia.</span>
+        <button type="button" class="btn btn-light" aria-label="Tovább" title="Tovább"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            A képernyőképek az 1.0-s verzióból származnak. A nevek, a dátumok és a sorozat kitaláltak. Fotók: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Mit csinál</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Tartalmat talál</h3>
+                <p>Írja be a saját nyelvén, mit szeretne látni, például 'hó 2021'.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Személyeket talál</h3>
+                <p>A hasonló arcok csoportokba kerülnek. Ön elnevez egy csoportot, és megerősíti a további javaslatokat.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Helyeket talál</h3>
+                <p>A fájlban tárolt GPS-pozícióból helynév lesz, így a 'Róma' keresés megtalálja a római fotóit.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Rendszerezi a videóit</h3>
+                <p>Az epizódok, filmek, rövid videók, dokumentumfilmek, VR 180/360 felvételek és saját felvételei külön maradnak.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Felismeri a sorozatokat és filmeket</h3>
+                <p>Hozzáadja a címet, az évadot és az epizódot. Ez AI-modellel működik a legjobban.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Elolvassa a fotókon lévő szöveget</h3>
+                <p>Keressen blokkokat, táblákat, jegyeket és képernyőképeket a rajtuk lévő szöveg alapján. Az alkalmazás albumokat is javasol törzsvásárlói kártyákhoz, jegyekhez és blokkokhoz. Ehhez egy kb. 48 MB-os választható letöltés szükséges.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Megmutatja fotóit a világtérképen</h3>
+                <p>Töltse le a térképet egyszer (kb. 190 MB), és használja internet nélkül. Állítsa be kézzel a GPS nélküli fotók helyét, és nézze meg, mi készült a közelben.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Rendrakás és a legjobb képek bemutatása</h2>
+            <p>Az értékeléseket, címkéket és albumokat az alkalmazás a saját médiatárában tárolja. A fájljai változatlanok maradnak.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Megtalálja a duplikátumokat</h3>
+                <p>Az alkalmazás megtalálja a duplikátumokat, és javasolja, melyik fájlt tartsa meg. Az Ön megerősítése nélkül semmit sem töröl.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Csillagok, szívek és címkék</h3>
+                <p>Értékelje fotóit és videóit, és állítson össze albumokat kézzel vagy szabályok alapján.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Diavetítés és lejátszási listák</h3>
+                <p>Indítson teljes képernyős diavetítést zenével, vagy hozzon létre lejátszási listákat a videolejátszójához.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Kijelölés másolása</h3>
+                <p>Másolja a kijelölt fotókat egy mappába, például egy digitális képkerethez.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Gyors kezdés</h2>
+        <ol class="web-numbered"><li>Töltse le és futtassa a telepítőt vagy a hordozható verziót.</li>
+            <li>A Képek oldalon kattintson az 'AI-összetevők letöltése' gombra. Ez egyszeri, nagyjából fél gigabájtos letöltés.</li>
+            <li>Húzzon egy mappát az ablakra, vagy adja hozzá a Gyűjtemények oldalon. Az almappák is bekerülnek.</li>
+            <li>Ha az elemzés kész, nyissa meg a Személyek lapot, és nevezzen el néhány arcot.</li>
+            <li>Nyomja meg a Ctrl+K billentyűket, és keressen.</li></ol>
+        <p>Választható: nyissa meg az AI és modellek oldalt, és válasszon egy AI-modellt. Az alkalmazás ekkor hosszabb kereséseket is megért, és több videót ismer fel. A keresés nélküle is működik.</p>
+        <p>Ha elemzés közben bezárja az ablakot, az alkalmazás tovább dolgozik az értesítési területen, a Windows órája mellett.</p><p>Nincs internet azon a gépen? Csomagolja ki az offline csomagot, és tegye a benne lévő offline mappát a telepítőfájl mellé, mielőtt elindítja. A telepítő ekkor felajánlja az AI-összetevők másolását.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Offline csomag letöltése</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Előbb próbálja ki, aztán döntsön</h2>
+            <p>Ha eléri az ingyenes korlátot, minden, ami már a médiatárban van, elérhető marad.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Ingyenes verzió</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Legfeljebb 2 gyűjtemény (Ön által hozzáadott mappák)</li>
+                    <li><i class="bi bi-images"></i> Összesen 500 fotó és videó</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Teljes verzió - EUR 39 egyszeri</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Korlátlan számú gyűjtemény, fotó és videó</li>
+                    <li><i class="bi bi-person-check"></i> Örökös licenc egy felhasználónak</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Az azonos főverzión belüli összes frissítés</li></ul>
+                <a href="/hu/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Árak</span></a>
+                <p class="small mt-3 mb-0"><a href="/hu/medialoom/activate/">Licenc aktiválása</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Adatvédelem és korlátozások</h2>
+        <ul><li><strong>A fájljai soha nem változnak meg.</strong> A neveket, csillagokat és címkéket az alkalmazás a saját médiatárában tárolja. Csak azokat a fájlokat törli, amelyeket Ön megjelölt és megerősített, és a Lomtárba helyezi őket. Ha egy meghajtón nincs Lomtár, előbb újra rákérdez.</li>
+            <li><strong>Alapértelmezés szerint helyi.</strong> Az arcfelismerés, a tartalom szerinti keresés, a helynevek és a fotókon lévő szöveg az Ön számítógépén fut. A felismert személyi igazolványok és bankkártyák szövege nem tárolódik, a számla- és kártyaszámokat pedig kitakarja. A szövegolvasást a beállításokban kikapcsolhatja.</li>
+            <li><strong>Online AI-modell, csak ha beállít egyet:</strong> A szolgáltató megkapja a keresési szöveget, valamint a fájlok felismeréséhez olyan adatokat, mint a fájl- és mappanevek, képaláírások és a feliratok eleje. Az új videók adatait az alkalmazás minden beolvasás után automatikusan elküldi; ezt a Beállításokban kikapcsolhatja. Állóképeket csak akkor küld, ha ezt bekapcsolja.</li>
+            <li><strong>Webes keresés, csak saját Brave Search- vagy Tavily-kulccsal:</strong> A szolgáltatás címekből, előadók nevéből, képaláírásokból és kulcsszavakból összeállított keresőkifejezéseket kap.</li>
+            <li><strong>Személyek nevei:</strong> A privát személyek listáját az alkalmazás nem küldi el online szolgáltatásoknak. Egy név mégis elküldésre kerülhet, ha online modell használatakor beírja a keresésbe, vagy ha szerepel egy fájlnévben, mappanévben vagy képaláírásban. A nyilvánosként megjelölt személyek születési dátumát az alkalmazás lekérdezheti a Wikidatából.</li>
+            <li><strong>Frissítések:</strong> Naponta egyszer az alkalmazás megkérdezi a termék weboldalát a legújabb verzióról. Nem küld adatot Önről vagy a médiatáráról, és semmit sem telepít az Ön hozzájárulása nélkül. Ezt a Beállításokban kikapcsolhatja.</li>
+            <li><strong>Biztonsági mentések:</strong> Az alkalmazás naponta egyszer lemásolja a médiatárát, és megtartja az utolsó 3 másolatot. A visszaálláshoz válasszon egy másolatot a Beállítások → A médiatár biztonsági mentései helyen, és indítsa újra az alkalmazást.</li>
+            <li><strong>Hardver:</strong> Egy helyi AI-modellnek legalább 8 GB memória és 5 GB szabad lemezterület kell. Az Inkling 2 Mini modellhez megfelelő videokártya és a különálló Strata alkalmazás is szükséges. Az AI és modellek oldal ellenőrzi a számítógépét, és megmutatja, mi illik hozzá.</li>
+            <li><strong>A felismerés hibázhat.</strong> A neveket, címeket és videótípusokat kézzel javíthatja.</li>
+            <li><strong>A felület nyelvei:</strong> mintegy 80 nyelv</li></ul>
+        <p><a href="/hu/legal/privacy/">Adatvédelem</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/hu/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>Emineo</span></a>
+                <p>Praktikus AI-eszközök Windowshoz és .NET-hez. Tisztességes egyszeri árak és nyílt forráskód MIT-licenccel.</p></div>
+
+            <div class="web-footer-col"><h4>Alkalmazások</h4>
+                <ul><li><a href="/hu/medialoom/">MediaLoom</a></li><li><a href="/hu/letterloom/">LetterLoom</a></li><li><a href="/hu/pricing/">Árak</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/hu/medialoom/activate/">Licenc aktiválása (MediaLoom)</a></li><li><a href="/hu/letterloom/activate/">Licenc aktiválása (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Nyílt forráskód</h4>
+                <ul><li><a href="/hu/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/hu/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Jogi információk</h4>
+                <ul><li><a href="/hu/legal/imprint/">Impresszum</a></li>
+                    <li><a href="/hu/legal/privacy/">Adatvédelem</a></li>
+                    <li><a href="/hu/legal/terms/">Általános Szerződési Feltételek</a></li>
+                    <li><a href="/hu/legal/withdrawal/">Elállási jog</a></li>
+                    <li><a href="/hu/contact/">Kapcsolatfelvételi űrlap</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
+            <span>-</span>
+            <span>.NET 11 és Blazor WASM használatával készült</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

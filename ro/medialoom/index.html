@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ro" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>MediaLoom - găsiți orice fotografie sau videoclip</title>
+    <meta name="description" content="Găsiți orice fotografie sau videoclip după cine apare, când și unde a fost realizat și ce arată."/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/medialoom/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/medialoom/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/medialoom/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/medialoom/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/medialoom/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/medialoom/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/medialoom/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/medialoom/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/medialoom/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/medialoom/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/medialoom/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/medialoom/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/medialoom/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/medialoom/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/medialoom/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/medialoom/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/medialoom/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/medialoom/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/medialoom/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/medialoom/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/medialoom/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/medialoom/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/medialoom/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/medialoom/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/medialoom/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/medialoom/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/medialoom/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/medialoom/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/medialoom/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/medialoom/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/medialoom/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/medialoom/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/medialoom/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/medialoom/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/medialoom/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/medialoom/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/medialoom/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/medialoom/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/medialoom/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/medialoom/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/medialoom/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/medialoom/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/medialoom/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/medialoom/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/medialoom/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/medialoom/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/medialoom/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/medialoom/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/medialoom/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/medialoom/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/medialoom/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/medialoom/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/medialoom/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/medialoom/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/medialoom/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/medialoom/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/medialoom/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/medialoom/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/medialoom/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/medialoom/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/medialoom/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/medialoom/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/medialoom/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/medialoom/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/medialoom/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/medialoom/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/medialoom/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/medialoom/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/medialoom/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/medialoom/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/medialoom/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Emineo"/>
+    <meta property="og:url" content="https://emineo-net.com/ro/medialoom/"/>
+    <meta property="og:title" content="MediaLoom - găsiți orice fotografie sau videoclip"/>
+    <meta property="og:description" content="Găsiți orice fotografie sau videoclip după cine apare, când și unde a fost realizat și ce arată."/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="ro"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MediaLoom - găsiți orice fotografie sau videoclip"/>
+    <meta name="twitter:description" content="Găsiți orice fotografie sau videoclip după cine apare, când și unde a fost realizat și ce arată."/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.exw93baz5q.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.exw93baz5q.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.exw93baz5q.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ro/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>Emineo</span></a>
+
+        <nav class="web-nav"><a href="/ro/" class="web-nav-link">Acasă</a><a href="/ro/medialoom/" class="web-nav-link active" aria-current="page">MediaLoom</a><a href="/ro/letterloom/" class="web-nav-link">LetterLoom</a><a href="/ro/opensource/" class="web-nav-link">Open source</a>
+            <a href="/ro/pricing/" class="web-nav-link">Prețuri</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Limbă"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Limbă"><optgroup label="Sugerate"><option value="ro" lang="ro" selected="">Română</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Toate limbile"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Comută între luminos și întunecat" aria-label="Schimbă schema de culori"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/ro/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Încearcă MediaLoom</span>
+                <span class="d-inline d-sm-none">Descarcă</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
+                <h1 class="web-hero-title" tabindex="-1">Găsiți fotografiile și videoclipurile <span class="text-accent">așa cum vi le amintiți</span>.
+                </h1>
+                <p class="web-hero-subtitle">Găsiți orice fotografie sau videoclip după cine apare, când și unde a fost realizat și ce arată.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Descarcă gratuit</span></a>
+                    <a href="/ro/medialoom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Vezi prețul - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Sau descărcați versiunea portabilă (fără instalare)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analiză pe PC-ul dvs. - fără cont în cloud, fără abonament</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (versiunea 1809) sau mai nou - nimic nu este șters fără confirmarea dumneavoastră</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/ro/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Vezi videoclipul demonstrativ"><img src="video/medialoom-en.webp" alt="Vezi videoclipul demonstrativ" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Vezi demonstrația</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigare în pagină"><div class="web-container web-section-nav-inner"><a href="/ro/medialoom/#video">Videoclip</a>
+        <a href="/ro/medialoom/#example">Exemplu</a>
+        <a href="/ro/medialoom/#screenshots">Imagini din aplicație</a>
+        <a href="/ro/medialoom/#features">Funcții</a>
+        <a href="/ro/medialoom/#organize">Curățenie</a>
+        <a href="/ro/medialoom/#setup">Pornire rapidă</a>
+        <a href="/ro/medialoom/#versions">Testează gratuit</a>
+        <a href="/ro/medialoom/#privacy">Confidențialitate</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom în 20 de secunde</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Vezi videoclipul demonstrativ" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        Browserul dvs. nu poate reda acest videoclip.
+        <a href="video/medialoom-en.mp4">Descarcă videoclipul</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Videoclip scurt fără sunet. Numele și datele exemplificative sunt fictive, timpii de așteptare sunt scurtați.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exemplu</h2>
+        <p>Apăsați Ctrl+K și tastați:</p>
+        <pre class="web-code"><code>Sabine în vacanța de vară</code></pre>
+        <p>După ce ați dat nume feței lui Sabine, aplicația arată ce a înțeles: persoana, lunile de vară și conținutul. Dedesubt sunt listate fotografiile și videoclipurile potrivite. Dacă nimic nu se potrivește bine, vă spune și vă oferă cele mai apropiate rezultate.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>O privire în aplicație</h2>
+            <p>Rezultate reale din versiunea gratuită, fără un model AI configurat.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Pagina de căutare cu fotografii de la plajă din iulie" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Căutați ce se vede în imagine</strong>
+                <span>Aplicația recunoaște plaja din fotografie și citește data. Nimeni nu a trebuit să adauge etichete.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Fila Persoane cu grupuri de fețe asemănătoare" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Dați nume unei fețe o singură dată</strong>
+                <span>Aplicația grupează fețele asemănătoare. Dați un nume unui grup și vedeți toate fotografiile lui.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Pagina de căutare cu fotografii cu Mia și Ben din decembrie" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Căutați după persoane și timp</strong>
+                <span>Două nume și o lună sunt suficiente. Aplicația găsește fotografiile în care apar ambele persoane.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Pagina Videoclipuri cu opt episoade dintr-un serial" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Toate episoadele dintr-o privire</strong>
+                <span>Aplicația își dă seama din numele fișierului că sunt episoade. Filtrați după tip pentru a vedea doar serialele.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tabel cu numele fișierului, titlul, durata și tipul fiecărui episod" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Numele fișierului și titlul unul lângă altul</strong>
+                <span>Aici titlurile au fost introduse manual. Cu un model AI, aplicația le poate sugera.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Pagina de căutare cu fotografii de iarnă și un videoclip" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Mărește</span></button>
+            <figcaption><strong>Fotografii și videoclipuri într-o singură căutare</strong>
+                <span>„Zăpadă și copaci” găsește fotografiile de iarnă și episodul potrivit dintr-un serial.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Căutați ce se vede în imagine" _bl_2=""><div class="web-lightbox-bar"><strong>Căutați ce se vede în imagine</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Închide</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Pagina de căutare cu fotografii de la plajă din iulie" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Anterior" title="Anterior"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Aplicația recunoaște plaja din fotografie și citește data. Nimeni nu a trebuit să adauge etichete.</span>
+        <button type="button" class="btn btn-light" aria-label="Înainte" title="Înainte"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Capturile de ecran sunt din versiunea 1.0. Numele, datele și serialul sunt inventate. Fotografii: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Ce face</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Găsește conținut</h3>
+                <p>Scrieți ce vreți să vedeți, de exemplu „zăpadă 2021”, în limba dvs.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Găsește persoane</h3>
+                <p>Fețele asemănătoare sunt grupate. Dați un nume grupului și confirmați alte sugestii.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Găsește locuri</h3>
+                <p>Poziția GPS stocată într-un fișier devine nume de loc, astfel „Roma” găsește fotografiile din Roma.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Sortează videoclipurile</h3>
+                <p>Episoadele, filmele, videoclipurile scurte, documentarele, VR 180/360 și înregistrările proprii sunt ținute separat.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Recunoaște seriale și filme</h3>
+                <p>Adaugă titlul, sezonul și episodul. Funcționează cel mai bine cu un model AI.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Citește textul din fotografii</h3>
+                <p>Căutați bonuri, panouri, bilete și capturi de ecran după textul de pe ele. Aplicația propune și albume pentru carduri de fidelitate, bilete și bonuri. Pentru aceasta este necesară o descărcare opțională de aproximativ 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Vă arată fotografiile pe o hartă a lumii</h3>
+                <p>Descărcați harta o singură dată (aproximativ 190 MB) și folosiți-o fără internet. Setați manual locul fotografiilor fără GPS și vedeți ce s-a fotografiat în apropiere.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Faceți ordine și arătați cele mai bune fotografii</h2>
+            <p>Evaluările, etichetele și albumele sunt păstrate în biblioteca proprie a aplicației. Fișierele dumneavoastră rămân așa cum sunt.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Găsește duplicate</h3>
+                <p>Aplicația găsește duplicatele și sugerează ce fișier să păstrați. Nu șterge nimic fără confirmarea dumneavoastră.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Stele, inimi și etichete</h3>
+                <p>Evaluați fotografiile și videoclipurile și creați albume manual sau după reguli.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Prezentare și liste de redare</h3>
+                <p>Redați o prezentare pe tot ecranul cu muzică sau creați liste de redare pentru playerul video.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Copiați o selecție</h3>
+                <p>Copiați fotografiile selectate într-un folder, de exemplu pentru o ramă foto digitală.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Pornire rapidă</h2>
+        <ol class="web-numbered"><li>Descărcați și rulați programul de instalare sau versiunea portabilă.</li>
+            <li>Pe pagina Imagini, faceți clic pe „Descarcă componentele AI”. Este o descărcare unică de aproximativ jumătate de gigaoctet.</li>
+            <li>Trageți un folder pe fereastră sau adăugați-l în Colecții. Subfolderele sunt incluse.</li>
+            <li>După terminarea analizei, deschideți fila Persoane și dați nume câtorva fețe.</li>
+            <li>Apăsați Ctrl+K și căutați.</li></ol>
+        <p>Opțional: deschideți AI și modele și alegeți un model AI. Aplicația înțelege atunci căutări mai lungi și recunoaște mai multe videoclipuri. Căutarea funcționează și fără el.</p>
+        <p>Dacă închideți fereastra în timpul unei analize, aplicația continuă să lucreze în zona de notificare, lângă ceasul Windows.</p><p>Nu există internet pe acel PC? Dezarhivați pachetul offline și puneți folderul offline al acestuia lângă fișierul de instalare înainte de a-l rula. Instalarea vă oferă apoi să copiați componentele AI.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Descarcă pachetul offline</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Testați întâi, apoi decideți</h2>
+            <p>Când atingeți limita gratuită, tot ce există deja în bibliotecă rămâne disponibil.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Versiunea gratuită</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Până la 2 colecții (foldere pe care le adăugați)</li>
+                    <li><i class="bi bi-images"></i> 500 de fotografii și videoclipuri în total</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Versiunea completă - EUR 39 o singură dată</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Colecții, fotografii și videoclipuri nelimitate</li>
+                    <li><i class="bi bi-person-check"></i> Licență pe viață pentru un utilizator</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Toate actualizările din aceeași versiune majoră</li></ul>
+                <a href="/ro/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Prețuri</span></a>
+                <p class="small mt-3 mb-0"><a href="/ro/medialoom/activate/">Activează licența</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Confidențialitate și limitări</h2>
+        <ul><li><strong>Fișierele dumneavoastră nu sunt modificate niciodată.</strong> Numele, stelele și etichetele sunt păstrate în biblioteca proprie a aplicației. Aplicația șterge doar fișierele pe care le-ați marcat și confirmat și le mută în coșul de reciclare. Dacă o unitate nu are coș, vă întreabă mai întâi din nou.</li>
+            <li><strong>Local în mod implicit.</strong> Recunoașterea facială, căutarea după conținut, numele locurilor și textul din fotografii rulează pe PC-ul dumneavoastră. Textul actelor de identitate și al cardurilor bancare recunoscute nu este stocat, iar numerele de cont și de card sunt înnegrite. Puteți dezactiva citirea textului din setări.</li>
+            <li><strong>Model AI online, doar dacă configurați unul:</strong> Furnizorul primește textul căutării și, pentru recunoașterea fișierelor, detalii precum numele fișierelor și folderelor, legendele și începutul subtitrărilor. Videoclipurile noi sunt trimise automat după fiecare scanare; puteți dezactiva aceasta în Setări. Cadrele sunt trimise doar dacă activați opțiunea.</li>
+            <li><strong>Căutare web, doar cu propria cheie Brave Search sau Tavily:</strong> Serviciul primește termeni de căutare construiți din titluri, nume de interpreți, legende și cuvinte cheie.</li>
+            <li><strong>Nume de persoane:</strong> Lista persoanelor private nu este trimisă serviciilor online. Un nume poate fi totuși trimis dacă îl tastați într-o căutare cu un model online sau dacă apare într-un nume de fișier, de folder sau într-o legendă. Pentru persoanele marcate ca publice, aplicația poate căuta data nașterii pe Wikidata.</li>
+            <li><strong>Actualizări:</strong> O dată pe zi, aplicația întreabă site-ul produsului care este cea mai nouă versiune. Nu trimite date despre dumneavoastră sau biblioteca dumneavoastră și nu instalează nimic fără acordul dumneavoastră. Puteți dezactiva acest lucru din Setări.</li>
+            <li><strong>Copii de rezervă:</strong> Aplicația își copiază biblioteca o dată pe zi și păstrează ultimele 3 copii. Pentru a reveni, alegeți o copie în Setări → Copii de rezervă ale bibliotecii și reporniți aplicația.</li>
+            <li><strong>Hardware:</strong> Un model AI local are nevoie de cel puțin 8 GB de memorie și 5 GB de spațiu liber pe disc. Inkling 2 Mini are nevoie și de o placă video potrivită și de aplicația separată Strata. Pagina AI și modele verifică PC-ul dumneavoastră și arată ce se potrivește.</li>
+            <li><strong>Recunoașterea poate greși.</strong> Puteți corecta manual numele, titlurile și tipurile de videoclipuri.</li>
+            <li><strong>Limbile interfeței:</strong> aproximativ 80 de limbi</li></ul>
+        <p><a href="/ro/legal/privacy/">Confidențialitate</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/ro/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>Emineo</span></a>
+                <p>Instrumente AI practice pentru Windows și .NET. Prețuri corecte, cu plată unică, și software open source sub licența MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Aplicații</h4>
+                <ul><li><a href="/ro/medialoom/">MediaLoom</a></li><li><a href="/ro/letterloom/">LetterLoom</a></li><li><a href="/ro/pricing/">Prețuri</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ro/medialoom/activate/">Activează licența (MediaLoom)</a></li><li><a href="/ro/letterloom/activate/">Activează licența (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/ro/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/ro/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Informații juridice</h4>
+                <ul><li><a href="/ro/legal/imprint/">Date editoriale</a></li>
+                    <li><a href="/ro/legal/privacy/">Confidențialitate</a></li>
+                    <li><a href="/ro/legal/terms/">Termeni și condiții</a></li>
+                    <li><a href="/ro/legal/withdrawal/">Dreptul de retragere</a></li>
+                    <li><a href="/ro/contact/">Formular de contact</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
+            <span>-</span>
+            <span>Realizat cu .NET 11 și Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

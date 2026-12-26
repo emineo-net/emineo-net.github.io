@@ -33,7 +33,7 @@ window.addEventListener('click', function (e) {
 }, true);
 
 /* ================================================================
-   Sprungziel nach einem Seitenwechsel (z. B. Startseite -> "smartmediaorganizer#video")
+   Sprungziel nach einem Seitenwechsel (z. B. Startseite -> "medialoom#video")
    und beim ersten Laden einer Adresse mit #anker
    ----------------------------------------------------------------
    Blazor scrollt nach einem Seitenwechsel nur nach oben und kennt den Anker nicht; beim ersten Laden sucht

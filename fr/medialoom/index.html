@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>MediaLoom - trouver n&#x27;importe quelle photo ou vidéo</title>
+    <meta name="description" content="Trouvez n&#x27;importe quelle photo ou vidéo par qui y figure, quand et où elle a été prise, et ce qu&#x27;elle montre."/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/medialoom/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/medialoom/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/medialoom/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/medialoom/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/medialoom/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/medialoom/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/medialoom/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/medialoom/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/medialoom/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/medialoom/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/medialoom/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/medialoom/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/medialoom/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/medialoom/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/medialoom/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/medialoom/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/medialoom/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/medialoom/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/medialoom/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/medialoom/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/medialoom/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/medialoom/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/medialoom/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/medialoom/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/medialoom/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/medialoom/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/medialoom/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/medialoom/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/medialoom/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/medialoom/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/medialoom/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/medialoom/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/medialoom/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/medialoom/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/medialoom/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/medialoom/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/medialoom/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/medialoom/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/medialoom/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/medialoom/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/medialoom/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/medialoom/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/medialoom/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/medialoom/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/medialoom/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/medialoom/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/medialoom/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/medialoom/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/medialoom/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/medialoom/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/medialoom/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/medialoom/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/medialoom/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/medialoom/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/medialoom/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/medialoom/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/medialoom/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/medialoom/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/medialoom/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/medialoom/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/medialoom/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/medialoom/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/medialoom/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/medialoom/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/medialoom/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/medialoom/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/medialoom/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/medialoom/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/medialoom/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/medialoom/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/medialoom/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Emineo"/>
+    <meta property="og:url" content="https://emineo-net.com/fr/medialoom/"/>
+    <meta property="og:title" content="MediaLoom - trouver n&#x27;importe quelle photo ou vidéo"/>
+    <meta property="og:description" content="Trouvez n&#x27;importe quelle photo ou vidéo par qui y figure, quand et où elle a été prise, et ce qu&#x27;elle montre."/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="fr_FR"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MediaLoom - trouver n&#x27;importe quelle photo ou vidéo"/>
+    <meta name="twitter:description" content="Trouvez n&#x27;importe quelle photo ou vidéo par qui y figure, quand et où elle a été prise, et ce qu&#x27;elle montre."/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.exw93baz5q.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.exw93baz5q.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.exw93baz5q.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/fr/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>Emineo</span></a>
+
+        <nav class="web-nav"><a href="/fr/" class="web-nav-link">Accueil</a><a href="/fr/medialoom/" class="web-nav-link active" aria-current="page">MediaLoom</a><a href="/fr/letterloom/" class="web-nav-link">LetterLoom</a><a href="/fr/opensource/" class="web-nav-link">Open source</a>
+            <a href="/fr/pricing/" class="web-nav-link">Tarifs</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Langue"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Langue"><optgroup label="Suggérées"><option value="fr" lang="fr" selected="">Français</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Toutes les langues"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Basculer clair / sombre" aria-label="Changer de thème de couleur"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/fr/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Essayer MediaLoom</span>
+                <span class="d-inline d-sm-none">Télécharger</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
+                <h1 class="web-hero-title" tabindex="-1">Trouvez vos photos et vidéos <span class="text-accent">comme vous vous en souvenez</span>.
+                </h1>
+                <p class="web-hero-subtitle">Trouvez n'importe quelle photo ou vidéo par qui y figure, quand et où elle a été prise, et ce qu'elle montre.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Télécharger gratuitement</span></a>
+                    <a href="/fr/medialoom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Voir le prix - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Ou téléchargez la version portable (aucune installation requise)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analyse sur votre PC - sans compte cloud, sans abonnement</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (version 1809) ou ultérieur - rien n'est supprimé sans votre confirmation</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/fr/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Regarder la vidéo de démonstration"><img src="video/medialoom-en.webp" alt="Regarder la vidéo de démonstration" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Voir la démo</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Navigation de la page"><div class="web-container web-section-nav-inner"><a href="/fr/medialoom/#video">Vidéo</a>
+        <a href="/fr/medialoom/#example">Exemple</a>
+        <a href="/fr/medialoom/#screenshots">Aperçus</a>
+        <a href="/fr/medialoom/#features">Fonctionnalités</a>
+        <a href="/fr/medialoom/#organize">Nettoyer</a>
+        <a href="/fr/medialoom/#setup">Démarrage rapide</a>
+        <a href="/fr/medialoom/#versions">Essayer gratuitement</a>
+        <a href="/fr/medialoom/#privacy">Confidentialité</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom en 20 secondes</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Regarder la vidéo de démonstration" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo.
+        <a href="video/medialoom-en.mp4">Télécharger la vidéo</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Courte vidéo sans son. Les noms et les exemples de données sont fictifs, les temps d'attente sont raccourcis.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exemple</h2>
+        <p>Appuyez sur Ctrl+K et tapez :</p>
+        <pre class="web-code"><code>Sabine en vacances d'été</code></pre>
+        <p>Une fois que vous avez nommé le visage de Sabine, l'application montre ce qu'elle a compris : la personne, les mois d'été et le contenu. En dessous, elle liste les photos et vidéos correspondantes. Si rien ne correspond bien, elle vous le dit et propose les éléments les plus proches.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Un aperçu de l'application</h2>
+            <p>Vrais résultats de recherche de la version gratuite, sans modèle IA configuré.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Page de recherche avec des photos de plage de juillet" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Rechercher ce qui est dans l'image</strong>
+                <span>L'application reconnaît la plage sur la photo et lit la date. Personne n'a dû ajouter de mots-clés.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Onglet Personnes avec des groupes de visages similaires" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Nommer un visage une fois</strong>
+                <span>L'application regroupe les visages similaires. Donnez un nom à un groupe et voyez toutes ses photos.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Page de recherche avec des photos de Mia et Ben en décembre" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Rechercher par personne et par date</strong>
+                <span>Deux noms et un mois suffisent. L'application trouve les photos où l'on voit les deux personnes.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Page Vidéos avec huit épisodes d'une série" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Tous les épisodes en un coup d'œil</strong>
+                <span>L'application voit au nom du fichier qu'il s'agit d'épisodes. Filtrez par type pour n'afficher que vos séries.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tableau avec nom de fichier, titre, durée et type de chaque épisode" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Nom de fichier et titre côte à côte</strong>
+                <span>Ici, les titres ont été saisis à la main. Avec un modèle IA, l'application peut les proposer.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Page de recherche avec des photos d'hiver et une vidéo" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Agrandir</span></button>
+            <figcaption><strong>Photos et vidéos en une seule recherche</strong>
+                <span>« Snow and trees » trouve les photos d'hiver et l'épisode correspondant d'une série.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Rechercher ce qui est dans l'image" _bl_2=""><div class="web-lightbox-bar"><strong>Rechercher ce qui est dans l'image</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Fermer</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Page de recherche avec des photos de plage de juillet" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Précédent" title="Précédent"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">L'application reconnaît la plage sur la photo et lit la date. Personne n'a dû ajouter de mots-clés.</span>
+        <button type="button" class="btn btn-light" aria-label="Suivant" title="Suivant"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Les captures d'écran proviennent de la version 1.0. Les noms, les dates et la série sont fictifs. Photos : Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Ce qu'il fait</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Trouve du contenu</h3>
+                <p>Tapez ce que vous voulez voir, comme 'neige 2021', dans votre propre langue.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Trouve des personnes</h3>
+                <p>Les visages similaires sont regroupés. Vous nommez un groupe et confirmez d'autres suggestions.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Trouve des lieux</h3>
+                <p>La position GPS stockée dans un fichier devient un nom de lieu, donc 'Rome' trouve vos photos de Rome.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Trie vos vidéos</h3>
+                <p>Les épisodes, films, vidéos courtes, documentaires, vidéos VR 180/360 et vos propres enregistrements sont séparés.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Reconnaît les séries et les films</h3>
+                <p>Ajoute le titre, la saison et l'épisode. Cela fonctionne mieux avec un modèle IA.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Lit le texte des photos</h3>
+                <p>Recherchez des tickets de caisse, panneaux, billets et captures d'écran grâce au texte qu'ils contiennent. L'application propose aussi des albums pour les cartes de fidélité, billets et tickets de caisse. Un téléchargement facultatif d'environ 48 Mo est nécessaire.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Affiche vos photos sur une carte du monde</h3>
+                <p>Téléchargez la carte une fois (environ 190 Mo) et utilisez-la sans internet. Définissez à la main le lieu des photos sans GPS et voyez ce qui a été pris à proximité.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Faites le tri et montrez vos meilleures photos</h2>
+            <p>Les notes, tags et albums sont conservés dans la bibliothèque propre à l'application. Vos fichiers restent tels quels.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Trouve les doublons</h3>
+                <p>L'application trouve les doublons et suggère quel fichier conserver. Elle ne supprime rien sans votre confirmation.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Étoiles, cœurs et tags</h3>
+                <p>Notez vos photos et vidéos et créez des albums à la main ou selon des règles.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Diaporama et playlists</h3>
+                <p>Lancez un diaporama en plein écran avec musique, ou créez des playlists pour votre lecteur vidéo.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Copier une sélection</h3>
+                <p>Copiez les photos sélectionnées dans un dossier, par exemple pour un cadre photo numérique.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Démarrage rapide</h2>
+        <ol class="web-numbered"><li>Téléchargez et exécutez l'installateur ou la version portable.</li>
+            <li>Sur la page Images, cliquez sur 'Télécharger les composants IA'. Il s'agit d'un téléchargement unique d'environ un demi-gigaoctet.</li>
+            <li>Faites glisser un dossier sur la fenêtre ou ajoutez-le sous Collections. Les sous-dossiers sont inclus.</li>
+            <li>Lorsque l'analyse est terminée, ouvrez l'onglet Personnes et nommez quelques visages.</li>
+            <li>Appuyez sur Ctrl+K et recherchez.</li></ol>
+        <p>Facultatif : ouvrez IA et modèles et choisissez un modèle d'IA. L'application comprend alors des recherches plus longues et reconnaît davantage de vidéos. La recherche fonctionne aussi sans.</p>
+        <p>Si vous fermez la fenêtre pendant une analyse, l'application continue de travailler dans la zone de notification, à côté de l'horloge de Windows.</p><p>Pas d'internet sur ce PC ? Décompressez le pack hors ligne et placez son dossier offline à côté du fichier d'installation avant de le lancer. L'installation propose alors de copier les composants d'IA.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Télécharger le package hors ligne</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Essayez d'abord, puis décidez</h2>
+            <p>Lorsque vous atteignez la limite gratuite, tout ce qui est déjà dans votre bibliothèque reste disponible.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Version gratuite</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Jusqu'à 2 collections (dossiers que vous ajoutez)</li>
+                    <li><i class="bi bi-images"></i> 500 photos et vidéos au total</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Version complète - EUR 39 paiement unique</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Collections, photos et vidéos illimitées</li>
+                    <li><i class="bi bi-person-check"></i> Licence à vie pour un utilisateur</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Toutes les mises à jour au sein de la même version majeure</li></ul>
+                <a href="/fr/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Tarifs</span></a>
+                <p class="small mt-3 mb-0"><a href="/fr/medialoom/activate/">Activer la licence</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Confidentialité et limitations</h2>
+        <ul><li><strong>Vos fichiers ne sont jamais modifiés.</strong> Les noms, étoiles et tags sont conservés dans la bibliothèque propre à l'application. Elle ne supprime que les fichiers que vous avez marqués et confirmés, et les place dans la corbeille. Si un lecteur n'en a pas, elle vous redemande d'abord.</li>
+            <li><strong>Local par défaut.</strong> La reconnaissance faciale, la recherche par contenu, les noms de lieux et le texte des photos fonctionnent sur votre PC. Le texte des pièces d'identité et cartes bancaires reconnues n'est pas enregistré, et les numéros de compte et de carte sont masqués. Vous pouvez désactiver la lecture du texte dans les paramètres.</li>
+            <li><strong>Modèle IA en ligne, uniquement si vous en configurez un :</strong> Le fournisseur reçoit votre texte de recherche et, pour reconnaître les fichiers, des détails tels que les noms de fichiers et de dossiers, les légendes et le début des sous-titres. Les nouvelles vidéos sont envoyées automatiquement après chaque analyse ; vous pouvez désactiver cela dans les Paramètres. Les images fixes sont envoyées uniquement si vous activez cette option.</li>
+            <li><strong>Recherche Web, uniquement avec votre propre clé Brave Search ou Tavily :</strong> Le service reçoit des termes de recherche construits à partir des titres, noms des interprètes, légendes et mots-clés.</li>
+            <li><strong>Noms des personnes :</strong> Votre liste de personnes privées n'est pas envoyée aux services en ligne. Un nom peut toujours être envoyé si vous le tapez dans une recherche avec un modèle en ligne, ou s'il apparaît dans un nom de fichier, de dossier ou de légende. Pour les personnes marquées comme publiques, l'application peut rechercher la date de naissance sur Wikidata.</li>
+            <li><strong>Mises à jour :</strong> Une fois par jour, l'application demande au site du produit la dernière version. Elle n'envoie aucune donnée sur vous ou votre bibliothèque et n'installe rien sans votre accord. Vous pouvez désactiver cette vérification dans Paramètres.</li>
+            <li><strong>Sauvegardes :</strong> L'application copie sa bibliothèque une fois par jour et conserve les 3 dernières copies. Pour revenir en arrière, choisissez une copie sous Paramètres → Sauvegardes de la bibliothèque et redémarrez l'application.</li>
+            <li><strong>Matériel :</strong> Un modèle d'IA local nécessite au moins 8 Go de mémoire et 5 Go d'espace disque libre. Inkling 2 Mini nécessite aussi une carte graphique adaptée et l'application Strata, distincte. La page IA et modèles vérifie votre PC et indique ce qui convient.</li>
+            <li><strong>La reconnaissance fait des erreurs.</strong> Vous pouvez corriger les noms, titres et types de vidéos à la main.</li>
+            <li><strong>Langues de l'interface :</strong> environ 80 langues</li></ul>
+        <p><a href="/fr/legal/privacy/">Confidentialité</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/fr/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>Emineo</span></a>
+                <p>Outils IA pratiques pour Windows et .NET. Prix uniques équitables et open source sous licence MIT.</p></div>
+
+            <div class="web-footer-col"><h4>Applications</h4>
+                <ul><li><a href="/fr/medialoom/">MediaLoom</a></li><li><a href="/fr/letterloom/">LetterLoom</a></li><li><a href="/fr/pricing/">Tarifs</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/fr/medialoom/activate/">Activer la licence (MediaLoom)</a></li><li><a href="/fr/letterloom/activate/">Activer la licence (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Open source</h4>
+                <ul><li><a href="/fr/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/fr/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Mentions légales</h4>
+                <ul><li><a href="/fr/legal/imprint/">Mentions légales</a></li>
+                    <li><a href="/fr/legal/privacy/">Confidentialité</a></li>
+                    <li><a href="/fr/legal/terms/">Conditions générales</a></li>
+                    <li><a href="/fr/legal/withdrawal/">Droit de rétractation</a></li>
+                    <li><a href="/fr/contact/">Formulaire de contact</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
+            <span>-</span>
+            <span>Fabriqué avec .NET 11 et Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

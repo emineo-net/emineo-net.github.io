@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="lv" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>MediaLoom - atrodiet jebkuru fotoattēlu vai video</title>
+    <meta name="description" content="Atrodiet jebkuru fotoattēlu vai video pēc tā, kas tajā redzams, kad un kur tas uzņemts un kurš tajā ir."/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/medialoom/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/medialoom/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/medialoom/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/medialoom/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/medialoom/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/medialoom/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/medialoom/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/medialoom/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/medialoom/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/medialoom/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/medialoom/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/medialoom/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/medialoom/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/medialoom/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/medialoom/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/medialoom/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/medialoom/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/medialoom/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/medialoom/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/medialoom/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/medialoom/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/medialoom/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/medialoom/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/medialoom/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/medialoom/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/medialoom/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/medialoom/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/medialoom/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/medialoom/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/medialoom/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/medialoom/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/medialoom/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/medialoom/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/medialoom/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/medialoom/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/medialoom/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/medialoom/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/medialoom/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/medialoom/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/medialoom/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/medialoom/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/medialoom/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/medialoom/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/medialoom/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/medialoom/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/medialoom/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/medialoom/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/medialoom/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/medialoom/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/medialoom/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/medialoom/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/medialoom/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/medialoom/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/medialoom/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/medialoom/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/medialoom/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/medialoom/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/medialoom/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/medialoom/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/medialoom/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/medialoom/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/medialoom/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/medialoom/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/medialoom/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/medialoom/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/medialoom/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/medialoom/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/medialoom/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/medialoom/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/medialoom/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/medialoom/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Emineo"/>
+    <meta property="og:url" content="https://emineo-net.com/lv/medialoom/"/>
+    <meta property="og:title" content="MediaLoom - atrodiet jebkuru fotoattēlu vai video"/>
+    <meta property="og:description" content="Atrodiet jebkuru fotoattēlu vai video pēc tā, kas tajā redzams, kad un kur tas uzņemts un kurš tajā ir."/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="lv"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MediaLoom - atrodiet jebkuru fotoattēlu vai video"/>
+    <meta name="twitter:description" content="Atrodiet jebkuru fotoattēlu vai video pēc tā, kas tajā redzams, kad un kur tas uzņemts un kurš tajā ir."/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.exw93baz5q.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.exw93baz5q.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.exw93baz5q.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/lv/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>Emineo</span></a>
+
+        <nav class="web-nav"><a href="/lv/" class="web-nav-link">Sākums</a><a href="/lv/medialoom/" class="web-nav-link active" aria-current="page">MediaLoom</a><a href="/lv/letterloom/" class="web-nav-link">LetterLoom</a><a href="/lv/opensource/" class="web-nav-link">Atvērtais pirmkods</a>
+            <a href="/lv/pricing/" class="web-nav-link">Cenas</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="Valoda"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="Valoda"><optgroup label="Ieteiktās"><option value="lv" lang="lv" selected="">Latviešu</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="Visas valodas"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="si" lang="si">සිංහල</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="Pārslēgt gaišo / tumšo" aria-label="Mainīt krāsu shēmu"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/lv/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">Izmēģināt MediaLoom</span>
+                <span class="d-inline d-sm-none">Lejupielādēt</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
+                <h1 class="web-hero-title" tabindex="-1">Atrodiet savus fotoattēlus un video <span class="text-accent">tā, kā tos atceraties</span>.
+                </h1>
+                <p class="web-hero-subtitle">Atrodiet jebkuru fotoattēlu vai video pēc tā, kas tajā redzams, kad un kur tas uzņemts un kurš tajā ir.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Lejupielādēt bez maksas</span></a>
+                    <a href="/lv/medialoom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Skatīt cenu - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Vai lejupielādējiet portatīvo versiju (instalēšana nav nepieciešama)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analīze jūsu datorā - bez mākoņa konta, bez abonementa</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (versija 1809) vai jaunāka - nekas netiek dzēsts bez jūsu apstiprinājuma</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/lv/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Skatīties demonstrācijas video"><img src="video/medialoom-en.webp" alt="Skatīties demonstrācijas video" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>Skatīties demonstrāciju</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="Lapas navigācija"><div class="web-container web-section-nav-inner"><a href="/lv/medialoom/#video">Video</a>
+        <a href="/lv/medialoom/#example">Piemērs</a>
+        <a href="/lv/medialoom/#screenshots">Ieskats</a>
+        <a href="/lv/medialoom/#features">Funkcijas</a>
+        <a href="/lv/medialoom/#organize">Sakārtošana</a>
+        <a href="/lv/medialoom/#setup">Ātrā sākšana</a>
+        <a href="/lv/medialoom/#versions">Izmēģināt bez maksas</a>
+        <a href="/lv/medialoom/#privacy">Privātums</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom 20 sekundēs</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Skatīties demonstrācijas video" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        Jūsu pārlūks nevar atskaņot šo video.
+        <a href="video/medialoom-en.mp4">Lejupielādēt video</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Īss video bez skaņas. Vārdi un datu paraugi ir izdomāti, gaidīšanas laiki saīsināti.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Piemērs</h2>
+        <p>Nospiediet Ctrl+K un ierakstiet:</p>
+        <pre class="web-code"><code>Sabīne vasaras atvaļinājumā</code></pre>
+        <p>Kad esat devis vārdu Sabīnes sejai, lietotne parāda, ko sapratusi: personu, vasaras mēnešus un saturu. Zemāk tā uzskaita atbilstošos fotoattēlus un video. Ja nekas īsti neatbilst, tā to pasaka un piedāvā tuvākos.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ieskats lietotnē</h2>
+            <p>Īsti meklēšanas rezultāti no bezmaksas versijas, bez iestatīta MI modeļa.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Meklēšanas lapa ar pludmales fotoattēliem no jūlija" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Meklējiet to, kas redzams attēlā</strong>
+                <span>Lietotne atpazīst pludmali fotoattēlā un nolasa datumu. Nevienam nebija jāpievieno birkas.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Cilne Cilvēki ar līdzīgu seju grupām" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Nosauciet seju vienreiz</strong>
+                <span>Lietotne sagrupē līdzīgas sejas. Dodiet grupai vārdu un apskatiet visus tās fotoattēlus.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Meklēšanas lapa ar Mias un Bena fotoattēliem decembrī" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Meklējiet cilvēkus un laiku</strong>
+                <span>Pietiek ar diviem vārdiem un mēnesi. Lietotne atrod fotoattēlus, kuros redzami abi cilvēki.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Video lapa ar astoņām seriāla sērijām" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Visas sērijas vienā skatā</strong>
+                <span>Lietotne pēc faila nosaukuma saprot, ka tās ir sērijas. Filtrējiet pēc tipa, lai redzētu tikai savus seriālus.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tabula ar katras sērijas faila nosaukumu, nosaukumu, ilgumu un tipu" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Faila nosaukums un nosaukums līdzās</strong>
+                <span>Šeit nosaukumi ievadīti pašrocīgi. Ar MI modeli lietotne tos var ieteikt.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Meklēšanas lapa ar ziemas fotoattēliem un video" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Palielināt</span></button>
+            <figcaption><strong>Fotoattēli un video vienā meklējumā</strong>
+                <span>'Sniegs un koki' atrod ziemas fotoattēlus un atbilstošo seriāla sēriju.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Meklējiet to, kas redzams attēlā" _bl_2=""><div class="web-lightbox-bar"><strong>Meklējiet to, kas redzams attēlā</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Aizvērt</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Meklēšanas lapa ar pludmales fotoattēliem no jūlija" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Iepriekšējais" title="Iepriekšējais"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Lietotne atpazīst pludmali fotoattēlā un nolasa datumu. Nevienam nebija jāpievieno birkas.</span>
+        <button type="button" class="btn btn-light" aria-label="Tālāk" title="Tālāk"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekrānuzņēmumi ir no versijas 1.0. Vārdi, datumi un seriāls ir izdomāti. Fotoattēli: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Ko tas dara</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Atrod saturu</h3>
+                <p>Ierakstiet savā valodā, ko vēlaties redzēt, piemēram, 'sniegs 2021'.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Atrod cilvēkus</h3>
+                <p>Līdzīgas sejas tiek sagrupētas. Jūs dodat grupai vārdu un apstiprināt turpmākos ieteikumus.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Atrod vietas</h3>
+                <p>Failā saglabātā GPS pozīcija kļūst par vietas nosaukumu, tāpēc 'Roma' atrod jūsu Romas fotoattēlus.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Sašķiro jūsu video</h3>
+                <p>Sērijas, filmas, īsi video, dokumentālās filmas, VR 180/360 un jūsu pašu ieraksti tiek turēti atsevišķi.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Atpazīst seriālus un filmas</h3>
+                <p>Pievieno nosaukumu, sezonu un sēriju. Vislabāk tas darbojas ar MI modeli.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Nolasa tekstu fotoattēlos</h3>
+                <p>Meklējiet čekus, izkārtnes, biļetes un ekrānuzņēmumus pēc tajos esošā teksta. Lietotne arī iesaka albumus lojalitātes kartēm, biļetēm un čekiem. Tam nepieciešama neobligāta aptuveni 48 MB lejupielāde.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Rāda jūsu fotoattēlus pasaules kartē</h3>
+                <p>Lejupielādējiet karti vienreiz (aptuveni 190 MB) un izmantojiet to bez interneta. Manuāli iestatiet fotoattēlu bez GPS vietu un skatiet, kas uzņemts tuvumā.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Sakārtojiet un parādiet labākos kadrus</h2>
+            <p>Vērtējumi, birkas un albumi tiek glabāti pašas lietotnes bibliotēkā. Jūsu faili paliek tādi, kādi ir.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Atrod dublikātus</h3>
+                <p>Lietotne atrod dublikātus un iesaka, kuru failu paturēt. Bez jūsu apstiprinājuma tā neko neizdzēš.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Zvaigznītes, sirsniņas un birkas</h3>
+                <p>Vērtējiet savus fotoattēlus un video un veidojiet albumus manuāli vai pēc noteikumiem.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Slaidrāde un atskaņošanas saraksti</h3>
+                <p>Atskaņojiet pilnekrāna slaidrādi ar mūziku vai izveidojiet atskaņošanas sarakstus savam video atskaņotājam.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Kopēt atlasi</h3>
+                <p>Kopējiet atlasītos fotoattēlus mapē, piemēram, digitālajam foto rāmim.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Ātrā sākšana</h2>
+        <ol class="web-numbered"><li>Lejupielādējiet un palaidiet instalētāju vai portatīvo versiju.</li>
+            <li>Lapā Attēli noklikšķiniet uz 'Lejupielādēt MI komponentus'. Tā ir vienreizēja lejupielāde, apmēram pusgigabaits.</li>
+            <li>Ievelciet mapi logā vai pievienojiet to sadaļā Kolekcijas. Apakšmapes tiek iekļautas.</li>
+            <li>Kad analīze pabeigta, atveriet cilni Cilvēki un dodiet vārdus dažām sejām.</li>
+            <li>Nospiediet Ctrl+K un meklējiet.</li></ol>
+        <p>Pēc izvēles: atveriet MI un modeļi un izvēlieties MI modeli. Tad lietotne saprot garākus meklējumus un atpazīst vairāk video. Meklēšana darbojas arī bez tā.</p>
+        <p>Ja analīzes laikā aizverat logu, lietotne turpina darbu paziņojumu apgabalā blakus Windows pulkstenim.</p><p>Šajā datorā nav interneta? Izpakojiet bezsaistes pakotni un novietojiet tās mapi offline blakus instalēšanas failam, pirms to palaižat. Instalēšana tad piedāvās nokopēt MI komponentus.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">Lejupielādēt bezsaistes pakotni</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Vispirms izmēģiniet, tad izlemiet</h2>
+            <p>Kad sasniegts bezmaksas versijas limits, viss, kas jau ir bibliotēkā, paliek pieejams.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Bezmaksas versija</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Līdz 2 kolekcijām (jūsu pievienotas mapes)</li>
+                    <li><i class="bi bi-images"></i> Kopā 500 fotoattēlu un video</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Pilnā versija - EUR 39 vienreiz</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Neierobežots kolekciju, fotoattēlu un video skaits</li>
+                    <li><i class="bi bi-person-check"></i> Mūža licence vienam lietotājam</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Visi atjauninājumi tās pašas galvenās versijas ietvaros</li></ul>
+                <a href="/lv/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Cenas</span></a>
+                <p class="small mt-3 mb-0"><a href="/lv/medialoom/activate/">Aktivizēt licenci</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Privātums un ierobežojumi</h2>
+        <ul><li><strong>Jūsu faili nekad netiek mainīti.</strong> Vārdi, zvaigznītes un birkas tiek glabātas pašas lietotnes bibliotēkā. Lietotne dzēš tikai failus, kurus esat atzīmējis un apstiprinājis, un pārvieto tos uz atkritni. Ja diskā atkritnes nav, tā vispirms vēlreiz pajautā.</li>
+            <li><strong>Pēc noklusējuma lokāli.</strong> Seju atpazīšana, meklēšana pēc satura, vietu nosaukumi un teksts fotoattēlos darbojas jūsu datorā. Atpazīto personu apliecinošo dokumentu un bankas karšu teksts netiek glabāts, un kontu un karšu numuri tiek aizklāti. Teksta nolasīšanu var izslēgt iestatījumos.</li>
+            <li><strong>Tiešsaistes MI modelis, tikai ja to iestatāt:</strong> Pakalpojumu sniedzējs saņem jūsu meklēšanas tekstu un, lai atpazītu failus, tādu informāciju kā failu un mapju nosaukumi, paraksti un subtitru sākums. Jauni video tiek nosūtīti automātiski pēc katras skenēšanas; to var izslēgt iestatījumos. Nekustīgi kadri tiek sūtīti tikai tad, ja to ieslēdzat.</li>
+            <li><strong>Tīmekļa meklēšana, tikai ar jūsu Brave Search vai Tavily atslēgu:</strong> Pakalpojums saņem meklēšanas vārdus, kas veidoti no nosaukumiem, izpildītāju vārdiem, parakstiem un atslēgvārdiem.</li>
+            <li><strong>Cilvēku vārdi:</strong> Jūsu privāto personu saraksts netiek sūtīts tiešsaistes pakalpojumiem. Vārds tomēr var tikt nosūtīts, ja to ierakstāt meklējumā ar tiešsaistes modeli vai ja tas ir faila nosaukumā, mapes nosaukumā vai parakstā. Personām, kas atzīmētas kā publiskas, lietotne var meklēt dzimšanas datumu Wikidata.</li>
+            <li><strong>Atjauninājumi:</strong> Reizi dienā lietotne jautā produkta tīmekļa vietnei par jaunāko versiju. Tā nesūta datus par jums vai jūsu bibliotēku un neko neinstalē bez jūsu piekrišanas. To var izslēgt sadaļā Iestatījumi.</li>
+            <li><strong>Rezerves kopijas:</strong> Lietotne reizi dienā kopē savu bibliotēku un glabā pēdējās 3 kopijas. Lai atgrieztos, izvēlieties kopiju sadaļā Iestatījumi → Bibliotēkas rezerves kopijas un restartējiet lietotni.</li>
+            <li><strong>Aparatūra:</strong> Lokālam MI modelim nepieciešami vismaz 8 GB atmiņas un 5 GB brīvas vietas diskā. Inkling 2 Mini vajag arī piemērotu grafikas karti un atsevišķu lietotni Strata. Lapa MI un modeļi pārbauda jūsu datoru un parāda, kas der.</li>
+            <li><strong>Atpazīšana mēdz kļūdīties.</strong> Vārdus, nosaukumus un video tipus var izlabot pašrocīgi.</li>
+            <li><strong>Saskarnes valodas:</strong> aptuveni 80 valodas</li></ul>
+        <p><a href="/lv/legal/privacy/">Privātums</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/lv/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>Emineo</span></a>
+                <p>Praktiski MI rīki operētājsistēmai Windows un .NET. Godīgas vienreizējas cenas un atvērtais pirmkods ar MIT licenci.</p></div>
+
+            <div class="web-footer-col"><h4>Lietotnes</h4>
+                <ul><li><a href="/lv/medialoom/">MediaLoom</a></li><li><a href="/lv/letterloom/">LetterLoom</a></li><li><a href="/lv/pricing/">Cenas</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/lv/medialoom/activate/">Aktivizēt licenci (MediaLoom)</a></li><li><a href="/lv/letterloom/activate/">Aktivizēt licenci (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Atvērtais pirmkods</h4>
+                <ul><li><a href="/lv/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/lv/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>Juridiskā informācija</h4>
+                <ul><li><a href="/lv/legal/imprint/">Izdevēja informācija</a></li>
+                    <li><a href="/lv/legal/privacy/">Privātums</a></li>
+                    <li><a href="/lv/legal/terms/">Noteikumi un nosacījumi</a></li>
+                    <li><a href="/lv/legal/withdrawal/">Atteikuma tiesības</a></li>
+                    <li><a href="/lv/contact/">Kontaktforma</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
+            <span>-</span>
+            <span>Veidots ar .NET 11 un Blazor WASM</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

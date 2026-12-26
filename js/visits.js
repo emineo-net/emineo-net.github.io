@@ -5,7 +5,7 @@
     'use strict';
 
     // Kennung aus <Kennung>.goatcounter.com. Solange hier REPLACE_ME steht, wird nichts gezählt.
-    // SmartMediaPromo liest die Kennung aus dieser Zeile.
+    // MediaLoomPromo liest die Kennung aus dieser Zeile.
     var site = 'REPLACE_ME';
 
     if (site === 'REPLACE_ME' || !navigator.sendBeacon || navigator.webdriver || window !== window.parent ||

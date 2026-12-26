@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="si" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <title>MediaLoom - ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න</title>
+    <meta name="description" content="එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න."/>
+    <base href="/"/>
+
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
+         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
+         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
+         may ever start with a two-letter segment. -->
+    <script>
+        (function () {
+            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
+            if (!match) return;
+            window.letterLoomUrlCulture = match[1];
+            var path = location.pathname.slice(match[0].length) || '/';
+            if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+            history.replaceState(history.state, '', path + location.search + location.hash);
+        })();
+    </script>
+
+    <!-- Link previews (LinkedIn, Reddit, WhatsApp, X, Discord ...). These services do not run Blazor, so they only
+         see these static tags. Absolute URLs are required here: update them if the site gets its own domain. -->
+    <link rel="canonical" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="en" href="https://emineo-net.com/medialoom/"/>
+    <link rel="alternate" hreflang="de" href="https://emineo-net.com/de/medialoom/"/>
+    <link rel="alternate" hreflang="it" href="https://emineo-net.com/it/medialoom/"/>
+    <link rel="alternate" hreflang="ru" href="https://emineo-net.com/ru/medialoom/"/>
+    <link rel="alternate" hreflang="ar" href="https://emineo-net.com/ar/medialoom/"/>
+    <link rel="alternate" hreflang="fr" href="https://emineo-net.com/fr/medialoom/"/>
+    <link rel="alternate" hreflang="bg" href="https://emineo-net.com/bg/medialoom/"/>
+    <link rel="alternate" hreflang="bs" href="https://emineo-net.com/bs/medialoom/"/>
+    <link rel="alternate" hreflang="ca" href="https://emineo-net.com/ca/medialoom/"/>
+    <link rel="alternate" hreflang="cs" href="https://emineo-net.com/cs/medialoom/"/>
+    <link rel="alternate" hreflang="da" href="https://emineo-net.com/da/medialoom/"/>
+    <link rel="alternate" hreflang="el" href="https://emineo-net.com/el/medialoom/"/>
+    <link rel="alternate" hreflang="es" href="https://emineo-net.com/es/medialoom/"/>
+    <link rel="alternate" hreflang="et" href="https://emineo-net.com/et/medialoom/"/>
+    <link rel="alternate" hreflang="eu" href="https://emineo-net.com/eu/medialoom/"/>
+    <link rel="alternate" hreflang="fi" href="https://emineo-net.com/fi/medialoom/"/>
+    <link rel="alternate" hreflang="ga" href="https://emineo-net.com/ga/medialoom/"/>
+    <link rel="alternate" hreflang="gl" href="https://emineo-net.com/gl/medialoom/"/>
+    <link rel="alternate" hreflang="hr" href="https://emineo-net.com/hr/medialoom/"/>
+    <link rel="alternate" hreflang="hu" href="https://emineo-net.com/hu/medialoom/"/>
+    <link rel="alternate" hreflang="is" href="https://emineo-net.com/is/medialoom/"/>
+    <link rel="alternate" hreflang="lb" href="https://emineo-net.com/lb/medialoom/"/>
+    <link rel="alternate" hreflang="lt" href="https://emineo-net.com/lt/medialoom/"/>
+    <link rel="alternate" hreflang="lv" href="https://emineo-net.com/lv/medialoom/"/>
+    <link rel="alternate" hreflang="mk" href="https://emineo-net.com/mk/medialoom/"/>
+    <link rel="alternate" hreflang="mt" href="https://emineo-net.com/mt/medialoom/"/>
+    <link rel="alternate" hreflang="nb" href="https://emineo-net.com/nb/medialoom/"/>
+    <link rel="alternate" hreflang="nl" href="https://emineo-net.com/nl/medialoom/"/>
+    <link rel="alternate" hreflang="pl" href="https://emineo-net.com/pl/medialoom/"/>
+    <link rel="alternate" hreflang="pt" href="https://emineo-net.com/pt/medialoom/"/>
+    <link rel="alternate" hreflang="pt-BR" href="https://emineo-net.com/pt-br/medialoom/"/>
+    <link rel="alternate" hreflang="ro" href="https://emineo-net.com/ro/medialoom/"/>
+    <link rel="alternate" hreflang="si" href="https://emineo-net.com/si/medialoom/"/>
+    <link rel="alternate" hreflang="sk" href="https://emineo-net.com/sk/medialoom/"/>
+    <link rel="alternate" hreflang="sl" href="https://emineo-net.com/sl/medialoom/"/>
+    <link rel="alternate" hreflang="sq" href="https://emineo-net.com/sq/medialoom/"/>
+    <link rel="alternate" hreflang="sr" href="https://emineo-net.com/sr/medialoom/"/>
+    <link rel="alternate" hreflang="sv" href="https://emineo-net.com/sv/medialoom/"/>
+    <link rel="alternate" hreflang="af" href="https://emineo-net.com/af/medialoom/"/>
+    <link rel="alternate" hreflang="am" href="https://emineo-net.com/am/medialoom/"/>
+    <link rel="alternate" hreflang="az" href="https://emineo-net.com/az/medialoom/"/>
+    <link rel="alternate" hreflang="be" href="https://emineo-net.com/be/medialoom/"/>
+    <link rel="alternate" hreflang="fa" href="https://emineo-net.com/fa/medialoom/"/>
+    <link rel="alternate" hreflang="he" href="https://emineo-net.com/he/medialoom/"/>
+    <link rel="alternate" hreflang="hy" href="https://emineo-net.com/hy/medialoom/"/>
+    <link rel="alternate" hreflang="ka" href="https://emineo-net.com/ka/medialoom/"/>
+    <link rel="alternate" hreflang="kk" href="https://emineo-net.com/kk/medialoom/"/>
+    <link rel="alternate" hreflang="mn" href="https://emineo-net.com/mn/medialoom/"/>
+    <link rel="alternate" hreflang="sw" href="https://emineo-net.com/sw/medialoom/"/>
+    <link rel="alternate" hreflang="tr" href="https://emineo-net.com/tr/medialoom/"/>
+    <link rel="alternate" hreflang="uk" href="https://emineo-net.com/uk/medialoom/"/>
+    <link rel="alternate" hreflang="uz" href="https://emineo-net.com/uz/medialoom/"/>
+    <link rel="alternate" hreflang="bn" href="https://emineo-net.com/bn/medialoom/"/>
+    <link rel="alternate" hreflang="gu" href="https://emineo-net.com/gu/medialoom/"/>
+    <link rel="alternate" hreflang="hi" href="https://emineo-net.com/hi/medialoom/"/>
+    <link rel="alternate" hreflang="id" href="https://emineo-net.com/id/medialoom/"/>
+    <link rel="alternate" hreflang="ja" href="https://emineo-net.com/ja/medialoom/"/>
+    <link rel="alternate" hreflang="km" href="https://emineo-net.com/km/medialoom/"/>
+    <link rel="alternate" hreflang="kn" href="https://emineo-net.com/kn/medialoom/"/>
+    <link rel="alternate" hreflang="ko" href="https://emineo-net.com/ko/medialoom/"/>
+    <link rel="alternate" hreflang="lo" href="https://emineo-net.com/lo/medialoom/"/>
+    <link rel="alternate" hreflang="ml" href="https://emineo-net.com/ml/medialoom/"/>
+    <link rel="alternate" hreflang="mr" href="https://emineo-net.com/mr/medialoom/"/>
+    <link rel="alternate" hreflang="ms" href="https://emineo-net.com/ms/medialoom/"/>
+    <link rel="alternate" hreflang="my" href="https://emineo-net.com/my/medialoom/"/>
+    <link rel="alternate" hreflang="ne" href="https://emineo-net.com/ne/medialoom/"/>
+    <link rel="alternate" hreflang="pa" href="https://emineo-net.com/pa/medialoom/"/>
+    <link rel="alternate" hreflang="ta" href="https://emineo-net.com/ta/medialoom/"/>
+    <link rel="alternate" hreflang="te" href="https://emineo-net.com/te/medialoom/"/>
+    <link rel="alternate" hreflang="th" href="https://emineo-net.com/th/medialoom/"/>
+    <link rel="alternate" hreflang="tl" href="https://emineo-net.com/tl/medialoom/"/>
+    <link rel="alternate" hreflang="ur" href="https://emineo-net.com/ur/medialoom/"/>
+    <link rel="alternate" hreflang="vi" href="https://emineo-net.com/vi/medialoom/"/>
+    <link rel="alternate" hreflang="zh" href="https://emineo-net.com/zh/medialoom/"/>
+    <link rel="alternate" hreflang="zh-Hant" href="https://emineo-net.com/zh-hant/medialoom/"/>
+    <link rel="alternate" hreflang="x-default" href="https://emineo-net.com/medialoom/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Emineo"/>
+    <meta property="og:url" content="https://emineo-net.com/si/medialoom/"/>
+    <meta property="og:title" content="MediaLoom - ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න"/>
+    <meta property="og:description" content="එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න."/>
+    <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
+    <meta property="og:locale" content="si"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="MediaLoom - ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න"/>
+    <meta name="twitter:description" content="එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න."/>
+    <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
+
+    <!-- ============================================================
+    Theme so früh wie möglich anwenden (kein Flackern / FOUC).
+    Reihenfolge: localStorage -> System-Präferenz -> Fallback light.
+    Setzt data-theme (unsere Tokens) UND data-bs-theme (Bootstrap
+    5.3 Dark-Mode für Legal-Seiten mit .card/.alert/.table/.accordion).
+    ============================================================ -->
+    <script>
+                        (function () {
+                            try {
+                                var stored = localStorage.getItem('letterloom-theme');
+                                var theme = stored
+                                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                                document.documentElement.setAttribute('data-theme', theme);
+                                document.documentElement.setAttribute('data-bs-theme', theme);
+                                document.documentElement.style.colorScheme = theme;
+                            } catch (e) {
+                                document.documentElement.setAttribute('data-theme', 'light');
+                                document.documentElement.setAttribute('data-bs-theme', 'light');
+                                document.documentElement.style.colorScheme = 'light';
+                            }
+                        })();
+    </script>
+
+    <!-- Self-hosted in RclShared (no CDN): Bootstrap 5.3.3 and Bootstrap Icons 1.11.3, MIT, see lib/LICENSES.md there -->
+    <link id="bootstrap-css"
+          rel="stylesheet"
+          href="_content/RclShared/lib/bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="_content/RclShared/lib/bootstrap-icons/bootstrap-icons.min.css"/>
+
+    <!-- RTL-Früherkennung: setzt dir und tauscht Bootstrap-Stylesheet -->
+    <script>
+                (function () {
+                    try {
+                        var stored = window.letterLoomUrlCulture || localStorage.getItem('letterloom-culture');
+                        if (!stored) return;
+
+                        var lang = stored.split('-')[0].toLowerCase();
+                        var rtl = ['ar', 'he', 'fa', 'ur'].indexOf(lang) >= 0;
+
+                        document.documentElement.lang = stored;
+                        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+                        if (rtl) {
+                            var link = document.getElementById('bootstrap-css');
+                            if (link) {
+                                link.href = link.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css');
+                            }
+                        }
+                    } catch (e) { }
+                })();
+    </script>
+
+    <!-- geteilte Tokens & Komponenten (RclShared) -->
+    <link rel="stylesheet" href="_content/RclShared/css/app.css"/>
+    <!-- Web-Layout / Marketing / Dark-Theme-Overrides -->
+    <link rel="stylesheet" href="css/app-web.css"/>
+
+    <link rel="icon" type="image/png" href="icon-192.png"/>
+
+    <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
+         (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
+    <link href="_framework/dotnet.exw93baz5q.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.exw93baz5q.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.exw93baz5q.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.js": "sha256-DqLA6PL0MJPLlNuT8ZP5O0dPzMT9+m+zn/DDWAPeIo8=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+<div id="app">
+<div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/si/" class="web-brand"><i class="bi bi-stars"></i>
+            <span>Emineo</span></a>
+
+        <nav class="web-nav"><a href="/si/" class="web-nav-link">මුල් පිටුව</a><a href="/si/medialoom/" class="web-nav-link active" aria-current="page">MediaLoom</a><a href="/si/letterloom/" class="web-nav-link">LetterLoom</a><a href="/si/opensource/" class="web-nav-link">විවෘත මූලාශ්‍ර</a>
+            <a href="/si/pricing/" class="web-nav-link">මිල ගණන්</a></nav>
+
+        <div class="web-header-actions"><label class="web-lang-picker" title="භාෂාව"><i class="bi bi-globe2" aria-hidden="true"></i>
+        <select aria-label="භාෂාව"><optgroup label="යෝජිත"><option value="si" lang="si" selected="">සිංහල</option><option value="en" lang="en">English</option></optgroup>
+                <optgroup label="සියලු භාෂා"><option value="af" lang="af">Afrikaans</option><option value="az" lang="az">Azərbaycan dili</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="bs" lang="bs">Bosanski</option><option value="ca" lang="ca">Català</option><option value="cs" lang="cs">Čeština</option><option value="da" lang="da">Dansk</option><option value="de" lang="de">Deutsch</option><option value="et" lang="et">Eesti</option><option value="es" lang="es">Español</option><option value="eu" lang="eu">Euskara</option><option value="fr" lang="fr">Français</option><option value="ga" lang="ga">Gaeilge</option><option value="gl" lang="gl">Galego</option><option value="hr" lang="hr">Hrvatski</option><option value="is" lang="is">Íslenska</option><option value="it" lang="it">Italiano</option><option value="sw" lang="sw">Kiswahili</option><option value="lv" lang="lv">Latviešu</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="lt" lang="lt">Lietuvių</option><option value="hu" lang="hu">Magyar</option><option value="mt" lang="mt">Malti</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk bokmål</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="ro" lang="ro">Română</option><option value="sq" lang="sq">Shqip</option><option value="sk" lang="sk">Slovenčina</option><option value="sl" lang="sl">Slovenščina</option><option value="fi" lang="fi">Suomi</option><option value="sv" lang="sv">Svenska</option><option value="tl" lang="tl">Tagalog</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="el" lang="el">Ελληνικά</option><option value="be" lang="be">Беларуская</option><option value="bg" lang="bg">Български</option><option value="kk" lang="kk">Қазақ тілі</option><option value="mk" lang="mk">Македонски</option><option value="mn" lang="mn">Монгол</option><option value="ru" lang="ru">Русский</option><option value="sr" lang="sr">Српски</option><option value="uk" lang="uk">Українська</option><option value="ka" lang="ka">ქართული</option><option value="hy" lang="hy">Հայերեն</option><option value="he" lang="he">עברית</option><option value="ur" lang="ur">اردو</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option><option value="am" lang="am">አማርኛ</option><option value="ne" lang="ne">नेपाली</option><option value="mr" lang="mr">मराठी</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="gu" lang="gu">ગુજરાતી</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option><option value="th" lang="th">ไทย</option><option value="lo" lang="lo">ລາວ</option><option value="my" lang="my">မြန်မာ</option><option value="km" lang="km">ខ្មែរ</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></optgroup></select></label>
+            <button type="button" class="web-theme-toggle" title="ආලෝක / අඳුරු අතර මාරු කරන්න" aria-label="වර්ණ පටිපාටිය මාරු කරන්න"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
+    <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
+
+            <a href="/si/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+                <span class="d-none d-sm-inline">MediaLoom අත්හදා බලන්න</span>
+                <span class="d-inline d-sm-none">බාගන්න</span></a></div></div></header>
+    <main class="web-main">
+
+
+
+
+<section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
+                <h1 class="web-hero-title" tabindex="-1">ඔබේ ඡායාරූප සහ වීඩියෝ සොයන්න, <span class="text-accent">ඔබට ඒවා මතක ආකාරයටම</span>.
+                </h1>
+                <p class="web-hero-subtitle">එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න.</p>
+
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>නොමිලේ බාගන්න</span></a>
+                    <a href="/si/medialoom/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>මිල බලන්න - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            නැතහොත් අතේ ගෙන යා හැකි අනුවාදය බාගන්න (ස්ථාපනය අවශ්‍ය නැත)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>ඔබේ PC එකේ විශ්ලේෂණය කෙරේ - cloud ගිණුමක් නැත, දායකත්වයක් නැත</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (අනුවාදය 1809) හෝ නවතර - ඔබේ තහවුරු කිරීමකින් තොරව කිසිවක් මකා නොදැමේ</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="/si/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ආදර්ශන වීඩියෝව නරඹන්න"><img src="video/medialoom-en.webp" alt="ආදර්ශන වීඩියෝව නරඹන්න" loading="eager">
+                    <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
+                        <span>ආදර්ශනය නරඹන්න</span></span></a></div></div></div></section>
+
+
+
+
+<nav class="web-section-nav" aria-label="පිටු සංචලනය"><div class="web-container web-section-nav-inner"><a href="/si/medialoom/#video">වීඩියෝ</a>
+        <a href="/si/medialoom/#example">උදාහරණය</a>
+        <a href="/si/medialoom/#screenshots">තීක්ෂණ අවබෝධ</a>
+        <a href="/si/medialoom/#features">විශේෂාංග</a>
+        <a href="/si/medialoom/#organize">පිළිවෙළ කිරීම</a>
+        <a href="/si/medialoom/#setup">ඉක්මන් ආරම්භය</a>
+        <a href="/si/medialoom/#versions">නොමිලේ අත්හදා බලන්න</a>
+        <a href="/si/medialoom/#privacy">පෞද්ගලිකත්වය</a></div></nav>
+
+
+
+
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>තත්පර 20කින් MediaLoom</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="ආදර්ශන වීඩියෝව නරඹන්න" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        ඔබේ බ්‍රවුසරයට මෙම වීඩියෝව ධාවනය කළ නොහැක.
+        <a href="video/medialoom-en.mp4">වීඩියෝව බාගන්න</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    ශබ්දය නොමැති කෙටි වීඩියෝවක්. නම් සහ ආදර්ශ දත්ත මනඃකල්පිතයි, පොරොත්තු කාල කෙටි කර ඇත.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>උදාහරණය</h2>
+        <p>Ctrl+K ඔබා ටයිප් කරන්න:</p>
+        <pre class="web-code"><code>ගිම්හාන නිවාඩුවේදී Sabine</code></pre>
+        <p>ඔබ Sabine ගේ මුහුණට නමක් දුන් පසු, යෙදුම තේරුම් ගත් දේ පෙන්වයි: පුද්ගලයා, ගිම්හාන මාස සහ අන්තර්ගතය. ඊට පහළින් ගැළපෙන ඡායාරූප සහ වීඩියෝ ලැයිස්තුගත කරයි. කිසිවක් හොඳින් නොගැළපේ නම්, එය ඔබට පවසා ආසන්නතම අයිතම ඉදිරිපත් කරයි.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>යෙදුම තුළ දසුනක්</h2>
+            <p>AI ආකෘතියක් සකසා නොමැති නොමිලේ අනුවාදයෙන් ලැබුණු සැබෑ සෙවුම් ප්‍රතිඵල.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>පින්තූරයේ ඇති දේ අනුව සොයන්න</strong>
+                <span>යෙදුම ඡායාරූපයේ වෙරළ හඳුනාගෙන දිනය කියවයි. කිසිවෙකුට ටැග එක් කිරීමට සිදු නොවීය.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="සමාන මුහුණු සමූහ සහිත පුද්ගලයින් ටැබය" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>මුහුණක් එක් වරක් නම් කරන්න</strong>
+                <span>යෙදුම සමාන මුහුණු සමූහගත කරයි. සමූහයකට නමක් දී එහි සියලු ඡායාරූප බලන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="දෙසැම්බර් මාසයේ Mia සහ Ben ගේ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>පුද්ගලයින් සහ කාලය අනුව සොයන්න</strong>
+                <span>නම් දෙකක් සහ මාසයක් ප්‍රමාණවත්ය. යෙදුම පුද්ගලයින් දෙදෙනාම පෙන්වන ඡායාරූප සොයයි.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="කතා මාලාවක කථාංග අටක් සහිත වීඩියෝ පිටුව" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>සියලු කථාංග එක බැල්මකින්</strong>
+                <span>මේවා කථාංග බව යෙදුම ගොනු නාමයෙන් හඳුනයි. ඔබේ කතා මාලා පමණක් බැලීමට වර්ගය අනුව පෙරන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="සෑම කථාංගයකම ගොනු නාමය, මාතෘකාව, කාල සීමාව සහ වර්ගය සහිත වගුව" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>ගොනු නාමය සහ මාතෘකාව පැත්තෙන් පැත්ත</strong>
+                <span>මෙහි මාතෘකා අතින් ඇතුළු කරන ලදී. AI ආකෘතියක් සමඟ යෙදුමට ඒවා යෝජනා කළ හැක.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ශීත ඍතු ඡායාරූප සහ වීඩියෝවක් සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
+            <figcaption><strong>එක් සෙවුමකින් ඡායාරූප සහ වීඩියෝ</strong>
+                <span>'හිම සහ ගස්' මඟින් ශීත ඍතු ඡායාරූප සහ කතා මාලාවක ගැළපෙන කථාංගය හමු වේ.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="පින්තූරයේ ඇති දේ අනුව සොයන්න" _bl_2=""><div class="web-lightbox-bar"><strong>පින්තූරයේ ඇති දේ අනුව සොයන්න</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>වසන්න</span></button></div>
+    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="පෙර" title="පෙර"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">යෙදුම ඡායාරූපයේ වෙරළ හඳුනාගෙන දිනය කියවයි. කිසිවෙකුට ටැග එක් කිරීමට සිදු නොවීය.</span>
+        <button type="button" class="btn btn-light" aria-label="ඊළඟ" title="ඊළඟ"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            තිර රූප 1.0 අනුවාදයෙනි. නම්, දිනයන් සහ කතා මාලාව මනඃකල්පිතයි. ඡායාරූප: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>එය කරන දේ</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>අන්තර්ගතය සොයයි</h3>
+                <p>ඔබට දැකීමට අවශ්‍ය දේ, උදාහරණයක් ලෙස 'හිම 2021', ඔබේම භාෂාවෙන් ටයිප් කරන්න.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>පුද්ගලයින් සොයයි</h3>
+                <p>සමාන මුහුණු සමූහගත කෙරේ. ඔබ සමූහයකට නමක් දී තවත් යෝජනා තහවුරු කරයි.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>ස්ථාන සොයයි</h3>
+                <p>ගොනුවක ගබඩා වූ GPS පිහිටීම ස්ථාන නාමයක් බවට පත් වේ, එබැවින් 'Rome' මඟින් ඔබේ Rome ඡායාරූප හමු වේ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>ඔබේ වීඩියෝ වර්ග කරයි</h3>
+                <p>කථාංග, චිත්‍රපට, කෙටි වීඩියෝ, වාර්තා චිත්‍රපට, VR 180/360 සහ ඔබේම පටිගත කිරීම් වෙන වෙනම තබා ගනී.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>කතා මාලා සහ චිත්‍රපට හඳුනාගනී</h3>
+                <p>මාතෘකාව, වාරය සහ කථාංගය එක් කරයි. මෙය AI ආකෘතියක් සමඟ වඩාත් හොඳින් ක්‍රියා කරයි.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>ඡායාරූපවල ඇති පෙළ කියවයි</h3>
+                <p>රිසිට්පත්, පුවරු, ප්‍රවේශපත්‍ර සහ තිර රූ ඒවායේ ඇති පෙළ අනුව සොයන්න. පක්ෂපාතී කාඩ්පත්, ප්‍රවේශපත්‍ර සහ රිසිට්පත් සඳහා ඇල්බමද යෙදුම යෝජනා කරයි. මේ සඳහා 48 MB පමණ විකල්ප බාගැනීමක් අවශ්‍ය වේ.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>ඔබේ ඡායාරූප ලෝක සිතියමේ පෙන්වයි</h3>
+                <p>සිතියම වරක් බාගන්න (190 MB පමණ) සහ අන්තර්ජාලය නොමැතිව භාවිත කරන්න. GPS නොමැති ඡායාරූපවල ස්ථානය අතින් සකසා, අසල ගත් දේ බලන්න.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>පිළිවෙළ කර ඔබේ හොඳම ඡායාරූප පෙන්වන්න</h2>
+            <p>ශ්‍රේණිගත කිරීම්, ටැග සහ ඇල්බම යෙදුමේම පුස්තකාලයේ තබා ගනී. ඔබේ ගොනු පවතින ආකාරයෙන්ම පවතී.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>අනුපිටපත් සොයා ගනී</h3>
+                <p>යෙදුම අනුපිටපත් සොයා කුමන ගොනුව තබා ගත යුතුදැයි යෝජනා කරයි. ඔබේ තහවුරු කිරීමකින් තොරව කිසිවක් මකන්නේ නැත.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>තරු, හදවත් සහ ටැග</h3>
+                <p>ඔබේ ඡායාරූප සහ වීඩියෝ ශ්‍රේණිගත කර ඇල්බම අතින් හෝ නීති අනුව සාදන්න.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>ස්ලයිඩ් සංදර්ශනය සහ ධාවන ලැයිස්තු</h3>
+                <p>සංගීතය සමඟ පූර්ණ තිර ස්ලයිඩ් සංදර්ශනයක් වාදනය කරන්න, නැතහොත් ඔබේ වීඩියෝ වාදකය සඳහා ධාවන ලැයිස්තු සාදන්න.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>තේරීම පිටපත් කරන්න</h3>
+                <p>තෝරාගත් ඡායාරූප ෆෝල්ඩරයකට පිටපත් කරන්න, උදාහරණයක් ලෙස ඩිජිටල් ඡායාරූප රාමුවක් සඳහා.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>ඉක්මන් ආරම්භය</h2>
+        <ol class="web-numbered"><li>ස්ථාපකය හෝ අතේ ගෙන යා හැකි අනුවාදය බාගෙන ධාවනය කරන්න.</li>
+            <li>පින්තූර පිටුවේ 'AI සංරචක බාගන්න' ක්ලික් කරන්න. මෙය ආසන්න වශයෙන් ගිගාබයිට් භාගයක එක් වරක් බාගැනීමකි.</li>
+            <li>ෆෝල්ඩරයක් කවුළුවට ඇද දමන්න, නැතහොත් එකතු යටතේ එක් කරන්න. උප ෆෝල්ඩරද ඇතුළත් වේ.</li>
+            <li>විශ්ලේෂණය අවසන් වූ පසු පුද්ගලයින් ටැබය විවෘත කර මුහුණු කිහිපයකට නම් දෙන්න.</li>
+            <li>Ctrl+K ඔබා සොයන්න.</li></ol>
+        <p>විකල්ප: AI සහ ආකෘති විවෘත කර AI ආකෘතියක් තෝරන්න. එවිට යෙදුම දිගු සෙවීම් තේරුම් ගෙන තවත් වීඩියෝ හඳුනා ගනී. සෙවීම එය නොමැතිවද ක්‍රියා කරයි.</p>
+        <p>විශ්ලේෂණය අතරතුර ඔබ කවුළුව වසා දැමුවහොත්, යෙදුම Windows ඔරලෝසුව අසල ඇති දැනුම්දීම් ප්‍රදේශයේ දිගටම ක්‍රියා කරයි.</p><p>එම PC එකේ අන්තර්ජාලය නැද්ද? නොබැඳි පැකේජය දිගහැර, සැකසුම් ගොනුව ධාවනය කිරීමට පෙර එහි offline ෆෝල්ඩරය එය අසල තබන්න. එවිට සැකසුම AI සංරචක පිටපත් කිරීමට ඉදිරිපත් කරයි.
+                <a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip">නොබැඳි පැකේජය බාගන්න</a></p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>පළමුව අත්හදා බලා, පසුව තීරණය කරන්න</h2>
+            <p>ඔබ නොමිලේ සීමාවට ළඟා වූ විට, දැනටමත් ඔබේ පුස්තකාලයේ ඇති සියල්ල ලබා ගත හැකිව පවතී.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>නොමිලේ අනුවාදය</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> එකතු 2ක් දක්වා (ඔබ එක් කරන ෆෝල්ඩර)</li>
+                    <li><i class="bi bi-images"></i> මුළු ඡායාරූප සහ වීඩියෝ 500ක්</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>සම්පූර්ණ අනුවාදය - EUR 39 එක් වරක්</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> අසීමිත එකතු, ඡායාරූප සහ වීඩියෝ</li>
+                    <li><i class="bi bi-person-check"></i> එක් පරිශීලකයෙකුට ජීවිත කාල බලපත්‍රය</li>
+                    <li><i class="bi bi-arrow-repeat"></i> එම ප්‍රධාන අනුවාදය තුළ සියලු යාවත්කාලීන</li></ul>
+                <a href="/si/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>මිල ගණන්</span></a>
+                <p class="small mt-3 mb-0"><a href="/si/medialoom/activate/">බලපත්‍රය සක්‍රිය කරන්න</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>පෞද්ගලිකත්වය සහ සීමාවන්</h2>
+        <ul><li><strong>ඔබේ ගොනු කිසිදා වෙනස් නොකෙරේ.</strong> නම්, තරු සහ ටැග යෙදුමේම පුස්තකාලයේ තබා ගනී. ඔබ සලකුණු කර තහවුරු කළ ගොනු පමණක් යෙදුම මකා, ඒවා ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යයි. ධාවකයක ප්‍රතිචක්‍රීකරණ බඳුනක් නොමැති නම්, පළමුව නැවත අසයි.</li>
+            <li><strong>පෙරනිමියෙන් දේශීය.</strong> මුහුණු හඳුනාගැනීම, අන්තර්ගත සෙවීම, ස්ථාන නම් සහ ඡායාරූපවල පෙළ ඔබේ PC එකේ ක්‍රියා කරයි. හඳුනාගත් හැඳුනුම්පත් සහ බැංකු කාඩ්පත්වල පෙළ සුරැකෙන්නේ නැති අතර, ගිණුම් සහ කාඩ්පත් අංක කළු කර සඟවනු ලැබේ. ඔබට පෙළ කියවීම සැකසීම් තුළ අක්‍රිය කළ හැක.</li>
+            <li><strong>මාර්ගගත AI ආකෘතිය, ඔබ එකක් සකසන්නේ නම් පමණි:</strong> සැපයුම්කරුට ඔබේ සෙවුම් පෙළ ලැබෙන අතර, ගොනු හඳුනාගැනීමට ගොනු හා ෆෝල්ඩර නම්, රූප විස්තර සහ උපසිරැසිවල ආරම්භය වැනි විස්තරද ලැබේ. සෑම ස්කෑන් කිරීමකින් පසු නව වීඩියෝ ස්වයංක්‍රීයව යවනු ලැබේ; ඔබට මෙය සැකසීම් තුළ අක්‍රිය කළ හැක. නිශ්චල රාමු යවනු ලබන්නේ ඔබ එය සක්‍රිය කළහොත් පමණි.</li>
+            <li><strong>වෙබ් සෙවුම, තමන්ගේම Brave Search හෝ Tavily යතුරක් සමඟ පමණි:</strong> සේවාවට මාතෘකා, රංගන ශිල්පීන්ගේ නම්, රූප විස්තර සහ මූල පද වලින් සැකසූ සෙවුම් පද ලැබේ.</li>
+            <li><strong>පුද්ගලයින්ගේ නම්:</strong> ඔබේ පෞද්ගලික පුද්ගලයින්ගේ ලැයිස්තුව මාර්ගගත සේවාවලට යවනු නොලැබේ. කෙසේ වුවත් ඔබ මාර්ගගත ආකෘතියක් සහිත සෙවුමක නමක් ටයිප් කළහොත්, හෝ එය ගොනු නාමයක, ෆෝල්ඩර නාමයක හෝ රූප විස්තරයක ඇත්නම්, එය යැවිය හැක. ප්‍රසිද්ධ ලෙස සලකුණු කළ පුද්ගලයින් සඳහා යෙදුම Wikidata හි උපන් දිනය සොයා බැලිය හැක.</li>
+            <li><strong>යාවත්කාලීන:</strong> දිනකට වරක් යෙදුම නවතම අනුවාදය ගැන නිෂ්පාදන වෙබ් අඩවියෙන් අසයි. එය ඔබ හෝ ඔබේ පුස්තකාලය ගැන කිසිදු දත්තයක් නොයවන අතර, ඔබේ කැමැත්තෙන් තොරව කිසිවක් ස්ථාපනය නොකරයි. ඔබට මෙය සැකසීම් තුළ අක්‍රිය කළ හැක.</li>
+            <li><strong>උපස්ථ:</strong> යෙදුම දිනකට වරක් සිය පුස්තකාලය පිටපත් කර අවසාන පිටපත් 3 තබා ගනී. ආපසු යාමට, සැකසීම් → පුස්තකාල උපස්ථ තුළ පිටපතක් තෝරා යෙදුම නැවත ආරම්භ කරන්න.</li>
+            <li><strong>දෘඩාංග:</strong> දේශීය AI ආකෘතියකට අවම වශයෙන් 8 GB මතකයක් සහ 5 GB නිදහස් තැටි ඉඩක් අවශ්‍ය වේ. Inkling 2 Mini සඳහා සුදුසු ග්‍රැෆික්ස් කාඩ්පතක් සහ වෙනම Strata යෙදුමද අවශ්‍ය වේ. AI සහ ආකෘති පිටුව ඔබේ PC එක පරීක්ෂා කර ගැළපෙන දේ පෙන්වයි.</li>
+            <li><strong>හඳුනාගැනීමේදී වැරදි සිදු වේ.</strong> ඔබට නම්, මාතෘකා සහ වීඩියෝ වර්ග අතින් නිවැරදි කළ හැක.</li>
+            <li><strong>අතුරුමුහුණත් භාෂා:</strong> භාෂා 80ක් පමණ</li></ul>
+        <p><a href="/si/legal/privacy/">පෞද්ගලිකත්වය</a></p></div></section></main>
+    <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/si/" class="web-brand"><i class="bi bi-stars"></i>
+                    <span>Emineo</span></a>
+                <p>Windows සහ .NET සඳහා ප්‍රායෝගික AI මෙවලම්. සාධාරණ එක් වරක් මිල සහ MIT යටතේ විවෘත මූලාශ්‍ර.</p></div>
+
+            <div class="web-footer-col"><h4>යෙදුම්</h4>
+                <ul><li><a href="/si/medialoom/">MediaLoom</a></li><li><a href="/si/letterloom/">LetterLoom</a></li><li><a href="/si/pricing/">මිල ගණන්</a></li>
+                    <li><a href="blog/" target="_top">Blog</a></li><li><a href="/si/medialoom/activate/">බලපත්‍රය සක්‍රිය කරන්න (MediaLoom)</a></li><li><a href="/si/letterloom/activate/">බලපත්‍රය සක්‍රිය කරන්න (LetterLoom)</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>විවෘත මූලාශ්‍ර</h4>
+                <ul><li><a href="/si/opensource/resx-translator/">NetAI.ResxTranslator</a></li><li><a href="/si/opensource/test-generator/">NetAI.TestGenerator</a></li><li><a href="https://github.com/emineo-net" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+
+            <div class="web-footer-col"><h4>නීතිමය</h4>
+                <ul><li><a href="/si/legal/imprint/">ප්‍රකාශන තොරතුරු</a></li>
+                    <li><a href="/si/legal/privacy/">පෞද්ගලිකත්වය</a></li>
+                    <li><a href="/si/legal/terms/">නියම සහ කොන්දේසි</a></li>
+                    <li><a href="/si/legal/withdrawal/">ඉවත්වීමේ අයිතිය</a></li>
+                    <li><a href="/si/contact/">සම්බන්ධතා පෝරමය</a></li></ul></div></div>
+
+        <div class="web-footer-bottom"><span>© 2026 Emineo</span>
+            <span>-</span>
+            <span>.NET 11 සහ Blazor WASM සමඟ සාදන ලදී</span></div></div></footer></div>
+
+
+
+
+
+        
+</div>
+
+<div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#ffcccc;padding:1rem;z-index:1000;">
+    An unexpected error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+     Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
+<script src="js/web-interop.js"></script>
+
+<!-- Besucherzähler ohne Cookies (GoatCounter) -->
+<script src="js/visits.js"></script>
+
+<script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>
