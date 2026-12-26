@@ -1,11 +1,11 @@
 {
-  "version": "1.0.3",
-  "setup": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Setup-1.0.3.exe",
-  "portable": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Portable-1.0.3.exe",
-  "offlinePack": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.3/SmartMediaOrganizer-Offline-Pack-1.0.3.zip",
+  "version": "1.0.4",
+  "setup": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.4/MediaLoom-Setup-1.0.4.exe",
+  "portable": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.4/MediaLoom-Portable-1.0.4.exe",
+  "offlinePack": "https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.4/MediaLoom-Offline-Pack-1.0.4.zip",
   "update": {
-    "payload": "eyJwcm9kdWN0Ijoic21hcnRtZWRpYW9yZ2FuaXplciIsInZlcnNpb24iOiIxLjAuMyIsIm5vdGVzIjoiU21hcnRNZWRpYU9yZ2FuaXplciAxLjAuMyIsInNldHVwIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL3NtYXJ0bWVkaWFvcmdhbml6ZXItdjEuMC4zL1NtYXJ0TWVkaWFPcmdhbml6ZXItU2V0dXAtMS4wLjMuZXhlIiwic2hhMjU2IjoiRjM3NEIzOTFCMkIyMzc0N0EzOUJDMTY5MTE3MjQ2QjkyMUQwOUY2Qjg2NTM4NjNCMzc1RjM4N0ZFNUVBREE2OSIsInNpemUiOjE0NzM2OTM5OX0sInBvcnRhYmxlIjp7InVybCI6Imh0dHBzOi8vZ2l0aHViLmNvbS9lbWluZW8tbmV0L2VtaW5lby1uZXQuZ2l0aHViLmlvL3JlbGVhc2VzL2Rvd25sb2FkL3NtYXJ0bWVkaWFvcmdhbml6ZXItdjEuMC4zL1NtYXJ0TWVkaWFPcmdhbml6ZXItUG9ydGFibGUtMS4wLjMuZXhlIiwic2hhMjU2IjoiMUI3REJDNUY5MEUxQTNBMjY4MTdFQkRDQ0NFM0REQjU0RDg5Nzk1QzQ1MzgwQ0RBMzQ4M0Q1MkIyNjgyRUZCMSIsInNpemUiOjE0NzM2OTMyMH19",
-    "signature": "9KNxO9PtO3ZE/z\u002BQSG\u002BrhF2/vYf6KzwQZwiz2VwhfsZIFZT\u002Bmx/KoQS2ByWSKv\u002BqEvmFgz/iy0h77vUqqfepMNyLmP1EjUkXiflzhN8ngmqhKk\u002By2\u002BbAyexAEs9x6e\u002B4A1qPcBALuBDFlUfv23n8Iyk/k5lm\u002Be/kdBBy6RB3rPDkck/H8H3BXEzmYLirjFSkDGIrCUzh6/ruaf\u002BWCxRMZzPjPYCim56nWQm2Va48u2ZPPiSrUdOF\u002BhniKScoTxRnvTTZkvkIcsQ9isQHyowCRndBljnJs1T2kKVpF2/PgirTzDKX5R2yHm6ze0z2/wxryr/MVMLz/tpiops0WIs6X8/HOSD8/emnkU3aZzTPEso/shkGRf4jUOSJs1ELuhOz0aV5cYzIBVBclPBc5nL215VrhU2uOB794D1Z5Zmm278NsxsWK0AV4G9pr9ymoKG6T37HWmjbk99wjfvyEQiiIfz1Zxr0TtvL9GT6Ja7D0W\u002BrH85eZFcFppLzlFhGDjhg"
+    "payload": "eyJwcm9kdWN0Ijoic21hcnRtZWRpYW9yZ2FuaXplciIsInZlcnNpb24iOiIxLjAuNCIsIm5vdGVzIjoiTWVkaWFMb29tIDEuMC40Iiwic2V0dXAiOnsidXJsIjoiaHR0cHM6Ly9naXRodWIuY29tL2VtaW5lby1uZXQvZW1pbmVvLW5ldC5naXRodWIuaW8vcmVsZWFzZXMvZG93bmxvYWQvc21hcnRtZWRpYW9yZ2FuaXplci12MS4wLjQvTWVkaWFMb29tLVNldHVwLTEuMC40LmV4ZSIsInNoYTI1NiI6IjkxMTAxMDM1NDcxRDE2MTg4Q0EwNkMwRTA5QUNBMDY0RjZBNzc1NzAwRDA0QzVDQzk4MDYyQ0FDQzE2MjU5MzEiLCJzaXplIjoxNTE3NzM0OTN9LCJwb3J0YWJsZSI6eyJ1cmwiOiJodHRwczovL2dpdGh1Yi5jb20vZW1pbmVvLW5ldC9lbWluZW8tbmV0LmdpdGh1Yi5pby9yZWxlYXNlcy9kb3dubG9hZC9zbWFydG1lZGlhb3JnYW5pemVyLXYxLjAuNC9NZWRpYUxvb20tUG9ydGFibGUtMS4wLjQuZXhlIiwic2hhMjU2IjoiNTUzNkNEQjM4MTY3OTM5QzQ2MTNDMzExOUNDNDU1QTk5RDIzM0JCNTM5RjU4NjhEM0Q0M0VCOEJEN0EyMDU1OSIsInNpemUiOjE1MTc3MzQyNX19",
+    "signature": "m5bjh3EF4ah0fQQVk1ixIQ8MyyZhODAzbU98nUBMWo48G8gesDBQnsnan7dIE5z1JKDKlwq30n9SenHz0HTvR5VbHSfwsGSrqPbJg7hPvpKNitUDX8AnpZyoo9euFWnLfPSa4Vzj3M+CNxSfsl1lfIusfeHhsE4nLBub8OIDPLlY6J8CNhY//j5ubHxs6ulcjOhHFrWXq+6ua12c395sm3sKhHzrxHghsiIfbIlXby9NiSlTuFUPVy/JJNswmwIX9S8Mg4OMqFt+LUOLTLih63SXeltAeEN16LwC3FyKRz6ptwO3u1VyUVUP3GRgXE6hQGQKkpWrAm0Qui/fUc6ihGwLg63arliBIm6H0hPR26uEVjjjmKCbJENidPCBUmeV4o5ihRPf5+FbIEU6LuRhLoLovUITENg7ybkWt1xln9wBxjvRg2uAu61Fwna1l1alBrCizRArEnBjObsM6PVsCuTtEwyft9+z/E8jPzB7iFO3qBCojUDyGzVlkt5EWzi9"
   },
-  "generatedAt": "2026-12-18T11:39:50.2665625\u002B03:00"
+  "generatedAt": "2026-12-26T17:22:55.3829854+03:00"
 }
