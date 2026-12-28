@@ -8,18 +8,32 @@
     <meta name="description" content="မည်သူပါသည်၊ မည်သည့်အချိန် မည်သည့်နေရာတွင် ရိုက်ခဲ့သည်၊ ဘာကို ပြသည်ဆိုသည်ဖြင့် မည်သည့် ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုကိုမဆို ရှာပါ။"/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="my"/>
+    <meta property="og:locale" content="my_MM"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - မည်သည့် ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုကိုမဆို ရှာပါ"/>
     <meta name="twitter:description" content="မည်သူပါသည်၊ မည်သည့်အချိန် မည်သည့်နေရာတွင် ရိုက်ခဲ့သည်၊ ဘာကို ပြသည်ဆိုသည်ဖြင့် မည်သည့် ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုကိုမဆို ရှာပါ။"/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (ဗားရှင်း 1809) သို့မဟုတ် နောက်ပိုင်း - သင်၏ အတည်ပြုချက်မပါဘဲ မည်သည့်အရာကိုမျှ မဖျက်ပါ</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/my/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်"><img src="video/medialoom-en.webp" alt="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" loading="eager">
+            <div class="web-hero-visual"><a href="/my/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်"><img src="/video/medialoom-en.webp" alt="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>သရုပ်ပြ ကြည့်ရန်</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>စက္ကန့် 20 အတွင်း MediaLoom</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="သရုပ်ပြ ဗီဒီယို ကြည့်ရန်" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         သင့်ဘရောက်ဇာသည် ဤဗီဒီယိုကို ဖွင့်၍မရပါ။
-        <a href="video/medialoom-en.mp4">ဗီဒီယို ဒေါင်းလုဒ်လုပ်ရန်</a>.
+        <a href="/video/medialoom-en.mp4">ဗီဒီယို ဒေါင်းလုဒ်လုပ်ရန်</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     အသံမပါသော ဗီဒီယိုတို။ အမည်များနှင့် နမူနာဒေတာများသည် စိတ်ကူးယဉ်ဖြစ်ပြီး စောင့်ဆိုင်းချိန်များကို တိုထားသည်။</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>အက်ပ်အတွင်းပိုင်း တစ်ချက်ကြည့်ခြင်း</h2>
             <p>AI မော်ဒယ် မသတ်မှတ်ဘဲ အခမဲ့ ဗားရှင်းမှ ရရှိသော တကယ့် ရှာဖွေမှုရလဒ်များ။</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ</strong>
-                <span>အက်ပ်က ဓာတ်ပုံရှိ ကမ်းခြေကို သိရှိပြီး ရက်စွဲကို ဖတ်သည်။ မည်သူမျှ တဂ်တပ်စရာ မလိုခဲ့ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="ဆင်တူသော မျက်နှာအုပ်စုများပါသော လူများ တဘ်" width="2880" height="1800" loading="lazy">
+                <span>အက်ပ်က ဓာတ်ပုံရှိ ကမ်းခြေကို သိရှိပြီး ရက်စွဲကို ဖတ်သည်။ မည်သူမျှ တဂ်တပ်စရာ မလိုခဲ့ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="ဆင်တူသော မျက်နှာအုပ်စုများပါသော လူများ တဘ်" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>မျက်နှာကို တစ်ကြိမ်သာ အမည်ပေးပါ</strong>
-                <span>အက်ပ်က ဆင်တူသော မျက်နှာများကို အုပ်စုဖွဲ့သည်။ အုပ်စုတစ်ခုကို အမည်ပေးပြီး ၎င်း၏ ဓာတ်ပုံအားလုံးကို ကြည့်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="ဒီဇင်ဘာလရှိ Mia နှင့် Ben ၏ ဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span>အက်ပ်က ဆင်တူသော မျက်နှာများကို အုပ်စုဖွဲ့သည်။ အုပ်စုတစ်ခုကို အမည်ပေးပြီး ၎င်း၏ ဓာတ်ပုံအားလုံးကို ကြည့်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="ဒီဇင်ဘာလရှိ Mia နှင့် Ben ၏ ဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>လူနှင့် အချိန်ဖြင့် ရှာပါ</strong>
-                <span>အမည်နှစ်ခုနှင့် လတစ်လ ဆိုလျှင် လုံလောက်သည်။ အက်ပ်က လူနှစ်ဦးလုံး ပါသော ဓာတ်ပုံများကို ရှာပေးသည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="စီးရီးတစ်ခု၏ အပိုင်းရှစ်ပိုင်းပါသော ဗီဒီယိုများ စာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span>အမည်နှစ်ခုနှင့် လတစ်လ ဆိုလျှင် လုံလောက်သည်။ အက်ပ်က လူနှစ်ဦးလုံး ပါသော ဓာတ်ပုံများကို ရှာပေးသည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="စီးရီးတစ်ခု၏ အပိုင်းရှစ်ပိုင်းပါသော ဗီဒီယိုများ စာမျက်နှာ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>အပိုင်းအားလုံးကို တစ်ချက်ကြည့်ရုံဖြင့်</strong>
-                <span>၎င်းတို့သည် ဇာတ်လမ်းတွဲအပိုင်းများ ဖြစ်ကြောင်း အက်ပ်က ဖိုင်အမည်မှ သိရှိသည်။ သင့်စီးရီးများကိုသာ ကြည့်ရန် အမျိုးအစားအလိုက် စစ်ထုတ်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="အပိုင်းတစ်ခုစီ၏ ဖိုင်အမည်၊ ခေါင်းစဉ်၊ ကြာချိန်နှင့် အမျိုးအစားပါသော ဇယား" width="2880" height="1800" loading="lazy">
+                <span>၎င်းတို့သည် ဇာတ်လမ်းတွဲအပိုင်းများ ဖြစ်ကြောင်း အက်ပ်က ဖိုင်အမည်မှ သိရှိသည်။ သင့်စီးရီးများကိုသာ ကြည့်ရန် အမျိုးအစားအလိုက် စစ်ထုတ်ပါ။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="အပိုင်းတစ်ခုစီ၏ ဖိုင်အမည်၊ ခေါင်းစဉ်၊ ကြာချိန်နှင့် အမျိုးအစားပါသော ဇယား" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>ဖိုင်အမည်နှင့် ခေါင်းစဉ် ဘေးချင်းယှဉ်</strong>
-                <span>ဤနေရာတွင် ခေါင်းစဉ်များကို ကိုယ်တိုင် ထည့်သွင်းထားသည်။ AI မော်ဒယ်ဖြင့် အက်ပ်က ၎င်းတို့ကို အကြံပြုနိုင်သည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ဆောင်းရာသီဓာတ်ပုံများနှင့် ဗီဒီယိုတစ်ခုပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
+                <span>ဤနေရာတွင် ခေါင်းစဉ်များကို ကိုယ်တိုင် ထည့်သွင်းထားသည်။ AI မော်ဒယ်ဖြင့် အက်ပ်က ၎င်းတို့ကို အကြံပြုနိုင်သည်။</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="ဆောင်းရာသီဓာတ်ပုံများနှင့် ဗီဒီယိုတစ်ခုပါသော ရှာဖွေရေးစာမျက်နှာ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ပုံကြီးချဲ့ရန်</span></button>
             <figcaption><strong>ဓာတ်ပုံနှင့် ဗီဒီယိုများကို တစ်ကြိမ်တည်း ရှာပါ</strong>
                 <span>'နှင်းနှင့် သစ်ပင်များ' က ဆောင်းရာသီဓာတ်ပုံများနှင့် ကိုက်ညီသော စီးရီးအပိုင်းကို ရှာပေးသည်။</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ" _bl_2=""><div class="web-lightbox-bar"><strong>ပုံထဲတွင် ပါသည်များဖြင့် ရှာပါ</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ပိတ်ရန်</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="ဇူလိုင်လမှ ကမ်းခြေဓာတ်ပုံများပါသော ရှာဖွေရေးစာမျက်နှာ" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ယခင်" title="ယခင်"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">အက်ပ်က ဓာတ်ပုံရှိ ကမ်းခြေကို သိရှိပြီး ရက်စွဲကို ဖတ်သည်။ မည်သူမျှ တဂ်တပ်စရာ မလိုခဲ့ပါ။</span>
         <button type="button" class="btn btn-light" aria-label="ရှေ့သို့" title="ရှေ့သို့"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

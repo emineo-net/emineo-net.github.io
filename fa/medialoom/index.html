@@ -8,18 +8,32 @@
     <meta name="description" content="هر عکس یا ویدیو را بر اساس اینکه چه کسی در آن است، کی و کجا گرفته شده و چه چیزی نشان می‌دهد پیدا کنید."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="fa"/>
+    <meta property="og:locale" content="fa_IR"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - هر عکس یا ویدیویی را پیدا کنید"/>
     <meta name="twitter:description" content="هر عکس یا ویدیو را بر اساس اینکه چه کسی در آن است، کی و کجا گرفته شده و چه چیزی نشان می‌دهد پیدا کنید."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (نسخهٔ 1809) یا جدیدتر - هیچ چیز بدون تأیید شما حذف نمی‌شود</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/fa/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="تماشای ویدیوی نمایشی"><img src="video/medialoom-en.webp" alt="تماشای ویدیوی نمایشی" loading="eager">
+            <div class="web-hero-visual"><a href="/fa/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="تماشای ویدیوی نمایشی"><img src="/video/medialoom-en.webp" alt="تماشای ویدیوی نمایشی" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>تماشای نمایش</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom در 20 ثانیه</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="تماشای ویدیوی نمایشی" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="تماشای ویدیوی نمایشی" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         مرورگر شما نمی‌تواند این ویدیو را پخش کند.
-        <a href="video/medialoom-en.mp4">دانلود ویدیو</a>.
+        <a href="/video/medialoom-en.mp4">دانلود ویدیو</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     ویدیوی کوتاه بدون صدا. نام‌ها و داده‌های نمونه ساختگی‌اند و زمان‌های انتظار کوتاه شده‌اند.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>نگاهی به برنامه</h2>
             <p>نتایج واقعی جستجو در نسخهٔ رایگان، بدون تنظیم مدل هوش مصنوعی.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="صفحهٔ جستجو با عکس‌های ساحل از ماه ژوئیه" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="صفحهٔ جستجو با عکس‌های ساحل از ماه ژوئیه" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>جستجوی آنچه در تصویر است</strong>
-                <span>برنامه ساحل را در عکس تشخیص می‌دهد و تاریخ را می‌خواند. لازم نبود کسی برچسب بزند.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="زبانهٔ افراد با گروه‌های چهره‌های مشابه" width="2880" height="1800" loading="lazy">
+                <span>برنامه ساحل را در عکس تشخیص می‌دهد و تاریخ را می‌خواند. لازم نبود کسی برچسب بزند.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="زبانهٔ افراد با گروه‌های چهره‌های مشابه" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>هر چهره را یک بار نام‌گذاری کنید</strong>
-                <span>برنامه چهره‌های مشابه را گروه می‌کند. به گروه نامی بدهید و همهٔ عکس‌هایش را ببینید.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="صفحهٔ جستجو با عکس‌های میا و بن در دسامبر" width="2880" height="1800" loading="lazy">
+                <span>برنامه چهره‌های مشابه را گروه می‌کند. به گروه نامی بدهید و همهٔ عکس‌هایش را ببینید.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="صفحهٔ جستجو با عکس‌های میا و بن در دسامبر" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>جستجوی افراد و زمان</strong>
-                <span>دو نام و یک ماه کافی است. برنامه عکس‌هایی را می‌یابد که هر دو نفر در آن‌ها هستند.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="صفحهٔ ویدیوها با هشت قسمت از یک سریال" width="2880" height="1800" loading="lazy">
+                <span>دو نام و یک ماه کافی است. برنامه عکس‌هایی را می‌یابد که هر دو نفر در آن‌ها هستند.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="صفحهٔ ویدیوها با هشت قسمت از یک سریال" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>همهٔ قسمت‌ها در یک نگاه</strong>
-                <span>برنامه از نام فایل تشخیص می‌دهد که این‌ها قسمت‌های سریال‌اند. بر اساس نوع فیلتر کنید تا فقط سریال‌هایتان را ببینید.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="جدول با نام فایل، عنوان، مدت و نوع هر قسمت" width="2880" height="1800" loading="lazy">
+                <span>برنامه از نام فایل تشخیص می‌دهد که این‌ها قسمت‌های سریال‌اند. بر اساس نوع فیلتر کنید تا فقط سریال‌هایتان را ببینید.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="جدول با نام فایل، عنوان، مدت و نوع هر قسمت" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>نام فایل و عنوان کنار هم</strong>
-                <span>عنوان‌ها در اینجا دستی وارد شده‌اند. با مدل هوش مصنوعی، برنامه می‌تواند آن‌ها را پیشنهاد دهد.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="صفحهٔ جستجو با عکس‌های زمستانی و یک ویدیو" width="2880" height="1800" loading="lazy">
+                <span>عنوان‌ها در اینجا دستی وارد شده‌اند. با مدل هوش مصنوعی، برنامه می‌تواند آن‌ها را پیشنهاد دهد.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="صفحهٔ جستجو با عکس‌های زمستانی و یک ویدیو" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> بزرگ‌نمایی</span></button>
             <figcaption><strong>عکس و ویدیو در یک جستجو</strong>
                 <span>'برف و درختان' عکس‌های زمستانی و قسمت مرتبط یک سریال را پیدا می‌کند.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="جستجوی آنچه در تصویر است" _bl_2=""><div class="web-lightbox-bar"><strong>جستجوی آنچه در تصویر است</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>بستن</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="صفحهٔ جستجو با عکس‌های ساحل از ماه ژوئیه" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="صفحهٔ جستجو با عکس‌های ساحل از ماه ژوئیه" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="قبلی" title="قبلی"><i class="bi bi-chevron-right"></i></button>
         <span class="web-lightbox-text">برنامه ساحل را در عکس تشخیص می‌دهد و تاریخ را می‌خواند. لازم نبود کسی برچسب بزند.</span>
         <button type="button" class="btn btn-light" aria-label="بعدی" title="بعدی"><i class="bi bi-chevron-left"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

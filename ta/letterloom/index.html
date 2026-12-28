@@ -8,18 +8,32 @@
     <meta name="description" content="LetterLoom வேலை விளம்பரத்தைப் பகுப்பாய்வு செய்து, உங்கள் CV-உடன் ஒப்பிட்டு, தனிப்பட்ட, தொழில்முறையான முகப்புக் கடிதத்தை உருவாக்குகிறது - உங்கள் கணினியில் உள்ளூராக அல்லது உங்கள் சொந்த API வழியாக."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="ta"/>
+    <meta property="og:locale" content="ta_IN"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="LetterLoom - உண்மையிலேயே பொருந்தும் முகப்புக் கடிதங்கள்"/>
     <meta name="twitter:description" content="LetterLoom வேலை விளம்பரத்தைப் பகுப்பாய்வு செய்து, உங்கள் CV-உடன் ஒப்பிட்டு, தனிப்பட்ட, தொழில்முறையான முகப்புக் கடிதத்தை உருவாக்குகிறது - உங்கள் கணினியில் உள்ளூராக அல்லது உங்கள் சொந்த API வழியாக."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -235,7 +249,7 @@
 
             <div class="web-hero-visual"><a href="/ta/letterloom/#how-it-works" class="web-hero-shot" aria-label="விளக்க வீடியோவைப் பார்"><div class="web-hero-shot-placeholder"><i class="bi bi-file-earmark-text"></i>
                         <span>எடுத்துக்காட்டு முகப்புக் கடிதம்<br><small>img/hero-letter.webp</small></span></div>
-                    <img src="img/hero-letter.webp" alt="எடுத்துக்காட்டு முகப்புக் கடிதம்" loading="eager">
+                    <img src="/img/hero-letter.webp" alt="எடுத்துக்காட்டு முகப்புக் கடிதம்" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>விளக்கத்தைப் பார்</span></span></a></div></div></div></section>
 
@@ -326,9 +340,9 @@
             <p>வேலை விளம்பரத்திலிருந்து முடிக்கப்பட்ட முகப்புக் கடிதம் வரை - ஒரு நிமிடத்துக்குள்.</p></div>
 
         
-        <div class="web-video-wrap"><video class="web-video" aria-label="விளக்க வீடியோவைப் பார்" poster="video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="video/letterloom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="விளக்க வீடியோவைப் பார்" poster="/video/letterloom-en.webp" preload="none" controls="" playsinline=""><source src="/video/letterloom-en.mp4" type="video/mp4">
         உங்கள் உலாவியால் இந்த வீடியோவை இயக்க முடியவில்லை.
-        <a href="video/letterloom-en.mp4">வீடியோவைப் பதிவிறக்கு</a>.
+        <a href="/video/letterloom-en.mp4">வீடியோவைப் பதிவிறக்கு</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     ஒலியில்லாத குறுகிய வீடியோ. பெயர்களும் எடுத்துக்காட்டுத் தரவும் கற்பனையானவை, காத்திருப்பு நேரங்கள் சுருக்கப்பட்டுள்ளன.</p>
@@ -351,13 +365,13 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>பயன்பாட்டின் உள்ளே ஒரு பார்வை</h2>
             <p>வேலை விளம்பரத்திலிருந்து முடிக்கப்பட்ட முகப்புக் கடிதம் வரை LetterLoom-இல் பணிப்பாய்வு இவ்வாறு இருக்கும்.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/vacancy.webp" alt="வேலை விளம்பரம், கட்டங்கள் 1 மற்றும் 2, உருவாக்கப்பட்ட முகப்புக் கடிதம் ஆகியவற்றுடன் காலியிடக் காட்சி" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/vacancy.webp" alt="வேலை விளம்பரம், கட்டங்கள் 1 மற்றும் 2, உருவாக்கப்பட்ட முகப்புக் கடிதம் ஆகியவற்றுடன் காலியிடக் காட்சி" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> பெரிதாக்கிக் காட்டு</span></button>
             <figcaption><strong>வேலை விளம்பரமும் முகப்புக் கடிதமும்</strong>
-                <span>URL அல்லது விளம்பர உரையை ஒட்டுங்கள் - LetterLoom கட்டங்களைக் கண்டறிந்து முகப்புக் கடிதத்தை உருவாக்கும்.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/cv-gap.webp" alt="விடுபட்ட திறன்கள் மற்றும் திறந்த கேள்விகளுடன் CV இடைவெளி பகுப்பாய்வு" width="2880" height="1800" loading="lazy">
+                <span>URL அல்லது விளம்பர உரையை ஒட்டுங்கள் - LetterLoom கட்டங்களைக் கண்டறிந்து முகப்புக் கடிதத்தை உருவாக்கும்.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/cv-gap.webp" alt="விடுபட்ட திறன்கள் மற்றும் திறந்த கேள்விகளுடன் CV இடைவெளி பகுப்பாய்வு" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> பெரிதாக்கிக் காட்டு</span></button>
             <figcaption><strong>திறந்த கேள்விகளுடன் CV ஒப்பீடு</strong>
-                <span>விடுபட்ட திறன்கள் கண்டறியப்படுகின்றன, அவற்றை ஒரே படியில் சேர்க்கலாம்.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/setup.webp" alt="வன்பொருள் சரிபார்ப்பு மற்றும் முன்னமைவுத் தேர்வுடன் அமைவு வழிகாட்டி" width="2880" height="1800" loading="lazy">
+                <span>விடுபட்ட திறன்கள் கண்டறியப்படுகின்றன, அவற்றை ஒரே படியில் சேர்க்கலாம்.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/setup.webp" alt="வன்பொருள் சரிபார்ப்பு மற்றும் முன்னமைவுத் தேர்வுடன் அமைவு வழிகாட்டி" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> பெரிதாக்கிக் காட்டு</span></button>
             <figcaption><strong>அமைவு வழிகாட்டி</strong>
                 <span>வன்பொருள் சரிபார்ப்பு, முன்னமைவுத் தேர்வு, மாதிரிப் பதிவிறக்கம் - வழிகாட்டப்பட்ட செயல்முறையில்.</span></figcaption></figure></div>
@@ -365,7 +379,7 @@
 <dialog class="web-lightbox" aria-label="வேலை விளம்பரமும் முகப்புக் கடிதமும்" _bl_2=""><div class="web-lightbox-bar"><strong>வேலை விளம்பரமும் முகப்புக் கடிதமும்</strong>
         <span>1 / 3</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>மூடு</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/vacancy.webp" alt="வேலை விளம்பரம், கட்டங்கள் 1 மற்றும் 2, உருவாக்கப்பட்ட முகப்புக் கடிதம் ஆகியவற்றுடன் காலியிடக் காட்சி" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/vacancy.webp" alt="வேலை விளம்பரம், கட்டங்கள் 1 மற்றும் 2, உருவாக்கப்பட்ட முகப்புக் கடிதம் ஆகியவற்றுடன் காலியிடக் காட்சி" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="முந்தையது" title="முந்தையது"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">URL அல்லது விளம்பர உரையை ஒட்டுங்கள் - LetterLoom கட்டங்களைக் கண்டறிந்து முகப்புக் கடிதத்தை உருவாக்கும்.</span>
         <button type="button" class="btn btn-light" aria-label="அடுத்து" title="அடுத்து"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -671,6 +685,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

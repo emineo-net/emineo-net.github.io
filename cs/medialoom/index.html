@@ -8,18 +8,32 @@
     <meta name="description" content="Najděte jakoukoli fotku nebo video podle toho, kdo na nich je, kdy a kde vznikly a co zobrazují."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="cs"/>
+    <meta property="og:locale" content="cs_CZ"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - najděte jakoukoli fotku nebo video"/>
     <meta name="twitter:description" content="Najděte jakoukoli fotku nebo video podle toho, kdo na nich je, kdy a kde vznikly a co zobrazují."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (verze 1809) nebo novější - nic se nesmaže bez vašeho potvrzení</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/cs/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Přehrát ukázkové video"><img src="video/medialoom-en.webp" alt="Přehrát ukázkové video" loading="eager">
+            <div class="web-hero-visual"><a href="/cs/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Přehrát ukázkové video"><img src="/video/medialoom-en.webp" alt="Přehrát ukázkové video" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Přehrát ukázku</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom za 20 sekund</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="Přehrát ukázkové video" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="Přehrát ukázkové video" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         Váš prohlížeč nedokáže toto video přehrát.
-        <a href="video/medialoom-en.mp4">Stáhnout video</a>.
+        <a href="/video/medialoom-en.mp4">Stáhnout video</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     Krátké video bez zvuku. Jména a ukázková data jsou smyšlená, čekací doby jsou zkrácené.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pohled do aplikace</h2>
             <p>Skutečné výsledky hledání z bezplatné verze, bez nastaveného modelu AI.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Stránka hledání s červencovými fotkami z pláže" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="Stránka hledání s červencovými fotkami z pláže" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Hledejte, co je na obrázku</strong>
-                <span>Aplikace rozpozná na fotce pláž a přečte datum. Nikdo nemusel přidávat štítky.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Karta Lidé se skupinami podobných obličejů" width="2880" height="1800" loading="lazy">
+                <span>Aplikace rozpozná na fotce pláž a přečte datum. Nikdo nemusel přidávat štítky.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="Karta Lidé se skupinami podobných obličejů" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Pojmenujte obličej jednou</strong>
-                <span>Aplikace seskupí podobné obličeje. Pojmenujte skupinu a uvidíte všechny její fotky.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Stránka hledání s prosincovými fotkami Mii a Bena" width="2880" height="1800" loading="lazy">
+                <span>Aplikace seskupí podobné obličeje. Pojmenujte skupinu a uvidíte všechny její fotky.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="Stránka hledání s prosincovými fotkami Mii a Bena" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Hledejte osoby a čas</strong>
-                <span>Stačí dvě jména a měsíc. Aplikace najde fotky, na kterých jsou obě osoby.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Stránka Videa s osmi epizodami seriálu" width="2880" height="1800" loading="lazy">
+                <span>Stačí dvě jména a měsíc. Aplikace najde fotky, na kterých jsou obě osoby.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="Stránka Videa s osmi epizodami seriálu" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Všechny epizody na první pohled</strong>
-                <span>Aplikace podle názvu souboru pozná, že jde o epizody. Filtrováním podle typu zobrazíte jen své seriály.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tabulka s názvem souboru, titulem, délkou a typem každé epizody" width="2880" height="1800" loading="lazy">
+                <span>Aplikace podle názvu souboru pozná, že jde o epizody. Filtrováním podle typu zobrazíte jen své seriály.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="Tabulka s názvem souboru, titulem, délkou a typem každé epizody" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Název souboru a titul vedle sebe</strong>
-                <span>Názvy zde byly zadány ručně. S modelem AI je aplikace dokáže navrhnout.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Stránka hledání se zimními fotkami a videem" width="2880" height="1800" loading="lazy">
+                <span>Názvy zde byly zadány ručně. S modelem AI je aplikace dokáže navrhnout.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="Stránka hledání se zimními fotkami a videem" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Zvětšit</span></button>
             <figcaption><strong>Fotky a videa v jednom hledání</strong>
                 <span>'Sníh a stromy' najde zimní fotky i odpovídající epizodu seriálu.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="Hledejte, co je na obrázku" _bl_2=""><div class="web-lightbox-bar"><strong>Hledejte, co je na obrázku</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Zavřít</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Stránka hledání s červencovými fotkami z pláže" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="Stránka hledání s červencovými fotkami z pláže" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Předchozí" title="Předchozí"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">Aplikace rozpozná na fotce pláž a přečte datum. Nikdo nemusel přidávat štítky.</span>
         <button type="button" class="btn btn-light" aria-label="Další" title="Další"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

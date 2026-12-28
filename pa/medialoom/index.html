@@ -8,18 +8,32 @@
     <meta name="description" content="ਕੋਈ ਵੀ ਫ਼ੋਟੋ ਜਾਂ ਵੀਡੀਓ ਇਸ ਆਧਾਰ &#x27;ਤੇ ਲੱਭੋ ਕਿ ਉਸ ਵਿੱਚ ਕੌਣ ਹੈ, ਉਹ ਕਦੋਂ ਤੇ ਕਿੱਥੇ ਲਈ ਗਈ ਅਤੇ ਉਸ ਵਿੱਚ ਕੀ ਦਿਸਦਾ ਹੈ।"/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="pa"/>
+    <meta property="og:locale" content="pa_IN"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - ਕੋਈ ਵੀ ਫ਼ੋਟੋ ਜਾਂ ਵੀਡੀਓ ਲੱਭੋ"/>
     <meta name="twitter:description" content="ਕੋਈ ਵੀ ਫ਼ੋਟੋ ਜਾਂ ਵੀਡੀਓ ਇਸ ਆਧਾਰ &#x27;ਤੇ ਲੱਭੋ ਕਿ ਉਸ ਵਿੱਚ ਕੌਣ ਹੈ, ਉਹ ਕਦੋਂ ਤੇ ਕਿੱਥੇ ਲਈ ਗਈ ਅਤੇ ਉਸ ਵਿੱਚ ਕੀ ਦਿਸਦਾ ਹੈ।"/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵਾਂ - ਤੁਹਾਡੀ ਪੁਸ਼ਟੀ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਵੀ ਨਹੀਂ ਮਿਟਾਇਆ ਜਾਂਦਾ</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/pa/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ"><img src="video/medialoom-en.webp" alt="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ" loading="eager">
+            <div class="web-hero-visual"><a href="/pa/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ"><img src="/video/medialoom-en.webp" alt="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>ਡੈਮੋ ਵੇਖੋ</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>20 ਸਕਿੰਟਾਂ ਵਿੱਚ MediaLoom</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="ਡੈਮੋ ਵੀਡੀਓ ਵੇਖੋ" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         ਤੁਹਾਡਾ ਬ੍ਰਾਊਜ਼ਰ ਇਹ ਵੀਡੀਓ ਨਹੀਂ ਚਲਾ ਸਕਦਾ।
-        <a href="video/medialoom-en.mp4">ਵੀਡੀਓ ਡਾਊਨਲੋਡ ਕਰੋ</a>.
+        <a href="/video/medialoom-en.mp4">ਵੀਡੀਓ ਡਾਊਨਲੋਡ ਕਰੋ</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     ਬਿਨਾਂ ਆਵਾਜ਼ ਵਾਲਾ ਛੋਟਾ ਵੀਡੀਓ। ਨਾਮ ਅਤੇ ਨਮੂਨਾ ਡਾਟਾ ਕਾਲਪਨਿਕ ਹਨ, ਉਡੀਕ ਸਮੇਂ ਘਟਾਏ ਗਏ ਹਨ।</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ਐਪ ਦੀ ਇੱਕ ਝਲਕ</h2>
             <p>ਮੁਫ਼ਤ ਵਰਜਨ ਦੇ ਅਸਲ ਖੋਜ ਨਤੀਜੇ, ਬਿਨਾਂ ਕੋਈ AI ਮਾਡਲ ਸੈੱਟ ਕੀਤੇ।</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ਜੁਲਾਈ ਦੀਆਂ ਸਮੁੰਦਰੀ ਕੰਢੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="ਜੁਲਾਈ ਦੀਆਂ ਸਮੁੰਦਰੀ ਕੰਢੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਤਸਵੀਰ ਵਿਚਲੀ ਚੀਜ਼ ਖੋਜੋ</strong>
-                <span>ਐਪ ਫ਼ੋਟੋ ਵਿੱਚ ਸਮੁੰਦਰੀ ਕੰਢਾ ਪਛਾਣਦੀ ਹੈ ਅਤੇ ਤਾਰੀਖ ਪੜ੍ਹਦੀ ਹੈ। ਕਿਸੇ ਨੂੰ ਟੈਗ ਲਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ ਪਈ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="ਮਿਲਦੇ-ਜੁਲਦੇ ਚਿਹਰਿਆਂ ਦੇ ਸਮੂਹਾਂ ਵਾਲੀ ਲੋਕ ਟੈਬ" width="2880" height="1800" loading="lazy">
+                <span>ਐਪ ਫ਼ੋਟੋ ਵਿੱਚ ਸਮੁੰਦਰੀ ਕੰਢਾ ਪਛਾਣਦੀ ਹੈ ਅਤੇ ਤਾਰੀਖ ਪੜ੍ਹਦੀ ਹੈ। ਕਿਸੇ ਨੂੰ ਟੈਗ ਲਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ ਪਈ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="ਮਿਲਦੇ-ਜੁਲਦੇ ਚਿਹਰਿਆਂ ਦੇ ਸਮੂਹਾਂ ਵਾਲੀ ਲੋਕ ਟੈਬ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਚਿਹਰੇ ਨੂੰ ਇੱਕ ਵਾਰ ਨਾਮ ਦਿਓ</strong>
-                <span>ਐਪ ਮਿਲਦੇ-ਜੁਲਦੇ ਚਿਹਰੇ ਇਕੱਠੇ ਕਰਦੀ ਹੈ। ਸਮੂਹ ਨੂੰ ਨਾਮ ਦਿਓ ਅਤੇ ਉਸਦੀਆਂ ਸਾਰੀਆਂ ਫ਼ੋਟੋਆਂ ਵੇਖੋ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="ਦਸੰਬਰ ਵਿੱਚ Mia ਅਤੇ Ben ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
+                <span>ਐਪ ਮਿਲਦੇ-ਜੁਲਦੇ ਚਿਹਰੇ ਇਕੱਠੇ ਕਰਦੀ ਹੈ। ਸਮੂਹ ਨੂੰ ਨਾਮ ਦਿਓ ਅਤੇ ਉਸਦੀਆਂ ਸਾਰੀਆਂ ਫ਼ੋਟੋਆਂ ਵੇਖੋ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="ਦਸੰਬਰ ਵਿੱਚ Mia ਅਤੇ Ben ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਲੋਕ ਅਤੇ ਸਮੇਂ ਅਨੁਸਾਰ ਖੋਜੋ</strong>
-                <span>ਦੋ ਨਾਮ ਅਤੇ ਇੱਕ ਮਹੀਨਾ ਕਾਫ਼ੀ ਹਨ। ਐਪ ਉਹ ਫ਼ੋਟੋਆਂ ਲੱਭਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਦੋਵੇਂ ਲੋਕ ਹਨ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="ਕਿਸੇ ਸੀਰੀਜ਼ ਦੇ ਅੱਠ ਐਪੀਸੋਡਾਂ ਵਾਲਾ ਵੀਡੀਓ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
+                <span>ਦੋ ਨਾਮ ਅਤੇ ਇੱਕ ਮਹੀਨਾ ਕਾਫ਼ੀ ਹਨ। ਐਪ ਉਹ ਫ਼ੋਟੋਆਂ ਲੱਭਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਦੋਵੇਂ ਲੋਕ ਹਨ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="ਕਿਸੇ ਸੀਰੀਜ਼ ਦੇ ਅੱਠ ਐਪੀਸੋਡਾਂ ਵਾਲਾ ਵੀਡੀਓ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਸਾਰੇ ਐਪੀਸੋਡ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ</strong>
-                <span>ਐਪ ਫ਼ਾਈਲ ਨਾਮ ਤੋਂ ਪਛਾਣਦੀ ਹੈ ਕਿ ਇਹ ਐਪੀਸੋਡ ਹਨ। ਸਿਰਫ਼ ਆਪਣੀਆਂ ਸੀਰੀਜ਼ ਵੇਖਣ ਲਈ ਕਿਸਮ ਅਨੁਸਾਰ ਛਾਂਟੋ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="ਹਰ ਐਪੀਸੋਡ ਦੇ ਫ਼ਾਈਲ ਨਾਮ, ਸਿਰਲੇਖ, ਮਿਆਦ ਅਤੇ ਕਿਸਮ ਵਾਲੀ ਸਾਰਣੀ" width="2880" height="1800" loading="lazy">
+                <span>ਐਪ ਫ਼ਾਈਲ ਨਾਮ ਤੋਂ ਪਛਾਣਦੀ ਹੈ ਕਿ ਇਹ ਐਪੀਸੋਡ ਹਨ। ਸਿਰਫ਼ ਆਪਣੀਆਂ ਸੀਰੀਜ਼ ਵੇਖਣ ਲਈ ਕਿਸਮ ਅਨੁਸਾਰ ਛਾਂਟੋ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="ਹਰ ਐਪੀਸੋਡ ਦੇ ਫ਼ਾਈਲ ਨਾਮ, ਸਿਰਲੇਖ, ਮਿਆਦ ਅਤੇ ਕਿਸਮ ਵਾਲੀ ਸਾਰਣੀ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਫ਼ਾਈਲ ਨਾਮ ਅਤੇ ਸਿਰਲੇਖ ਨਾਲ-ਨਾਲ</strong>
-                <span>ਇੱਥੇ ਸਿਰਲੇਖ ਹੱਥੀਂ ਦਰਜ ਕੀਤੇ ਗਏ। AI ਮਾਡਲ ਨਾਲ ਐਪ ਉਨ੍ਹਾਂ ਦਾ ਸੁਝਾਅ ਦੇ ਸਕਦੀ ਹੈ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ਸਰਦੀਆਂ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
+                <span>ਇੱਥੇ ਸਿਰਲੇਖ ਹੱਥੀਂ ਦਰਜ ਕੀਤੇ ਗਏ। AI ਮਾਡਲ ਨਾਲ ਐਪ ਉਨ੍ਹਾਂ ਦਾ ਸੁਝਾਅ ਦੇ ਸਕਦੀ ਹੈ।</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="ਸਰਦੀਆਂ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ਵੱਡਾ ਕਰੋ</span></button>
             <figcaption><strong>ਇੱਕੋ ਖੋਜ ਵਿੱਚ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ</strong>
                 <span>'ਬਰਫ਼ ਅਤੇ ਰੁੱਖ' ਸਰਦੀਆਂ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਕਿਸੇ ਸੀਰੀਜ਼ ਦਾ ਮੇਲ ਖਾਂਦਾ ਐਪੀਸੋਡ ਲੱਭਦਾ ਹੈ।</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="ਤਸਵੀਰ ਵਿਚਲੀ ਚੀਜ਼ ਖੋਜੋ" _bl_2=""><div class="web-lightbox-bar"><strong>ਤਸਵੀਰ ਵਿਚਲੀ ਚੀਜ਼ ਖੋਜੋ</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ਬੰਦ ਕਰੋ</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ਜੁਲਾਈ ਦੀਆਂ ਸਮੁੰਦਰੀ ਕੰਢੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="ਜੁਲਾਈ ਦੀਆਂ ਸਮੁੰਦਰੀ ਕੰਢੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਵਾਲਾ ਖੋਜ ਪੰਨਾ" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ਪਿਛਲਾ" title="ਪਿਛਲਾ"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">ਐਪ ਫ਼ੋਟੋ ਵਿੱਚ ਸਮੁੰਦਰੀ ਕੰਢਾ ਪਛਾਣਦੀ ਹੈ ਅਤੇ ਤਾਰੀਖ ਪੜ੍ਹਦੀ ਹੈ। ਕਿਸੇ ਨੂੰ ਟੈਗ ਲਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ ਪਈ।</span>
         <button type="button" class="btn btn-light" aria-label="ਅੱਗੇ" title="ਅੱਗੇ"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

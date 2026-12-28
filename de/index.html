@@ -8,18 +8,32 @@
     <meta name="description" content="Desktop-Apps für alltägliche Aufgaben und Open-Source-Tools für .NET-Entwickler. Lokale KI, wo möglich, Ihre eigene API, wo Sie bevorzugen – und faire Preise ohne Abos."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -231,7 +245,7 @@
                 <div class="web-hero-note"><i class="bi bi-shield-check"></i>
                     <span>Analyse auf Ihrem PC - kein Cloud-Konto, kein Abo</span></div></div>
 
-            <div class="web-hero-visual"><a href="/de/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Demo-Video ansehen"><img src="img/screenshots/smo-search-content.webp" alt="Suchseite mit Strandfotos aus dem Juli" loading="eager">
+            <div class="web-hero-visual"><a href="/de/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Demo-Video ansehen"><img src="/img/screenshots/smo-search-content.webp" alt="Suchseite mit Strandfotos aus dem Juli" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Demo ansehen</span></span></a></div></div></div></section>
 
@@ -245,7 +259,7 @@
 
         <h3>MediaLoom</h3>
         <p class="web-product-tagline">Finden Sie jedes Foto oder Video danach, wer darauf ist, wann und wo es aufgenommen wurde und was es zeigt.</p><p class="web-product-summary">Durchsuchen Sie Ihre Fotos und Videos so, wie Sie sie beschreiben würden. Gesichter, Inhalte und Orte werden auf Ihrem PC analysiert; ein KI-Modell ist optional.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Suche nach Person, Ort, Datum und Inhalt</li><li><i class="bi bi-check2"></i> Gesichtserkennung läuft auf Ihrem PC</li><li><i class="bi bi-check2"></i> Sortiert Videos, erkennt Serien und Filme</li><li><i class="bi bi-check2"></i> Kostenlos für bis zu 500 Dateien, unbegrenzt für 39 EUR einmalig</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/de/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>Mehr erfahren</span></a>
-                    <a href="/de/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Preise</span></a></div></div><a href="/de/medialoom/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="Suchseite mit Strandfotos aus dem Juli" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>einmalig</small></span></div>
+                    <a href="/de/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Preise</span></a></div></div><a href="/de/medialoom/" class="web-product-shot"><img src="/img/screenshots/smo-search-content.webp" alt="Suchseite mit Strandfotos aus dem Juli" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>einmalig</small></span></div>
 
         <h3>LetterLoom</h3>
         <p class="web-product-tagline">Maßgeschneiderte Anschreiben aus einer Stellenanzeige und Ihrem Lebenslauf.</p><p class="web-product-summary">LetterLoom vergleicht die Stellenanzeige mit Ihrem Lebenslauf, zeigt fehlende Kompetenzen und schreibt ein Anschreiben für diese spezifische Rolle – mit lokaler KI auf Ihrem PC oder Ihrer eigenen API.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Passform-Check und fehlende Kompetenzen, bevor Sie schreiben</li><li><i class="bi bi-check2"></i> Lückenfragen erweitern Ihren Lebenslauf</li><li><i class="bi bi-check2"></i> Lokale KI, kostenloser Cloud-Test oder Ihre eigene API</li><li><i class="bi bi-check2"></i> Kostenlos testen, Volltext für 39 EUR einmalig</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/de/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>Mehr erfahren</span></a>
@@ -332,6 +346,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

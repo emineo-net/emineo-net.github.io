@@ -8,18 +8,32 @@
     <meta name="description" content="ദൈനംദിന ജോലികൾക്കുള്ള ഡെസ്ക്‌ടോപ്പ് ആപ്പുകളും .NET ഡെവലപ്പർമാർക്കുള്ള ഓപ്പൺ സോഴ്സ് ടൂളുകളും. സാധ്യമായിടത്ത് ലോക്കൽ AI, നിങ്ങൾക്ക് ഇഷ്ടമുള്ളിടത്ത് സ്വന്തം API - സബ്സ്ക്രിപ്ഷനില്ലാത്ത ന്യായമായ വിലകളും."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="ml"/>
+    <meta property="og:locale" content="ml_IN"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Emineo - Windows-നും .NET-നുമുള്ള പ്രായോഗിക AI ടൂളുകൾ"/>
     <meta name="twitter:description" content="ദൈനംദിന ജോലികൾക്കുള്ള ഡെസ്ക്‌ടോപ്പ് ആപ്പുകളും .NET ഡെവലപ്പർമാർക്കുള്ള ഓപ്പൺ സോഴ്സ് ടൂളുകളും. സാധ്യമായിടത്ത് ലോക്കൽ AI, നിങ്ങൾക്ക് ഇഷ്ടമുള്ളിടത്ത് സ്വന്തം API - സബ്സ്ക്രിപ്ഷനില്ലാത്ത ന്യായമായ വിലകളും."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -231,7 +245,7 @@
                 <div class="web-hero-note"><i class="bi bi-shield-check"></i>
                     <span>നിങ്ങളുടെ PC-യിൽ വിശകലനം ചെയ്യുന്നു - ക്ലൗഡ് അക്കൗണ്ടില്ല, സബ്സ്ക്രിപ്ഷനില്ല</span></div></div>
 
-            <div class="web-hero-visual"><a href="/ml/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ഡെമോ വീഡിയോ കാണുക"><img src="img/screenshots/smo-search-content.webp" alt="ജൂലൈയിലെ കടൽത്തീര ഫോട്ടോകളുള്ള തിരയൽ പേജ്" loading="eager">
+            <div class="web-hero-visual"><a href="/ml/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ഡെമോ വീഡിയോ കാണുക"><img src="/img/screenshots/smo-search-content.webp" alt="ജൂലൈയിലെ കടൽത്തീര ഫോട്ടോകളുള്ള തിരയൽ പേജ്" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>ഡെമോ കാണുക</span></span></a></div></div></div></section>
 
@@ -245,7 +259,7 @@
 
         <h3>MediaLoom</h3>
         <p class="web-product-tagline">ആരൊക്കെ ഉണ്ട്, എപ്പോൾ എവിടെ വെച്ച് എടുത്തു, എന്താണ് കാണിക്കുന്നത് എന്നിവ വഴി ഏത് ഫോട്ടോയും വീഡിയോയും കണ്ടെത്താം.</p><p class="web-product-summary">നിങ്ങൾ വിവരിക്കുന്ന രീതിയിൽ ഫോട്ടോകളും വീഡിയോകളും തിരയൂ. മുഖങ്ങൾ, ഉള്ളടക്കം, സ്ഥലങ്ങൾ എന്നിവ നിങ്ങളുടെ PC-യിൽ വിശകലനം ചെയ്യുന്നു; AI മോഡൽ ഐച്ഛികമാണ്.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> വ്യക്തി, സ്ഥലം, തീയതി, ഉള്ളടക്കം എന്നിവ അനുസരിച്ച് തിരയുക</li><li><i class="bi bi-check2"></i> മുഖം തിരിച്ചറിയൽ നിങ്ങളുടെ PC-യിൽ നടക്കുന്നു</li><li><i class="bi bi-check2"></i> വീഡിയോകൾ തരംതിരിക്കുന്നു, സീരീസുകളും സിനിമകളും തിരിച്ചറിയുന്നു</li><li><i class="bi bi-check2"></i> 500 ഫയലുകൾ വരെ സൗജന്യം, പരിധിയില്ലാതെ ഒറ്റത്തവണ EUR 39-ന്</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/ml/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>കൂടുതൽ അറിയുക</span></a>
-                    <a href="/ml/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>വിലനിർണ്ണയം</span></a></div></div><a href="/ml/medialoom/" class="web-product-shot"><img src="img/screenshots/smo-search-content.webp" alt="ജൂലൈയിലെ കടൽത്തീര ഫോട്ടോകളുള്ള തിരയൽ പേജ്" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>ഒറ്റത്തവണ</small></span></div>
+                    <a href="/ml/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>വിലനിർണ്ണയം</span></a></div></div><a href="/ml/medialoom/" class="web-product-shot"><img src="/img/screenshots/smo-search-content.webp" alt="ജൂലൈയിലെ കടൽത്തീര ഫോട്ടോകളുള്ള തിരയൽ പേജ്" loading="lazy"></a></article><article class="web-product-card  "><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-envelope-paper"></i></div><span class="web-product-price">EUR 39<small>ഒറ്റത്തവണ</small></span></div>
 
         <h3>LetterLoom</h3>
         <p class="web-product-tagline">ജോലി പരസ്യത്തിൽ നിന്നും നിങ്ങളുടെ CV-യിൽ നിന്നും അനുയോജ്യമായി തയ്യാറാക്കിയ കവർ ലെറ്ററുകൾ.</p><p class="web-product-summary">LetterLoom ജോലി പരസ്യം നിങ്ങളുടെ CV-യുമായി താരതമ്യം ചെയ്ത്, ഇല്ലാത്ത കഴിവുകൾ കാണിച്ച്, ആ തസ്തികയ്ക്കായി പ്രത്യേകം ഒരു കവർ ലെറ്റർ എഴുതുന്നു - നിങ്ങളുടെ PC-യിലെ ലോക്കൽ AI അല്ലെങ്കിൽ സ്വന്തം API ഉപയോഗിച്ച്.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> എഴുതുന്നതിന് മുമ്പ് പൊരുത്ത പരിശോധനയും ഇല്ലാത്ത കഴിവുകളും</li><li><i class="bi bi-check2"></i> വിടവ് ചോദ്യങ്ങൾ നിങ്ങളുടെ CV വിപുലീകരിക്കുന്നു</li><li><i class="bi bi-check2"></i> പ്രാദേശിക AI, സൗജന്യ ക്ലൗഡ് പരീക്ഷണം അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം API</li><li><i class="bi bi-check2"></i> സൗജന്യമായി പരീക്ഷിക്കാം, മുഴുവൻ ടെക്സ്റ്റിന് EUR 39 ഒറ്റത്തവണ</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span><span>AI</span></div><div class="web-product-actions"><a href="/ml/letterloom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>കൂടുതൽ അറിയുക</span></a>
@@ -332,6 +346,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

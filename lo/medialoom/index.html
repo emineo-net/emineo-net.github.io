@@ -8,18 +8,32 @@
     <meta name="description" content="ຊອກຫາຮູບ ຫຼື ວິດີໂອໃດກໍໄດ້ ຕາມວ່າມີໃຜຢູ່ໃນນັ້ນ, ຖ່າຍເມື່ອໃດ ແລະ ຢູ່ໃສ, ແລະ ສະແດງຫຍັງ."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="lo"/>
+    <meta property="og:locale" content="lo_LA"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - ຊອກຫາຮູບ ຫຼື ວິດີໂອໃດກໍໄດ້"/>
     <meta name="twitter:description" content="ຊອກຫາຮູບ ຫຼື ວິດີໂອໃດກໍໄດ້ ຕາມວ່າມີໃຜຢູ່ໃນນັ້ນ, ຖ່າຍເມື່ອໃດ ແລະ ຢູ່ໃສ, ແລະ ສະແດງຫຍັງ."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (ລຸ້ນ 1809) ຫຼື ໃໝ່ກວ່າ - ບໍ່ມີຫຍັງຖືກລຶບໂດຍບໍ່ມີການຢືນຢັນຂອງທ່ານ</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/lo/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ເບິ່ງວິດີໂອສາທິດ"><img src="video/medialoom-en.webp" alt="ເບິ່ງວິດີໂອສາທິດ" loading="eager">
+            <div class="web-hero-visual"><a href="/lo/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ເບິ່ງວິດີໂອສາທິດ"><img src="/video/medialoom-en.webp" alt="ເບິ່ງວິດີໂອສາທິດ" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>ເບິ່ງການສາທິດ</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom ໃນ 20 ວິນາທີ</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="ເບິ່ງວິດີໂອສາທິດ" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="ເບິ່ງວິດີໂອສາທິດ" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         ເບຣົາເຊີຂອງທ່ານບໍ່ສາມາດຫຼິ້ນວິດີໂອນີ້ໄດ້.
-        <a href="video/medialoom-en.mp4">ດາວໂຫຼດວິດີໂອ</a>.
+        <a href="/video/medialoom-en.mp4">ດາວໂຫຼດວິດີໂອ</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     ວິດີໂອສັ້ນບໍ່ມີສຽງ. ຊື່ ແລະ ຂໍ້ມູນຕົວຢ່າງເປັນເລື່ອງສົມມຸດ, ເວລາລໍຖ້າຖືກຕັດໃຫ້ສັ້ນລົງ.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>ເບິ່ງພາຍໃນແອັບ</h2>
             <p>ຜົນການຄົ້ນຫາຈິງຈາກລຸ້ນຟຣີ, ໂດຍບໍ່ໄດ້ຕັ້ງຄ່າໂມເດລ AI.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ຄົ້ນຫາສິ່ງທີ່ຢູ່ໃນຮູບ</strong>
-                <span>ແອັບຈົດຈຳຫາດຊາຍໃນຮູບ ແລະ ອ່ານວັນທີ. ບໍ່ມີໃຜຕ້ອງຕິດແທັກ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="ແທັບ 'ບຸກຄົນ' ທີ່ມີກຸ່ມໃບໜ້າທີ່ຄ້າຍກັນ" width="2880" height="1800" loading="lazy">
+                <span>ແອັບຈົດຈຳຫາດຊາຍໃນຮູບ ແລະ ອ່ານວັນທີ. ບໍ່ມີໃຜຕ້ອງຕິດແທັກ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="ແທັບ 'ບຸກຄົນ' ທີ່ມີກຸ່ມໃບໜ້າທີ່ຄ້າຍກັນ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ຕັ້ງຊື່ໃບໜ້າຄັ້ງດຽວ</strong>
-                <span>ແອັບຈັດກຸ່ມໃບໜ້າທີ່ຄ້າຍກັນ. ຕັ້ງຊື່ກຸ່ມ ແລ້ວເບິ່ງຮູບທັງໝົດຂອງກຸ່ມນັ້ນ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຂອງ Mia ແລະ Ben ໃນເດືອນທັນວາ" width="2880" height="1800" loading="lazy">
+                <span>ແອັບຈັດກຸ່ມໃບໜ້າທີ່ຄ້າຍກັນ. ຕັ້ງຊື່ກຸ່ມ ແລ້ວເບິ່ງຮູບທັງໝົດຂອງກຸ່ມນັ້ນ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຂອງ Mia ແລະ Ben ໃນເດືອນທັນວາ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ຄົ້ນຫາບຸກຄົນ ແລະ ເວລາ</strong>
-                <span>ສອງຊື່ ແລະ ໜຶ່ງເດືອນກໍພຽງພໍ. ແອັບຊອກຫາຮູບທີ່ມີທັງສອງຄົນ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="ໜ້າ 'ວິດີໂອ' ທີ່ມີຊີຣີແປດຕອນ" width="2880" height="1800" loading="lazy">
+                <span>ສອງຊື່ ແລະ ໜຶ່ງເດືອນກໍພຽງພໍ. ແອັບຊອກຫາຮູບທີ່ມີທັງສອງຄົນ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="ໜ້າ 'ວິດີໂອ' ທີ່ມີຊີຣີແປດຕອນ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ທຸກຕອນໃນພາບດຽວ</strong>
-                <span>ແອັບຮູ້ຈາກຊື່ໄຟລ໌ວ່າເຫຼົ່ານີ້ເປັນຕອນຊີຣີ. ກອງຕາມປະເພດເພື່ອເບິ່ງສະເພາະຊີຣີຂອງທ່ານ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="ຕາຕະລາງທີ່ມີຊື່ໄຟລ໌, ຊື່ເລື່ອງ, ໄລຍະເວລາ ແລະ ປະເພດຂອງແຕ່ລະຕອນ" width="2880" height="1800" loading="lazy">
+                <span>ແອັບຮູ້ຈາກຊື່ໄຟລ໌ວ່າເຫຼົ່ານີ້ເປັນຕອນຊີຣີ. ກອງຕາມປະເພດເພື່ອເບິ່ງສະເພາະຊີຣີຂອງທ່ານ.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="ຕາຕະລາງທີ່ມີຊື່ໄຟລ໌, ຊື່ເລື່ອງ, ໄລຍະເວລາ ແລະ ປະເພດຂອງແຕ່ລະຕອນ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ຊື່ໄຟລ໌ ແລະ ຊື່ເລື່ອງຄຽງຂ້າງກັນ</strong>
-                <span>ຊື່ເລື່ອງໃນນີ້ຖືກປ້ອນດ້ວຍມື. ຖ້າມີໂມເດລ AI, ແອັບສາມາດແນະນຳໄດ້.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບລະດູໜາວ ແລະ ວິດີໂອ" width="2880" height="1800" loading="lazy">
+                <span>ຊື່ເລື່ອງໃນນີ້ຖືກປ້ອນດ້ວຍມື. ຖ້າມີໂມເດລ AI, ແອັບສາມາດແນະນຳໄດ້.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບລະດູໜາວ ແລະ ວິດີໂອ" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> ຂະຫຍາຍ</span></button>
             <figcaption><strong>ຮູບ ແລະ ວິດີໂອໃນການຄົ້ນຫາດຽວ</strong>
                 <span>'ຫິມະ ແລະ ຕົ້ນໄມ້' ຊອກຫາຮູບລະດູໜາວ ແລະ ຕອນຊີຣີທີ່ກົງກັນ.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="ຄົ້ນຫາສິ່ງທີ່ຢູ່ໃນຮູບ" _bl_2=""><div class="web-lightbox-bar"><strong>ຄົ້ນຫາສິ່ງທີ່ຢູ່ໃນຮູບ</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>ປິດ</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="ໜ້າຄົ້ນຫາທີ່ມີຮູບຫາດຊາຍໃນເດືອນກໍລະກົດ" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="ກ່ອນໜ້າ" title="ກ່ອນໜ້າ"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">ແອັບຈົດຈຳຫາດຊາຍໃນຮູບ ແລະ ອ່ານວັນທີ. ບໍ່ມີໃຜຕ້ອງຕິດແທັກ.</span>
         <button type="button" class="btn btn-light" aria-label="ຕໍ່ໄປ" title="ຕໍ່ໄປ"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

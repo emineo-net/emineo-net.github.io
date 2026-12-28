@@ -8,18 +8,32 @@
     <meta name="description" content="එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="si"/>
+    <meta property="og:locale" content="si_LK"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න"/>
     <meta name="twitter:description" content="එහි සිටින්නේ කවුද, කවදා හා කොහේදී ගත්තාද, එහි පෙන්වන්නේ කුමක්ද යන්න අනුව ඕනෑම ඡායාරූපයක් හෝ වීඩියෝවක් සොයන්න."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (අනුවාදය 1809) හෝ නවතර - ඔබේ තහවුරු කිරීමකින් තොරව කිසිවක් මකා නොදැමේ</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/si/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ආදර්ශන වීඩියෝව නරඹන්න"><img src="video/medialoom-en.webp" alt="ආදර්ශන වීඩියෝව නරඹන්න" loading="eager">
+            <div class="web-hero-visual"><a href="/si/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="ආදර්ශන වීඩියෝව නරඹන්න"><img src="/video/medialoom-en.webp" alt="ආදර්ශන වීඩියෝව නරඹන්න" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>ආදර්ශනය නරඹන්න</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>තත්පර 20කින් MediaLoom</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="ආදර්ශන වීඩියෝව නරඹන්න" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="ආදර්ශන වීඩියෝව නරඹන්න" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         ඔබේ බ්‍රවුසරයට මෙම වීඩියෝව ධාවනය කළ නොහැක.
-        <a href="video/medialoom-en.mp4">වීඩියෝව බාගන්න</a>.
+        <a href="/video/medialoom-en.mp4">වීඩියෝව බාගන්න</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     ශබ්දය නොමැති කෙටි වීඩියෝවක්. නම් සහ ආදර්ශ දත්ත මනඃකල්පිතයි, පොරොත්තු කාල කෙටි කර ඇත.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>යෙදුම තුළ දසුනක්</h2>
             <p>AI ආකෘතියක් සකසා නොමැති නොමිලේ අනුවාදයෙන් ලැබුණු සැබෑ සෙවුම් ප්‍රතිඵල.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>පින්තූරයේ ඇති දේ අනුව සොයන්න</strong>
-                <span>යෙදුම ඡායාරූපයේ වෙරළ හඳුනාගෙන දිනය කියවයි. කිසිවෙකුට ටැග එක් කිරීමට සිදු නොවීය.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="සමාන මුහුණු සමූහ සහිත පුද්ගලයින් ටැබය" width="2880" height="1800" loading="lazy">
+                <span>යෙදුම ඡායාරූපයේ වෙරළ හඳුනාගෙන දිනය කියවයි. කිසිවෙකුට ටැග එක් කිරීමට සිදු නොවීය.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="සමාන මුහුණු සමූහ සහිත පුද්ගලයින් ටැබය" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>මුහුණක් එක් වරක් නම් කරන්න</strong>
-                <span>යෙදුම සමාන මුහුණු සමූහගත කරයි. සමූහයකට නමක් දී එහි සියලු ඡායාරූප බලන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="දෙසැම්බර් මාසයේ Mia සහ Ben ගේ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+                <span>යෙදුම සමාන මුහුණු සමූහගත කරයි. සමූහයකට නමක් දී එහි සියලු ඡායාරූප බලන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="දෙසැම්බර් මාසයේ Mia සහ Ben ගේ ඡායාරූප සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>පුද්ගලයින් සහ කාලය අනුව සොයන්න</strong>
-                <span>නම් දෙකක් සහ මාසයක් ප්‍රමාණවත්ය. යෙදුම පුද්ගලයින් දෙදෙනාම පෙන්වන ඡායාරූප සොයයි.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="කතා මාලාවක කථාංග අටක් සහිත වීඩියෝ පිටුව" width="2880" height="1800" loading="lazy">
+                <span>නම් දෙකක් සහ මාසයක් ප්‍රමාණවත්ය. යෙදුම පුද්ගලයින් දෙදෙනාම පෙන්වන ඡායාරූප සොයයි.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="කතා මාලාවක කථාංග අටක් සහිත වීඩියෝ පිටුව" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>සියලු කථාංග එක බැල්මකින්</strong>
-                <span>මේවා කථාංග බව යෙදුම ගොනු නාමයෙන් හඳුනයි. ඔබේ කතා මාලා පමණක් බැලීමට වර්ගය අනුව පෙරන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="සෑම කථාංගයකම ගොනු නාමය, මාතෘකාව, කාල සීමාව සහ වර්ගය සහිත වගුව" width="2880" height="1800" loading="lazy">
+                <span>මේවා කථාංග බව යෙදුම ගොනු නාමයෙන් හඳුනයි. ඔබේ කතා මාලා පමණක් බැලීමට වර්ගය අනුව පෙරන්න.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="සෑම කථාංගයකම ගොනු නාමය, මාතෘකාව, කාල සීමාව සහ වර්ගය සහිත වගුව" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>ගොනු නාමය සහ මාතෘකාව පැත්තෙන් පැත්ත</strong>
-                <span>මෙහි මාතෘකා අතින් ඇතුළු කරන ලදී. AI ආකෘතියක් සමඟ යෙදුමට ඒවා යෝජනා කළ හැක.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="ශීත ඍතු ඡායාරූප සහ වීඩියෝවක් සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
+                <span>මෙහි මාතෘකා අතින් ඇතුළු කරන ලදී. AI ආකෘතියක් සමඟ යෙදුමට ඒවා යෝජනා කළ හැක.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="ශීත ඍතු ඡායාරූප සහ වීඩියෝවක් සහිත සෙවුම් පිටුව" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> විශාල කරන්න</span></button>
             <figcaption><strong>එක් සෙවුමකින් ඡායාරූප සහ වීඩියෝ</strong>
                 <span>'හිම සහ ගස්' මඟින් ශීත ඍතු ඡායාරූප සහ කතා මාලාවක ගැළපෙන කථාංගය හමු වේ.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="පින්තූරයේ ඇති දේ අනුව සොයන්න" _bl_2=""><div class="web-lightbox-bar"><strong>පින්තූරයේ ඇති දේ අනුව සොයන්න</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>වසන්න</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="ජූලි මාසයේ වෙරළ ඡායාරූප සහිත සෙවුම් පිටුව" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="පෙර" title="පෙර"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">යෙදුම ඡායාරූපයේ වෙරළ හඳුනාගෙන දිනය කියවයි. කිසිවෙකුට ටැග එක් කිරීමට සිදු නොවීය.</span>
         <button type="button" class="btn btn-light" aria-label="ඊළඟ" title="ඊළඟ"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

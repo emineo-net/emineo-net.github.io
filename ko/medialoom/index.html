@@ -8,18 +8,32 @@
     <meta name="description" content="누가 나오는지, 언제 어디서 찍었는지, 무엇이 담겨 있는지로 원하는 사진이나 동영상을 찾으세요."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="ko"/>
+    <meta property="og:locale" content="ko_KR"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - 원하는 사진과 동영상 찾기"/>
     <meta name="twitter:description" content="누가 나오는지, 언제 어디서 찍었는지, 무엇이 담겨 있는지로 원하는 사진이나 동영상을 찾으세요."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10(버전 1809) 이상 - 확인 없이는 아무것도 삭제되지 않습니다</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/ko/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="데모 영상 보기"><img src="video/medialoom-en.webp" alt="데모 영상 보기" loading="eager">
+            <div class="web-hero-visual"><a href="/ko/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="데모 영상 보기"><img src="/video/medialoom-en.webp" alt="데모 영상 보기" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>데모 보기</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>20초로 보는 MediaLoom</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="데모 영상 보기" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="데모 영상 보기" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         브라우저에서 이 동영상을 재생할 수 없습니다.
-        <a href="video/medialoom-en.mp4">동영상 다운로드</a>.
+        <a href="/video/medialoom-en.mp4">동영상 다운로드</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     소리 없는 짧은 동영상입니다. 이름과 예시 데이터는 가상이며 대기 시간은 줄였습니다.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>앱 살펴보기</h2>
             <p>AI 모델을 설정하지 않은 무료 버전의 실제 검색 결과입니다.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="7월의 해변 사진이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="7월의 해변 사진이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>사진에 담긴 내용으로 검색</strong>
-                <span>앱이 사진 속 해변을 인식하고 날짜를 읽습니다. 태그를 달 필요가 없었습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="비슷한 얼굴 그룹이 있는 인물 탭" width="2880" height="1800" loading="lazy">
+                <span>앱이 사진 속 해변을 인식하고 날짜를 읽습니다. 태그를 달 필요가 없었습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="비슷한 얼굴 그룹이 있는 인물 탭" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>얼굴에 한 번만 이름 지정</strong>
-                <span>앱이 비슷한 얼굴을 묶습니다. 그룹에 이름을 지정하면 그 사람의 모든 사진을 볼 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="12월의 Mia와 Ben 사진이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
+                <span>앱이 비슷한 얼굴을 묶습니다. 그룹에 이름을 지정하면 그 사람의 모든 사진을 볼 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="12월의 Mia와 Ben 사진이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>인물과 시간으로 검색</strong>
-                <span>이름 두 개와 월이면 충분합니다. 앱이 두 사람이 함께 있는 사진을 찾습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="시리즈의 에피소드 8개가 있는 동영상 페이지" width="2880" height="1800" loading="lazy">
+                <span>이름 두 개와 월이면 충분합니다. 앱이 두 사람이 함께 있는 사진을 찾습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="시리즈의 에피소드 8개가 있는 동영상 페이지" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>모든 에피소드를 한눈에</strong>
-                <span>앱이 파일 이름으로 에피소드임을 알아냅니다. 유형으로 필터링해 시리즈만 볼 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="각 에피소드의 파일 이름, 제목, 길이, 유형이 있는 표" width="2880" height="1800" loading="lazy">
+                <span>앱이 파일 이름으로 에피소드임을 알아냅니다. 유형으로 필터링해 시리즈만 볼 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="각 에피소드의 파일 이름, 제목, 길이, 유형이 있는 표" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>파일 이름과 제목을 나란히</strong>
-                <span>여기 제목은 직접 입력한 것입니다. AI 모델이 있으면 앱이 제목을 제안할 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="겨울 사진과 동영상이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
+                <span>여기 제목은 직접 입력한 것입니다. AI 모델이 있으면 앱이 제목을 제안할 수 있습니다.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="겨울 사진과 동영상이 있는 검색 페이지" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> 확대</span></button>
             <figcaption><strong>사진과 동영상을 한 번에 검색</strong>
                 <span>'눈과 나무'로 검색하면 겨울 사진과 해당 시리즈 에피소드를 찾습니다.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="사진에 담긴 내용으로 검색" _bl_2=""><div class="web-lightbox-bar"><strong>사진에 담긴 내용으로 검색</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>닫기</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="7월의 해변 사진이 있는 검색 페이지" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="7월의 해변 사진이 있는 검색 페이지" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="이전" title="이전"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">앱이 사진 속 해변을 인식하고 날짜를 읽습니다. 태그를 달 필요가 없었습니다.</span>
         <button type="button" class="btn btn-light" aria-label="다음" title="다음"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

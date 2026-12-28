@@ -8,18 +8,32 @@
     <meta name="description" content="Poiščite katero koli fotografijo ali videoposnetek glede na to, kdo je na njem, kdaj in kje je nastal in kaj prikazuje."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -112,7 +126,7 @@
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
-    <meta property="og:locale" content="sl"/>
+    <meta property="og:locale" content="sl_SI"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="MediaLoom - poiščite katero koli fotografijo ali videoposnetek"/>
     <meta name="twitter:description" content="Poiščite katero koli fotografijo ali videoposnetek glede na to, kdo je na njem, kdaj in kje je nastal in kaj prikazuje."/>
@@ -180,19 +194,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
+    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
-    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -234,7 +248,7 @@
                     <div class="web-hero-note"><i class="bi bi-windows"></i>
                         <span>Windows 10 (različica 1809) ali novejši – nič se ne izbriše brez vaše potrditve</span></div></div></div>
 
-            <div class="web-hero-visual"><a href="/sl/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Oglejte si predstavitveni video"><img src="video/medialoom-en.webp" alt="Oglejte si predstavitveni video" loading="eager">
+            <div class="web-hero-visual"><a href="/sl/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Oglejte si predstavitveni video"><img src="/video/medialoom-en.webp" alt="Oglejte si predstavitveni video" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Oglejte si predstavitev</span></span></a></div></div></div></section>
 
@@ -255,9 +269,9 @@
 
 <section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom v 20 sekundah</h2></div>
 
-        <div class="web-video-wrap"><video class="web-video" aria-label="Oglejte si predstavitveni video" poster="video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="video/medialoom-en.mp4" type="video/mp4">
+        <div class="web-video-wrap"><video class="web-video" aria-label="Oglejte si predstavitveni video" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
         Vaš brskalnik ne more predvajati tega videoposnetka.
-        <a href="video/medialoom-en.mp4">Prenesi videoposnetek</a>.
+        <a href="/video/medialoom-en.mp4">Prenesi videoposnetek</a>.
     </video></div>
 <p class="web-video-caption"><i class="bi bi-play-circle"></i>
     Kratek videoposnetek brez zvoka. Imena in vzorčni podatki so izmišljeni, čakalni časi so skrajšani.</p></div></section>
@@ -276,22 +290,22 @@
 <section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pogled v aplikacijo</h2>
             <p>Resnični rezultati iskanja iz brezplačne različice, brez nastavljenega modela UI.</p></div>
 
-        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-content.webp" alt="Stran za iskanje s fotografijami plaže iz julija" width="2880" height="1800" loading="lazy">
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="Stran za iskanje s fotografijami plaže iz julija" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Iščite po tem, kar je na sliki</strong>
-                <span>Aplikacija na fotografiji prepozna plažo in prebere datum. Nikomur ni bilo treba dodajati oznak.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-people.webp" alt="Zavihek Osebe s skupinami podobnih obrazov" width="2880" height="1800" loading="lazy">
+                <span>Aplikacija na fotografiji prepozna plažo in prebere datum. Nikomur ni bilo treba dodajati oznak.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="Zavihek Osebe s skupinami podobnih obrazov" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Obraz poimenujte enkrat</strong>
-                <span>Aplikacija združi podobne obraze. Skupini dajte ime in si oglejte vse njene fotografije.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-people.webp" alt="Stran za iskanje s fotografijami oseb Mia in Ben iz decembra" width="2880" height="1800" loading="lazy">
+                <span>Aplikacija združi podobne obraze. Skupini dajte ime in si oglejte vse njene fotografije.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="Stran za iskanje s fotografijami oseb Mia in Ben iz decembra" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Iskanje po osebah in času</strong>
-                <span>Dve imeni in mesec zadoščajo. Aplikacija najde fotografije, na katerih sta obe osebi.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series.webp" alt="Stran Videoposnetki z osmimi epizodami serije" width="2880" height="1800" loading="lazy">
+                <span>Dve imeni in mesec zadoščajo. Aplikacija najde fotografije, na katerih sta obe osebi.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="Stran Videoposnetki z osmimi epizodami serije" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Vse epizode na prvi pogled</strong>
-                <span>Aplikacija iz imena datoteke ugotovi, da gre za epizode. Filtrirajte po vrsti in si oglejte samo serije.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-series-table.webp" alt="Tabela z imenom datoteke, naslovom, trajanjem in vrsto vsake epizode" width="2880" height="1800" loading="lazy">
+                <span>Aplikacija iz imena datoteke ugotovi, da gre za epizode. Filtrirajte po vrsti in si oglejte samo serije.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="Tabela z imenom datoteke, naslovom, trajanjem in vrsto vsake epizode" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Ime datoteke in naslov drug ob drugem</strong>
-                <span>Tukaj so bili naslovi vneseni ročno. Z modelom UI jih lahko aplikacija predlaga.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="img/screenshots/smo-search-mixed.webp" alt="Stran za iskanje z zimskimi fotografijami in videoposnetkom" width="2880" height="1800" loading="lazy">
+                <span>Tukaj so bili naslovi vneseni ročno. Z modelom UI jih lahko aplikacija predlaga.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="Stran za iskanje z zimskimi fotografijami in videoposnetkom" width="2880" height="1800" loading="lazy">
                 <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Povečaj</span></button>
             <figcaption><strong>Fotografije in videoposnetki v enem iskanju</strong>
                 <span>'Sneg in drevesa' najde zimske fotografije in ustrezno epizodo serije.</span></figcaption></figure></div>
@@ -299,7 +313,7 @@
 <dialog class="web-lightbox" aria-label="Iščite po tem, kar je na sliki" _bl_2=""><div class="web-lightbox-bar"><strong>Iščite po tem, kar je na sliki</strong>
         <span>1 / 6</span>
         <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Zapri</span></button></div>
-    <div class="web-lightbox-view"><img src="img/screenshots/smo-search-content.webp" alt="Stran za iskanje s fotografijami plaže iz julija" loading="lazy"></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="Stran za iskanje s fotografijami plaže iz julija" loading="lazy"></div>
     <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Nazaj" title="Nazaj"><i class="bi bi-chevron-left"></i></button>
         <span class="web-lightbox-text">Aplikacija na fotografiji prepozna plažo in prebere datum. Nikomur ni bilo treba dodajati oznak.</span>
         <button type="button" class="btn btn-light" aria-label="Naprej" title="Naprej"><i class="bi bi-chevron-right"></i></button></div></dialog>
@@ -440,6 +454,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly.js"></script>
+<script src="_framework/blazor.webassembly.js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>
