@@ -104,17 +104,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.9mh9pio0wq.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-cYIoIQGIb3Rky1xNq3J3Cn+2/mCJB7iSWfosm2CBUu4=" />
+    <link href="_framework/dotnet.n69s1zqmeb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.9mh9pio0wq.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.n69s1zqmeb.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.9mh9pio0wq.js": "sha256-cYIoIQGIb3Rky1xNq3J3Cn+2/mCJB7iSWfosm2CBUu4=",
-    "./_framework/dotnet.js": "sha256-cYIoIQGIb3Rky1xNq3J3Cn+2/mCJB7iSWfosm2CBUu4=",
+    "./_framework/dotnet.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
+    "./_framework/dotnet.n69s1zqmeb.js": "sha256-gbXCgqDcG4+xhxTCfLvfoWyI/ofKzrH5K+s+1MpI2A0=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -142,7 +142,7 @@
     <main class="web-main">
 
 
-<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Privacy Policy</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 26, 2026</p><section><h2 class="h4 mb-3">1. Controller</h2>
+<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Privacy Policy</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 28, 2026</p><section><h2 class="h4 mb-3">1. Controller</h2>
             <p>The controller within the meaning of the GDPR is:</p>
             <div class="card mb-3"><div class="card-body"><address class="mb-0">
                         Stephan Emmermann<br>
@@ -274,19 +274,21 @@
                 After a purchase, Paddle notifies our server function of the order. The function runs on
                 <strong>Supabase</strong> (Supabase, Inc., USA; servers in the EU, Ireland). It creates your license key and
                 stores it together with Paddle’s order number and customer number, so that we can send the key again if
-                you need it.
+                you need it. The license key contains the name you entered at checkout, or, if there is none, a shortened
+                form of your email address (for example m***@gmail.com). The app shows it as "Licensed to", so that a
+                shared key can be traced back to the license holder.
             </p>
             <p>
                 To send the key, the function retrieves the email address you entered at checkout from Paddle and passes
-                it, together with the license key, the product name and the order number, to
-                <strong>Scaleway</strong> (Scaleway SAS, France), which delivers the email from licenses@emineo-net.com.
-                Your email address is not stored in our database. Scaleway processes the data only in France. It deletes
-                the content of the email once it has been delivered and keeps sending records (sender and recipient
-                address, subject, time and delivery status) for as long as our sending domain is active. Details:
-                <a href="https://www.scaleway.com/en/privacy-policy/" class="link-primary" target="_blank" rel="noopener noreferrer">scaleway.com/en/privacy-policy</a>.
+                it, together with the license key, the product name and the order number, to the mail server of our
+                email hosting provider <strong>Beget</strong> (Beget LLC, Russia), which delivers the email from our own
+                mailbox licenses@emineo-net.com. Your email address is not stored in our database. Beget processes the
+                email on its servers in Russia and keeps the usual mail server logs (sender and recipient address, time
+                and delivery status). Details:
+                <a href="https://beget.com/en/privacy-policy" class="link-primary" target="_blank" rel="noopener noreferrer">beget.com/en/privacy-policy</a>.
             </p>
             <p class="mb-0">
-                Supabase and Scaleway process this data on our behalf under data processing agreements. For transfers
+                Supabase and Beget process this data on our behalf under data processing agreements. For transfers
                 to Supabase, Inc. in the USA, the EU standard contractual clauses apply. The legal basis is
                 Art. 6(1)(b) GDPR: we need the data to deliver the license you bought.
             </p></section>
@@ -372,7 +374,7 @@
         <section><h2 class="h4 mb-3">10. Recipients</h2>
             <p class="mb-0">
                 In a purchase, data is processed by <strong>Paddle</strong> (payment processing), <strong>Supabase</strong>
-                (license issuance) and <strong>Scaleway</strong> (sending the license key by email), see section 5.
+                (license issuance) and <strong>Beget</strong> (sending the license key by email), see section 5.
                 If you use the free cloud, an external LLM API or another online function, data is transmitted to the
                 recipients named in section 4 at your direction. Website statistics are counted by our server function on Supabase (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
             </p></section>
@@ -382,7 +384,7 @@
                 Application data on your device remains until you delete it or uninstall the application.
                 Payment-related records held by Paddle are retained by Paddle in accordance with statutory
                 retention obligations. We keep license records (license key, Paddle order and customer number) for as long
-                as you may need the key again; you can ask us to delete them at any time. Scaleway’s retention is
+                as you may need the key again; you can ask us to delete them at any time. Beget’s retention is
                 described in section 5.
             </p></section>
 
