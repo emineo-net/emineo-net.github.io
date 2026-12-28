@@ -55,8 +55,8 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
 - **Nach dem Kauf:** `purchase/success?product=<Slug>`, Anleitung unter `<PageUrl>/activate`.
 - **Lizenzen:** Beide Functions liegen im Repo MediaLoom unter `supabase/functions/` und teilen
   `_shared/license-webhook.ts`: `smo-paddle-webhook` (Tabelle `smo_licenses`) und `paddle-webhook` für LetterLoom (Tabelle
-  `licenses`). Anleitung je App im Release-Tool, Tab Lizenz. Nach dem Kauf schickt die Function den Schlüssel per E-Mail über
-  Scaleway (Absender `licenses@emineo-net.com`, englisch); scheitert das, wiederholt Paddle, zuletzt Versand von Hand. Texte
+  `licenses`). Anleitung je App im Release-Tool, Tab Lizenz. Nach dem Kauf schickt die Function den Schlüssel per E-Mail per
+  SMTP über ein Postfach bei Beget (Absender `licenses@emineo-net.com`, englisch); scheitert das, wiederholt Paddle, zuletzt Versand von Hand. Texte
   daher „meist innerhalb weniger Minuten“, nie „sofort“ und nie Paddle als Absender. Was dabei mit Daten passiert, steht in
   `PrivacyPolicy.razor`, Abschnitt 5, und muss zum Code passen. Kauf- und Aktivierungstexte sind für beide Apps gleich;
   Schlüssel beginnen mit `llv1.`, in der App unter "License" in der Seitenleiste.

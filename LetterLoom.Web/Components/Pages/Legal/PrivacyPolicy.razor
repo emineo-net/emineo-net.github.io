@@ -2,7 +2,8 @@
 
 <PageTitle>Privacy Policy - Emineo</PageTitle>
 
-@* ENTWURF: Abschnitte zu MediaLoom und zur kostenlosen LetterLoom-Cloud, zur Besucherstatistik und zum Lizenzversand (Supabase, Scaleway) vor Veröffentlichung rechtlich prüfen. *@
+@* ENTWURF: Abschnitte zu MediaLoom und zur kostenlosen LetterLoom-Cloud, zur Besucherstatistik und zum Lizenzversand (Supabase, Beget) vor Veröffentlichung rechtlich prüfen. *@
+@* Beget: Firmenname, Sitz, Serverstandort und Speicherdauer der Mails im Abschnitt 5 prüfen; Übermittlung in ein Drittland ohne Angemessenheitsbeschluss klären. *@
 @* Abschnitt 5 „License key by email“ muss zu supabase/functions/_shared/license-webhook.ts im Repo MediaLoom passen. *@
 
 <div class="row justify-content-center">
@@ -179,19 +180,21 @@
                 After a purchase, Paddle notifies our server function of the order. The function runs on
                 <strong>Supabase</strong> (Supabase, Inc., USA; servers in the EU, Ireland). It creates your license key and
                 stores it together with Paddle’s order number and customer number, so that we can send the key again if
-                you need it.
+                you need it. The license key contains the name you entered at checkout, or, if there is none, a shortened
+                form of your email address (for example m***@gmail.com). The app shows it as "Licensed to", so that a
+                shared key can be traced back to the license holder.
             </p>
             <p>
                 To send the key, the function retrieves the email address you entered at checkout from Paddle and passes
-                it, together with the license key, the product name and the order number, to
-                <strong>Scaleway</strong> (Scaleway SAS, France), which delivers the email from licenses@emineo-net.com.
-                Your email address is not stored in our database. Scaleway processes the data only in France. It deletes
-                the content of the email once it has been delivered and keeps sending records (sender and recipient
-                address, subject, time and delivery status) for as long as our sending domain is active. Details:
-                <a href="https://www.scaleway.com/en/privacy-policy/" class="link-primary" target="_blank" rel="noopener noreferrer">scaleway.com/en/privacy-policy</a>.
+                it, together with the license key, the product name and the order number, to the mail server of our
+                email hosting provider <strong>Beget</strong> (Beget LLC, Russia), which delivers the email from our own
+                mailbox licenses@emineo-net.com. Your email address is not stored in our database. Beget processes the
+                email on its servers in Russia and keeps the usual mail server logs (sender and recipient address, time
+                and delivery status). Details:
+                <a href="https://beget.com/en/privacy-policy" class="link-primary" target="_blank" rel="noopener noreferrer">beget.com/en/privacy-policy</a>.
             </p>
             <p class="mb-0">
-                Supabase and Scaleway process this data on our behalf under data processing agreements. For transfers
+                Supabase and Beget process this data on our behalf under data processing agreements. For transfers
                 to Supabase, Inc. in the USA, the EU standard contractual clauses apply. The legal basis is
                 Art. 6(1)(b) GDPR: we need the data to deliver the license you bought.
             </p>
@@ -289,7 +292,7 @@
             <h2 class="h4 mb-3">10. Recipients</h2>
             <p class="mb-0">
                 In a purchase, data is processed by <strong>Paddle</strong> (payment processing), <strong>Supabase</strong>
-                (license issuance) and <strong>Scaleway</strong> (sending the license key by email), see section 5.
+                (license issuance) and <strong>Beget</strong> (sending the license key by email), see section 5.
                 If you use the free cloud, an external LLM API or another online function, data is transmitted to the
                 recipients named in section 4 at your direction. Website statistics are counted by our server function on Supabase (section 7). The website is delivered by GitHub, and contact form messages are processed by Formspree (section 8). We do not share your content with anyone else.
             </p>
@@ -301,7 +304,7 @@
                 Application data on your device remains until you delete it or uninstall the application.
                 Payment-related records held by Paddle are retained by Paddle in accordance with statutory
                 retention obligations. We keep license records (license key, Paddle order and customer number) for as long
-                as you may need the key again; you can ask us to delete them at any time. Scaleway’s retention is
+                as you may need the key again; you can ask us to delete them at any time. Beget’s retention is
                 described in section 5.
             </p>
         </section>

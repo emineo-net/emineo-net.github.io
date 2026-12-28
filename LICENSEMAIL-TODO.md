@@ -6,23 +6,19 @@ Werten und Befehlen stehen im Repo MediaLoom in `supabase/LICENSEMAIL-SETUP.md` 
 
 ## 1. Einrichten (einmalig, gilt für beide Apps)
 
-- [ ] Gleich zu Beginn die DNS-Einträge bei Beget ändern (Zone emineo-net.com). Scaleway prüft die Domain bis zu 48 Stunden lang.
-  - [ ] Den vorhandenen SPF-Eintrag ersetzen, keinen zweiten anlegen. Den Wert dafür nennt `LICENSEMAIL-SETUP.md`.
-  - [ ] DKIM-Eintrag aus der Scaleway-Console anlegen.
-  - [ ] DMARC-Eintrag `_dmarc` anlegen, zum Start mit `p=none`.
-  - [ ] MX nicht ändern.
-- [ ] Scaleway-Konto anlegen, unter Transactional Email den Plan Essential wählen und emineo-net.com als externe Domain hinzufügen.
-- [ ] Den Auftragsverarbeitungsvertrag (DPA) von Scaleway prüfen.
-- [ ] In Scaleway IAM eine Application anlegen, ihr per Policy nur das Permission Set `TransactionalEmailEmailApiCreate`
-      geben und einen API-Key erzeugen. Secret Key und Project-ID notieren.
+Versand per SMTP über ein Postfach bei Beget (statt Scaleway, das Zahlungsdaten verlangt hätte).
+
+- [ ] Bei Beget ein Postfach anlegen, z. B. `licenses@emineo-net.com`, Passwort im Tresor ablegen.
+- [ ] DNS: SPF bleibt (`redirect=beget.com`), DKIM im Beget-Panel einschalten, falls angeboten, DMARC `_dmarc` mit `p=none` anlegen. MX nicht ändern.
+- [ ] Auftragsverarbeitung mit Beget und die Übermittlung nach Russland für die Datenschutzerklärung klären.
 - [ ] In der Paddle-Sandbox einen API-Key nur mit `customer.read` anlegen.
 - [ ] Zwei Adressen festlegen: die Antwortadresse für Käufer (`MAIL_REPLY_TO`) und die Adresse für die DMARC-Berichte.
 
 ## 2. Supabase
 
-- [ ] Im SQL-Editor `supabase/smo_licenses.sql` und `supabase/licenses.sql` ausführen. Sie ergänzen die Spalten
-      `send_claimed_at` und `send_error`.
-- [ ] Secrets setzen: `SMO_PADDLE_API_KEY`, `PADDLE_API_KEY`, `MAIL_API_KEY`, `MAIL_PROJECT_ID`, `MAIL_REPLY_TO`.
+- [x] Im SQL-Editor `supabase/smo_licenses.sql` und `supabase/licenses.sql` ausführen (2026-12-28 erledigt, auch
+      `revoked_at` und `revoke_reason`).
+- [ ] Secrets setzen: `SMO_PADDLE_API_KEY`, `PADDLE_API_KEY`, `MAIL_SMTP_USER`, `MAIL_SMTP_PASSWORD`, `MAIL_REPLY_TO`.
 - [ ] Prüfen, dass `PADDLE_ENVIRONMENT` (LetterLoom) genau `sandbox` oder `production` enthält.
 - [ ] Beide Functions per CLI aus dem Repo MediaLoom veröffentlichen: `smo-paddle-webhook` und `paddle-webhook`.
 - [ ] Prüfen: Beide antworten ohne Signatur mit 401. Eine 500 heißt, dass ein Secret fehlt.
@@ -42,7 +38,7 @@ Werten und Befehlen stehen im Repo MediaLoom in `supabase/LICENSEMAIL-SETUP.md` 
 ## 4. Commits
 
 - [ ] MediaLoom:
-  - `supabase/functions/_shared/license-webhook.ts` (neu)
+  - `supabase/functions/_shared/license-webhook.ts` (neu), `_shared/smtp.ts` und `_shared/smtp.test.ts` (neu)
   - `supabase/functions/paddle-webhook/index.ts` (neu)
   - `supabase/functions/smo-paddle-webhook/index.ts`
   - `supabase/config.toml`, `supabase/smo_licenses.sql`, `supabase/licenses.sql` (neu)

@@ -2,7 +2,7 @@
 
 Geh dabei nach LICENSEMAIL-SETUP.md. Diese drei Punkte sind am wichtigsten:
 
-Bevor du anfängst: Die DNS-Einträge bei Beget so früh wie möglich ändern. Scaleway braucht bis zu 48 Stunden, bis es die Domain als geprüft anerkennt.
+Bevor du anfängst: Bei Beget das Postfach für den Versand anlegen (Mailversand jetzt per SMTP über Beget statt Scaleway).
 Beim Umstellen: Zuerst das SQL ausführen und die Secrets setzen, dann deployen. Sonst antworten beide Functions mit 500.
 Die Website erst nach dem Testkauf pushen. Sie verspricht jetzt „usually within a few minutes“.och zu erledigen ist
 
