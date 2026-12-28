@@ -19,7 +19,8 @@ public class Program
         builder.RootComponents.Add<App>("#app");
         builder.RootComponents.Add<HeadOutlet>("head::after");
 
-        builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+        // Root of the site, not BaseAddress: on language addresses the base is /de/, the files are only at the root.
+        builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(new Uri(builder.HostEnvironment.BaseAddress), "/") });
         builder.Services.AddScoped<DownloadService>();
 
         var paddleSettings = PaddleSettings.FromConfiguration(builder.Configuration.GetSection("Paddle"));
@@ -79,6 +80,24 @@ public class Program
         browserLanguagePrefs.Codes = browserLanguages ?? [];
 
         var culture = ResolveCulture(urlCulture, storedCulture, browserLanguages);
+
+        // The address must name the language shown (English: no prefix), so links copied from it keep the language.
+        // Happens on the first visit to an address without prefix with a browser language other than English, and for
+        // unknown prefixes (/xx/, /en/). After the redirect both match, so it cannot loop.
+        var shown = AppLocales.Match(culture.Name) ?? "en";
+        var expectedPrefix = string.Equals(shown, "en", StringComparison.OrdinalIgnoreCase) ? "" : shown;
+        if (!string.Equals(expectedPrefix, urlCulture ?? "", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                await js.InvokeVoidAsync("letterLoom.openInLanguage", shown, true);
+                return;
+            }
+            catch
+            {
+                // web-interop.js missing - show the page under its current address.
+            }
+        }
 
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;

@@ -340,6 +340,22 @@ window.letterLoom.getUrlCulture = function () {
     return window.letterLoomUrlCulture || '';
 };
 
+/**
+ * Lädt die aktuelle Seite unter der Adresse einer Sprache: /fr/letterloom, Englisch ohne Präfix (/letterloom).
+ * Ein voller Ladevorgang ist nötig, weil Program.cs die Kultur und index.html das <base> nur beim Start setzen.
+ *
+ * @param {string}  lang     Unterstützter Sprachcode (z. B. "fr", "pt-BR", "en").
+ * @param {boolean} replace  true: aktuellen Verlaufseintrag ersetzen (automatische Umleitung), sonst neuer Eintrag.
+ */
+window.letterLoom.openInLanguage = function (lang, replace) {
+    var prefix = window.letterLoomUrlPrefix || '';
+    var path = location.pathname.slice(prefix.length) || '/';
+    var code = (lang || '').toLowerCase();
+    var target = (code && code !== 'en' ? '/' + code : '') + path + location.search + location.hash;
+    if (replace) location.replace(target);
+    else location.assign(target);
+};
+
 window.letterLoom.getStoredCulture = function () {
     try {
         return localStorage.getItem('letterloom-culture') || '';

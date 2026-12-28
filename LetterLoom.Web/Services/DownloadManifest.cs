@@ -21,7 +21,7 @@ public sealed record DownloadManifest(string Version, string Setup, string Porta
 
         return Uri.TryCreate(file, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https"
             ? file
-            : $"downloads/{file}";
+            : $"/downloads/{file}";
     }
 }
 
@@ -48,7 +48,7 @@ public class DownloadService
         try
         {
             // Cache-Buster, damit ein neuer Build sofort sichtbar ist
-            var url = $"downloads/{file}?v={DateTime.UtcNow.Ticks}";
+            var url = $"/downloads/{file}?v={DateTime.UtcNow.Ticks}";
             manifest = await _http.GetFromJsonAsync<DownloadManifest>(url) ?? throw new InvalidOperationException("Manifest leer");
         }
         catch

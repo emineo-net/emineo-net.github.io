@@ -105,12 +105,12 @@
 
         var locale = LocaleCatalog.Get(code);
 
-        // Persistieren + Richtung setzen (JS macht beides), dann Reload,
-        // damit Program.cs die Kultur vor dem ersten Render setzt.
+        // Persistieren + Richtung setzen (JS macht beides), dann dieselbe Seite unter der Adresse
+        // der neuen Sprache laden (/fr/letterloom), damit Program.cs die Kultur vor dem ersten Render setzt.
         try
         {
             await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
-            await JS.InvokeVoidAsync("letterLoom.reload");
+            await JS.InvokeVoidAsync("letterLoom.openInLanguage", locale.Code);
         }
         catch (JSException)
         {

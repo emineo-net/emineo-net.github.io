@@ -52,7 +52,7 @@ public static class ProductCatalog
         PageUrl = "medialoom",
         PricingUrl = "medialoom/pricing",
         IsFeatured = true,
-        Image = "img/screenshots/smo-search-content.webp",
+        Image = "/img/screenshots/smo-search-content.webp",
         ImageAlt = "Search page with beach photos from July",
         Price = "EUR 39",
         PriceNote = "one-time"

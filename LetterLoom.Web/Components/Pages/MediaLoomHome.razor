@@ -304,27 +304,27 @@
 @code {
     private IReadOnlyList<Screenshot> Screenshots =>
     [
-        new("img/screenshots/smo-search-content.webp",
+        new("/img/screenshots/smo-search-content.webp",
             Loc["Search page with beach photos from July"],
             Loc["Search for what is in the picture"],
             Loc["The app recognizes the beach in the photo and reads the date. Nobody had to add tags."]),
-        new("img/screenshots/smo-people.webp",
+        new("/img/screenshots/smo-people.webp",
             Loc["People tab with groups of similar faces"],
             Loc["Name a face once"],
             Loc["The app groups similar faces. Give a group a name and see all its photos."]),
-        new("img/screenshots/smo-search-people.webp",
+        new("/img/screenshots/smo-search-people.webp",
             Loc["Search page with photos of Mia and Ben in December"],
             Loc["Search for people and time"],
             Loc["Two names and a month are enough. The app finds the photos that show both people."]),
-        new("img/screenshots/smo-series.webp",
+        new("/img/screenshots/smo-series.webp",
             Loc["Videos page with eight episodes of a series"],
             Loc["All episodes at a glance"],
             Loc["The app tells from the file name that these are episodes. Filter by type to see only your series."]),
-        new("img/screenshots/smo-series-table.webp",
+        new("/img/screenshots/smo-series-table.webp",
             Loc["Table with file name, title, duration and type of each episode"],
             Loc["File name and title side by side"],
             Loc["The titles were entered by hand here. With an AI model, the app can suggest them."]),
-        new("img/screenshots/smo-search-mixed.webp",
+        new("/img/screenshots/smo-search-mixed.webp",
             Loc["Search page with winter photos and a video"],
             Loc["Photos and videos in one search"],
             Loc["'Snow and trees' finds the winter photos and the matching episode of a series."])
@@ -340,7 +340,7 @@
 
     /// <summary>Standbild des Demo-Videos in derselben Sprache wie <see cref="ProductVideo" />.</summary>
     private static string VideoPoster =>
-        $"video/medialoom-{(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}.webp";
+        $"/video/medialoom-{(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}.webp";
 
     protected override async Task OnInitializedAsync()
     {

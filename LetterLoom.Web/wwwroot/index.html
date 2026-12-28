@@ -8,18 +8,32 @@
     <meta name="description" content="MediaLoom finds any photo or video by person, place, date and content - analyzed on your PC. Also by Emineo: LetterLoom cover letters and open-source .NET build tools."/>
     <base href="/"/>
 
-    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py for search
-         engines and link previews): remember the language for this visit and remove the prefix before Blazor starts,
-         so the routes stay as they are. A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route
-         may ever start with a two-letter segment. -->
+    <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
+         stays in the address, so shared links keep their language. The script at the end of <body> sets <base> to
+         /de/ just before .NET starts; Blazor then routes and writes every relative link (contact, letterloom) under it.
+         Files (img/, video/, downloads/) are therefore written root-absolute (/img/...). English has no prefix.
+         A prefix is two letters with an optional region or script (de, pt-br, zh-hant), so no route may ever start
+         with a two-letter segment. Without a prefix, a saved language other than English goes to its address at once;
+         a language taken from the browser does so in Program.cs. -->
     <script>
         (function () {
-            var match = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i.exec(location.pathname);
-            if (!match) return;
+            var langPattern = /^\/([a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?)(?=\/|$)/i;
+            var match = langPattern.exec(location.pathname);
+            if (!match) {
+                try {
+                    var stored = localStorage.getItem('letterloom-culture') || '';
+                    if (stored && stored.toLowerCase() !== 'en' && langPattern.test('/' + stored)) {
+                        location.replace('/' + stored.toLowerCase() + location.pathname + location.search + location.hash);
+                    }
+                } catch (e) { }
+                return;
+            }
             window.letterLoomUrlCulture = match[1];
+            window.letterLoomUrlPrefix = match[0];
+            // /de -> /de/ (Blazor needs the address inside its base), /de/letterloom/ -> /de/letterloom like the routes
             var path = location.pathname.slice(match[0].length) || '/';
             if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
-            history.replaceState(history.state, '', path + location.search + location.hash);
+            history.replaceState(history.state, '', match[0] + path + location.search + location.hash);
         })();
     </script>
 
@@ -129,6 +143,21 @@
 <!-- Eigener Besucherzähler ohne Cookies (Supabase-Function site-visits) -->
 <script src="js/visits.js"></script>
 
-<script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+<script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+
+<!-- Start Blazor. On a language address (/de/...) <base> becomes /de/ only in configureRuntime: dotnet.js is loaded
+     by then (through the import map above, resolved against "/"), and the runtime loads its other files next to
+     dotnet.js. Everything resolved later - routes, NavLink, relative links - then uses /de/. -->
+<script>
+    Blazor.start({
+        webAssembly: {
+            configureRuntime: function () {
+                if (window.letterLoomUrlPrefix) {
+                    document.querySelector('base').setAttribute('href', window.letterLoomUrlPrefix + '/');
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

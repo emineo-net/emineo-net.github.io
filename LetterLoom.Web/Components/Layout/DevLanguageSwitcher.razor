@@ -65,9 +65,9 @@
 
         try
         {
-            // Persistieren + Richtung setzen (JS macht beides), dann Reload.
+            // Persistieren + Richtung setzen (JS macht beides), dann die Seite unter der Adresse der Sprache laden.
             await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
-            await JS.InvokeVoidAsync("letterLoom.reload");
+            await JS.InvokeVoidAsync("letterLoom.openInLanguage", locale.Code);
         }
         catch (JSException)
         {

@@ -2,8 +2,10 @@
 
 Rein clientseitige Website ohne eigenes Backend: die Emineo-Portfolio-Seite unter https://emineo-net.com/.
 Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
-Links immer relativ zur Base schreiben (`contact`, nicht `/contact`), damit ein späterer Unterpfad oder eine
-eigene Domain nichts bricht. Installer (*.exe) werden nicht mit deployt, sondern über GitHub Releases verlinkt
+Links immer relativ zur Base schreiben (`contact`, nicht `/contact`): Auf Sprachadressen (`/de/letterloom`) setzt
+`index.html` die Base vor dem Start von .NET auf `/de/`, so bleiben Links in der Sprache. Dateien (`/img/...`,
+`/video/...`, `/downloads/...`) dagegen immer ab der Wurzel, sie liegen nur einmal dort; `HttpClient` hat deshalb die
+Wurzel als BaseAddress. Installer (*.exe) werden nicht mit deployt, sondern über GitHub Releases verlinkt
 (`wwwroot/downloads/downloads.json` mit absoluten URLs). GitHub Pages kennt keine `_headers`/`_redirects`
 (Cloudflare); Unterseiten liefert `.github/scripts/static-pages.py` als echte Dateien aus.
 
@@ -19,16 +21,17 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
 - **Alles in `wwwroot` und jede Konfiguration ist öffentlich.** Keine Secrets, nur öffentliche Werte wie den
   Paddle Client-Token. Serverlogik (Paddle-Webhooks, Lizenzausstellung, Mailversand) liegt in Supabase, Code im Repo
   MediaLoom unter `supabase/` (siehe Regel „Lizenzen“).
-- **DI** in `Program.cs`: `HttpClient` scoped mit BaseAddress der Site. Services in `Services/`, Settings-Records
+- **DI** in `Program.cs`: `HttpClient` scoped mit der Wurzel der Site als BaseAddress. Services in `Services/`, Settings-Records
   in `Model/` (Namespace `LetterLoom.Web.Models`).
 - **Externe Dienste:** Kontaktformular über Formspree (`HttpContactFormService`, implementiert
   `RclShared.Services.IContactFormService`). Checkout über Paddle.js und `wwwroot/js/web-interop.js`
   (`PaddleCheckoutService`). Paddle.js lädt `letterLoom.openCheckout` erst beim ersten Kaufklick nach; kein
   `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start).
-- **Kultur** wird vor `RunAsync` bestimmt: gespeicherte Wahl aus dem `LanguagePicker` im Header
+- **Kultur** wird vor `RunAsync` bestimmt: Sprache aus der Adresse (`/de/...`), sonst gespeicherte Wahl aus dem `LanguagePicker` im Header
   (`letterLoom.getStoredCulture`), sonst die erste per `AppLocales.Match` unterstützte Browsersprache
   (`letterLoom.getBrowserLanguages`), sonst `AppLocales.DefaultCulture`. Erkannte Sprachen werden nicht gespeichert
-  (`applyCulture` statt `setCulture`). Neue Sprachen nur in `AppLocales.SupportedLanguages` eintragen; abweichende
+  (`applyCulture` statt `setCulture`). Die Adresse nennt immer die gezeigte Sprache (Englisch ohne Präfix): passt sie nicht,
+  leitet `Program.cs` über `letterLoom.openInLanguage` um; der Sprachwechsel lädt die Seite unter der neuen Adresse. Neue Sprachen nur in `AppLocales.SupportedLanguages` eintragen; abweichende
   Browser-Codes (`no`, `fil`, `zh-TW` …) über `AppLocales.Aliases`. Neue JS-Funktionen gehören in den
   `letterLoom`-Namespace in `web-interop.js`.
 - **Rechtstexte** (`Components/Pages/Legal`) liegen nur hier; die Desktop-Apps verlinken auf `/legal/...`

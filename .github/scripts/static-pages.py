@@ -8,8 +8,9 @@ Result (published wwwroot):
   de/index.html, de/letterloom/index.html, ...  one folder per language from AppLocales.SupportedLanguages
 Every page gets its own canonical address, hreflang links to all languages, <html lang/dir>, the title of its
 <PageTitle> and the description from DESCRIPTIONS, both translated with the resx files. The pages themselves stay the
-Blazor app: the script at the top of index.html takes the language from the address and removes the prefix before
-Blazor starts. prerender.py then puts the rendered content of each page into its file.
+Blazor app: the script at the top of index.html takes the language from the address and keeps it there; just before
+.NET starts, <base> becomes /de/, so Blazor routes and links stay in that language. prerender.py then puts the rendered
+content of each page into its file.
 
 Usage: python3 static-pages.py <published wwwroot> <Components folder> <RclShared/Localization folder>
 """
@@ -22,9 +23,25 @@ from pathlib import Path
 SITE = "https://emineo-net.com"
 DEFAULT = "en"
 RTL = {"ar", "he", "fa", "ur"}
-# og:locale needs language_TERRITORY; everything else falls back to the language code.
-OG_LOCALES = {"en": "en_US", "de": "de_DE", "it": "it_IT", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU",
-              "ar": "ar_AR", "zh-Hant": "zh_TW", "pt": "pt_PT", "nl": "nl_NL", "pl": "pl_PL", "ja": "ja_JP"}
+# og:locale needs language_TERRITORY (the main country of the language; ar_AR is Facebook's own code for Arabic).
+# A language missing here gets a warning and falls back to the language code. Keep in step with AppLocales.
+OG_LOCALES = {
+    "en": "en_US", "de": "de_DE", "it": "it_IT", "ru": "ru_RU", "ar": "ar_AR", "fr": "fr_FR",
+    # Europe
+    "bg": "bg_BG", "bs": "bs_BA", "ca": "ca_ES", "cs": "cs_CZ", "da": "da_DK", "el": "el_GR", "es": "es_ES",
+    "et": "et_EE", "eu": "eu_ES", "fi": "fi_FI", "ga": "ga_IE", "gl": "gl_ES", "hr": "hr_HR", "hu": "hu_HU",
+    "is": "is_IS", "lb": "lb_LU", "lt": "lt_LT", "lv": "lv_LV", "mk": "mk_MK", "mt": "mt_MT", "nb": "nb_NO",
+    "nl": "nl_NL", "pl": "pl_PL", "pt": "pt_PT", "pt-BR": "pt_BR", "ro": "ro_RO", "si": "si_LK", "sk": "sk_SK",
+    "sl": "sl_SI", "sq": "sq_AL", "sr": "sr_RS", "sv": "sv_SE",
+    # Eurasia / Middle East / Africa
+    "af": "af_ZA", "am": "am_ET", "az": "az_AZ", "be": "be_BY", "fa": "fa_IR", "he": "he_IL", "hy": "hy_AM",
+    "ka": "ka_GE", "kk": "kk_KZ", "mn": "mn_MN", "sw": "sw_KE", "tr": "tr_TR", "uk": "uk_UA", "uz": "uz_UZ",
+    # Asia
+    "bn": "bn_IN", "gu": "gu_IN", "hi": "hi_IN", "id": "id_ID", "ja": "ja_JP", "km": "km_KH", "kn": "kn_IN",
+    "ko": "ko_KR", "lo": "lo_LA", "ml": "ml_IN", "mr": "mr_IN", "ms": "ms_MY", "my": "my_MM", "ne": "ne_NP",
+    "pa": "pa_IN", "ta": "ta_IN", "te": "te_IN", "th": "th_TH", "tl": "tl_PH", "ur": "ur_PK", "vi": "vi_VN",
+    "zh": "zh_CN", "zh-Hant": "zh_TW",
+}
 
 # A language prefix in an address: two letters with an optional region (pt-br) or script (zh-hant).
 # Same pattern as the script at the top of index.html and in js/visits.js.
@@ -138,6 +155,10 @@ def main() -> None:
     resx = {lang: texts(localization, lang) for lang in langs}
     sitemap = []
 
+    no_og = [lang for lang in langs if lang not in OG_LOCALES]
+    if no_og:
+        print("::warning::No og:locale in static-pages.py for " + ", ".join(no_og) + " - the language code is used")
+
     missing = [r for r in all_routes if r not in DESCRIPTIONS and not noindex(r)]
     if missing:
         print("::warning::No description in static-pages.py for " + ", ".join(missing) + " - the start page's is used")
@@ -178,14 +199,11 @@ def main() -> None:
                 sitemap.append((route, lang, url))
         print(f"{lang}: {len(all_routes)} pages")
 
+    # Only the addresses: the language versions are named once per page by the hreflang links in its <head>. Repeating
+    # them here for every address made the file grow with the square of the number of languages (6 MB at 75 languages).
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for route, lang, url in sitemap:
-        lines.append(f"  <url><loc>{url}</loc>")
-        if not english_only(route):
-            lines += [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
-        lines.append("  </url>")
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lines += [f"  <url><loc>{url}</loc></url>" for _, _, url in sitemap]
     lines.append("</urlset>")
     (www / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (www / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

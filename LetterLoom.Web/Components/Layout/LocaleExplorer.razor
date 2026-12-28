@@ -189,12 +189,12 @@
                 return;
             }
 
-            // Default: WASM-Muster (localStorage + Reload).
+            // Default: WASM-Muster (localStorage + Laden unter der Adresse der Sprache, /fr/...).
             // In WPF mit BlazorWebView funktioniert der Reload, aber die
             // Kultur aus App.xaml.cs wird nicht neu gelesen - dort
             // OnLanguageSelected benutzen.
             await JS.InvokeVoidAsync("letterLoom.setCulture", locale.Code, locale.IsRightToLeft ? "rtl" : "ltr");
-            await JS.InvokeVoidAsync("letterLoom.reload");
+            await JS.InvokeVoidAsync("letterLoom.openInLanguage", locale.Code);
         }
         catch (JSException)
         {

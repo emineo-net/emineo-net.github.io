@@ -62,7 +62,7 @@
                             @Loc["Sample cover letter"]<br><small>img/hero-letter.webp</small>
                         </span>
                     </div>
-                    <img src="img/hero-letter.webp"
+                    <img src="/img/hero-letter.webp"
                          alt="@Loc["Sample cover letter"]"
                          loading="eager"/>
                     <span class="web-hero-shot-play">
@@ -875,15 +875,15 @@
 @code {
     private IReadOnlyList<Screenshot> Screenshots =>
     [
-        new("img/screenshots/vacancy.webp",
+        new("/img/screenshots/vacancy.webp",
             Loc["Vacancy view with job ad, phases 1 and 2, and generated cover letter"],
             Loc["Job ad and cover letter"],
             Loc["Paste a URL or ad text - LetterLoom detects phases and generates the cover letter."]),
-        new("img/screenshots/cv-gap.webp",
+        new("/img/screenshots/cv-gap.webp",
             Loc["CV gap analysis with missing skills and open questions"],
             Loc["CV matching with open questions"],
             Loc["Missing skills are identified and can be added in one step."]),
-        new("img/screenshots/setup.webp",
+        new("/img/screenshots/setup.webp",
             Loc["Setup wizard with hardware check and preset selection"],
             Loc["Setup Wizard"],
             Loc["Hardware check, preset selection, and model download - in a guided process."])

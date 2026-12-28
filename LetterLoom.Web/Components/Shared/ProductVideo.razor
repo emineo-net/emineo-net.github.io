@@ -19,5 +19,5 @@
 
     [Parameter, EditorRequired] public string Label { get; set; } = "";
 
-    private string BaseName => $"video/{Name}-{(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}";
+    private string BaseName => $"/video/{Name}-{(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" ? "de" : "en")}";
 }
