@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- No Hot Reload: its JS module (_framework/Microsoft.NET.Sdk.WebAssembly.HotReload.*.lib.module.js) is resolved
+         against <base>, which is /de/ etc. on language addresses (index.html), so Debug builds failed to start there. -->
+    <EnableHotReloadInRuntimeConfigDevFile>false</EnableHotReloadInRuntimeConfigDevFile>
   </PropertyGroup>
 
   <ItemGroup>
