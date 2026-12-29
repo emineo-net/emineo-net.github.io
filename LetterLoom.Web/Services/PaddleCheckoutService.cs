@@ -10,6 +10,36 @@ public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings
     public bool IsConfigured(Product product) => settings.IsConfiguredFor(product);
 
     /// <summary>
+    ///     Preis in der Landeswährung des Besuchers inklusive Steuern, formatiert von Paddle (z. B. "$39.00").
+    ///     Lädt dafür Paddle.js, deshalb nur auf den Preisseiten und erst in <c>OnAfterRenderAsync</c> aufrufen
+    ///     (Datenschutzerklärung, Abschnitt Paddle). null, wenn nicht konfiguriert oder Paddle nicht erreichbar ist.
+    /// </summary>
+    public async Task<string?> GetLocalizedPriceAsync(Product product)
+    {
+        if (!settings.IsConfiguredFor(product))
+        {
+            return null;
+        }
+
+        try
+        {
+            return await js.InvokeAsync<string?>("letterLoom.getLocalizedPrice",
+                new
+                {
+                    sellerId = settings.SellerId,
+                    clientToken = settings.ClientToken,
+                    priceId = settings.PriceIds[product.Slug],
+                    environment = settings.Environment
+                });
+        }
+        catch (JSException)
+        {
+            // web-interop.js veraltet (Browser-Cache): Die Seite zeigt den Basispreis.
+            return null;
+        }
+    }
+
+    /// <summary>
     ///     Öffnet den Paddle-Checkout. Gibt false zurück, wenn die Konfiguration
     ///     unvollständig ist, Paddle.js nicht geladen werden konnte oder web-interop.js fehlt.
     /// </summary>

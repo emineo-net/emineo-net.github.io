@@ -176,6 +176,57 @@ window.letterLoom.toggleTheme = function () {
         });
     }
 
+    /**
+     * Initialisiert Paddle.js einmal pro Seite (Checkout und Preisabfrage teilen sich das).
+     * false, wenn die geladene Paddle.js-API nicht erkannt wird.
+     */
+    function initPaddle(config) {
+        // Paddle v2 (Paddle Billing): Initialize mit Client-Token
+        if (typeof Paddle.Initialize === 'function') {
+            // Nur einmal pro Seite erlaubt; spätere Aufrufe nutzen die bestehende Initialisierung.
+            if (!Paddle.Initialized) {
+                // Die Umgebung gehört nicht in Initialize. Ohne diesen Aufruf ist immer "production" aktiv.
+                if (config.environment !== 'production') {
+                    Paddle.Environment.set('sandbox');
+                }
+                Paddle.Initialize({ token: config.clientToken });
+            }
+            return true;
+        }
+
+        if (typeof Paddle.Setup === 'function') {
+            // Fallback für ältere Paddle.js-Versionen (Classic)
+            Paddle.Setup({ seller: config.sellerId, token: config.clientToken });
+            return true;
+        }
+
+        console.error('[LetterLoom] Paddle.js API nicht erkannt.');
+        return false;
+    }
+
+    /**
+     * Preis in der Landeswährung des Besuchers (Paddle ermittelt das Land über die IP-Adresse), formatiert
+     * inklusive Steuern, z. B. "39,00 €" oder "$39.00". null, wenn Paddle.js nicht lädt oder die Abfrage scheitert;
+     * die Seite zeigt dann den Basispreis. Nur die Preisseiten rufen das auf (Datenschutzerklärung, Abschnitt Paddle).
+     *
+     *   letterLoom.getLocalizedPrice({ sellerId, clientToken, priceId, environment })
+     */
+    window.letterLoom.getLocalizedPrice = async function (config) {
+        if (!config || !config.clientToken || !config.priceId) return null;
+        if (!await loadPaddle()) return null;
+
+        try {
+            if (!initPaddle(config) || typeof Paddle.PricePreview !== 'function') return null;
+
+            const result = await Paddle.PricePreview({ items: [{ priceId: config.priceId, quantity: 1 }] });
+            const totals = result?.data?.details?.lineItems?.[0]?.formattedTotals;
+            return totals?.total || null;
+        } catch (e) {
+            console.warn('[LetterLoom] Paddle price preview failed:', e);
+            return null;
+        }
+    };
+
     window.letterLoom.openCheckout = async function (config) {
         // Während Paddle.js lädt, öffnet ein zweiter Klick keinen zweiten Checkout.
         if (checkoutBusy) return false;
@@ -203,24 +254,7 @@ window.letterLoom.toggleTheme = function () {
         }
 
         try {
-            // Paddle v2 (Paddle Billing): Initialize mit Client-Token
-            if (typeof Paddle.Initialize === 'function') {
-                // Nur einmal pro Seite erlaubt; spätere Käufe nutzen die bestehende Initialisierung.
-                if (!Paddle.Initialized) {
-                    // Die Umgebung gehört nicht in Initialize. Ohne diesen Aufruf ist immer "production" aktiv.
-                    if (config.environment !== 'production') {
-                        Paddle.Environment.set('sandbox');
-                    }
-                    Paddle.Initialize({ token: config.clientToken });
-                }
-            } else if (typeof Paddle.Setup === 'function') {
-                // Fallback für ältere Paddle.js-Versionen (Classic)
-                Paddle.Setup({
-                    seller: config.sellerId,
-                    token: config.clientToken
-                });
-            } else {
-                console.error('[LetterLoom] Paddle.js API nicht erkannt.');
+            if (!initPaddle(config)) {
                 alert(messages.openFailed);
                 return false;
             }

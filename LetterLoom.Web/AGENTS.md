@@ -26,7 +26,11 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
 - **Externe Dienste:** Kontaktformular über Formspree (`HttpContactFormService`, implementiert
   `RclShared.Services.IContactFormService`). Checkout über Paddle.js und `wwwroot/js/web-interop.js`
   (`PaddleCheckoutService`). Paddle.js lädt `letterLoom.openCheckout` erst beim ersten Kaufklick nach; kein
-  `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start).
+  `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start). Einzige Ausnahme sind die zwei Preisseiten
+  (`LetterLoomPricing`, `MediaLoomPricing`): Sie holen in `OnAfterRenderAsync` über `GetLocalizedPriceAsync`
+  (`letterLoom.getLocalizedPrice`, Paddle `PricePreview`) den Preis in der Landeswährung, sonst zeigen sie den Basispreis.
+  Alle anderen Seiten zeigen fest „EUR 39“ mit Hinweis auf die Landeswährung im Checkout und laden Paddle nicht. Das muss
+  zum Abschnitt Paddle in `PrivacyPolicy.razor` passen. Beim Vorrendern sind externe Hosts gesperrt, dort steht der Basispreis.
 - **Kultur** wird vor `RunAsync` bestimmt: Sprache aus der Adresse (`/de/...`), sonst gespeicherte Wahl aus dem `LanguagePicker` im Header
   (`letterLoom.getStoredCulture`), sonst die erste per `AppLocales.Match` unterstützte Browsersprache
   (`letterLoom.getBrowserLanguages`), sonst `AppLocales.DefaultCulture`. Erkannte Sprachen werden nicht gespeichert
