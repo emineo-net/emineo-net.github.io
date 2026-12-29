@@ -227,6 +227,24 @@ window.letterLoom.toggleTheme = function () {
         }
     };
 
+    /**
+     * Seite /pay (Default payment link in Paddle): Paddle.js laden und initialisieren. Steht ?_ptxn=txn_... in der
+     * Adresse, öffnet Paddle.Initialize den Checkout für diese Transaktion selbst. false, wenn Paddle.js nicht lädt.
+     *
+     *   letterLoom.openPaymentLink({ sellerId, clientToken, environment })
+     */
+    window.letterLoom.openPaymentLink = async function (config) {
+        if (!config || !config.clientToken) return false;
+        if (!await loadPaddle()) return false;
+
+        try {
+            return initPaddle(config);
+        } catch (e) {
+            console.error('[LetterLoom] Paddle payment link failed:', e);
+            return false;
+        }
+    };
+
     window.letterLoom.openCheckout = async function (config) {
         // Während Paddle.js lädt, öffnet ein zweiter Klick keinen zweiten Checkout.
         if (checkoutBusy) return false;
