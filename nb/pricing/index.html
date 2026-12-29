@@ -4,8 +4,8 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>Priser - Emineo</title>
-    <meta name="description" content="Engangskjøp, ingen abonnement. Alle apper kan prøves gratis først."/>
+    <title>Priser - MediaLoom</title>
+    <meta name="description" content="EUR 39 én gang. Ingen abonnement. Lås opp MediaLoom for alltid - inkludert alle oppdateringer innenfor versjon 1.x."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
@@ -119,8 +119,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/nb/pricing/"/>
-    <meta property="og:title" content="Priser - Emineo"/>
-    <meta property="og:description" content="Engangskjøp, ingen abonnement. Alle apper kan prøves gratis først."/>
+    <meta property="og:title" content="Priser - MediaLoom"/>
+    <meta property="og:description" content="EUR 39 én gang. Ingen abonnement. Lås opp MediaLoom for alltid - inkludert alle oppdateringer innenfor versjon 1.x."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -128,8 +128,8 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="nb_NO"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Priser - Emineo"/>
-    <meta name="twitter:description" content="Engangskjøp, ingen abonnement. Alle apper kan prøves gratis først."/>
+    <meta name="twitter:title" content="Priser - MediaLoom"/>
+    <meta name="twitter:description" content="EUR 39 én gang. Ingen abonnement. Lås opp MediaLoom for alltid - inkludert alle oppdateringer innenfor versjon 1.x."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/nb/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/nb/" class="web-nav-link">Hjem</a><a href="/nb/medialoom/" class="web-nav-link">MediaLoom</a><a href="/nb/pricing/" class="web-nav-link active" aria-current="page">Priser</a></nav>
+        <nav class="web-nav"><a href="/nb/" class="web-nav-link">MediaLoom</a>
+            <a href="/nb/pricing/" class="web-nav-link active" aria-current="page">Priser</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="Språk"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="Språk"><optgroup label="Foreslått"><option value="nb" lang="nb" selected="">Norsk bokmål</option><option value="en" lang="en">English</option></optgroup>
@@ -225,34 +226,40 @@
             <button type="button" class="web-theme-toggle" title="Bytt mellom lyst og mørkt" aria-label="Bytt fargetema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/nb/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">Prøv MediaLoom</span>
                 <span class="d-inline d-sm-none">Last ned</span></a></div></div></header>
     <main class="web-main">
 
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h1 class="web-page-title" tabindex="-1">Priser</h1>
-            <p>Engangskjøp, ingen abonnement. Alle apper kan prøves gratis først.</p></div>
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>€39 én gang. Ingen abonnement.</h2>
+            <p>Lås opp MediaLoom for alltid - inkludert alle oppdateringer innenfor versjon 1.x.</p></div>
 
-        <div class="web-price-grid"><div class="web-pricing-card"><div class="web-pricing-badge">MediaLoom</div>
-                        <div class="web-pricing-price"><span class="web-pricing-amount">EUR 39</span><span class="web-pricing-period">én gang</span></div>
-                        <p class="web-pricing-desc">Finn hvilket som helst bilde eller video ut fra hvem som er med, når og hvor det ble tatt, og hva det viser.</p>
+        <div class="web-pricing-card"><div class="web-pricing-badge">Fullversjon</div>
+            <div class="web-pricing-price"><span class="web-pricing-amount">€39</span>
+                <span class="web-pricing-period">én gang</span></div>
+            <p class="web-pricing-desc">Ingen abonnement. Ingen skjulte kostnader.</p>
+            <p class="web-pricing-note">Pris inkludert avgifter. Utenfor eurosonen viser kassen prisen i din lokale valuta.</p>
 
-                        <ul class="web-pricing-features"><li>Søk etter person, sted, dato og innhold</li><li>Ansiktsgjenkjenningen kjører på PC-en din</li><li>Sorterer videoer og gjenkjenner serier og filmer</li><li>Gratis for inntil 500 filer, ubegrenset for EUR 39 én gang</li></ul>
+            <ul class="web-pricing-features"><li>Ubegrenset antall samlinger, bilder og videoer</li>
+                <li>Alle oppdateringer innenfor versjon 1.x</li>
+                <li>Ansiktsgjenkjenningen kjører på PC-en din</li>
+                <li>Livstidslisens for én bruker</li>
+                <li>14 dagers pengene-tilbake-garanti</li></ul>
 
-                        <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
-                            Kjøp nå</button><p class="web-pricing-note"><a href="/nb/medialoom/pricing/">Prisdetaljer</a> - <a href="/nb/medialoom/">Les mer</a></p></div></div>
+            <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
+                Kjøp nå for €39</button><p class="web-pricing-note"><i class="bi bi-shield-check"></i>
+                Sikker betaling via Paddle (Merchant of Record). Du får lisensnøkkelen på e-post etter kjøpet.
+                <a href="/nb/medialoom/activate/">Aktiver lisens</a></p></div>
 
-        <p class="web-pricing-note text-center mt-4 mb-0">Pris inkludert avgifter. Utenfor eurosonen viser kassen prisen i din lokale valuta.</p>
-
-        <p class="web-pricing-note text-center mt-2"><i class="bi bi-shield-check"></i>
-            Sikker betaling via Paddle (Merchant of Record). Du får lisensnøkkelen på e-post etter kjøpet.
-            <a href="/nb/legal/withdrawal/">Refusjonsvilkår</a></p></div></section></main>
+        <div class="web-trial-note"><i class="bi bi-gift"></i>
+            <div>Ikke sikker ennå? Prøv MediaLoom gratis med inntil 2 samlinger og 500 bilder og videoer. Når du når grensen, forblir alt som allerede ligger i biblioteket tilgjengelig.
+                <a href="./" class="ms-1">Last ned nå</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/nb/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>Praktisk programvare for Windows og .NET</p></div>
 
             <div class="web-footer-col"><h4>Apper</h4>
-                <ul><li><a href="/nb/medialoom/">MediaLoom</a></li><li><a href="/nb/pricing/">Priser</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/nb/pricing/">Priser</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/nb/medialoom/activate/">Aktiver lisens (MediaLoom)</a></li></ul></div>
 
 
@@ -280,7 +287,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

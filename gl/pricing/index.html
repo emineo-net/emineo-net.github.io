@@ -4,8 +4,8 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>Prezos - Emineo</title>
-    <meta name="description" content="Compras únicas, sen subscricións. Todas as aplicacións se poden probar gratis antes."/>
+    <title>Prezos - MediaLoom</title>
+    <meta name="description" content="Pago único de 39 EUR. Sen subscrición. Desbloquee MediaLoom para sempre - incluídas todas as actualizacións dentro da versión 1.x."/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
@@ -119,8 +119,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/gl/pricing/"/>
-    <meta property="og:title" content="Prezos - Emineo"/>
-    <meta property="og:description" content="Compras únicas, sen subscricións. Todas as aplicacións se poden probar gratis antes."/>
+    <meta property="og:title" content="Prezos - MediaLoom"/>
+    <meta property="og:description" content="Pago único de 39 EUR. Sen subscrición. Desbloquee MediaLoom para sempre - incluídas todas as actualizacións dentro da versión 1.x."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -128,8 +128,8 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="gl_ES"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Prezos - Emineo"/>
-    <meta name="twitter:description" content="Compras únicas, sen subscricións. Todas as aplicacións se poden probar gratis antes."/>
+    <meta name="twitter:title" content="Prezos - MediaLoom"/>
+    <meta name="twitter:description" content="Pago único de 39 EUR. Sen subscrición. Desbloquee MediaLoom para sempre - incluídas todas as actualizacións dentro da versión 1.x."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/gl/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/gl/" class="web-nav-link">Inicio</a><a href="/gl/medialoom/" class="web-nav-link">MediaLoom</a><a href="/gl/pricing/" class="web-nav-link active" aria-current="page">Prezos</a></nav>
+        <nav class="web-nav"><a href="/gl/" class="web-nav-link">MediaLoom</a>
+            <a href="/gl/pricing/" class="web-nav-link active" aria-current="page">Prezos</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="Lingua"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="Lingua"><optgroup label="Suxeridas"><option value="gl" lang="gl" selected="">Galego</option><option value="en" lang="en">English</option></optgroup>
@@ -225,34 +226,40 @@
             <button type="button" class="web-theme-toggle" title="Alternar claro / escuro" aria-label="Cambiar o esquema de cores"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/gl/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">Probar MediaLoom</span>
                 <span class="d-inline d-sm-none">Descargar</span></a></div></div></header>
     <main class="web-main">
 
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h1 class="web-page-title" tabindex="-1">Prezos</h1>
-            <p>Compras únicas, sen subscricións. Todas as aplicacións se poden probar gratis antes.</p></div>
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pago único de €39. Sen subscrición.</h2>
+            <p>Desbloquee MediaLoom para sempre - incluídas todas as actualizacións dentro da versión 1.x.</p></div>
 
-        <div class="web-price-grid"><div class="web-pricing-card"><div class="web-pricing-badge">MediaLoom</div>
-                        <div class="web-pricing-price"><span class="web-pricing-amount">EUR 39</span><span class="web-pricing-period">pago único</span></div>
-                        <p class="web-pricing-desc">Atope calquera foto ou vídeo por quen aparece, cando e onde se fixo e o que amosa.</p>
+        <div class="web-pricing-card"><div class="web-pricing-badge">Versión completa</div>
+            <div class="web-pricing-price"><span class="web-pricing-amount">€39</span>
+                <span class="web-pricing-period">pago único</span></div>
+            <p class="web-pricing-desc">Sen subscrición. Sen custos ocultos.</p>
+            <p class="web-pricing-note">Prezo con impostos incluídos. Fóra da zona euro, a páxina de pagamento mostra o prezo na súa moeda local.</p>
 
-                        <ul class="web-pricing-features"><li>Busca por persoa, lugar, data e contido</li><li>O recoñecemento facial execútase no seu PC</li><li>Ordena vídeos e recoñece series e películas</li><li>Gratis ata 500 ficheiros, ilimitado cun pago único de 39 EUR</li></ul>
+            <ul class="web-pricing-features"><li>Coleccións, fotos e vídeos ilimitados</li>
+                <li>Todas as actualizacións dentro da versión 1.x</li>
+                <li>O recoñecemento facial execútase no seu PC</li>
+                <li>Licenza de por vida para un usuario</li>
+                <li>Garantía de devolución de 14 días</li></ul>
 
-                        <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
-                            Comprar agora</button><p class="web-pricing-note"><a href="/gl/medialoom/pricing/">Detalles do prezo</a> - <a href="/gl/medialoom/">Máis información</a></p></div></div>
+            <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
+                Comprar agora por €39</button><p class="web-pricing-note"><i class="bi bi-shield-check"></i>
+                Pagamento seguro a través de Paddle (Merchant of Record). Recibirá a clave de licenza por correo electrónico despois da compra.
+                <a href="/gl/medialoom/activate/">Activar licenza</a></p></div>
 
-        <p class="web-pricing-note text-center mt-4 mb-0">Prezo con impostos incluídos. Fóra da zona euro, a páxina de pagamento mostra o prezo na súa moeda local.</p>
-
-        <p class="web-pricing-note text-center mt-2"><i class="bi bi-shield-check"></i>
-            Pagamento seguro a través de Paddle (Merchant of Record). Recibirá a clave de licenza por correo electrónico despois da compra.
-            <a href="/gl/legal/withdrawal/">Política de reembolso</a></p></div></section></main>
+        <div class="web-trial-note"><i class="bi bi-gift"></i>
+            <div>Aínda ten dúbidas? Probe MediaLoom gratis con ata 2 coleccións e 500 fotos e vídeos. Ao chegar ao límite, todo o que xa está na súa biblioteca segue dispoñible.
+                <a href="./" class="ms-1">Descargar agora</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/gl/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>Software práctico para Windows e .NET</p></div>
 
             <div class="web-footer-col"><h4>Aplicacións</h4>
-                <ul><li><a href="/gl/medialoom/">MediaLoom</a></li><li><a href="/gl/pricing/">Prezos</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/gl/pricing/">Prezos</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/gl/medialoom/activate/">Activar licenza (MediaLoom)</a></li></ul></div>
 
 
@@ -280,7 +287,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

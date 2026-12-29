@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>Emineo - Windows ve .NET için pratik yazılımlar</title>
+    <title>MediaLoom - her fotoğrafı veya videoyu bulun</title>
     <meta name="description" content="Herhangi bir fotoğrafı veya videoyu; içindeki kişilere, çekildiği zamana ve yere ya da gösterdiği şeye göre bulun."/>
     <base href="/"/>
 
@@ -119,7 +119,7 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/tr/"/>
-    <meta property="og:title" content="Emineo - Windows ve .NET için pratik yazılımlar"/>
+    <meta property="og:title" content="MediaLoom - her fotoğrafı veya videoyu bulun"/>
     <meta property="og:description" content="Herhangi bir fotoğrafı veya videoyu; içindeki kişilere, çekildiği zamana ve yere ya da gösterdiği şeye göre bulun."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
@@ -128,7 +128,7 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="tr_TR"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Emineo - Windows ve .NET için pratik yazılımlar"/>
+    <meta name="twitter:title" content="MediaLoom - her fotoğrafı veya videoyu bulun"/>
     <meta name="twitter:description" content="Herhangi bir fotoğrafı veya videoyu; içindeki kişilere, çekildiği zamana ve yere ya da gösterdiği şeye göre bulun."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/tr/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/tr/" class="web-nav-link active" aria-current="page">Ana sayfa</a><a href="/tr/medialoom/" class="web-nav-link">MediaLoom</a><a href="/tr/pricing/" class="web-nav-link">Fiyatlar</a></nav>
+        <nav class="web-nav"><a href="/tr/" class="web-nav-link active" aria-current="page">MediaLoom</a>
+            <a href="/tr/pricing/" class="web-nav-link">Fiyatlar</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="Dil"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="Dil"><optgroup label="Önerilen"><option value="tr" lang="tr" selected="">Türkçe</option><option value="en" lang="en">English</option></optgroup>
@@ -225,7 +226,7 @@
             <button type="button" class="web-theme-toggle" title="Açık / koyu arasında geçiş yap" aria-label="Renk düzenini değiştir"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/tr/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">MediaLoom'ı dene</span>
                 <span class="d-inline d-sm-none">İndir</span></a></div></div></header>
     <main class="web-main">
@@ -236,58 +237,188 @@
 <section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
                 <h1 class="web-hero-title" tabindex="-1">Fotoğraflarınızı ve videolarınızı <span class="text-accent">hatırladığınız gibi bulun</span>.
                 </h1>
-                <p class="web-hero-subtitle">Fotoğraflarınızı ve videolarınızı, onları tarif edeceğiniz gibi arayın. Yüzler, içerik ve yerler bilgisayarınızda analiz edilir; yapay zekâ modeli isteğe bağlıdır.</p>
-                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
-                        <span>Ücretsiz indir</span></a>
-                    <a href="/tr/medialoom/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
-                        <span>Daha fazla bilgi</span></a></div>
-                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
-                    <span>Bilgisayarınızda analiz edilir - bulut hesabı yok, abonelik yok</span></div></div>
+                <p class="web-hero-subtitle">Herhangi bir fotoğrafı veya videoyu; içindeki kişilere, çekildiği zamana ve yere ya da gösterdiği şeye göre bulun.</p>
 
-            <div class="web-hero-visual"><a href="/tr/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Tanıtım videosunu izle"><img src="/img/screenshots/smo-search-content.webp" alt="Temmuz ayından plaj fotoğraflarını gösteren arama sayfası" loading="eager">
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ücretsiz indir</span></a>
+                    <a href="/tr/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Fiyatı gör - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Portable-1.0.5.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Veya taşınabilir sürümü indirin (yükleme gerekmez)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Bilgisayarınızda analiz edilir - bulut hesabı yok, abonelik yok</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (sürüm 1809) veya daha yenisi - onayınız olmadan hiçbir şey silinmez</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="./#video" class="web-hero-shot web-hero-shot-wide" aria-label="Tanıtım videosunu izle"><img src="/video/medialoom-en.webp" alt="Tanıtım videosunu izle" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Tanıtımı izle</span></span></a></div></div></div></section>
 
 
 
 
-<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Uygulamalar</h2>
-            <p>Ücretsiz deneyebileceğiniz ve tek seferlik ödemeyle kilidini açabileceğiniz Windows uygulamaları.</p></div>
-
-        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>tek seferlik</small></span></div>
-
-        <h3>MediaLoom</h3>
-        <p class="web-product-tagline">Herhangi bir fotoğrafı veya videoyu; içindeki kişilere, çekildiği zamana ve yere ya da gösterdiği şeye göre bulun.</p><p class="web-product-summary">Fotoğraflarınızı ve videolarınızı, onları tarif edeceğiniz gibi arayın. Yüzler, içerik ve yerler bilgisayarınızda analiz edilir; yapay zekâ modeli isteğe bağlıdır.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Kişiye, yere, tarihe ve içeriğe göre arama</li><li><i class="bi bi-check2"></i> Yüz tanıma bilgisayarınızda çalışır</li><li><i class="bi bi-check2"></i> Videoları sıralar, dizileri ve filmleri tanır</li><li><i class="bi bi-check2"></i> 500 dosyaya kadar ücretsiz, sınırsız kullanım tek seferlik 39 EUR</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span></div><div class="web-product-actions"><a href="/tr/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>Daha fazla bilgi</span></a>
-                    <a href="/tr/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Fiyatlar</span></a></div></div><a href="/tr/medialoom/" class="web-product-shot"><img src="/img/screenshots/smo-search-content.webp" alt="Temmuz ayından plaj fotoğraflarını gösteren arama sayfası" loading="lazy"></a></article></div></div></section>
-
-
-
-
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>Emineo yazılımı nasıl geliştirir</h2></div>
-
-        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
-                <h3>Önce yerel</h3>
-                <p>Fotoğraflarınız ve videolarınız bilgisayarınızda analiz edilir, bulut hesabı gerekmez.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
-                <h3>Abonelik yok</h3>
-                <p>Ücretli uygulamalar bir kez satın alınır. Önce deneyin, yalnızca işinize yararsa ödeyin.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
-                <h3>.NET ile geliştirildi</h3>
-                <p>C# ile yazılmış, WPF ve Blazor kullanan masaüstü uygulamaları ve kitaplıklar.</p></div></div></div></section>
+<nav class="web-section-nav" aria-label="Sayfa gezintisi"><div class="web-container web-section-nav-inner"><a href="./#video">Video</a>
+        <a href="./#example">Örnek</a>
+        <a href="./#screenshots">Uygulamadan görüntüler</a>
+        <a href="./#features">Özellikler</a>
+        <a href="./#organize">Temizlik</a>
+        <a href="./#setup">Hızlı başlangıç</a>
+        <a href="./#versions">Ücretsiz dene</a>
+        <a href="./#privacy">Gizlilik</a></div></nav>
 
 
 
 
-<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Sorularınız veya fikirleriniz mi var?</h2>
-            <p>Geri bildirimlerinizi, hata raporlarınızı ve özellik isteklerinizi bekliyoruz.</p>
-            <a href="/tr/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
-                <span>İletişim formu</span></a></div></div></section></main>
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>20 saniyede MediaLoom</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Tanıtım videosunu izle" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
+        Tarayıcınız bu videoyu oynatamıyor.
+        <a href="/video/medialoom-en.mp4">Videoyu indir</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Sessiz kısa video. Adlar ve örnek veriler kurgusaldır, bekleme süreleri kısaltılmıştır.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Örnek</h2>
+        <p>Ctrl+K tuşlarına basın ve şunu yazın:</p>
+        <pre class="web-code"><code>Sabine yaz tatilinde</code></pre>
+        <p>Sabine'nin yüzüne bir ad verdikten sonra uygulama ne anladığını gösterir: kişi, yaz ayları ve içerik. Bunun altında eşleşen fotoğrafları ve videoları listeler. Tam uyan bir şey yoksa bunu bildirir ve en yakın öğeleri sunar.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Uygulamaya bir bakış</h2>
+            <p>Ücretsiz sürümden gerçek arama sonuçları, yapay zekâ modeli ayarlanmadan.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="Temmuz ayından plaj fotoğraflarını gösteren arama sayfası" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Resimde ne olduğunu arayın</strong>
+                <span>Uygulama fotoğraftaki plajı tanır ve tarihi okur. Kimsenin etiket eklemesi gerekmedi.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="Benzer yüz gruplarını gösteren Kişiler sekmesi" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Bir yüze bir kez ad verin</strong>
+                <span>Uygulama benzer yüzleri gruplar. Bir gruba ad verin ve tüm fotoğraflarını görün.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="Mia ve Ben'in aralık ayındaki fotoğraflarını gösteren arama sayfası" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Kişi ve zaman arayın</strong>
+                <span>İki ad ve bir ay yeterlidir. Uygulama her iki kişinin de göründüğü fotoğrafları bulur.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="Bir dizinin sekiz bölümünü gösteren Videolar sayfası" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Tüm bölümler bir bakışta</strong>
+                <span>Uygulama bunların dizi bölümü olduğunu dosya adından anlar. Yalnızca dizilerinizi görmek için türe göre filtreleyin.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="Her bölümün dosya adını, başlığını, süresini ve türünü içeren tablo" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Dosya adı ve başlık yan yana</strong>
+                <span>Buradaki başlıklar elle girildi. Bir yapay zekâ modeliyle uygulama bunları önerebilir.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="Kış fotoğraflarını ve bir videoyu gösteren arama sayfası" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Büyüt</span></button>
+            <figcaption><strong>Fotoğraflar ve videolar tek aramada</strong>
+                <span>'Kar ve ağaçlar' araması kış fotoğraflarını ve bir dizinin eşleşen bölümünü bulur.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Resimde ne olduğunu arayın" _bl_2=""><div class="web-lightbox-bar"><strong>Resimde ne olduğunu arayın</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Kapat</span></button></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="Temmuz ayından plaj fotoğraflarını gösteren arama sayfası" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Önceki" title="Önceki"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Uygulama fotoğraftaki plajı tanır ve tarihi okur. Kimsenin etiket eklemesi gerekmedi.</span>
+        <button type="button" class="btn btn-light" aria-label="İleri" title="İleri"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Ekran görüntüleri sürüm 1.0'a aittir. Adlar, tarihler ve dizi kurgusaldır. Fotoğraflar: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Ne yapar</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>İçeriği bulur</h3>
+                <p>Görmek istediğiniz şeyi kendi dilinizde yazın, örneğin 'kar 2021'.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Kişileri bulur</h3>
+                <p>Benzer yüzler gruplanır. Bir gruba ad verir ve sonraki önerileri onaylarsınız.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Yerleri bulur</h3>
+                <p>Dosyada kayıtlı GPS konumu bir yer adına dönüştürülür; böylece 'Roma' araması Roma fotoğraflarınızı bulur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Videolarınızı sıralar</h3>
+                <p>Bölümler, filmler, kısa videolar, belgeseller, VR 180/360 ve kendi kayıtlarınız ayrı tutulur.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Dizileri ve filmleri tanır</h3>
+                <p>Başlığı, sezonu ve bölümü ekler. En iyi sonuç bir yapay zekâ modeliyle alınır.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Fotoğraflardaki metni okur</h3>
+                <p>Fişleri, tabelaları, biletleri ve ekran görüntülerini üzerlerindeki metne göre arayın. Uygulama ayrıca sadakat kartları, biletler ve fişler için albümler önerir. Bunun için yaklaşık 48 MB'lık isteğe bağlı bir indirme gerekir.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Fotoğraflarınızı dünya haritasında gösterir</h3>
+                <p>Haritayı bir kez indirin (yaklaşık 190 MB) ve internetsiz kullanın. GPS bilgisi olmayan fotoğrafların yerini elle belirleyin ve yakınlarda neler çekildiğini görün.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Toparlayın ve en iyi karelerinizi gösterin</h2>
+            <p>Puanlar, etiketler ve albümler uygulamanın kendi kitaplığında tutulur. Dosyalarınız olduğu gibi kalır.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Kopyaları bulur</h3>
+                <p>Uygulama kopyaları bulur ve hangi dosyanın tutulacağını önerir. Onayınız olmadan hiçbir şeyi silmez.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Yıldızlar, kalpler ve etiketler</h3>
+                <p>Fotoğraflarınızı ve videolarınızı puanlayın, albümleri elle veya kurallara göre oluşturun.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Slayt gösterisi ve çalma listeleri</h3>
+                <p>Müzikli tam ekran slayt gösterisi oynatın veya video oynatıcınız için çalma listeleri oluşturun.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Seçimi kopyala</h3>
+                <p>Seçili fotoğrafları bir klasöre kopyalayın, örneğin dijital fotoğraf çerçevesi için.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Hızlı başlangıç</h2>
+        <ol class="web-numbered"><li>Yükleyiciyi veya taşınabilir sürümü indirip çalıştırın.</li>
+            <li>Resimler sayfasında 'Yapay zekâ bileşenlerini indir' düğmesine tıklayın. Bu, yaklaşık yarım gigabaytlık tek seferlik bir indirmedir.</li>
+            <li>Bir klasörü pencereye sürükleyin veya Koleksiyonlar altında ekleyin. Alt klasörler dahildir.</li>
+            <li>Analiz tamamlandığında Kişiler sekmesini açın ve birkaç yüze ad verin.</li>
+            <li>Ctrl+K tuşlarına basın ve arayın.</li></ol>
+        <p>İsteğe bağlı: Yapay zekâ ve modeller sayfasını açın ve bir yapay zekâ modeli seçin. Uygulama böylece daha uzun aramaları anlar ve daha fazla videoyu tanır. Arama onsuz da çalışır.</p>
+        <p>Analiz sırasında pencereyi kapatırsanız uygulama Windows saatinin yanındaki bildirim alanında çalışmaya devam eder.</p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Önce deneyin, sonra karar verin</h2>
+            <p>Ücretsiz sınıra ulaştığınızda kitaplığınızdaki her şey kullanılabilir kalır.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Ücretsiz sürüm</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> En fazla 2 koleksiyon (eklediğiniz klasörler)</li>
+                    <li><i class="bi bi-images"></i> Toplam 500 fotoğraf ve video</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Tam sürüm - EUR 39 tek seferlik</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Sınırsız koleksiyon, fotoğraf ve video</li>
+                    <li><i class="bi bi-person-check"></i> Bir kullanıcı için ömür boyu lisans</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Aynı ana sürüm içindeki tüm güncellemeler</li></ul>
+                <p class="small text-muted">Vergiler dahil fiyat. Euro bölgesi dışında ödeme sayfası fiyatı yerel para biriminde gösterir.</p>
+                <a href="/tr/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Fiyatlar</span></a>
+                <p class="small mt-3 mb-0"><a href="/tr/medialoom/activate/">Lisansı etkinleştir</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Gizlilik ve sınırlamalar</h2>
+        <ul><li><strong>Dosyalarınız hiçbir zaman değiştirilmez.</strong> Adlar, yıldızlar ve etiketler uygulamanın kendi kitaplığında tutulur. Uygulama yalnızca işaretleyip onayladığınız dosyaları siler ve bunları Geri Dönüşüm Kutusu'na taşır. Bir sürücüde Geri Dönüşüm Kutusu yoksa önce yeniden sorar.</li>
+            <li><strong>Varsayılan olarak yerel.</strong> Yüz tanıma, içerik araması, yer adları ve fotoğraflardaki metin bilgisayarınızda çalışır. Tanınan kimlik kartlarının ve banka kartlarının metni saklanmaz; hesap ve kart numaraları karartılır. Metin okumayı ayarlardan kapatabilirsiniz.</li>
+            <li><strong>Çevrimiçi yapay zekâ modeli, yalnızca siz ayarlarsanız:</strong> Sağlayıcı, arama metninizi ve dosyaları tanımak için dosya ve klasör adları, resim yazıları ve altyazıların başlangıcı gibi ayrıntıları alır. Yeni videolar her taramadan sonra otomatik olarak gönderilir; bunu Ayarlar'da kapatabilirsiniz. Video kareleri yalnızca bu seçeneği açarsanız gönderilir.</li>
+            <li><strong>Web araması, yalnızca kendi Brave Search veya Tavily anahtarınızla:</strong> Hizmet; başlıklardan, oyuncu adlarından, resim yazılarından ve anahtar sözcüklerden oluşturulan arama terimlerini alır.</li>
+            <li><strong>Kişi adları:</strong> Özel kişiler listeniz çevrimiçi hizmetlere gönderilmez. Ancak bir adı çevrimiçi modelle yapılan bir aramaya yazarsanız ya da ad bir dosya adında, klasör adında veya resim yazısında geçiyorsa yine de gönderilebilir. Herkese açık olarak işaretlenen kişiler için uygulama doğum tarihini Wikidata'da arayabilir.</li>
+            <li><strong>Güncellemeler:</strong> Uygulama günde bir kez ürün web sitesine en son sürümü sorar. Sizin veya kitaplığınız hakkında veri göndermez ve onayınız olmadan hiçbir şey yüklemez. Bunu Ayarlar'dan kapatabilirsiniz.</li>
+            <li><strong>Yedekler:</strong> Uygulama kitaplığını günde bir kez kopyalar ve son 3 kopyayı saklar. Geri dönmek için Ayarlar → Kitaplık yedekleri altında bir kopya seçin ve uygulamayı yeniden başlatın.</li>
+            <li><strong>Donanım:</strong> Yerel bir yapay zekâ modeli en az 8 GB bellek ve 5 GB boş disk alanı gerektirir. Inkling 2 Mini ayrıca uygun bir ekran kartı ve ayrı Strata uygulamasını gerektirir. Yapay zekâ ve modeller sayfası bilgisayarınızı denetler ve neyin uygun olduğunu gösterir.</li>
+            <li><strong>Tanıma hata yapabilir.</strong> Adları, başlıkları ve video türlerini elle düzeltebilirsiniz.</li>
+            <li><strong>Arayüz dilleri:</strong> yaklaşık 80 dil</li></ul>
+        <p><a href="/tr/legal/privacy/">Gizlilik</a></p></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/tr/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>Windows ve .NET için pratik yazılımlar</p></div>
 
             <div class="web-footer-col"><h4>Uygulamalar</h4>
-                <ul><li><a href="/tr/medialoom/">MediaLoom</a></li><li><a href="/tr/pricing/">Fiyatlar</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/tr/pricing/">Fiyatlar</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/tr/medialoom/activate/">Lisansı etkinleştir (MediaLoom)</a></li></ul></div>
 
 
@@ -315,7 +446,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

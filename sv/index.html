@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>Emineo - Praktisk programvara för Windows och .NET</title>
+    <title>MediaLoom - hitta vilket foto eller vilken video som helst</title>
     <meta name="description" content="Hitta vilket foto eller vilken video som helst utifrån vem som är med, när och var det togs och vad det visar."/>
     <base href="/"/>
 
@@ -119,7 +119,7 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/sv/"/>
-    <meta property="og:title" content="Emineo - Praktisk programvara för Windows och .NET"/>
+    <meta property="og:title" content="MediaLoom - hitta vilket foto eller vilken video som helst"/>
     <meta property="og:description" content="Hitta vilket foto eller vilken video som helst utifrån vem som är med, när och var det togs och vad det visar."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
@@ -128,7 +128,7 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="sv_SE"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Emineo - Praktisk programvara för Windows och .NET"/>
+    <meta name="twitter:title" content="MediaLoom - hitta vilket foto eller vilken video som helst"/>
     <meta name="twitter:description" content="Hitta vilket foto eller vilken video som helst utifrån vem som är med, när och var det togs och vad det visar."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/sv/" class="web-nav-link active" aria-current="page">Start</a><a href="/sv/medialoom/" class="web-nav-link">MediaLoom</a><a href="/sv/pricing/" class="web-nav-link">Priser</a></nav>
+        <nav class="web-nav"><a href="/sv/" class="web-nav-link active" aria-current="page">MediaLoom</a>
+            <a href="/sv/pricing/" class="web-nav-link">Priser</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="Språk"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="Språk"><optgroup label="Föreslagna"><option value="sv" lang="sv" selected="">Svenska</option><option value="en" lang="en">English</option></optgroup>
@@ -225,7 +226,7 @@
             <button type="button" class="web-theme-toggle" title="Växla mellan ljust och mörkt" aria-label="Byt färgschema"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/sv/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">Prova MediaLoom</span>
                 <span class="d-inline d-sm-none">Ladda ner</span></a></div></div></header>
     <main class="web-main">
@@ -236,58 +237,188 @@
 <section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
                 <h1 class="web-hero-title" tabindex="-1">Hitta dina foton och videor <span class="text-accent">så som du minns dem</span>.
                 </h1>
-                <p class="web-hero-subtitle">Sök bland dina foton och videor så som du skulle beskriva dem. Ansikten, innehåll och platser analyseras på din dator; en AI-modell är valfri.</p>
-                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
-                        <span>Ladda ner gratis</span></a>
-                    <a href="/sv/medialoom/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
-                        <span>Läs mer</span></a></div>
-                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
-                    <span>Analyseras på din dator - inget molnkonto, ingen prenumeration</span></div></div>
+                <p class="web-hero-subtitle">Hitta vilket foto eller vilken video som helst utifrån vem som är med, när och var det togs och vad det visar.</p>
 
-            <div class="web-hero-visual"><a href="/sv/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Se demovideon"><img src="/img/screenshots/smo-search-content.webp" alt="Söksidan med strandfoton från juli" loading="eager">
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Ladda ner gratis</span></a>
+                    <a href="/sv/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Se priset - EUR 39</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Portable-1.0.5.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            Eller ladda ner den portabla versionen (ingen installation krävs)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analyseras på din dator - inget molnkonto, ingen prenumeration</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (version 1809) eller senare - inget tas bort utan din bekräftelse</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="./#video" class="web-hero-shot web-hero-shot-wide" aria-label="Se demovideon"><img src="/video/medialoom-en.webp" alt="Se demovideon" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Se demo</span></span></a></div></div></div></section>
 
 
 
 
-<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Appar</h2>
-            <p>Windows-program som du kan prova gratis och låsa upp med en engångsbetalning.</p></div>
-
-        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>engångsköp</small></span></div>
-
-        <h3>MediaLoom</h3>
-        <p class="web-product-tagline">Hitta vilket foto eller vilken video som helst utifrån vem som är med, när och var det togs och vad det visar.</p><p class="web-product-summary">Sök bland dina foton och videor så som du skulle beskriva dem. Ansikten, innehåll och platser analyseras på din dator; en AI-modell är valfri.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Sök efter person, plats, datum och innehåll</li><li><i class="bi bi-check2"></i> Ansiktsigenkänningen körs på din dator</li><li><i class="bi bi-check2"></i> Sorterar videor och känner igen serier och filmer</li><li><i class="bi bi-check2"></i> Gratis för upp till 500 filer, obegränsat för EUR 39 en gång</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span></div><div class="web-product-actions"><a href="/sv/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>Läs mer</span></a>
-                    <a href="/sv/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Priser</span></a></div></div><a href="/sv/medialoom/" class="web-product-shot"><img src="/img/screenshots/smo-search-content.webp" alt="Söksidan med strandfoton från juli" loading="lazy"></a></article></div></div></section>
-
-
-
-
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>Så bygger Emineo programvara</h2></div>
-
-        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
-                <h3>Lokalt först</h3>
-                <p>Dina foton och videor analyseras på din dator, utan molnkonto.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
-                <h3>Inga prenumerationer</h3>
-                <p>Betalappar köps en gång. Prova dem först och betala bara om de hjälper dig.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
-                <h3>Byggt med .NET</h3>
-                <p>Skrivbordsappar och bibliotek skrivna i C#, med WPF och Blazor.</p></div></div></div></section>
+<nav class="web-section-nav" aria-label="Sidnavigering"><div class="web-container web-section-nav-inner"><a href="./#video">Video</a>
+        <a href="./#example">Exempel</a>
+        <a href="./#screenshots">Inblickar</a>
+        <a href="./#features">Funktioner</a>
+        <a href="./#organize">Rensa</a>
+        <a href="./#setup">Snabbstart</a>
+        <a href="./#versions">Prova gratis</a>
+        <a href="./#privacy">Integritet</a></div></nav>
 
 
 
 
-<section class="web-section"><div class="web-container"><div class="web-cta"><h2>Frågor eller idéer?</h2>
-            <p>Synpunkter, felrapporter och önskemål om funktioner är välkomna.</p>
-            <a href="/sv/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
-                <span>Kontaktformulär</span></a></div></div></section></main>
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom på 20 sekunder</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Se demovideon" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
+        Din webbläsare kan inte spela upp den här videon.
+        <a href="/video/medialoom-en.mp4">Ladda ner videon</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Kort video utan ljud. Namn och exempeldata är påhittade och väntetiderna är förkortade.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Exempel</h2>
+        <p>Tryck på Ctrl+K och skriv:</p>
+        <pre class="web-code"><code>Sabine på sommarsemester</code></pre>
+        <p>När du har namngett Sabines ansikte visar appen vad den har förstått: personen, sommarmånaderna och innehållet. Nedanför listas matchande foton och videor. Om inget passar bra säger den det och erbjuder de närmaste träffarna.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>En titt i appen</h2>
+            <p>Riktiga sökresultat från gratisversionen, utan någon AI-modell.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="Söksidan med strandfoton från juli" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Sök efter vad bilden föreställer</strong>
+                <span>Appen känner igen stranden på fotot och läser av datumet. Ingen har behövt lägga till taggar.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="Fliken Personer med grupper av liknande ansikten" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Namnge ett ansikte en gång</strong>
+                <span>Appen grupperar liknande ansikten. Ge en grupp ett namn och se alla dess foton.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="Söksidan med foton på Mia och Ben i december" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Sök efter personer och tid</strong>
+                <span>Det räcker med två namn och en månad. Appen hittar de foton där båda personerna är med.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="Sidan Videor med åtta avsnitt ur en serie" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Alla avsnitt i en överblick</strong>
+                <span>Appen ser på filnamnet att det är avsnitt. Filtrera efter typ för att bara se dina serier.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="Tabell med filnamn, titel, längd och typ för varje avsnitt" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Filnamn och titel sida vid sida</strong>
+                <span>Titlarna har här angetts för hand. Med en AI-modell kan appen föreslå dem.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="Söksidan med vinterfoton och en video" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Förstora</span></button>
+            <figcaption><strong>Foton och videor i samma sökning</strong>
+                <span>'Snö och träd' hittar vinterfotona och det matchande avsnittet ur en serie.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Sök efter vad bilden föreställer" _bl_2=""><div class="web-lightbox-bar"><strong>Sök efter vad bilden föreställer</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Stäng</span></button></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="Söksidan med strandfoton från juli" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Föregående" title="Föregående"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">Appen känner igen stranden på fotot och läser av datumet. Ingen har behövt lägga till taggar.</span>
+        <button type="button" class="btn btn-light" aria-label="Nästa" title="Nästa"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Skärmbilderna är från version 1.0. Namn, datum och serien är påhittade. Foton: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Vad det gör</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Hittar innehåll</h3>
+                <p>Skriv vad du vill se, till exempel 'snö 2021', på ditt eget språk.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Hittar personer</h3>
+                <p>Liknande ansikten grupperas. Du namnger en grupp och bekräftar ytterligare förslag.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Hittar platser</h3>
+                <p>GPS-positionen som lagras i en fil blir till ett platsnamn, så 'Rom' hittar dina foton från Rom.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Sorterar dina videor</h3>
+                <p>Avsnitt, filmer, korta videor, dokumentärer, VR 180/360 och dina egna inspelningar hålls isär.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Känner igen serier och filmer</h3>
+                <p>Lägger till titel, säsong och avsnitt. Detta fungerar bäst med en AI-modell.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Läser text i foton</h3>
+                <p>Sök i kvitton, skyltar, biljetter och skärmbilder efter texten på dem. Appen föreslår också album för kundkort, biljetter och kvitton. Det kräver en valfri nedladdning på cirka 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Visar dina foton på en världskarta</h3>
+                <p>Ladda ned kartan en gång (cirka 190 MB) och använd den utan internet. Ange platsen för foton utan GPS för hand och se vad som togs i närheten.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Rensa och visa dina bästa bilder</h2>
+            <p>Betyg, taggar och album sparas i appens eget bibliotek. Dina filer förblir som de är.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Hittar dubbletter</h3>
+                <p>Appen hittar dubbletter och föreslår vilken fil du ska behålla. Den tar inte bort något utan din bekräftelse.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Stjärnor, hjärtan och taggar</h3>
+                <p>Betygsätt dina foton och videor och skapa album för hand eller med regler.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Bildspel och spellistor</h3>
+                <p>Spela upp ett bildspel i helskärm med musik, eller skapa spellistor för din videospelare.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Kopiera ett urval</h3>
+                <p>Kopiera valda foton till en mapp, till exempel för en digital fotoram.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Snabbstart</h2>
+        <ol class="web-numbered"><li>Ladda ner och kör installationsprogrammet eller den portabla versionen.</li>
+            <li>Klicka på 'Ladda ner AI-komponenter' på sidan Bilder. Det är en engångsnedladdning på ungefär ett halvt gigabyte.</li>
+            <li>Dra en mapp till fönstret eller lägg till den under Samlingar. Undermappar ingår.</li>
+            <li>När analysen är klar öppnar du fliken Personer och namnger några ansikten.</li>
+            <li>Tryck på Ctrl+K och sök.</li></ol>
+        <p>Valfritt: Öppna AI och modeller och välj en AI-modell. Appen förstår då längre sökningar och känner igen fler videor. Sökningen fungerar även utan.</p>
+        <p>Om du stänger fönstret under en analys fortsätter appen att arbeta i meddelandefältet bredvid Windows-klockan.</p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Prova först, bestäm sedan</h2>
+            <p>När du når gränsen för gratisversionen finns allt i ditt bibliotek kvar.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Gratisversion</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Upp till 2 samlingar (mappar som du lägger till)</li>
+                    <li><i class="bi bi-images"></i> 500 foton och videor totalt</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Fullversion - EUR 39 engångsköp</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Obegränsat antal samlingar, foton och videor</li>
+                    <li><i class="bi bi-person-check"></i> Livstidslicens för en användare</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Alla uppdateringar inom samma huvudversion</li></ul>
+                <p class="small text-muted">Pris inklusive skatter. Utanför euroområdet visar kassan priset i din lokala valuta.</p>
+                <a href="/sv/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Priser</span></a>
+                <p class="small mt-3 mb-0"><a href="/sv/medialoom/activate/">Aktivera licens</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Integritet och begränsningar</h2>
+        <ul><li><strong>Dina filer ändras aldrig.</strong> Namn, stjärnor och taggar sparas i appens eget bibliotek. Appen tar bara bort filer som du har markerat och bekräftat, och flyttar dem till papperskorgen. Om en enhet saknar papperskorg frågar den först en gång till.</li>
+            <li><strong>Lokalt som standard.</strong> Ansiktsigenkänning, innehållssökning, ortnamn och text i foton körs på din dator. Texten från igenkända id-kort och bankkort sparas inte, och konto- och kortnummer svärtas. Du kan stänga av textläsning i inställningarna.</li>
+            <li><strong>AI-modell online, bara om du ställer in en:</strong> Leverantören får din söktext och, för att känna igen filer, uppgifter som fil- och mappnamn, bildtexter och början av undertexter. Nya videor skickas automatiskt efter varje skanning; det kan du stänga av i Inställningar. Stillbilder skickas bara om du aktiverar det.</li>
+            <li><strong>Webbsökning, bara med din egen nyckel för Brave Search eller Tavily:</strong> Tjänsten får söktermer som bygger på titlar, namn på medverkande, bildtexter och nyckelord.</li>
+            <li><strong>Personnamn:</strong> Din lista över privata personer skickas inte till onlinetjänster. Ett namn kan ändå skickas om du skriver det i en sökning med en onlinemodell, eller om det finns i ett filnamn, mappnamn eller en bildtext. För personer som markerats som offentliga kan appen slå upp födelsedatumet på Wikidata.</li>
+            <li><strong>Uppdateringar:</strong> En gång om dagen frågar appen produktwebbplatsen efter den senaste versionen. Den skickar inga uppgifter om dig eller ditt bibliotek och installerar inget utan ditt samtycke. Du kan stänga av det i Inställningar.</li>
+            <li><strong>Säkerhetskopior:</strong> Appen kopierar sitt bibliotek en gång om dagen och behåller de 3 senaste kopiorna. För att gå tillbaka väljer du en kopia under Inställningar → Säkerhetskopior av biblioteket och startar om appen.</li>
+            <li><strong>Maskinvara:</strong> En lokal AI-modell kräver minst 8 GB minne och 5 GB ledigt diskutrymme. Inkling 2 Mini kräver också ett passande grafikkort och den separata appen Strata. Sidan AI och modeller kontrollerar din dator och visar vad som passar.</li>
+            <li><strong>Igenkänningen kan göra fel.</strong> Du kan rätta namn, titlar och videotyper för hand.</li>
+            <li><strong>Språk i gränssnittet:</strong> cirka 80 språk</li></ul>
+        <p><a href="/sv/legal/privacy/">Integritet</a></p></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/sv/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>Praktisk programvara för Windows och .NET</p></div>
 
             <div class="web-footer-col"><h4>Appar</h4>
-                <ul><li><a href="/sv/medialoom/">MediaLoom</a></li><li><a href="/sv/pricing/">Priser</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/sv/pricing/">Priser</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/sv/medialoom/activate/">Aktivera licens (MediaLoom)</a></li></ul></div>
 
 
@@ -315,7 +446,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/ml/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/ml/" class="web-nav-link">ഹോം</a><a href="/ml/medialoom/" class="web-nav-link">MediaLoom</a><a href="/ml/pricing/" class="web-nav-link">വിലനിർണ്ണയം</a></nav>
+        <nav class="web-nav"><a href="/ml/" class="web-nav-link">MediaLoom</a>
+            <a href="/ml/pricing/" class="web-nav-link">വിലനിർണ്ണയം</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="ഭാഷ"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="ഭാഷ"><optgroup label="നിർദ്ദേശിച്ചവ"><option value="ml" lang="ml" selected="">മലയാളം</option><option value="en" lang="en">English</option></optgroup>
@@ -225,7 +226,7 @@
             <button type="button" class="web-theme-toggle" title="ലൈറ്റ് / ഡാർക്ക് മാറ്റുക" aria-label="നിറക്രമം മാറ്റുക"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/ml/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">MediaLoom പരീക്ഷിക്കുക</span>
                 <span class="d-inline d-sm-none">ഡൗൺലോഡ്</span></a></div></div></header>
     <main class="web-main">
@@ -258,7 +259,7 @@
                 <p>Windows-നും .NET-നും വേണ്ടിയുള്ള പ്രായോഗിക സോഫ്റ്റ്‌വെയർ</p></div>
 
             <div class="web-footer-col"><h4>ആപ്പുകൾ</h4>
-                <ul><li><a href="/ml/medialoom/">MediaLoom</a></li><li><a href="/ml/pricing/">വിലനിർണ്ണയം</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/ml/pricing/">വിലനിർണ്ണയം</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/ml/medialoom/activate/">ലൈസൻസ് സജീവമാക്കുക (MediaLoom)</a></li></ul></div>
 
 
@@ -286,7 +287,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

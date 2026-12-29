@@ -4,8 +4,8 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>价格 - Emineo</title>
-    <meta name="description" content="一次性购买，没有订阅。每款应用都可以先免费试用。"/>
+    <title>价格 - MediaLoom</title>
+    <meta name="description" content="一次性支付 39 欧元。无需订阅。 永久解锁 MediaLoom - 包含 1.x 版本内的所有更新。"/>
     <base href="/"/>
 
     <!-- Language addresses such as /de/letterloom/ (written at deploy by .github/scripts/static-pages.py): the prefix
@@ -119,8 +119,8 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/zh/pricing/"/>
-    <meta property="og:title" content="价格 - Emineo"/>
-    <meta property="og:description" content="一次性购买，没有订阅。每款应用都可以先免费试用。"/>
+    <meta property="og:title" content="价格 - MediaLoom"/>
+    <meta property="og:description" content="一次性支付 39 欧元。无需订阅。 永久解锁 MediaLoom - 包含 1.x 版本内的所有更新。"/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1200"/>
@@ -128,8 +128,8 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="zh_CN"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="价格 - Emineo"/>
-    <meta name="twitter:description" content="一次性购买，没有订阅。每款应用都可以先免费试用。"/>
+    <meta name="twitter:title" content="价格 - MediaLoom"/>
+    <meta name="twitter:description" content="一次性支付 39 欧元。无需订阅。 永久解锁 MediaLoom - 包含 1.x 版本内的所有更新。"/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
     <!-- ============================================================
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/zh/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/zh/" class="web-nav-link">首页</a><a href="/zh/medialoom/" class="web-nav-link">MediaLoom</a><a href="/zh/pricing/" class="web-nav-link active" aria-current="page">价格</a></nav>
+        <nav class="web-nav"><a href="/zh/" class="web-nav-link">MediaLoom</a>
+            <a href="/zh/pricing/" class="web-nav-link active" aria-current="page">价格</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="语言"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="语言"><optgroup label="建议"><option value="zh" lang="zh" selected="">中文</option><option value="en" lang="en">English</option></optgroup>
@@ -225,34 +226,40 @@
             <button type="button" class="web-theme-toggle" title="切换浅色/深色" aria-label="切换配色方案"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/zh/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">试用 MediaLoom</span>
                 <span class="d-inline d-sm-none">下载</span></a></div></div></header>
     <main class="web-main">
 
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h1 class="web-page-title" tabindex="-1">价格</h1>
-            <p>一次性购买，没有订阅。每款应用都可以先免费试用。</p></div>
+<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>一次性支付 €39。无需订阅。</h2>
+            <p>永久解锁 MediaLoom - 包含 1.x 版本内的所有更新。</p></div>
 
-        <div class="web-price-grid"><div class="web-pricing-card"><div class="web-pricing-badge">MediaLoom</div>
-                        <div class="web-pricing-price"><span class="web-pricing-amount">EUR 39</span><span class="web-pricing-period">一次性</span></div>
-                        <p class="web-pricing-desc">按照片或视频中的人物、拍摄时间和地点以及画面内容，查找任何照片或视频。</p>
+        <div class="web-pricing-card"><div class="web-pricing-badge">完整版</div>
+            <div class="web-pricing-price"><span class="web-pricing-amount">€39</span>
+                <span class="web-pricing-period">一次性</span></div>
+            <p class="web-pricing-desc">没有订阅。没有隐藏费用。</p>
+            <p class="web-pricing-note">价格含税。在欧元区以外，结账页面会以当地货币显示价格。</p>
 
-                        <ul class="web-pricing-features"><li>按人物、地点、日期和内容搜索</li><li>人脸识别在您的电脑上运行</li><li>整理视频，识别剧集和电影</li><li>500 个文件以内免费，一次性支付 39 欧元即可无限使用</li></ul>
+            <ul class="web-pricing-features"><li>收藏集、照片和视频数量不限</li>
+                <li>1.x 版本内的所有更新</li>
+                <li>人脸识别在您的电脑上运行</li>
+                <li>单用户终身许可证</li>
+                <li>14 天退款保证</li></ul>
 
-                        <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
-                            立即购买</button><p class="web-pricing-note"><a href="/zh/medialoom/pricing/">价格详情</a> - <a href="/zh/medialoom/">了解更多</a></p></div></div>
+            <button type="button" class="btn btn-primary btn-lg btn-block"><i class="bi bi-cart-check"></i>
+                立即以 €39 购买</button><p class="web-pricing-note"><i class="bi bi-shield-check"></i>
+                通过 Paddle（Merchant of Record，登记商家）安全付款。购买后，您会通过电子邮件收到许可证密钥。
+                <a href="/zh/medialoom/activate/">激活许可证</a></p></div>
 
-        <p class="web-pricing-note text-center mt-4 mb-0">价格含税。在欧元区以外，结账页面会以当地货币显示价格。</p>
-
-        <p class="web-pricing-note text-center mt-2"><i class="bi bi-shield-check"></i>
-            通过 Paddle（Merchant of Record，登记商家）安全付款。购买后，您会通过电子邮件收到许可证密钥。
-            <a href="/zh/legal/withdrawal/">退款政策</a></p></div></section></main>
+        <div class="web-trial-note"><i class="bi bi-gift"></i>
+            <div>还没有决定？免费试用 MediaLoom，最多可使用 2 个收藏集和 500 个照片和视频。达到上限后，媒体库中已有的所有内容仍然可用。
+                <a href="./" class="ms-1">立即下载</a></div></div></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/zh/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>实用的 Windows 和 .NET 软件</p></div>
 
             <div class="web-footer-col"><h4>应用</h4>
-                <ul><li><a href="/zh/medialoom/">MediaLoom</a></li><li><a href="/zh/pricing/">价格</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/zh/pricing/">价格</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/zh/medialoom/activate/">激活许可证 (MediaLoom)</a></li></ul></div>
 
 
@@ -280,7 +287,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

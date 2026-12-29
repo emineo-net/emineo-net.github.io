@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="color-scheme" content="light dark"/>
-    <title>Emineo - Software práctico para Windows y .NET</title>
+    <title>MediaLoom - encuentre cualquier foto o vídeo</title>
     <meta name="description" content="Encuentre cualquier foto o vídeo según quién aparece, cuándo y dónde se tomó y qué muestra."/>
     <base href="/"/>
 
@@ -119,7 +119,7 @@
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Emineo"/>
     <meta property="og:url" content="https://emineo-net.com/es/"/>
-    <meta property="og:title" content="Emineo - Software práctico para Windows y .NET"/>
+    <meta property="og:title" content="MediaLoom - encuentre cualquier foto o vídeo"/>
     <meta property="og:description" content="Encuentre cualquier foto o vídeo según quién aparece, cuándo y dónde se tomó y qué muestra."/>
     <meta property="og:image" content="https://emineo-net.com/img/og-image.jpg"/>
     <meta property="og:image:type" content="image/jpeg"/>
@@ -128,7 +128,7 @@
     <meta property="og:image:alt" content="MediaLoom search page showing beach photos found by typing beach in July"/>
     <meta property="og:locale" content="es_ES"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Emineo - Software práctico para Windows y .NET"/>
+    <meta name="twitter:title" content="MediaLoom - encuentre cualquier foto o vídeo"/>
     <meta name="twitter:description" content="Encuentre cualquier foto o vídeo según quién aparece, cuándo y dónde se tomó y qué muestra."/>
     <meta name="twitter:image" content="https://emineo-net.com/img/og-image.jpg"/>
 
@@ -194,17 +194,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -217,7 +217,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/es/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/es/" class="web-nav-link active" aria-current="page">Inicio</a><a href="/es/medialoom/" class="web-nav-link">MediaLoom</a><a href="/es/pricing/" class="web-nav-link">Precios</a></nav>
+        <nav class="web-nav"><a href="/es/" class="web-nav-link active" aria-current="page">MediaLoom</a>
+            <a href="/es/pricing/" class="web-nav-link">Precios</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="Idioma"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="Idioma"><optgroup label="Sugeridos"><option value="es" lang="es" selected="">Español</option><option value="en" lang="en">English</option></optgroup>
@@ -225,7 +226,7 @@
             <button type="button" class="web-theme-toggle" title="Cambiar entre claro y oscuro" aria-label="Cambiar combinación de colores"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/es/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">Probar MediaLoom</span>
                 <span class="d-inline d-sm-none">Descargar</span></a></div></div></header>
     <main class="web-main">
@@ -236,58 +237,188 @@
 <section class="web-hero"><div class="web-container"><div class="web-hero-grid"><div class="web-hero-copy"><span class="web-badge"><i class="bi bi-images"></i> MediaLoom</span>
                 <h1 class="web-hero-title" tabindex="-1">Encuentre sus fotos y vídeos <span class="text-accent">tal como los recuerda</span>.
                 </h1>
-                <p class="web-hero-subtitle">Busque sus fotos y vídeos tal como los describiría. Las caras, el contenido y los lugares se analizan en su PC; un modelo de IA es opcional.</p>
-                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-download"></i>
-                        <span>Descargar gratis</span></a>
-                    <a href="/es/medialoom/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-arrow-right"></i>
-                        <span>Más información</span></a></div>
-                <div class="web-hero-note"><i class="bi bi-shield-check"></i>
-                    <span>Analizado en su PC: sin cuenta en la nube y sin suscripción</span></div></div>
+                <p class="web-hero-subtitle">Encuentre cualquier foto o vídeo según quién aparece, cuándo y dónde se tomó y qué muestra.</p>
 
-            <div class="web-hero-visual"><a href="/es/medialoom/#video" class="web-hero-shot web-hero-shot-wide" aria-label="Ver vídeo de demostración"><img src="/img/screenshots/smo-search-content.webp" alt="Página de búsqueda con fotos de playa de julio" loading="eager">
+                <div class="web-hero-actions"><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Setup-1.0.5.exe" class="btn btn-primary btn-lg btn-icon " tabindex="0"><i class="bi bi-download"></i>
+                        <span>Descargar gratis</span></a>
+                    <a href="/es/pricing/" class="btn btn-outline-secondary btn-lg btn-icon"><i class="bi bi-tag"></i>
+                        <span>Ver precio - 39 EUR</span></a></div><p><a href="https://github.com/emineo-net/emineo-net.github.io/releases/download/smartmediaorganizer-v1.0.5/MediaLoom-Portable-1.0.5.exe" class="text-decoration-none small"><i class="bi bi-box-seam"></i>
+                            O descargue la versión portátil (sin instalación)</a></p><div class="web-hero-notes"><div class="web-hero-note"><i class="bi bi-shield-check"></i>
+                        <span>Analizado en su PC: sin cuenta en la nube y sin suscripción</span></div>
+                    <div class="web-hero-note"><i class="bi bi-windows"></i>
+                        <span>Windows 10 (versión 1809) o posterior - no se elimina nada sin su confirmación</span></div></div></div>
+
+            <div class="web-hero-visual"><a href="./#video" class="web-hero-shot web-hero-shot-wide" aria-label="Ver vídeo de demostración"><img src="/video/medialoom-en.webp" alt="Ver vídeo de demostración" loading="eager">
                     <span class="web-hero-shot-play"><i class="bi bi-play-fill"></i>
                         <span>Ver demostración</span></span></a></div></div></div></section>
 
 
 
 
-<section id="apps" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Aplicaciones</h2>
-            <p>Aplicaciones para Windows que puede probar gratis y desbloquear con un único pago.</p></div>
-
-        <div class="web-product-grid"><article class="web-product-card  is-featured"><div class="web-product-body"><div class="web-product-head"><div class="web-feature-icon"><i class="bi bi-images"></i></div><span class="web-product-price">EUR 39<small>pago único</small></span></div>
-
-        <h3>MediaLoom</h3>
-        <p class="web-product-tagline">Encuentre cualquier foto o vídeo según quién aparece, cuándo y dónde se tomó y qué muestra.</p><p class="web-product-summary">Busque sus fotos y vídeos tal como los describiría. Las caras, el contenido y los lugares se analizan en su PC; un modelo de IA es opcional.</p><ul class="web-product-highlights"><li><i class="bi bi-check2"></i> Búsqueda por persona, lugar, fecha y contenido</li><li><i class="bi bi-check2"></i> El reconocimiento facial se ejecuta en su PC</li><li><i class="bi bi-check2"></i> Clasifica vídeos y reconoce series y películas</li><li><i class="bi bi-check2"></i> Gratis hasta 500 archivos, ilimitado por un único pago de 39 EUR</li></ul><div class="web-product-tags"><span>Windows</span><span>.NET 11</span></div><div class="web-product-actions"><a href="/es/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-arrow-right"></i><span>Más información</span></a>
-                    <a href="/es/medialoom/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Precios</span></a></div></div><a href="/es/medialoom/" class="web-product-shot"><img src="/img/screenshots/smo-search-content.webp" alt="Página de búsqueda con fotos de playa de julio" loading="lazy"></a></article></div></div></section>
-
-
-
-
-<section class="web-section"><div class="web-container"><div class="web-section-head"><h2>Cómo crea software Emineo</h2></div>
-
-        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-shield-lock"></i></div>
-                <h3>Primero en local</h3>
-                <p>Sus fotos y vídeos se analizan en su PC, sin cuenta en la nube.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-tag"></i></div>
-                <h3>Sin suscripciones</h3>
-                <p>Las aplicaciones de pago se compran una sola vez. Pruébelas primero y pague solo si le resultan útiles.</p></div>
-            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-code-slash"></i></div>
-                <h3>Creado con .NET</h3>
-                <p>Aplicaciones de escritorio y bibliotecas escritas en C#, con WPF y Blazor.</p></div></div></div></section>
+<nav class="web-section-nav" aria-label="Navegación de la página"><div class="web-container web-section-nav-inner"><a href="./#video">Vídeo</a>
+        <a href="./#example">Ejemplo</a>
+        <a href="./#screenshots">La aplicación por dentro</a>
+        <a href="./#features">Funciones</a>
+        <a href="./#organize">Limpieza</a>
+        <a href="./#setup">Inicio rápido</a>
+        <a href="./#versions">Probar gratis</a>
+        <a href="./#privacy">Privacidad</a></div></nav>
 
 
 
 
-<section class="web-section"><div class="web-container"><div class="web-cta"><h2>¿Preguntas o ideas?</h2>
-            <p>Los comentarios, los informes de errores y las propuestas de funciones son bienvenidos.</p>
-            <a href="/es/contact/" class="btn btn-primary btn-lg btn-icon"><i class="bi bi-envelope"></i>
-                <span>Formulario de contacto</span></a></div></div></section></main>
+<section id="video" class="web-section"><div class="web-container"><div class="web-section-head"><h2>MediaLoom en 20 segundos</h2></div>
+
+        <div class="web-video-wrap"><video class="web-video" aria-label="Ver vídeo de demostración" poster="/video/medialoom-en.webp" preload="none" controls="" playsinline=""><source src="/video/medialoom-en.mp4" type="video/mp4">
+        Su navegador no puede reproducir este vídeo.
+        <a href="/video/medialoom-en.mp4">Descargar vídeo</a>.
+    </video></div>
+<p class="web-video-caption"><i class="bi bi-play-circle"></i>
+    Vídeo breve sin sonido. Los nombres y datos de ejemplo son ficticios; los tiempos de espera se han acortado.</p></div></section>
+
+
+
+
+<section id="example" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Ejemplo</h2>
+        <p>Pulse Ctrl+K y escriba:</p>
+        <pre class="web-code"><code>Sabine en las vacaciones de verano</code></pre>
+        <p>Una vez que haya puesto nombre a la cara de Sabine, la aplicación muestra lo que ha entendido: la persona, los meses de verano y el contenido. Debajo enumera las fotos y los vídeos que coinciden. Si nada encaja bien, se lo indica y ofrece los elementos más parecidos.</p></div></section>
+
+
+
+
+<section id="screenshots" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Un vistazo a la aplicación</h2>
+            <p>Resultados reales de la versión gratuita, sin ningún modelo de IA configurado.</p></div>
+
+        <div class="web-screenshots"><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-content.webp" alt="Página de búsqueda con fotos de playa de julio" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Busque lo que aparece en la imagen</strong>
+                <span>La aplicación reconoce la playa en la foto y lee la fecha. Nadie ha tenido que añadir etiquetas.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-people.webp" alt="Pestaña Personas con grupos de caras parecidas" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Ponga nombre a una cara una sola vez</strong>
+                <span>La aplicación agrupa las caras parecidas. Dé un nombre a un grupo y verá todas sus fotos.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-people.webp" alt="Página de búsqueda con fotos de Mia y Ben en diciembre" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Busque por personas y fecha</strong>
+                <span>Bastan dos nombres y un mes. La aplicación encuentra las fotos en las que aparecen ambas personas.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series.webp" alt="Página Vídeos con ocho episodios de una serie" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Todos los episodios de un vistazo</strong>
+                <span>La aplicación deduce por el nombre de archivo que son episodios. Filtre por tipo para ver solo sus series.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-series-table.webp" alt="Tabla con nombre de archivo, título, duración y tipo de cada episodio" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Nombre de archivo y título juntos</strong>
+                <span>Aquí los títulos se introdujeron a mano. Con un modelo de IA, la aplicación puede sugerirlos.</span></figcaption></figure><figure class="web-screenshot"><button type="button" class="web-screenshot-frame" aria-haspopup="dialog"><img src="/img/screenshots/smo-search-mixed.webp" alt="Página de búsqueda con fotos de invierno y un vídeo" width="2880" height="1800" loading="lazy">
+                <span class="web-screenshot-zoom"><i class="bi bi-arrows-fullscreen"></i> Ampliar</span></button>
+            <figcaption><strong>Fotos y vídeos en una sola búsqueda</strong>
+                <span>'Nieve y árboles' encuentra las fotos de invierno y el episodio correspondiente de una serie.</span></figcaption></figure></div>
+
+<dialog class="web-lightbox" aria-label="Busque lo que aparece en la imagen" _bl_2=""><div class="web-lightbox-bar"><strong>Busque lo que aparece en la imagen</strong>
+        <span>1 / 6</span>
+        <button type="button" class="btn btn-light btn-icon"><i class="bi bi-x-lg"></i><span>Cerrar</span></button></div>
+    <div class="web-lightbox-view"><img src="/img/screenshots/smo-search-content.webp" alt="Página de búsqueda con fotos de playa de julio" loading="lazy"></div>
+    <div class="web-lightbox-bar"><button type="button" class="btn btn-light" aria-label="Anterior" title="Anterior"><i class="bi bi-chevron-left"></i></button>
+        <span class="web-lightbox-text">La aplicación reconoce la playa en la foto y lee la fecha. Nadie ha tenido que añadir etiquetas.</span>
+        <button type="button" class="btn btn-light" aria-label="Siguiente" title="Siguiente"><i class="bi bi-chevron-right"></i></button></div></dialog>
+
+        <p class="web-screenshots-note"><i class="bi bi-info-circle"></i>
+            Las capturas de pantalla son de la versión 1.0. Los nombres, las fechas y la serie son inventados. Fotos: Pexels.</p></div></section>
+
+
+
+
+<section id="features" class="web-section web-section-alt"><div class="web-container"><div class="web-section-head"><h2>Qué hace</h2></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-search"></i></div>
+                <h3>Encuentra contenido</h3>
+                <p>Escriba en su idioma lo que quiere ver, por ejemplo 'nieve 2021'.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-people"></i></div>
+                <h3>Encuentra personas</h3>
+                <p>Las caras parecidas se agrupan. Usted pone nombre a un grupo y confirma nuevas sugerencias.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-geo-alt"></i></div>
+                <h3>Encuentra lugares</h3>
+                <p>La posición GPS guardada en un archivo se convierte en un nombre de lugar, así 'Roma' encuentra sus fotos de Roma.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-collection-play"></i></div>
+                <h3>Clasifica sus vídeos</h3>
+                <p>Los episodios, películas, vídeos cortos, documentales, vídeos VR 180/360 y sus propias grabaciones se mantienen separados.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-film"></i></div>
+                <h3>Reconoce series y películas</h3>
+                <p>Añade el título, la temporada y el episodio. Funciona mejor con un modelo de IA.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-receipt"></i></div>
+                <h3>Lee el texto de las fotos</h3>
+                <p>Busque tiques, carteles, entradas y capturas de pantalla por el texto que contienen. La aplicación también sugiere álbumes para tarjetas de fidelización, entradas y tiques. Para ello se necesita una descarga opcional de unos 48 MB.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-map"></i></div>
+                <h3>Muestra sus fotos en un mapa del mundo</h3>
+                <p>Descargue el mapa una vez (unos 190 MB) y úselo sin internet. Indique a mano el lugar de las fotos sin GPS y vea qué se tomó cerca.</p></div></div></div></section>
+
+
+
+
+<section id="organize" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Ordene y muestre sus mejores fotos</h2>
+            <p>Las valoraciones, etiquetas y álbumes se guardan en la biblioteca propia de la aplicación. Sus archivos se quedan como están.</p></div>
+
+        <div class="web-features"><div class="web-feature"><div class="web-feature-icon"><i class="bi bi-files"></i></div>
+                <h3>Encuentra duplicados</h3>
+                <p>La aplicación encuentra duplicados y sugiere qué archivo conservar. No elimina nada sin su confirmación.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-star"></i></div>
+                <h3>Estrellas, corazones y etiquetas</h3>
+                <p>Valore sus fotos y vídeos y cree álbumes a mano o mediante reglas.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-play-btn"></i></div>
+                <h3>Presentación y listas de reproducción</h3>
+                <p>Reproduzca una presentación a pantalla completa con música o cree listas de reproducción para su reproductor de vídeo.</p></div>
+            <div class="web-feature"><div class="web-feature-icon"><i class="bi bi-folder-symlink"></i></div>
+                <h3>Copiar una selección</h3>
+                <p>Copie las fotos seleccionadas en una carpeta, por ejemplo para un marco digital.</p></div></div></div></section>
+
+
+
+
+<section id="setup" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Inicio rápido</h2>
+        <ol class="web-numbered"><li>Descargue y ejecute el instalador o la versión portátil.</li>
+            <li>En la página Imágenes, haga clic en 'Descargar componentes de IA'. Es una descarga única de aproximadamente medio gigabyte.</li>
+            <li>Arrastre una carpeta a la ventana o añádala en Colecciones. Se incluyen las subcarpetas.</li>
+            <li>Cuando termine el análisis, abra la pestaña Personas y ponga nombre a algunas caras.</li>
+            <li>Pulse Ctrl+K y busque.</li></ol>
+        <p>Opcional: abra IA y modelos y elija un modelo de IA. La aplicación entiende entonces búsquedas más largas y reconoce más vídeos. La búsqueda también funciona sin él.</p>
+        <p>Si cierra la ventana durante un análisis, la aplicación sigue trabajando en el área de notificación, junto al reloj de Windows.</p></div></section>
+
+
+
+
+<section id="versions" class="web-section"><div class="web-container"><div class="web-section-head"><h2>Pruebe primero y decida después</h2>
+            <p>Cuando alcance el límite gratuito, todo lo que ya está en su biblioteca seguirá disponible.</p></div>
+
+        <div class="web-setup-grid"><div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-gift"></i></div>
+                <h4>Versión gratuita</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-folder"></i> Hasta 2 colecciones (carpetas que usted añade)</li>
+                    <li><i class="bi bi-images"></i> 500 fotos y vídeos en total</li></ul></div>
+            <div class="web-setup-card"><div class="web-setup-icon"><i class="bi bi-unlock"></i></div>
+                <h4>Versión completa - EUR 39 pago único</h4>
+                <ul class="web-setup-specs"><li><i class="bi bi-infinity"></i> Colecciones, fotos y vídeos ilimitados</li>
+                    <li><i class="bi bi-person-check"></i> Licencia de por vida para un usuario</li>
+                    <li><i class="bi bi-arrow-repeat"></i> Todas las actualizaciones de la misma versión principal</li></ul>
+                <p class="small text-muted">Precio con impuestos incluidos. Fuera de la zona euro, la página de pago muestra el precio en su moneda local.</p>
+                <a href="/es/pricing/" class="btn btn-outline-secondary btn-icon"><i class="bi bi-tag"></i><span>Precios</span></a>
+                <p class="small mt-3 mb-0"><a href="/es/medialoom/activate/">Activar licencia</a></p></div></div></div></section>
+
+
+
+
+<section id="privacy" class="web-section web-section-alt"><div class="web-container web-narrow web-prose"><h2>Privacidad y limitaciones</h2>
+        <ul><li><strong>Sus archivos nunca se modifican.</strong> Los nombres, las estrellas y las etiquetas se guardan en la biblioteca propia de la aplicación. Solo elimina archivos que usted ha marcado y confirmado, y los mueve a la papelera de reciclaje. Si una unidad no tiene, antes vuelve a preguntar.</li>
+            <li><strong>Local de forma predeterminada.</strong> El reconocimiento facial, la búsqueda por contenido, los nombres de lugares y el texto de las fotos se ejecutan en su PC. El texto de los documentos de identidad y tarjetas bancarias reconocidos no se guarda, y los números de cuenta y de tarjeta se tachan. Puede desactivar la lectura de texto en los ajustes.</li>
+            <li><strong>Modelo de IA en línea, solo si configura uno:</strong> El proveedor recibe el texto de su búsqueda y, para reconocer archivos, datos como nombres de archivos y carpetas, leyendas y el principio de los subtítulos. Los vídeos nuevos se envían automáticamente tras cada exploración; puede desactivarlo en Ajustes. Los fotogramas solo se envían si activa esa opción.</li>
+            <li><strong>Búsqueda web, solo con su propia clave de Brave Search o Tavily:</strong> El servicio recibe términos de búsqueda formados a partir de títulos, nombres de intérpretes, leyendas y palabras clave.</li>
+            <li><strong>Nombres de personas:</strong> Su lista de personas privadas no se envía a servicios en línea. Un nombre puede enviarse igualmente si lo escribe en una búsqueda con un modelo en línea o si aparece en un nombre de archivo, de carpeta o en una leyenda. En las personas marcadas como públicas, la aplicación puede consultar la fecha de nacimiento en Wikidata.</li>
+            <li><strong>Actualizaciones:</strong> Una vez al día, la aplicación consulta en el sitio web del producto la versión más reciente. No envía datos sobre usted ni sobre su biblioteca y no instala nada sin su consentimiento. Puede desactivarlo en Ajustes.</li>
+            <li><strong>Copias de seguridad:</strong> La aplicación copia su biblioteca una vez al día y conserva las 3 últimas copias. Para volver atrás, elija una copia en Ajustes → Copias de seguridad de la biblioteca y reinicie la aplicación.</li>
+            <li><strong>Hardware:</strong> Un modelo de IA local necesita al menos 8 GB de memoria y 5 GB de espacio libre en disco. Inkling 2 Mini necesita además una tarjeta gráfica adecuada y la aplicación Strata, que es independiente. La página IA y modelos comprueba su PC y muestra lo que encaja.</li>
+            <li><strong>El reconocimiento comete errores.</strong> Puede corregir a mano los nombres, los títulos y los tipos de vídeo.</li>
+            <li><strong>Idiomas de la interfaz:</strong> unos 80 idiomas</li></ul>
+        <p><a href="/es/legal/privacy/">Privacidad</a></p></div></section></main>
     <footer class="web-footer"><div class="web-container"><div class="web-footer-grid"><div class="web-footer-brand"><a href="/es/" class="web-brand"><i class="bi bi-stars"></i>
                     <span>Emineo</span></a>
                 <p>Software práctico para Windows y .NET</p></div>
 
             <div class="web-footer-col"><h4>Aplicaciones</h4>
-                <ul><li><a href="/es/medialoom/">MediaLoom</a></li><li><a href="/es/pricing/">Precios</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/es/pricing/">Precios</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/es/medialoom/activate/">Activar licencia (MediaLoom)</a></li></ul></div>
 
 
@@ -315,7 +446,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 

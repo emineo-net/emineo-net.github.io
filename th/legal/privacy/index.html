@@ -118,17 +118,17 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.4fv9bys631.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=" />
+    <link href="_framework/dotnet.mg83euejq7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=" />
     <script type="importmap">{
   "imports": {
-    "./_framework/dotnet.js": "./_framework/dotnet.4fv9bys631.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.mg83euejq7.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.4fv9bys631.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
-    "./_framework/dotnet.js": "sha256-UPrcE8alM+AGGIbprPTZuYK9JPkwRCSWSzk6Olv1JAY=",
+    "./_framework/dotnet.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
+    "./_framework/dotnet.mg83euejq7.js": "sha256-agyAgKVBhPeg1BeUvz08XCwGrddjzGgjZ9eY5uD5rAQ=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -141,7 +141,8 @@
 <div class="web-shell"><header class="web-header"><div class="web-container web-header-inner"><a href="/th/" class="web-brand"><i class="bi bi-stars"></i>
             <span>Emineo</span></a>
 
-        <nav class="web-nav"><a href="/th/" class="web-nav-link">หน้าแรก</a><a href="/th/medialoom/" class="web-nav-link">MediaLoom</a><a href="/th/pricing/" class="web-nav-link">ราคา</a></nav>
+        <nav class="web-nav"><a href="/th/" class="web-nav-link">MediaLoom</a>
+            <a href="/th/pricing/" class="web-nav-link">ราคา</a></nav>
 
         <div class="web-header-actions"><label class="web-lang-picker" title="ภาษา"><i class="bi bi-globe2" aria-hidden="true"></i>
         <select aria-label="ภาษา"><optgroup label="แนะนำ"><option value="th" lang="th" selected="">ไทย</option><option value="en" lang="en">English</option></optgroup>
@@ -149,7 +150,7 @@
             <button type="button" class="web-theme-toggle" title="สลับสว่าง / มืด" aria-label="สลับชุดสี"><i class="bi bi-moon-stars-fill toggle-icon-light"></i>
     <i class="bi bi-sun-fill toggle-icon-dark"></i></button>
 
-            <a href="/th/medialoom/" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
+            <a href="./#versions" class="btn btn-primary btn-icon"><i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">ลองใช้ MediaLoom</span>
                 <span class="d-inline d-sm-none">ดาวน์โหลด</span></a></div></div></header>
     <main class="web-main">
@@ -254,7 +255,7 @@
                 Paddle.
             </p>
             <p>
-                The pricing page of <a href="/th/medialoom/pricing/" class="link-primary">MediaLoom</a> is the exception: when you open it, the
+                The <a href="/th/pricing/" class="link-primary">pricing page</a> of MediaLoom is the exception: when you open it, the
                 page loads Paddle.js right away and asks Paddle for the price in your local currency. Paddle derives your
                 country from your IP address and returns the price including the taxes that apply there. Paddle receives
                 your IP address and browser details for this request. We do not store the result. The legal basis is
@@ -436,7 +437,7 @@
                 <p>ซอฟต์แวร์ใช้งานจริงสำหรับ Windows และ .NET</p></div>
 
             <div class="web-footer-col"><h4>แอป</h4>
-                <ul><li><a href="/th/medialoom/">MediaLoom</a></li><li><a href="/th/pricing/">ราคา</a></li>
+                <ul><li><a href="./">MediaLoom</a></li><li><a href="/th/pricing/">ราคา</a></li>
                     <li><a href="blog/" target="_top">Blog</a></li><li><a href="/th/medialoom/activate/">เปิดใช้งานไลเซนส์ (MediaLoom)</a></li></ul></div>
 
 
@@ -464,7 +465,7 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<!-- Emineo/LetterLoom JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
+<!-- Emineo JS-Interop (Theme-Toggle, Paddle-Checkout, RTL/Culture).
      Paddle.js lädt web-interop.js erst beim ersten Klick auf "Kaufen", nicht hier. -->
 <script src="js/web-interop.js"></script>
 
