@@ -32,14 +32,20 @@
 </header>
 
 @code {
-    /// <summary>Auf der Seite einer App wirbt der Button für diese App, sonst für das Hauptprodukt.</summary>
+    /// <summary>
+    ///     Auf der Seite einer App wirbt der Button für diese App, auf der Danke-Seite (purchase/success?product=...) für die
+    ///     gekaufte, sonst für das Hauptprodukt.
+    /// </summary>
     private Product CtaProduct
     {
         get
         {
-            var path = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+            var parts = Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0].Split('?', 2);
+            var path = parts[0];
+            var slug = parts.Length > 1 ? System.Web.HttpUtility.ParseQueryString(parts[1])["product"] : null;
             return ProductCatalog.Apps.FirstOrDefault(p => p.Kind == ProductKind.Paid
-                                                           && (path == p.PageUrl || path.StartsWith(p.PageUrl + "/")))
+                                                           && (path == p.PageUrl || path.StartsWith(p.PageUrl + "/")
+                                                               || string.Equals(slug, p.Slug, StringComparison.OrdinalIgnoreCase)))
                    ?? ProductCatalog.Featured;
         }
     }

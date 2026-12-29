@@ -74,7 +74,8 @@ DESCRIPTIONS = {
     "/legal/imprint": ("Imprint of Emineo, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
     "/legal/privacy": ("How Emineo handles personal data on this website and in LetterLoom and MediaLoom.",),
     "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and MediaLoom by Emineo.",),
-    "/legal/withdrawal": ("Right of withdrawal and refunds for purchases of LetterLoom and MediaLoom.",),
+    "/legal/withdrawal": ("Refund policy with a 14-day money-back guarantee, and the right of withdrawal for purchases of "
+                          "LetterLoom and MediaLoom.",),
 }
 # Pages whose content exists only in English: every language version names the English page as canonical and gets no
 # hreflang links, so search engines do not see the same text as many duplicate pages.
