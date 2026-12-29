@@ -118,19 +118,19 @@
 
     <!-- .NET 11: Publish ersetzt Preload und Importmap durch die fingerprinted Dateien
          (OverrideHtmlAssetPlaceholders). Ohne Importmap findet der Loader "dotnet.js" nicht. -->
-    <link href="_framework/dotnet.o0lg358zrp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=" />
+    <link href="_framework/dotnet.g49yq4fwly.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-UMOr3CqHaCPaDQfrJ6ZDk1hkLsGR4rpVh7Brj72agbw=" />
     <script type="importmap">{
   "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.g49yq4fwly.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.o0lg358zrp.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
+    "./_framework/dotnet.g49yq4fwly.js": "sha256-UMOr3CqHaCPaDQfrJ6ZDk1hkLsGR4rpVh7Brj72agbw=",
+    "./_framework/dotnet.js": "sha256-UMOr3CqHaCPaDQfrJ6ZDk1hkLsGR4rpVh7Brj72agbw=",
     "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
     "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
-    "./_framework/dotnet.o0lg358zrp.js": "sha256-aCW4+f+BbmVwAm38M494/xp9tfPTUQsFEtnEtXChvc8=",
     "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
     "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
   }
@@ -156,7 +156,7 @@
     <main class="web-main">
 
 
-<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Privacy Policy</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 28, 2026</p><section><h2 class="h4 mb-3">1. Controller</h2>
+<div class="row justify-content-center"><div class="col-12 col-lg-9 col-xl-8"><h1 class="mb-3" tabindex="-1">Privacy Policy</h1><p class="text-body-secondary fst-italic mb-4">Last updated: December 29, 2026</p><section><h2 class="h4 mb-3">1. Controller</h2>
             <p>The controller within the meaning of the GDPR is:</p>
             <div class="card mb-3"><div class="card-body"><address class="mb-0">
                         Stephan Emmermann<br>
@@ -164,7 +164,7 @@
                         Sandfurttrift 59<br>
                         19322 Wittenberge<br>
                         Germany<br>
-                        Email: <span>stephan.emmermann[at]gmail.com</span></address></div></div></section>
+                        Email: <span>info[at]emineo-net.com</span></address></div></div></section>
 
         <section><h2 class="h4 mb-3">2. Core Principle: Local-First</h2>
             <p>
@@ -269,9 +269,19 @@
                 Merchant of Record. Paddle is the legal seller of the product for consumer-law purposes.
             </p>
             <p>
-                The checkout is provided by Paddle’s script (Paddle.js). This website loads it from Paddle’s servers only
-                when you click a “Buy” button; before that, no data is sent to Paddle. From that moment on, Paddle receives
-                your IP address and browser details, and the checkout window is provided by Paddle.
+                The checkout is provided by Paddle’s script (Paddle.js). On most pages of this website, it is loaded from
+                Paddle’s servers only when you click a “Buy” button; before that, no data is sent to Paddle. From that
+                moment on, Paddle receives your IP address and browser details, and the checkout window is provided by
+                Paddle.
+            </p>
+            <p>
+                The two pricing pages (<a href="/de/letterloom/pricing/" class="link-primary">LetterLoom</a> and
+                <a href="/de/medialoom/pricing/" class="link-primary">MediaLoom</a>) are the exception: when you open one, the
+                page loads Paddle.js right away and asks Paddle for the price in your local currency. Paddle derives your
+                country from your IP address and returns the price including the taxes that apply there. Paddle receives
+                your IP address and browser details for this request. We do not store the result. The legal basis is
+                Art. 6(1)(f) GDPR; our legitimate interest is to show you the price you will actually pay at checkout.
+                All other pages show the base price in euros and do not contact Paddle.
             </p>
             <p>
                 When you make a purchase, Paddle collects and processes payment data (name, email, billing address,
@@ -413,7 +423,7 @@
                 <li>Withdrawal of consent (Art. 7(3) GDPR)</li></ul>
             <p>
                 To exercise these rights, contact
-                <span>stephan.emmermann[at]gmail.com</span>.
+                <span>info[at]emineo-net.com</span>.
                 For payment-data requests, please contact Paddle directly.
             </p>
             <p class="mb-0">
