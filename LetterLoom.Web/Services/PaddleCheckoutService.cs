@@ -40,6 +40,28 @@ public sealed class PaddleCheckoutService(IJSRuntime js, PaddleSettings settings
     }
 
     /// <summary>
+    ///     Lädt und initialisiert Paddle.js auf der Seite /pay; Paddle öffnet dann den Checkout für die Transaktion aus
+    ///     dem Parameter <c>_ptxn</c> selbst. false, wenn Client-Token fehlt oder Paddle.js nicht lädt.
+    /// </summary>
+    public async Task<bool> OpenPaymentLinkAsync()
+    {
+        if (string.IsNullOrWhiteSpace(settings.ClientToken) || settings.ClientToken.Contains("REPLACE_ME", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        try
+        {
+            return await js.InvokeAsync<bool>("letterLoom.openPaymentLink",
+                new { sellerId = settings.SellerId, clientToken = settings.ClientToken, environment = settings.Environment });
+        }
+        catch (JSException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     ///     Öffnet den Paddle-Checkout. Gibt false zurück, wenn die Konfiguration
     ///     unvollständig ist, Paddle.js nicht geladen werden konnte oder web-interop.js fehlt.
     /// </summary>

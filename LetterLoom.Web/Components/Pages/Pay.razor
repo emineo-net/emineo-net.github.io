@@ -1,0 +1,84 @@
+@page "/pay"
+@using LetterLoom.Web.Services
+@inject PaddleCheckoutService Checkout
+@inject NavigationManager Navigation
+
+@* Default payment link in Paddle (Checkout settings): Paddle sends customers here with ?_ptxn=txn_... (invoices, payment
+   links from the dashboard). Paddle.js loads only when that parameter is present and then opens the checkout for the
+   transaction by itself. Not prerendered (prerender.py SKIP), not in the sitemap (static-pages.py noindex). *@
+
+<PageTitle>@Loc["Complete your payment"] - Emineo</PageTitle>
+
+<section class="web-section">
+    <div class="web-container web-narrow">
+        <div class="app-card text-center py-5">
+            <i class="bi bi-shield-lock text-primary" style="font-size:56px;"></i>
+            <h1 class="mt-3">@Loc["Complete your payment"]</h1>
+
+            @switch (_state)
+            {
+                case PayState.Opening:
+                    <p class="web-lead">
+                        @Loc["The secure Paddle checkout opens in a moment. If it does not open, please reload the page."]
+                    </p>
+                    break;
+                case PayState.Failed:
+                    <p class="web-lead text-warning">
+                        @Loc["The Paddle checkout could not be loaded. Please check your internet connection."]
+                    </p>
+                    break;
+                default:
+                    <p class="web-lead">
+                        @Loc["This page opens payment links from Paddle. To buy an app, please go to the pricing page."]
+                    </p>
+                    <a href="pricing" class="btn btn-primary btn-icon mt-2">
+                        <i class="bi bi-tag"></i><span>@Loc["Pricing"]</span>
+                    </a>
+                    break;
+            }
+
+            <p class="text-muted small mt-4">
+                <i class="bi bi-info-circle"></i>
+                @Loc["Secure payment via Paddle (Merchant of Record). You receive the license key by email after purchase."]
+                <a href="contact">@Loc["Contact form"]</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+@code {
+
+    private enum PayState
+    {
+        NoLink,
+        Opening,
+        Failed
+    }
+
+    private PayState _state;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Erst nach dem Rendern: Der Parameter hängt vom Besucher ab, und Paddle.js lädt nur mit einem Zahlungslink.
+        if (!firstRender || !HasTransaction())
+        {
+            return;
+        }
+
+        _state = PayState.Opening;
+        StateHasChanged();
+
+        if (!await Checkout.OpenPaymentLinkAsync())
+        {
+            _state = PayState.Failed;
+            StateHasChanged();
+        }
+    }
+
+    private bool HasTransaction()
+    {
+        var query = new Uri(Navigation.Uri).Query.TrimStart('?');
+        return query.Split('&').Any(part => part.StartsWith("_ptxn=txn_", StringComparison.Ordinal));
+    }
+
+}

@@ -26,7 +26,7 @@ from playwright.async_api import async_playwright
 WORKERS = 6
 TIMEOUT_MS = 30_000
 # Pages whose content depends on the address (?product=...) or on what happened before: keep the spinner.
-SKIP = ("purchase/",)
+SKIP = ("purchase/", "pay/")
 # Same pattern as LANG_PREFIX in static-pages.py, as the first folder of a page.
 LANG_FOLDER = re.compile(r"[a-z]{2}(?:-[a-z]{2}|-[a-z]{4})?")
 APP_START = '<div id="app">'

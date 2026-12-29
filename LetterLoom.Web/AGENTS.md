@@ -31,6 +31,9 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
   (`letterLoom.getLocalizedPrice`, Paddle `PricePreview`) den Preis in der Landeswährung, sonst zeigen sie den Basispreis.
   Alle anderen Seiten zeigen fest „EUR 39“ mit Hinweis auf die Landeswährung im Checkout und laden Paddle nicht. Das muss
   zum Abschnitt Paddle in `PrivacyPolicy.razor` passen. Beim Vorrendern sind externe Hosts gesperrt, dort steht der Basispreis.
+  `/pay` ist der Default payment link in Paddle (Checkout settings): Paddle hängt `?_ptxn=txn_...` an, die Seite lädt
+  Paddle.js nur dann (`letterLoom.openPaymentLink`), und `Paddle.Initialize` öffnet den Checkout selbst. Nicht
+  vorgerendert (`SKIP` in `prerender.py`), nicht in der Sitemap (`noindex` in `static-pages.py`).
 - **Kultur** wird vor `RunAsync` bestimmt: Sprache aus der Adresse (`/de/...`), sonst gespeicherte Wahl aus dem `LanguagePicker` im Header
   (`letterLoom.getStoredCulture`), sonst die erste per `AppLocales.Match` unterstützte Browsersprache
   (`letterLoom.getBrowserLanguages`), sonst `AppLocales.DefaultCulture`. Erkannte Sprachen werden nicht gespeichert

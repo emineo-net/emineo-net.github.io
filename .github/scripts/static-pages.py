@@ -81,10 +81,11 @@ DESCRIPTIONS = {
 ENGLISH_ONLY = ("/legal/",)
 # Pages from RclShared that the site shows (App.razor routes the whole assembly; the auth and user pages are not used).
 SHARED_PAGES = ("Components/Contact/Contact.razor",)
-# Pages reached only after a purchase or from the apps: served, but kept out of search results and the sitemap.
+# Pages reached only after a purchase, from a Paddle payment link (/pay) or from the apps: served, but kept out of search
+# results and the sitemap.
 # /purchase/... and every activation guide (/activate, /letterloom/activate, /medialoom/activate).
 def noindex(route: str) -> bool:
-    return route.startswith("/purchase") or route.rsplit("/", 1)[-1] == "activate"
+    return route.startswith("/purchase") or route == "/pay" or route.rsplit("/", 1)[-1] == "activate"
 
 
 def languages(localization: Path) -> list[str]:
