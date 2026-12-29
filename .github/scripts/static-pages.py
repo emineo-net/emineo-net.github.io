@@ -4,8 +4,8 @@ Why: GitHub Pages only serves files. Without this, every sub-page comes from 404
 the language is only chosen in the browser, so search engines index nothing but the English start page.
 
 Result (published wwwroot):
-  index.html, letterloom/index.html, ...        English, at the root
-  de/index.html, de/letterloom/index.html, ...  one folder per language from AppLocales.SupportedLanguages
+  index.html, medialoom/index.html, ...         English, at the root
+  de/index.html, de/medialoom/index.html, ...   one folder per language from AppLocales.SupportedLanguages
 Every page gets its own canonical address, hreflang links to all languages, <html lang/dir>, the title of its
 <PageTitle> and the description from DESCRIPTIONS, both translated with the resx files. The pages themselves stay the
 Blazor app: the script at the top of index.html takes the language from the address and keeps it there; just before
@@ -50,32 +50,19 @@ LANG_PREFIX = r"[a-zA-Z]{2}(?:-[a-zA-Z]{2}|-[a-zA-Z]{4})?"
 # The title comes from the page's <PageTitle> in its .razor file. The description is set here, as resx keys (the
 # English texts, joined with a space) - preferably sentences that are visible on the page and already translated.
 # Texts without a resx entry stay as they are (the legal pages are English only).
-HOME_DESCRIPTION = ("Desktop apps for everyday tasks and open-source tools for .NET developers. Local AI where "
-                    "possible, your own API where you prefer - and fair prices without subscriptions.",)
+HOME_DESCRIPTION = ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",)
 DESCRIPTIONS = {
     "/": HOME_DESCRIPTION,
     "/medialoom": ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",),
     "/medialoom/pricing": ("One-time EUR 39. No subscription.",
                                      "Unlock MediaLoom forever - including all updates within version 1.x."),
-    "/letterloom": ("LetterLoom analyzes the job ad, compares it with your CV, and creates an individual, professional "
-                    "cover letter - locally on your PC or via your own API.",),
-    "/letterloom/about": ("LetterLoom is a Windows application that creates cover letters that really match the job ad - "
-                          "without cliches, without copy-paste, without monthly costs.",),
-    "/letterloom/pricing": ("One-time EUR 39. No subscription.",
-                            "Unlock LetterLoom forever - including all updates within version 1.x."),
     "/pricing": ("One-time purchases, no subscriptions. Every app can be tried for free first.",),
     "/contact": ("Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days.",),
-    "/opensource": ("Build tools under the MIT license. Free to use, free to change, available on NuGet and GitHub.",),
-    "/opensource/resx-translator": ("An MSBuild task that creates missing language files and translates only the gaps "
-                                    "with any OpenAI-compatible LLM - placeholders stay intact, existing translations "
-                                    "are never touched.",),
-    "/opensource/test-generator": ("Analyses your code with the C# compiler, gives the model a fixed test skeleton and "
-                                   "keeps only tests that build - from your build (NuGet) or from the netai command line.",),
     "/legal/imprint": ("Imprint of Emineo, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
-    "/legal/privacy": ("How Emineo handles personal data on this website and in LetterLoom and MediaLoom.",),
-    "/legal/terms": ("Terms and conditions for the desktop applications LetterLoom and MediaLoom by Emineo.",),
+    "/legal/privacy": ("How Emineo handles personal data on this website and in MediaLoom.",),
+    "/legal/terms": ("Terms and conditions for the desktop application MediaLoom by Emineo.",),
     "/legal/withdrawal": ("Refund policy with a 14-day money-back guarantee, and the right of withdrawal for purchases of "
-                          "LetterLoom and MediaLoom.",),
+                          "MediaLoom.",),
 }
 # Pages whose content exists only in English: every language version names the English page as canonical and gets no
 # hreflang links, so search engines do not see the same text as many duplicate pages.
@@ -84,7 +71,7 @@ ENGLISH_ONLY = ("/legal/",)
 SHARED_PAGES = ("Components/Contact/Contact.razor",)
 # Pages reached only after a purchase, from a Paddle payment link (/pay) or from the apps: served, but kept out of search
 # results and the sitemap.
-# /purchase/... and every activation guide (/activate, /letterloom/activate, /medialoom/activate).
+# /purchase/... and every activation guide (/medialoom/activate).
 def noindex(route: str) -> bool:
     return route.startswith("/purchase") or route == "/pay" or route.rsplit("/", 1)[-1] == "activate"
 

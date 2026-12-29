@@ -14,7 +14,6 @@
             {
                 <NavLink class="web-nav-link" href="@product.PageUrl">@product.Name</NavLink>
             }
-            <NavLink class="web-nav-link" href="opensource">@Loc["Open source"]</NavLink>
             <NavLink class="web-nav-link" href="pricing" Match="NavLinkMatch.All">@Loc["Pricing"]</NavLink>
         </nav>
 
@@ -50,9 +49,7 @@
         }
     }
 
-    private string CtaLabel => CtaProduct == ProductCatalog.LetterLoom
-        ? Loc["Try LetterLoom"]
-        : Loc["Try MediaLoom"];
+    private string CtaLabel => Loc["Try MediaLoom"];
 
     protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
 

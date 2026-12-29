@@ -1,6 +1,12 @@
-# LetterLoom.Web (Blazor WebAssembly, statisch)
+﻿# LetterLoom.Web (Blazor WebAssembly, statisch)
 
 Rein clientseitige Website ohne eigenes Backend: die Emineo-Portfolio-Seite unter https://emineo-net.com/.
+**Seit 29.12.2026 ohne LetterLoom:** Paddle hat die Domain wegen „Creative Generative AI“ abgelehnt, deshalb verkauft die
+Seite nur MediaLoom. Stand mit LetterLoom: Branch `backup/mit-letterloom`. LetterLoom-Texte bleiben in den resx-Dateien
+(RclShared), `downloads.json` bleibt für die Update-Prüfung installierter LetterLoom-Versionen. Ohne Rücksprache keine
+LetterLoom-Inhalte (Seiten, Links, Rechtstexte, KI-Textgenerierung) wieder einbauen.
+Ebenso vorerst ausgeblendet: die Open-Source-Werkzeuge (Seiten `/opensource...` entfernt, nicht in
+`ProductCatalog.All`, keine Links), damit die Seite für Paddle eine reine MediaLoom-Seite ist. Wiederherstellen aus dem Branch.
 Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
 Links immer relativ zur Base schreiben (`contact`, nicht `/contact`): Auf Sprachadressen (`/de/letterloom`) setzt
 `index.html` die Base vor dem Start von .NET auf `/de/`, so bleiben Links in der Sprache. Dateien (`/img/...`,
@@ -26,9 +32,9 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
 - **Externe Dienste:** Kontaktformular über Formspree (`HttpContactFormService`, implementiert
   `RclShared.Services.IContactFormService`). Checkout über Paddle.js und `wwwroot/js/web-interop.js`
   (`PaddleCheckoutService`). Paddle.js lädt `letterLoom.openCheckout` erst beim ersten Kaufklick nach; kein
-  `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start). Einzige Ausnahme sind die zwei Preisseiten
-  (`LetterLoomPricing`, `MediaLoomPricing`): Sie holen in `OnAfterRenderAsync` über `GetLocalizedPriceAsync`
-  (`letterLoom.getLocalizedPrice`, Paddle `PricePreview`) den Preis in der Landeswährung, sonst zeigen sie den Basispreis.
+  `<script>` für Paddle in `index.html` (Datenschutz, schnellerer Start). Einzige Ausnahme ist die Preisseite
+  `MediaLoomPricing`: Sie holt in `OnAfterRenderAsync` über `GetLocalizedPriceAsync`
+  (`letterLoom.getLocalizedPrice`, Paddle `PricePreview`) den Preis in der Landeswährung, sonst zeigt sie den Basispreis.
   Alle anderen Seiten zeigen fest „EUR 39“ mit Hinweis auf die Landeswährung im Checkout und laden Paddle nicht. Das muss
   zum Abschnitt Paddle in `PrivacyPolicy.razor` passen. Beim Vorrendern sind externe Hosts gesperrt, dort steht der Basispreis.
   `/pay` ist der Default payment link in Paddle (Checkout settings): Paddle hängt `?_ptxn=txn_...` an, die Seite lädt
@@ -54,10 +60,8 @@ eintragen. `data-not-found` in `NotFound.razor` nicht entfernen.
   „Website Statistics“ in `PrivacyPolicy.razor` passen. Beschreibung, Einrichtung und Auswertung: `CounterReadme.md`.
 - **Blog:** `/blog/...` sind fertige HTML-Seiten, die `.github/scripts/blog.py` beim Deploy aus `blog/` (Repo-Wurzel) erzeugt.
   Blazor kennt diese Routen nicht: Links dorthin brauchen `target="_top"`. Beim lokalen Start gibt es den Blog nicht.
-- **Downloads:** `wwwroot/downloads/downloads.json` zeigt auf die Assets des GitHub-Release
-  `letterloom-v<Version>` in `emineo-net/emineo-net.github.io`. Bei neuer `<Version>` in `LetterLoom.csproj`:
-  Release mit Tag `letterloom-v<Version>` anlegen, beide Installer hochladen, URLs und `version` hier anpassen.
-  MediaLoom nutzt `wwwroot/downloads/medialoom.json` (Tag `smartmediaorganizer-v<Version>`,
+- **Downloads:** `wwwroot/downloads/downloads.json` (LetterLoom, nur noch für die Update-Prüfung installierter Versionen,
+  nirgends verlinkt). MediaLoom nutzt `wwwroot/downloads/medialoom.json` (Tag `smartmediaorganizer-v<Version>`,
   optional Feld `offlinePack`). Solange `setup` leer ist, bleibt der Download-Button deaktiviert.
 - **Checkout:** PriceId je Produkt in `Paddle:PriceIds`, Schlüssel ist `Product.Slug`.
 - **Paddle-Werte:** `wwwroot/appsettings.json`. Werte mit `REPLACE_ME` sind Platzhalter (TODO); solange ClientToken oder

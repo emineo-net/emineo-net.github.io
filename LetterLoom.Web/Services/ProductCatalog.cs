@@ -1,4 +1,4 @@
-using LetterLoom.Web.Models;
+﻿using LetterLoom.Web.Models;
 
 namespace LetterLoom.Web.Services;
 
@@ -9,28 +9,6 @@ namespace LetterLoom.Web.Services;
 public static class ProductCatalog
 {
     public const string GitHubProfileUrl = "https://github.com/emineo-net";
-
-    public static readonly Product LetterLoom = new()
-    {
-        Slug = "letterloom",
-        Name = "LetterLoom",
-        Kind = ProductKind.Paid,
-        Icon = "bi-envelope-paper",
-        Tagline = "Tailored cover letters from a job ad and your CV.",
-        Summary = "LetterLoom compares the job ad with your CV, shows missing skills and writes a cover letter for that specific role - with local AI on your PC or your own API.",
-        Highlights =
-        [
-            "Fit check and missing skills before you write",
-            "Gap questions extend your CV",
-            "Local AI, free cloud trial or your own API",
-            "Free to try, full text for EUR 39 one-time"
-        ],
-        Tags = ["Windows", ".NET 11", "AI"],
-        PageUrl = "letterloom",
-        PricingUrl = "letterloom/pricing",
-        Price = "EUR 39",
-        PriceNote = "one-time"
-    };
 
     public static readonly Product MediaLoom = new()
     {
@@ -48,7 +26,7 @@ public static class ProductCatalog
             "Sorts videos, recognizes series and movies",
             "Free for up to 500 files, unlimited for EUR 39 one-time"
         ],
-        Tags = ["Windows", ".NET 11", "AI"],
+        Tags = ["Windows", ".NET 11"],
         PageUrl = "medialoom",
         PricingUrl = "medialoom/pricing",
         IsFeatured = true,
@@ -102,7 +80,8 @@ public static class ProductCatalog
         License = "MIT"
     };
 
-    public static IReadOnlyList<Product> All { get; } = [MediaLoom, LetterLoom, ResxTranslator, TestGenerator];
+    // Open-source tools hidden while Paddle reviews the domain (pages removed; restore from backup/mit-letterloom).
+    public static IReadOnlyList<Product> All { get; } = [MediaLoom];
 
     /// <summary>Hauptprodukt: Hero der Startseite, breite Karte und Download-Button im Header.</summary>
     public static Product Featured => All.First(p => p.IsFeatured);

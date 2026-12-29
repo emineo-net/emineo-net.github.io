@@ -1,5 +1,5 @@
 ﻿/* ================================================================
-   LetterLoom - Web Interop
+   Emineo - Web Interop
    - Theme-Toggle (Hell / Dunkel), persistiert in localStorage
    - Paddle Checkout (einmaliger Kauf 39 EUR), Konfiguration via Blazor
    - RTL / Culture
@@ -200,7 +200,7 @@ window.letterLoom.toggleTheme = function () {
             return true;
         }
 
-        console.error('[LetterLoom] Paddle.js API nicht erkannt.');
+        console.error('[Emineo] Paddle.js API nicht erkannt.');
         return false;
     }
 
@@ -222,7 +222,7 @@ window.letterLoom.toggleTheme = function () {
             const totals = result?.data?.details?.lineItems?.[0]?.formattedTotals;
             return totals?.total || null;
         } catch (e) {
-            console.warn('[LetterLoom] Paddle price preview failed:', e);
+            console.warn('[Emineo] Paddle price preview failed:', e);
             return null;
         }
     };
@@ -240,7 +240,7 @@ window.letterLoom.toggleTheme = function () {
         try {
             return initPaddle(config);
         } catch (e) {
-            console.error('[LetterLoom] Paddle payment link failed:', e);
+            console.error('[Emineo] Paddle payment link failed:', e);
             return false;
         }
     };
@@ -261,7 +261,7 @@ window.letterLoom.toggleTheme = function () {
         const messages = config?.messages ?? {};
 
         if (!config || !config.clientToken || !config.priceId) {
-            console.error('[LetterLoom] Paddle config incomplete:', config);
+            console.error('[Emineo] Paddle config incomplete:', config);
             alert(messages.notAvailable);
             return false;
         }
@@ -289,7 +289,7 @@ window.letterLoom.toggleTheme = function () {
 
             return true;
         } catch (e) {
-            console.error('[LetterLoom] Paddle checkout failed:', e);
+            console.error('[Emineo] Paddle checkout failed:', e);
             alert(messages.openFailed);
             return false;
         }

@@ -5,7 +5,7 @@ How: serves the published wwwroot on localhost, opens every page written by stat
 waits until Blazor has rendered it and copies the content of <div id="app"> into the file. When Blazor starts in the
 visitor's browser, it replaces this content with its own rendering, so the app works as before.
 
-Links to other pages are rewritten to the language of the page (/de/letterloom/ instead of letterloom), so the
+Links to other pages are rewritten to the language of the page (/de/medialoom/ instead of medialoom), so the
 content before Blazor starts and for crawlers stays in one language. Requests to other hosts are blocked.
 A page that fails keeps its loading spinner; the script then prints a warning and still ends with exit code 0.
 
