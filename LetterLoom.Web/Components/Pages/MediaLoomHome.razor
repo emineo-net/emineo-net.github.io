@@ -1,3 +1,5 @@
+﻿@page "/"
+@* /medialoom stays for links from the app and search engines; static-pages.py sets its canonical to / *@
 @page "/medialoom"
 
 <PageTitle>MediaLoom - @Loc["find any photo or video"]</PageTitle>
@@ -61,7 +63,7 @@
             </div>
 
             <div class="web-hero-visual">
-                <a href="medialoom#video" class="web-hero-shot web-hero-shot-wide" aria-label="@Loc["Watch demo video"]">
+                <a href="./#video" class="web-hero-shot web-hero-shot-wide" aria-label="@Loc["Watch demo video"]">
                     <img src="@VideoPoster" alt="@Loc["Watch demo video"]" loading="eager"/>
                     <span class="web-hero-shot-play">
                         <i class="bi bi-play-fill"></i>
@@ -78,14 +80,14 @@
 <!-- ============================================================ -->
 <nav class="web-section-nav" aria-label="@Loc["Page navigation"]">
     <div class="web-container web-section-nav-inner">
-        <a href="medialoom#video">@Loc["Video"]</a>
-        <a href="medialoom#example">@Loc["Example"]</a>
-        <a href="medialoom#screenshots">@Loc["Insights"]</a>
-        <a href="medialoom#features">@Loc["Features"]</a>
-        <a href="medialoom#organize">@Loc["Clean up"]</a>
-        <a href="medialoom#setup">@Loc["Quick start"]</a>
-        <a href="medialoom#versions">@Loc["Try for free"]</a>
-        <a href="medialoom#privacy">@Loc["Privacy"]</a>
+        <a href="./#video">@Loc["Video"]</a>
+        <a href="./#example">@Loc["Example"]</a>
+        <a href="./#screenshots">@Loc["Insights"]</a>
+        <a href="./#features">@Loc["Features"]</a>
+        <a href="./#organize">@Loc["Clean up"]</a>
+        <a href="./#setup">@Loc["Quick start"]</a>
+        <a href="./#versions">@Loc["Try for free"]</a>
+        <a href="./#privacy">@Loc["Privacy"]</a>
     </div>
 </nav>
 

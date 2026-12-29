@@ -28,7 +28,7 @@ public static class ProductCatalog
         ],
         Tags = ["Windows", ".NET 11"],
         PageUrl = "medialoom",
-        PricingUrl = "medialoom/pricing",
+        PricingUrl = "pricing",
         IsFeatured = true,
         Image = "/img/screenshots/smo-search-content.webp",
         ImageAlt = "Search page with beach photos from July",

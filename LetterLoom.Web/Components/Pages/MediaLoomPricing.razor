@@ -1,4 +1,6 @@
-﻿@page "/medialoom/pricing"
+﻿@page "/pricing"
+@* /medialoom/pricing stays for links from the app; static-pages.py sets its canonical to /pricing *@
+@page "/medialoom/pricing"
 @inject PaddleCheckoutService Checkout
 
 <PageTitle>@Loc["Pricing - MediaLoom"]</PageTitle>
@@ -57,7 +59,7 @@
             <i class="bi bi-gift"></i>
             <div>
                 @Loc["Not sure yet? Try MediaLoom for free with up to 2 collections and 500 photos and videos. When you reach the limit, everything already in your library stays available."]
-                <a href="@Product.PageUrl" class="ms-1">@Loc["Download now"]</a>
+                <a href="./" class="ms-1">@Loc["Download now"]</a>
             </div>
         </div>
     </div>

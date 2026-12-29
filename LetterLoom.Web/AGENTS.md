@@ -7,6 +7,9 @@ Seite nur MediaLoom. Stand mit LetterLoom: Branch `backup/mit-letterloom`. Lette
 LetterLoom-Inhalte (Seiten, Links, Rechtstexte, KI-Textgenerierung) wieder einbauen.
 Ebenso vorerst ausgeblendet: die Open-Source-Werkzeuge (Seiten `/opensource...` entfernt, nicht in
 `ProductCatalog.All`, keine Links), damit die Seite für Paddle eine reine MediaLoom-Seite ist. Wiederherstellen aus dem Branch.
+Die Startseite ist die MediaLoom-Seite (`MediaLoomHome`, Routen `/` und `/medialoom`), `/pricing` die MediaLoom-Preisseite
+(auch `/medialoom/pricing`). Die zweiten Adressen bleiben für Links aus der App; `ALIASES` in `static-pages.py` setzt ihren
+Canonical auf die Hauptadresse. `/pricing` ist bei Paddle als Preisseite hinterlegt: nicht umbenennen.
 Deployment über `.github/workflows/deploy.yml` (Publish → Branch `gh-pages`, `<base href="/">`).
 Links immer relativ zur Base schreiben (`contact`, nicht `/contact`): Auf Sprachadressen (`/de/letterloom`) setzt
 `index.html` die Base vor dem Start von .NET auf `/de/`, so bleiben Links in der Sprache. Dateien (`/img/...`,

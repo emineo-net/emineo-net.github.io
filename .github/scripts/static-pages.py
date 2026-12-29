@@ -56,7 +56,8 @@ DESCRIPTIONS = {
     "/medialoom": ("Find any photo or video by who is in it, when and where it was taken, and what it shows.",),
     "/medialoom/pricing": ("One-time EUR 39. No subscription.",
                                      "Unlock MediaLoom forever - including all updates within version 1.x."),
-    "/pricing": ("One-time purchases, no subscriptions. Every app can be tried for free first.",),
+    "/pricing": ("One-time EUR 39. No subscription.",
+                 "Unlock MediaLoom forever - including all updates within version 1.x."),
     "/contact": ("Questions, feedback, or a problem? Write to us - we usually respond within 1-2 business days.",),
     "/legal/imprint": ("Imprint of Emineo, Stephan Emmermann, Wittenberge, Germany: contact details and legal information.",),
     "/legal/privacy": ("How Emineo handles personal data on this website and in MediaLoom.",),
@@ -64,6 +65,8 @@ DESCRIPTIONS = {
     "/legal/withdrawal": ("Refund policy with a 14-day money-back guarantee, and the right of withdrawal for purchases of "
                           "MediaLoom.",),
 }
+# Second addresses of a page (the MediaLoom app links to them): canonical is the main address, not in the sitemap, no hreflang.
+ALIASES = {"/medialoom": "/", "/medialoom/pricing": "/pricing"}
 # Pages whose content exists only in English: every language version names the English page as canonical and gets no
 # hreflang links, so search engines do not see the same text as many duplicate pages.
 ENGLISH_ONLY = ("/legal/",)
@@ -160,6 +163,8 @@ def main() -> None:
             description = " ".join(t(key) for key in DESCRIPTIONS.get(route, HOME_DESCRIPTION))
             url = SITE + address(lang, route)
             canonical = SITE + address(DEFAULT, route) if english_only(route) else url
+            if route in ALIASES:
+                canonical = SITE + address(lang, ALIASES[route])
             page = template
             page = re.sub(r'<html lang="[^"]*"[^>]*>',
                           f'<html lang="{lang}" dir="{"rtl" if lang.split("-")[0] in RTL else "ltr"}">', page, count=1)
@@ -173,7 +178,7 @@ def main() -> None:
             page = set_attr(page, r'(<meta property="og:locale" content=")[^"]*', OG_LOCALES.get(lang, lang.replace("-", "_")))
             page = set_attr(page, r'(<link rel="canonical" href=")[^"]*', canonical)
             extra = []
-            if not english_only(route):
+            if not english_only(route) and route not in ALIASES:
                 extra = [f'<link rel="alternate" hreflang="{l}" href="{SITE + address(l, route)}"/>' for l in langs]
                 extra.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + address(DEFAULT, route)}"/>')
             if noindex(route):

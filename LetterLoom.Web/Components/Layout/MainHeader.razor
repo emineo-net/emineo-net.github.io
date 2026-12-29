@@ -9,11 +9,8 @@
         </a>
 
         <nav class="web-nav">
-            <NavLink class="web-nav-link" href="" Match="NavLinkMatch.All">@Loc["Home"]</NavLink>
-            @foreach (var product in ProductCatalog.Apps.Where(p => p.Kind == ProductKind.Paid))
-            {
-                <NavLink class="web-nav-link" href="@product.PageUrl">@product.Name</NavLink>
-            }
+            @* The home page is the MediaLoom page (only product on the site) *@
+            <NavLink class="web-nav-link" href="" Match="NavLinkMatch.All">@ProductCatalog.Featured.Name</NavLink>
             <NavLink class="web-nav-link" href="pricing" Match="NavLinkMatch.All">@Loc["Pricing"]</NavLink>
         </nav>
 
@@ -21,7 +18,7 @@
             <LanguagePicker/>
             <ThemeToggle/>
 
-            <a href="@CtaProduct.PageUrl" class="btn btn-primary btn-icon">
+            <a href="./#versions" class="btn btn-primary btn-icon">
                 <i class="bi bi-download"></i>
                 <span class="d-none d-sm-inline">@CtaLabel</span>
                 <span class="d-inline d-sm-none">@Loc["Download"]</span>
@@ -31,24 +28,6 @@
 </header>
 
 @code {
-    /// <summary>
-    ///     Auf der Seite einer App wirbt der Button für diese App, auf der Danke-Seite (purchase/success?product=...) für die
-    ///     gekaufte, sonst für das Hauptprodukt.
-    /// </summary>
-    private Product CtaProduct
-    {
-        get
-        {
-            var parts = Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0].Split('?', 2);
-            var path = parts[0];
-            var slug = parts.Length > 1 ? System.Web.HttpUtility.ParseQueryString(parts[1])["product"] : null;
-            return ProductCatalog.Apps.FirstOrDefault(p => p.Kind == ProductKind.Paid
-                                                           && (path == p.PageUrl || path.StartsWith(p.PageUrl + "/")
-                                                               || string.Equals(slug, p.Slug, StringComparison.OrdinalIgnoreCase)))
-                   ?? ProductCatalog.Featured;
-        }
-    }
-
     private string CtaLabel => Loc["Try MediaLoom"];
 
     protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
